@@ -99,14 +99,14 @@ void Session::setDebugInterfaces () noexcept
 
 void Session::drainOutput () noexcept
 {
-    while (standardOutputBytes.writeFromTerminalTTY (standardOutputPipe.get ()) > 0)
+    while (standardOutputBytes.writeFromHandle (standardOutputPipe.get ()) > 0)
         standardOutputBytes.applyPendingData ([this] (const char* data, int size)
         {
             events.get (Id::standardOutput, std::string_view { data, static_cast<size_t> (size) });
             return size;
         });
 
-    while (standardErrorBytes.writeFromTerminalTTY (standardErrorPipe.get ()) > 0)
+    while (standardErrorBytes.writeFromHandle (standardErrorPipe.get ()) > 0)
         standardErrorBytes.applyPendingData ([this] (const char* data, int size)
         {
             events.get (Id::standardError, std::string_view { data, static_cast<size_t> (size) });
@@ -418,7 +418,7 @@ void Session::drainLauncherOutput () noexcept
 {
     if (launcherPipe != nullptr)
     {
-        launcherBytes.writeFromTerminalTTY (launcherPipe.get ());
+        launcherBytes.writeFromHandle (launcherPipe.get ());
 
         launcherBytes.applyPendingData ([this] (const char* data, int size)
         {

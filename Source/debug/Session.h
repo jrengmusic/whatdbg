@@ -588,7 +588,7 @@ private:
      *
      *  The bytes stay in the ring until a newline arrives.
      */
-    jam::TerminalFIFO launcherBytes;
+    jam::ByteFIFO launcherBytes;
 
     /** Reports when the standard error of the target has bytes to read. It reads no bytes.
      *
@@ -598,7 +598,7 @@ private:
     jam::AsyncOutputStream standardError;
 
     /** Holds the bytes of the standard error of the target. drainOutput forwards them as standardError events. */
-    jam::TerminalFIFO standardErrorBytes;
+    jam::ByteFIFO standardErrorBytes;
 
 #if JUCE_MAC
     /** File descriptor of the launch channel. createCommFile opens it. drainLauncherOutput and shutdown close it. */
@@ -731,7 +731,7 @@ private:
     jam::AsyncOutputStream standardOutput;
 
     /** Holds the bytes of the standard output of the target. drainOutput forwards them as standardOutput events. */
-    jam::TerminalFIFO standardOutputBytes;
+    jam::ByteFIFO standardOutputBytes;
 
     std::unique_ptr<void, decltype (&CloseHandle)> standardOutputPipe { nullptr, &CloseHandle };
 

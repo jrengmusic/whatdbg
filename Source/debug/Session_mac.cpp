@@ -355,7 +355,7 @@ void Session::drainLauncherOutput () noexcept
 {
     if (launcherHandle.has_value ())
     {
-        launcherBytes.writeFromTerminalTTY (*launcherHandle);
+        launcherBytes.writeFromHandle (*launcherHandle);
 
         launcherBytes.applyPendingData ([this] (const char* data, int size)
         {
@@ -462,7 +462,7 @@ void Session::drainOutput () noexcept
 
     if (standardErrorHandle.has_value ())
     {
-        while (standardErrorBytes.writeFromTerminalTTY (*standardErrorHandle) > 0)
+        while (standardErrorBytes.writeFromHandle (*standardErrorHandle) > 0)
             standardErrorBytes.applyPendingData ([this] (const char* data, int size)
             {
                 events.get (Id::standardError, std::string_view { data, static_cast<size_t> (size) });
