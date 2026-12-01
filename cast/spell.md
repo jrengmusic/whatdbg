@@ -102,7 +102,7 @@
 |                                               |                      | - productbuild: @cmake:productbuild           |                  |
 |                                               |                      | - makensis: @cmake:makensis                   |                  |
 |                                               |                      | - patched-juce: @juce:patched-juce            |                  |
-| - [list]: @modules:submodule:module=patch     |                      | - [list]: @juce:patch                         |                  |
+| - [list]: @modules:patch                      |                      | - [list]: @juce:patch                         |                  |
 +-----------------------------------------------+----------------------+-----------------------------------------------+------------------+
 | - [list]: @project-info:cmake                 |                      | @installer:distribution                       | @Distribution    |
 | - [list]: @project-info:project info          |                      |                                               |                  |
