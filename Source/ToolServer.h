@@ -106,7 +106,7 @@ private:
      * @param document   Parsed JSON document holding the tool call arguments.
      * @param arguments  JSON object element containing target options and optional cwd.
      */
-    void startSession (const juce::String& requestId,
+    void startSession (const jam::String& requestId,
                        std::string_view command,
                        const jam::JsonDocument& document,
                        const jam::Document::Element& arguments);
@@ -119,7 +119,7 @@ private:
      * @param document   Parsed JSON document holding the tool call arguments.
      * @param arguments  JSON object element containing the session handle and command fields.
      */
-    void sendToSession (const juce::String& requestId,
+    void sendToSession (const jam::String& requestId,
                         std::string_view command,
                         const jam::JsonDocument& document,
                         const jam::Document::Element& arguments);
@@ -131,7 +131,7 @@ private:
      * @param document   Parsed JSON document holding the tool call arguments.
      * @param arguments  JSON object element containing session and timeoutMs.
      */
-    void requestSessionEvents (const juce::String& requestId,
+    void requestSessionEvents (const jam::String& requestId,
                                const jam::JsonDocument& document,
                                const jam::Document::Element& arguments);
 
@@ -141,18 +141,18 @@ private:
      * @param requestId  MCP JSON-RPC request identifier for the failing tool call.
      * @param handle     Unknown session handle string from the tool arguments.
      */
-    void sendUnknownSessionError (const juce::String& requestId, const juce::String& handle);
+    void sendUnknownSessionError (const jam::String& requestId, std::string_view handle);
 
     /** @brief Shared Model owning child session ValueTree rows for message-thread dispatch. */
     jam::Model model { Id::session };
 
     /** @brief JSON-RPC stdio server exposing tools from embedded whatdbgTools metadata. */
-    jam::ModelContextServer server { BinaryData::getString (files::whatdbgTools).toStdString(),
+    jam::ModelContextServer server { BinaryData::getString (files::whatdbgTools),
                                      ProjectInfo::projectName,
                                      ProjectInfo::versionString };
 
     /** @brief Active child debug sessions keyed by UUID session handle. */
-    jam::HashMap<juce::String, std::unique_ptr<Session>> sessions;
+    jam::HashMap<jam::String, std::unique_ptr<Session>> sessions;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ToolServer)
 };

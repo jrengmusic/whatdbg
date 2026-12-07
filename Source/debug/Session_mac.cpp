@@ -244,9 +244,9 @@ bool Session::initialize (const juce::File& sidecarDir) noexcept
     return debugger.IsValid ();
 }
 
-bool Session::launch (const juce::String& program) noexcept
+bool Session::launch (const jam::String& program) noexcept
 {
-    target = debugger.CreateTarget (program.toRawUTF8 ());
+    target = debugger.CreateTarget (program.c_str ());
 
     if (target.IsValid ())
     {
@@ -258,21 +258,20 @@ bool Session::launch (const juce::String& program) noexcept
 
         standardErrorFile = juce::File::getSpecialLocation (juce::File::tempDirectory).getNonexistentChildFile ("whatdbg-stderr", "");
 
-        const juce::String standardErrorPath { standardErrorFile.getFullPathName () };
-        const bool isCreated { mkfifo (standardErrorPath.toRawUTF8 (), S_IRUSR | S_IWUSR) == 0 };
+        const jam::String standardErrorPath { standardErrorFile.getFullPathName () };
+        const bool isCreated { mkfifo (standardErrorPath.c_str (), S_IRUSR | S_IWUSR) == 0 };
         jassert (isCreated);
         juce::ignoreUnused (isCreated);
 
         standardError.onBytesReady = [this] (int) { wake (); };
 
-        standardErrorHandle.emplace (::open (standardErrorPath.toRawUTF8 (), O_RDWR | O_NONBLOCK));
+        standardErrorHandle.emplace (::open (standardErrorPath.c_str (), O_RDWR | O_NONBLOCK));
 
         const bool isOpen { standardError.open (*standardErrorHandle, nullptr, static_cast<int> (stdioReadBufferSize), maximumPeriodMilliseconds) };
         jassert (isOpen);
         juce::ignoreUnused (isOpen);
 
-        const bool isRedirected { launchInfo.AddOpenFileAction (STDERR_FILENO, standardErrorPath.toRawUTF8 (), false, true) };
-        jassert (isRedirected);
+        const bool isRedirected { launchInfo.AddOpenFileAction (STDERR_FILENO, standardErrorPath.c_str (), false, true) };
         juce::ignoreUnused (isRedirected);
 
         lldb::SBError error;
@@ -289,22 +288,22 @@ bool Session::launch (const juce::String& program) noexcept
 
 static juce::File getDidAttachFile (const juce::File& commFile) noexcept
 {
-    return commFile.withFileExtension (Id::didAttach.toString ());
+    return commFile.withFileExtension (Id::didAttach.toString ().toJuceString ());
 }
 
-juce::String Session::createCommFile () noexcept
+jam::String Session::createCommFile () noexcept
 {
     commFile = juce::File::getSpecialLocation (juce::File::tempDirectory).getNonexistentChildFile ("whatdbg-run-in-terminal", "");
 
-    const juce::String path { commFile.getFullPathName () };
-    const bool isCreated { mkfifo (path.toRawUTF8 (), S_IRUSR | S_IWUSR) == 0
+    const jam::String path { commFile.getFullPathName () };
+    const bool isCreated { mkfifo (path.c_str (), S_IRUSR | S_IWUSR) == 0
                            and mkfifo (getDidAttachFile (commFile).getFullPathName ().toRawUTF8 (), S_IRUSR | S_IWUSR) == 0 };
     jassert (isCreated);
     juce::ignoreUnused (isCreated);
 
     launcherOutput.onBytesReady = [this] (int) { events.get (Id::runInTerminal); };
 
-    launcherHandle.emplace (::open (path.toRawUTF8 (), O_RDWR | O_NONBLOCK));
+    launcherHandle.emplace (::open (path.c_str (), O_RDWR | O_NONBLOCK));
 
     const bool isOpen { launcherOutput.open (*launcherHandle, nullptr, commFileBufferSize, maximumPeriodMilliseconds) };
     jassert (isOpen);
@@ -315,14 +314,14 @@ juce::String Session::createCommFile () noexcept
 
 void Session::sendDidAttach () noexcept
 {
-    std::string line;
+    jam::String line;
 
-    jam::JsonWriter::appendObject (line, [] (std::string& members)
+    jam::JsonWriter::appendObject (line, [] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::kind);
         jam::JsonWriter::appendString (members, jam::Strings::getView (Id::didAttach.toString ()));
     });
-    line += '\n';
+    line.pushBack ('\n');
 
     const int fd { ::open (getDidAttachFile (commFile).getFullPathName ().toRawUTF8 (), O_WRONLY | O_NONBLOCK) };
     jassert (fd >= 0);
@@ -345,7 +344,7 @@ void Session::attachLaunchTarget (std::uint32_t processId) noexcept
     }
     else
     {
-        events.get (Id::error, juce::String { "Failed to attach to the target process" });
+        events.get (Id::error, jam::String { "Failed to attach to the target process" });
     }
 
     debugger.SetAsync (true);
@@ -367,17 +366,16 @@ void Session::drainLauncherOutput () noexcept
             jassert (document != nullptr);
 
             const auto& message { *document->getRoot ()->firstChild };
-            const juce::Identifier type { jam::Strings::fromView (document->getString (document->get (message, jam::Strings::getView (Id::kind.toString ())))) };
+            const jam::Identifier type { document->getString (document->get (message, jam::Strings::getView (Id::kind.toString ()))) };
 
             if (type == Id::pid)
             {
-                attachLaunchTarget (jam::Format::getNumber<std::uint32_t> (document->getView (document->get (message, jam::Strings::getView (Id::pid.toString ())))));
+                attachLaunchTarget (jam::String::getNumber<std::uint32_t> (document->getView (document->get (message, jam::Strings::getView (Id::pid.toString ())))));
             }
             else if (type == Id::error)
             {
-                events.get (Id::error, jam::Strings::fromView (document->getString (document->get (message, jam::Strings::getView (Id::error.toString ())))));
+                events.get (Id::error, jam::String { document->getString (document->get (message, jam::Strings::getView (Id::error.toString ()))) });
             }
-
             launcherOutput.close ();
             ::close (*launcherHandle);
             launcherHandle.reset ();
@@ -479,8 +477,8 @@ void Session::terminateDebuggee (std::uint32_t processId) noexcept
     if (error.Fail ())
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write (juce::String ("[Session_mac] terminateDebuggee failed: ")
-                                 + error.GetCString ());
+        jam::debug::Log::write (jam::String { "[Session_mac] terminateDebuggee failed: " }
+                                 + (error.GetCString () != nullptr ? error.GetCString () : ""));
 #endif
         juce::ignoreUnused (process.Kill ());
     }
@@ -569,10 +567,10 @@ std::optional<std::int32_t> Session::addBreakpoint (std::uint64_t offset) noexce
     return engineId;
 }
 
-std::optional<BreakpointLocation> Session::addBreakpointByLocation (const juce::String& filePath,
-                                                                    std::uint16_t       line) noexcept
+std::optional<BreakpointLocation> Session::addBreakpointByLocation (const jam::String& filePath,
+                                                                    std::uint16_t      line) noexcept
 {
-    auto bp { target.BreakpointCreateByLocation (filePath.toRawUTF8 (), line) };
+    auto bp { target.BreakpointCreateByLocation (filePath.c_str (), line) };
     std::optional<BreakpointLocation> location;
 
     if (bp.IsValid ())
@@ -605,7 +603,7 @@ juce::Result Session::removeBreakpoint (std::int32_t engineId) noexcept
                    : juce::Result::fail ("BreakpointDelete failed");
 }
 
-juce::Result Session::loadModuleSymbols (const juce::String& imageName) noexcept
+juce::Result Session::loadModuleSymbols (const jam::String& imageName) noexcept
 {
     juce::ignoreUnused (imageName);
     return juce::Result::ok ();
@@ -616,22 +614,22 @@ juce::Result Session::forceReloadAllSymbols () noexcept
     return juce::Result::ok ();
 }
 
-void Session::appendSymbolPath (const juce::String& path) noexcept
+void Session::appendSymbolPath (const jam::String& path) noexcept
 {
-    const juce::String command { "settings append target.debug-file-search-paths " + path };
-    debugger.HandleCommand (command.toRawUTF8 ());
+    const jam::String command { "settings append target.debug-file-search-paths " + path };
+    debugger.HandleCommand (command.c_str ());
 }
 
-void Session::appendSourcePath (const juce::String& path) noexcept
+void Session::appendSourcePath (const jam::String& path) noexcept
 {
     // LLDB has no additive source search path; target.source-map is from->to remap.
     // Mirrors lldb-dap DAP.cpp:1101 — remap "." to the given dir when caller supplies
     // a single path. "settings set" replaces the full map; current callers invoke once.
-    const juce::String command { "settings set target.source-map \".\" \"" + path + "\"" };
-    debugger.HandleCommand (command.toRawUTF8 ());
+    const jam::String command { "settings set target.source-map \".\" \"" + path + "\"" };
+    debugger.HandleCommand (command.c_str ());
 }
 
-void Session::appendThreads (std::string& json) noexcept
+void Session::appendThreads (jam::String& json) noexcept
 {
     const std::uint32_t numThreads { process.GetNumThreads () };
 
@@ -643,10 +641,10 @@ void Session::appendThreads (std::string& json) noexcept
         jassert (tid <= std::numeric_limits<std::uint32_t>::max ());
 
         jam::JsonWriter::appendSeparator (json);
-        jam::JsonWriter::appendObject (json, [tid, rawName] (std::string& threadEntry)
+        jam::JsonWriter::appendObject (json, [tid, rawName] (jam::String& threadEntry)
         {
             jam::JsonWriter::appendKey (threadEntry, Id::id);
-            jam::Format::appendDecimal (threadEntry, static_cast<int> (static_cast<std::uint32_t> (tid)));
+            jam::String::appendDecimal (threadEntry, static_cast<int> (static_cast<std::uint32_t> (tid)));
             jam::JsonWriter::appendKey (threadEntry, Id::name);
             jam::JsonWriter::appendString (threadEntry, rawName != nullptr ? rawName : "");
         });
@@ -671,7 +669,7 @@ void Session::resetSymbolGroupCache () noexcept
     cachedFrameIndex = -1;
 }
 
-juce::String getExceptionName (std::uint32_t code, bool isMachException) noexcept
+jam::String getExceptionName (std::uint32_t code, bool isMachException) noexcept
 {
     static const jam::HashMap<std::uint32_t, const char*> machExceptionNames
     {
@@ -710,16 +708,17 @@ juce::String getExceptionName (std::uint32_t code, bool isMachException) noexcep
 
     const auto entry { table.find (code) };
 
-    juce::String result;
+    jam::String result;
 
     if (entry != table.end ())
     {
         const auto& [exceptionCode, exceptionName] { *entry };
-        result = juce::String { exceptionName };
+        result = jam::String { exceptionName };
     }
     else
     {
-        result = "0x" + juce::String::toHexString (static_cast<juce::int64> (code));
+        result = "0x";
+        jam::Codec::Hex::appendEncoded (result, static_cast<std::uint64_t> (code));
     }
 
     return result;
@@ -735,43 +734,43 @@ void Session::cacheFrameVariables (int frameIndex) noexcept
     }
 }
 
-static juce::String getDisplayValue (lldb::SBValue& value, const juce::String& typeName) noexcept
+static jam::String getDisplayValue (lldb::SBValue& value, const jam::String& typeName) noexcept
 {
-    const juce::String prettyValue { prettyPrint (value, typeName) };
+    const jam::String prettyValue { prettyPrint (value, typeName) };
 
     if (prettyValue.isNotEmpty ())
         return prettyValue;
 
     if (value.GetValue () != nullptr)
-        return juce::String { value.GetValue () };
+        return jam::String { value.GetValue () };
 
     if (value.GetSummary () != nullptr)
-        return juce::String { value.GetSummary () };
+        return jam::String { value.GetSummary () };
 
-    return juce::String ();
+    return jam::String ();
 }
 
 template <typename Function>
-static void applyToVariable (lldb::SBValue& value, const juce::String& name, int symbolIndex, const Function& function) noexcept
+static void applyToVariable (lldb::SBValue& value, std::string_view name, int symbolIndex, const Function& function) noexcept
 {
     const char* rawType { value.GetTypeName () };
-    const juce::String typeName { rawType != nullptr ? rawType : "" };
-    const juce::String displayValue { getDisplayValue (value, typeName) };
+    const jam::String typeName { rawType != nullptr ? rawType : "" };
+    const jam::String displayValue { getDisplayValue (value, typeName) };
 
-    function (name, value.GetError ().Fail () ? juce::String ("<unavailable>") : displayValue, typeName, value.MightHaveChildren (), symbolIndex);
+    function (name, value.GetError ().Fail () ? std::string_view { "<unavailable>" } : std::string_view { displayValue }, typeName, value.MightHaveChildren (), symbolIndex);
 }
 
-void Session::appendStackFrame (std::string& json, lldb::SBFrame frame, int frameId) noexcept
+void Session::appendStackFrame (jam::String& json, lldb::SBFrame frame, int frameId) noexcept
 {
     static constexpr int firstColumn { 1 };
     const char* rawName { frame.GetFunctionName () };
     auto lineEntry { frame.GetLineEntry () };
 
     jam::JsonWriter::appendSeparator (json);
-    jam::JsonWriter::appendObject (json, [rawName, frameId, &lineEntry] (std::string& frameEntry)
+    jam::JsonWriter::appendObject (json, [rawName, frameId, &lineEntry] (jam::String& frameEntry)
     {
         jam::JsonWriter::appendKey (frameEntry, Id::id);
-        jam::Format::appendDecimal (frameEntry, frameId);
+        jam::String::appendDecimal (frameEntry, frameId);
         jam::JsonWriter::appendKey (frameEntry, Id::name);
         jam::JsonWriter::appendString (frameEntry, rawName != nullptr ? rawName : "??");
 
@@ -779,20 +778,20 @@ void Session::appendStackFrame (std::string& json, lldb::SBFrame frame, int fram
         {
             const char* rawFileName { lineEntry.GetFileSpec ().GetFilename () };
             const char* rawFilePath { lineEntry.GetFileSpec ().GetDirectory () };
-            const juce::String fileName { rawFileName != nullptr ? rawFileName : "" };
-            const juce::String dirPath  { rawFilePath  != nullptr ? rawFilePath  : "" };
-            const juce::String filePath { dirPath.isNotEmpty () ? dirPath + "/" + fileName : fileName };
+            const jam::String fileName { rawFileName != nullptr ? rawFileName : "" };
+            const jam::String dirPath  { rawFilePath  != nullptr ? rawFilePath  : "" };
+            const jam::String filePath { dirPath.isNotEmpty () ? dirPath + "/" + fileName : fileName };
             jam::JsonWriter::appendKey (frameEntry, Id::source);
-            dap::appendSource (frameEntry, jam::Strings::getView (fileName), jam::Strings::getView (filePath));
+            dap::appendSource (frameEntry, fileName, filePath);
             jam::JsonWriter::appendKey (frameEntry, Id::line);
-            jam::Format::appendDecimal (frameEntry, static_cast<int> (lineEntry.GetLine ()));
+            jam::String::appendDecimal (frameEntry, static_cast<int> (lineEntry.GetLine ()));
             jam::JsonWriter::appendKey (frameEntry, Id::column);
-            jam::Format::appendDecimal (frameEntry, firstColumn);
+            jam::String::appendDecimal (frameEntry, firstColumn);
         }
     });
 }
 
-int Session::appendStackFrames (std::string& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept
+int Session::appendStackFrames (jam::String& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept
 {
     jassert (maxFrames > 0);
 
@@ -806,7 +805,7 @@ int Session::appendStackFrames (std::string& json, int maxFrames, const std::fun
     return clampedMax;
 }
 
-void Session::applyToLocals (int frameIndex, const std::function<void (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex)>& function) noexcept
+void Session::applyToLocals (int frameIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
 {
     cacheFrameVariables (frameIndex);
 
@@ -814,7 +813,7 @@ void Session::applyToLocals (int frameIndex, const std::function<void (const juc
     {
         auto value { cachedFrameVariables.GetValueAtIndex (i) };
         const char* rawName { value.GetName () };
-        const juce::String name { rawName != nullptr ? rawName : "" };
+        const jam::String name { rawName != nullptr ? rawName : "" };
 
         if (not shouldSkipSymbol (name))
         {
@@ -823,7 +822,7 @@ void Session::applyToLocals (int frameIndex, const std::function<void (const juc
     }
 }
 
-void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex)>& function) noexcept
+void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
 {
     cacheFrameVariables (frameIndex);
 
@@ -837,7 +836,7 @@ void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const st
         {
             auto child { parent.GetChildAtIndex (i) };
             const char* rawName { child.GetName () };
-            const juce::String name { rawName != nullptr ? rawName : "" };
+            const jam::String name { rawName != nullptr ? rawName : "" };
 
             if (not shouldSkipSymbol (name))
             {
@@ -847,20 +846,20 @@ void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const st
     }
 }
 
-juce::String Session::evaluateExpression (const juce::String& expression, int frameIndex, bool isHover) noexcept
+jam::String Session::evaluateExpression (const jam::String& expression, int frameIndex, bool isHover) noexcept
 {
-    juce::String result;
+    jam::String result;
     auto thread { process.GetSelectedThread () };
     auto frame { thread.GetFrameAtIndex (static_cast<std::uint32_t> (frameIndex)) };
-    auto value { frame.GetValueForVariablePath (expression.toRawUTF8 (), lldb::eDynamicDontRunTarget) };
+    auto value { frame.GetValueForVariablePath (expression.c_str (), lldb::eDynamicDontRunTarget) };
 
     if (value.GetError ().Fail () and not isHover)
-        value = frame.EvaluateExpression (expression.toRawUTF8 ());
+        value = frame.EvaluateExpression (expression.c_str ());
 
     if (value.IsValid () and value.GetError ().Success ())
     {
         const char* rawType { value.GetTypeName () };
-        const juce::String typeName { rawType != nullptr ? rawType : "" };
+        const jam::String typeName { rawType != nullptr ? rawType : "" };
         result = getDisplayValue (value, typeName);
     }
 

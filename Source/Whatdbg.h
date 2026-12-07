@@ -73,7 +73,7 @@ private:
     Processor processor;
 
     /** The handlers of model property changes, keyed by property identifier. */
-    jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (const juce::ValueTree&)> events;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (const juce::ValueTree&)> events;
 
     /** Calls model.flush when the isRunning parameter changes. */
     std::unique_ptr<jam::Model::ParameterAttachment> isRunningAttachment;

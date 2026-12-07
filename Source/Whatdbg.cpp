@@ -65,15 +65,16 @@ void Whatdbg::unhandledException (const std::exception*, const juce::String&, in
 
 void Whatdbg::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
 {
-    if (events.contains (property))
-        events.get (property, tree);
+    const jam::Identifier propertyId { property };
+    if (events.contains (propertyId))
+        events.get (propertyId, tree);
 }
 
 void Whatdbg::registerEvents ()
 {
-    events.add (Id::isRunning, [this] (const juce::Identifier&, const juce::ValueTree& tree)
+    events.add (Id::isRunning, [this] (const jam::Identifier&, const juce::ValueTree& tree)
     {
-        if (static_cast<int> (tree.getProperty (Id::isRunning)) == 0)
+        if (static_cast<int> (tree.getProperty (Id::isRunning.toJuceIdentifier())) == 0)
         {
             setApplicationReturnValue (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::adapterExitCode)->getValue ());
             quit ();

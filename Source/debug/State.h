@@ -53,12 +53,12 @@ enum class StopReason
     breakIn
 };
 
-/** Dispatch map of the engine events, keyed by juce::Identifier.
+/** Dispatch map of the engine events, keyed by jam::Identifier.
  *
  *  Session fires an event with Session::events.get. Processor and StopManager register
  *  handlers with add. The payload of an event is one of the argument lists in the type.
  */
-using Events = jam::Function::Map<juce::Identifier, jam::Function::pointerCapacity, void (), void (int), void (int, int), void (juce::int64, juce::int64, int), void (const juce::String&), void (std::string_view)>;
+using Events = jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (), void (int), void (int, int), void (juce::int64, juce::int64, int), void (const jam::String&), void (std::string_view)>;
 
 /** Translate a platform-native exception or signal code to a name.
  *
@@ -77,6 +77,6 @@ using Events = jam::Function::Map<juce::Identifier, jam::Function::pointerCapaci
  *  @param isMachException  Value of Id::isMachException. Selects the Mach table on macOS.
  *  @return The name, or a fallback of the form 0x\<hex\> when the code is not in the table.
  */
-juce::String getExceptionName (std::uint32_t code, bool isMachException) noexcept;
+jam::String getExceptionName (std::uint32_t code, bool isMachException) noexcept;
 
 } // namespace debug

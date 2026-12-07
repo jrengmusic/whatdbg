@@ -15,7 +15,7 @@ namespace debug
 struct BreakpointInfo
 {
     /** Source path as the DAP client sent it. Session converts it to the native form. */
-    juce::String  sourcePath;
+    jam::String   sourcePath;
 
     /** DAP-assigned breakpoint ID, reported to the client in the setBreakpoints response. */
     std::uint16_t dapId        { 0 };
@@ -72,8 +72,8 @@ public:
      *  @param document              Request document that holds requestedBreakpoints.
      *  @param requestedBreakpoints  Array of DAP breakpoint objects, each with a line member. Null when the request has none.
      */
-    void onSetBreakpoints (std::string& json,
-                           const juce::String& rawSourcePath,
+    void onSetBreakpoints (jam::String& json,
+                           const jam::String& rawSourcePath,
                            const jam::JsonDocument& document,
                            const jam::Document::Element* requestedBreakpoints);
 
@@ -86,7 +86,7 @@ public:
      *  @param imageName  Image file name of the module that loaded, from the moduleLoad event.
      *  @return One DAP breakpoint changed event for each entry that resolved.
      */
-    jam::Strings onModuleLoad (const juce::String& imageName);
+    jam::Strings onModuleLoad (const jam::String& imageName);
 
     /** Reloads all symbols and resolves the breakpoints that are still unresolved.
      *
@@ -108,7 +108,7 @@ public:
      *  @param engineId  Engine breakpoint id of the breakpoint that stopped the target.
      *  @param threadId  OS thread id of the thread that stopped.
      */
-    void appendBreakpointStoppedEvent (std::string& json, std::int32_t engineId, std::uint32_t threadId) const;
+    void appendBreakpointStoppedEvent (jam::String& json, std::int32_t engineId, std::uint32_t threadId) const;
 
     /** Stores the resolved line of the breakpoint that holds engineId, and returns its changed event.
      *
@@ -157,7 +157,7 @@ private:
      *  @return Map of requested line -> DAP ID for breakpoints that remain registered.
      */
     std::unordered_map<std::uint16_t, std::uint16_t> removeOrphanedBreakpoints (
-        const juce::String&               normalizedKey,
+        const jam::String&                normalizedKey,
         const std::vector<std::uint16_t>& requestedLines);
 
     /** Create and register a new breakpoint for a single requested line.
@@ -170,9 +170,9 @@ private:
      *  @param line           Requested one-based source line number.
      *  @param dapId          DAP breakpoint ID assigned to this entry.
      */
-    void addBreakpoint (const juce::String& rawSourcePath,
-                        std::uint16_t       line,
-                        std::uint16_t       dapId);
+    void addBreakpoint (const jam::String& rawSourcePath,
+                        std::uint16_t      line,
+                        std::uint16_t      dapId);
 
     std::vector<std::uint16_t> getRequestedLines (const jam::JsonDocument& document,
                                                   const jam::Document::Element* requestedBreakpoints) const;
@@ -186,9 +186,9 @@ private:
      *  @param info           Breakpoint entry to describe.
      *  @param rawSourcePath  Raw source path from the DAP client, echoed in the response.
      */
-    void appendBreakpoint (std::string& json,
+    void appendBreakpoint (jam::String& json,
                            const BreakpointInfo& info,
-                           const juce::String&   rawSourcePath) const noexcept;
+                           const jam::String&    rawSourcePath) const noexcept;
 
     /** The debug session breakpoints are created against. Not owned — must outlive this object. */
     Session& session;

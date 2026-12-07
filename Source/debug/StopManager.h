@@ -34,12 +34,12 @@ public:
      *  @param targetProgram  Program path of a launch. Empty for an attach.
      *  @return DAP messages to send, in order. Empty when no drain runs.
      */
-    jam::Strings onStop (const juce::String& targetProgram);
+    jam::Strings onStop (const jam::String& targetProgram);
 
 private:
     void registerEvents ();
 
-    jam::Strings drainInitialBreak (const juce::String& targetProgram);
+    jam::Strings drainInitialBreak (const jam::String& targetProgram);
 
     jam::Strings drainBreakpointHit ();
 
@@ -53,13 +53,13 @@ private:
 
     jam::Strings drainExceptionStopped ();
 
-    jam::Strings resumeAfterInitialBreak (const juce::String& targetProgram);
+    jam::Strings resumeAfterInitialBreak (const jam::String& targetProgram);
 
     void resumeExecution ();
 
-    jam::Function::Map<StopReason, jam::Function::pointerCapacity, jam::Strings (const juce::String&)> stops;
+    jam::Function::Map<StopReason, jam::Function::pointerCapacity, jam::Strings (const jam::String&)> stops;
 
-    juce::String lastLoadedImageName;
+    jam::String lastLoadedImageName;
 
     Session& session;
 

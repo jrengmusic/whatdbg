@@ -17,10 +17,10 @@ public:
     WHATDBGModel ();
 
     /** Type of the session row, from Id::session. */
-    const juce::Identifier sessionTag { jam::Format::toType (Id::session) };
+    const jam::Identifier sessionTag { jam::Identifier::toType (Id::session) };
 
     /** Type of the exception row, from Id::exception. */
-    const juce::Identifier exceptionTag { jam::Format::toType (Id::exception) };
+    const jam::Identifier exceptionTag { jam::Identifier::toType (Id::exception) };
 
 private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (WHATDBGModel)

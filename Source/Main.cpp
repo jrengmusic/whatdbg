@@ -59,7 +59,7 @@ static juce::File getConfigDirectory () noexcept
 static void onApplicationCrash (void* context) noexcept
 {
     juce::ignoreUnused (context);
-    jam::debug::Log::write (juce::String ("WHATDBG: CRASH\n") + juce::SystemStats::getStackBacktrace ());
+    jam::debug::Log::write (jam::String { "WHATDBG: CRASH\n" } + jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
 }
 
 static void onApplicationTerminate () noexcept
@@ -74,7 +74,7 @@ static void onApplicationTerminate () noexcept
         }
         catch (const std::exception& e)
         {
-            jam::debug::Log::write (juce::String ("WHATDBG: TERMINATE std::exception: ") + e.what ());
+            jam::debug::Log::write (jam::String { "WHATDBG: TERMINATE std::exception: " } + e.what ());
         }
         catch (...)
         {
@@ -86,7 +86,7 @@ static void onApplicationTerminate () noexcept
         jam::debug::Log::write ("WHATDBG: TERMINATE (no active exception)");
     }
 
-    jam::debug::Log::write (juce::SystemStats::getStackBacktrace ());
+    jam::debug::Log::write (jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
 
     std::abort ();
 }
@@ -184,11 +184,11 @@ static int runAdapter (const char* programPath)
     if (sidecarDir != juce::File {})
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write (juce::String ("WHATDBG: sidecar at ") + sidecarDir.getFullPathName ());
+        jam::debug::Log::write (jam::String { "WHATDBG: sidecar at " } + jam::Strings::getView (sidecarDir.getFullPathName ()));
 #endif
 
-        const juce::String sidecarPath { sidecarDir.getFullPathName () };
-        const char* adapterArguments[] { programPath, sidecarPath.toRawUTF8 () };
+        const jam::String sidecarPath { sidecarDir.getFullPathName () };
+        const char* adapterArguments[] { programPath, sidecarPath.c_str () };
 
         juce::JUCEApplicationBase::createInstance = &juce_CreateApplication;
         exitCode = juce::JUCEApplicationBase::main (static_cast<int> (std::size (adapterArguments)), adapterArguments);
@@ -210,12 +210,12 @@ static int runAdapter (const char* programPath)
 
 static int runLauncher (const juce::ArgumentList& arguments)
 {
-    juce::StringArray launchTarget;
+    jam::Strings launchTarget;
 
-    for (int i { arguments.indexOfOption (Id::launchTargetOption.toString ()) + 1 }; i < arguments.size (); ++i)
-        launchTarget.add (arguments[i].text);
+    for (int i { arguments.indexOfOption (Id::launchTargetOption.toString ().toJuceString ()) + 1 }; i < arguments.size (); ++i)
+        launchTarget.add (jam::Strings::getView (arguments[i].text));
 
-    return Launcher { arguments[arguments.indexOfOption (Id::commFileOption.toString ()) + 1].text, launchTarget }.run ();
+    return Launcher { jam::Strings::getView (arguments[arguments.indexOfOption (Id::commFileOption.toString ().toJuceString ()) + 1].text), launchTarget }.run ();
 }
 
 static juce::JUCEApplicationBase* createToolServer ()
@@ -246,16 +246,16 @@ int main (int argc, char* argv[])
         SetConsoleOutputCP (CP_UTF8);
 #endif
 
-        const auto [data, size] { BinaryData::fetcher (files::whatdbgHelp.toRawUTF8()) };
+        const auto [data, size] { BinaryData::fetcher (files::whatdbgHelp.toString ().c_str ()) };
         assert (data != nullptr);
         fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
         return 0;
     }
 
-    if (arguments.containsOption (Id::commFileOption.toString ()) and arguments.containsOption (Id::launchTargetOption.toString ()))
+    if (arguments.containsOption (Id::commFileOption.toString ().toJuceString ()) and arguments.containsOption (Id::launchTargetOption.toString ().toJuceString ()))
         return runLauncher (arguments);
 
-    if (arguments.containsOption (Id::mcpOption.toString ()))
+    if (arguments.containsOption (Id::mcpOption.toString ().toJuceString ()))
         return runToolServer (argv[0]);
 
 #if JUCE_MAC

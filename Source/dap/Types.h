@@ -22,7 +22,7 @@ int nextSeq () noexcept;
  *  @param command     DAP command name.
  *  @param isSuccess   Value of the success member.
  */
-void appendResponseMembers (std::string& json, int requestSeq, std::string_view command, bool isSuccess);
+void appendResponseMembers (jam::String& json, int requestSeq, std::string_view command, bool isSuccess);
 
 /** Append the members of an event object: seq, type, and event.
  *
@@ -31,7 +31,7 @@ void appendResponseMembers (std::string& json, int requestSeq, std::string_view 
  *  @param json   Output text that receives the members.
  *  @param event  DAP event name.
  */
-void appendEventMembers (std::string& json, std::string_view event);
+void appendEventMembers (jam::String& json, std::string_view event);
 
 /** Append the members of a request object: seq, type, and command.
  *
@@ -40,7 +40,7 @@ void appendEventMembers (std::string& json, std::string_view event);
  *  @param json     Output text that receives the members.
  *  @param command  DAP command name.
  */
-void appendRequestMembers (std::string& json, std::string_view command);
+void appendRequestMembers (jam::String& json, std::string_view command);
 
 /** Append the seq and type members that the response, event, and request objects share.
  *
@@ -49,7 +49,7 @@ void appendRequestMembers (std::string& json, std::string_view command);
  *  @param json  Output text that receives the members.
  *  @param type  Message type: request, response, or event.
  */
-void appendMessageMembers (std::string& json, std::string_view type);
+void appendMessageMembers (jam::String& json, std::string_view type);
 
 /** Append a response object that has a body.
  *
@@ -61,9 +61,9 @@ void appendMessageMembers (std::string& json, std::string_view type);
  *  @param appendBody  Appends the members of the body object.
  */
 template <typename Function>
-void appendResponse (std::string& json, int requestSeq, std::string_view command, bool isSuccess, const Function& appendBody)
+void appendResponse (jam::String& json, int requestSeq, std::string_view command, bool isSuccess, const Function& appendBody)
 {
-    jam::JsonWriter::appendObject (json, [requestSeq, command, isSuccess, &appendBody] (std::string& members)
+    jam::JsonWriter::appendObject (json, [requestSeq, command, isSuccess, &appendBody] (jam::String& members)
     {
         appendResponseMembers (members, requestSeq, command, isSuccess);
         jam::JsonWriter::appendKey (members, Id::body);
@@ -78,7 +78,7 @@ void appendResponse (std::string& json, int requestSeq, std::string_view command
  *  @param command     DAP command name.
  *  @param isSuccess   Value of the success member.
  */
-void appendResponse (std::string& json, int requestSeq, std::string_view command, bool isSuccess);
+void appendResponse (jam::String& json, int requestSeq, std::string_view command, bool isSuccess);
 
 /** Append a failed response object with a message member.
  *
@@ -87,7 +87,7 @@ void appendResponse (std::string& json, int requestSeq, std::string_view command
  *  @param command     DAP command name.
  *  @param message     Failure text, written to the message member.
  */
-void appendErrorResponse (std::string& json, int requestSeq, std::string_view command, std::string_view message);
+void appendErrorResponse (jam::String& json, int requestSeq, std::string_view command, std::string_view message);
 
 /** Append an event object that has a body.
  *
@@ -97,9 +97,9 @@ void appendErrorResponse (std::string& json, int requestSeq, std::string_view co
  *  @param appendBody  Appends the members of the body object.
  */
 template <typename Function>
-void appendEvent (std::string& json, std::string_view event, const Function& appendBody)
+void appendEvent (jam::String& json, std::string_view event, const Function& appendBody)
 {
-    jam::JsonWriter::appendObject (json, [event, &appendBody] (std::string& members)
+    jam::JsonWriter::appendObject (json, [event, &appendBody] (jam::String& members)
     {
         appendEventMembers (members, event);
         jam::JsonWriter::appendKey (members, Id::body);
@@ -112,7 +112,7 @@ void appendEvent (std::string& json, std::string_view event, const Function& app
  *  @param json   Output text that receives the event object.
  *  @param event  DAP event name.
  */
-void appendEvent (std::string& json, std::string_view event);
+void appendEvent (jam::String& json, std::string_view event);
 
 /** Append a request object that has an arguments object.
  *
@@ -122,9 +122,9 @@ void appendEvent (std::string& json, std::string_view event);
  *  @param appendArguments  Appends the members of the arguments object.
  */
 template <typename Function>
-void appendRequest (std::string& json, std::string_view command, const Function& appendArguments)
+void appendRequest (jam::String& json, std::string_view command, const Function& appendArguments)
 {
-    jam::JsonWriter::appendObject (json, [command, &appendArguments] (std::string& members)
+    jam::JsonWriter::appendObject (json, [command, &appendArguments] (jam::String& members)
     {
         appendRequestMembers (members, command);
         jam::JsonWriter::appendKey (members, Id::arguments);
@@ -142,7 +142,7 @@ void appendRequest (std::string& json, std::string_view command, const Function&
 template <typename Function>
 jam::JsonDocument getRequest (std::string_view command, const Function& appendArguments)
 {
-    std::string json;
+    jam::String json;
 
     appendRequest (json, command, appendArguments);
 
@@ -162,7 +162,7 @@ jam::JsonDocument getRequest (std::string_view command);
  *  @param dapId  DAP breakpoint id.
  *  @param line   Resolved source line.
  */
-void appendBreakpointChangedEvent (std::string& json, int dapId, int line);
+void appendBreakpointChangedEvent (jam::String& json, int dapId, int line);
 
 /** Append a source object with a name and a path.
  *
@@ -170,7 +170,7 @@ void appendBreakpointChangedEvent (std::string& json, int dapId, int line);
  *  @param name  File name.
  *  @param path  Full path of the file.
  */
-void appendSource (std::string& json, std::string_view name, std::string_view path);
+void appendSource (jam::String& json, std::string_view name, std::string_view path);
 
 /** Append the capability flags of the initialize response.
  *
@@ -178,7 +178,7 @@ void appendSource (std::string& json, std::string_view name, std::string_view pa
  *
  *  @param json  Output text that receives the flags.
  */
-void appendCapabilities (std::string& json);
+void appendCapabilities (jam::String& json);
 
 /** Append the members of the arguments object of a runInTerminal request: kind, cwd, and args.
  *
@@ -189,7 +189,7 @@ void appendCapabilities (std::string& json);
  *  @param cwd   Working directory of the target.
  *  @param args  Command line of the Launcher, one element for each argument.
  */
-void appendRunInTerminalArguments (std::string& json, const juce::Identifier& type, const juce::String& cwd, const juce::StringArray& args);
+void appendRunInTerminalArguments (jam::String& json, const jam::Identifier& type, std::string_view cwd, const jam::Strings& args);
 
 /** Return a stopped event for a stop reason on one thread, with allThreadsStopped set to true.
  *
@@ -197,7 +197,7 @@ void appendRunInTerminalArguments (std::string& json, const juce::Identifier& ty
  *  @param threadId  OS thread id of the thread that stopped.
  *  @return The serialized event.
  */
-std::string getStoppedEvent (std::string_view reason, int threadId);
+jam::String getStoppedEvent (std::string_view reason, int threadId);
 
 /** Return the text of an exception: its code and its address, in hexadecimal.
  *
@@ -205,7 +205,7 @@ std::string getStoppedEvent (std::string_view reason, int threadId);
  *  @param exceptionAddress  Address where the exception occurred.
  *  @return Text in the form 0x\<code\> at 0x\<address\>, in hexadecimal digits.
  */
-juce::String getExceptionDescription (juce::int64 exceptionCode, juce::int64 exceptionAddress);
+jam::String getExceptionDescription (juce::int64 exceptionCode, juce::int64 exceptionAddress);
 
 /** Return a stopped event with reason exception.
  *
@@ -214,7 +214,7 @@ juce::String getExceptionDescription (juce::int64 exceptionCode, juce::int64 exc
  *  @param threadId       OS thread id of the thread that stopped.
  *  @return The serialized event.
  */
-std::string getExceptionStoppedEvent (const juce::String& exceptionName, const juce::String& description, int threadId);
+jam::String getExceptionStoppedEvent (std::string_view exceptionName, std::string_view description, int threadId);
 
 /** Return an output event on standard error that reports an unhandled exception.
  *
@@ -222,7 +222,7 @@ std::string getExceptionStoppedEvent (const juce::String& exceptionName, const j
  *  @param description    Text from getExceptionDescription.
  *  @return The serialized event.
  */
-std::string getExceptionOutputEvent (const juce::String& exceptionName, const juce::String& description);
+jam::String getExceptionOutputEvent (std::string_view exceptionName, std::string_view description);
 
 /** Return a process event for the target process.
  *
@@ -231,7 +231,7 @@ std::string getExceptionOutputEvent (const juce::String& exceptionName, const ju
  *  @param startMethod  DAP start method, launch or attach.
  *  @return The serialized event.
  */
-std::string getProcessEvent (const juce::String& name, std::uint32_t processId, std::string_view startMethod);
+jam::String getProcessEvent (std::string_view name, std::uint32_t processId, std::string_view startMethod);
 
 /** Return an output event with a category and a text.
  *
@@ -239,6 +239,6 @@ std::string getProcessEvent (const juce::String& name, std::uint32_t processId, 
  *  @param output    Output text.
  *  @return The serialized event.
  */
-std::string getOutputEvent (std::string_view category, std::string_view output);
+jam::String getOutputEvent (std::string_view category, std::string_view output);
 
 } // namespace dap

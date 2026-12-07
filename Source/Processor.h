@@ -60,14 +60,14 @@ private:
     static int getRequestSeq (const jam::JsonDocument& request);
 
     template <typename NumberType>
-    static NumberType getNumber (const jam::JsonDocument& request, const jam::Document::Element& object, const juce::Identifier& key)
+    static NumberType getNumber (const jam::JsonDocument& request, const jam::Document::Element& object, const jam::Identifier& key)
     {
-        return request.contains (object, jam::Strings::getView (key.toString ())) ? jam::Format::getNumber<NumberType> (request.getView (request.get (object, jam::Strings::getView (key.toString ())))) : NumberType {};
+        return request.contains (object, jam::Strings::getView (key.toString ())) ? jam::String::getNumber<NumberType> (request.getView (request.get (object, jam::Strings::getView (key.toString ())))) : NumberType {};
     }
 
-    static juce::String getText (const jam::JsonDocument& request, const jam::Document::Element& object, const juce::Identifier& key);
+    static jam::String getText (const jam::JsonDocument& request, const jam::Document::Element& object, const jam::Identifier& key);
 
-    static void appendLocalsScope (std::string& json, int localsRef);
+    static void appendLocalsScope (jam::String& json, int localsRef);
 
     void setAttachedState (std::uint32_t pid);
 
@@ -130,7 +130,7 @@ private:
      *  @param program  Program path from the launch arguments.
      *  @param cwd      Working directory. Adds the search paths when not empty.
      */
-    void launchInConsole (int seq, const juce::String& program, const juce::String& cwd);
+    void launchInConsole (int seq, const jam::String& program, const jam::String& cwd);
 
     /** Starts the target in a terminal that the client opens, with a runInTerminal reverse request.
      *
@@ -143,11 +143,11 @@ private:
      *                  value selects the integrated terminal.
      *  @param cwd      Working directory. Adds the search paths and sends it to the client when not empty.
      */
-    void launchInTerminal (int seq, const juce::String& program, const juce::String& console, const juce::String& cwd);
+    void launchInTerminal (int seq, const jam::String& program, const jam::String& console, const jam::String& cwd);
 
     void onAttach (const jam::JsonDocument& document);
 
-    void addSearchPaths (const juce::String& cwd);
+    void addSearchPaths (const jam::String& cwd);
 
     void onConfigurationDone (const jam::JsonDocument& document);
 
@@ -234,7 +234,7 @@ private:
      *
      *  @param text  Failure text for the message member.
      */
-    void addLaunchErrorResponse (const juce::String& text);
+    void addLaunchErrorResponse (std::string_view text);
 
     /** Writes each message in order, through addMessage.
      *
@@ -264,14 +264,14 @@ private:
     /** Command names that onRequest defers while the target runs or launches. Windows adds
      *  setBreakpoints. macOS adds none.
      */
-    juce::Array<juce::Identifier> deferrals;
+    jam::Strings deferrals;
 
     /** Single-slot mailbox of the prepare and releaseResources requests.
      *
      *  A write replaces an unread request, and the replaced request is deleted. process reads one request on each pass.
      *  The stdio requests do not use this mailbox.
      */
-    jam::Mailbox<jam::JsonDocument> requests;
+    std::atomic<jam::JsonDocument*> requests { nullptr };
 
     /** Byte capacity of each stdio ring, for input and for output. Its value is one mebibyte. */
     static constexpr int bufferSize { 1 << 20 };
@@ -280,13 +280,13 @@ private:
      *
      *  registerCommands fills it. onCommand looks up each request here. An unknown command gets an error response.
      */
-    jam::Function::Map<juce::String, jam::Function::pointerCapacity, void (const jam::JsonDocument&)> commands;
+    jam::Function::Map<jam::String, jam::Function::pointerCapacity, void (const jam::JsonDocument&)> commands;
 
     /** Maps the disconnect and terminate command names to Session::cancel.
      *
      *  applyPendingRequests calls the entry for a command before it routes the request.
      */
-    jam::Function::Map<juce::String, jam::Function::pointerCapacity, void ()> cancellations;
+    jam::Function::Map<jam::String, jam::Function::pointerCapacity, void ()> cancellations;
 
     /** Time, in milliseconds, that the adapter waits for the target to exit after a terminate request.
      *
@@ -305,7 +305,7 @@ private:
      *
      *  process passes it to stopManager.onStop on each pass.
      */
-    juce::String targetProgram;
+    jam::String targetProgram;
 
     /** Adapter channel: stdin for the input, stdout for the output.
      *

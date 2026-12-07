@@ -21,12 +21,12 @@ namespace debug
  *  @param name  Symbol or variable name as reported by the debug engine.
  *  @return true if the symbol should be skipped.
  */
-inline bool shouldSkipSymbol (const juce::String& name) noexcept
+inline bool shouldSkipSymbol (const jam::String& name) noexcept
 {
-    return name.startsWithChar ('<')
+    return name.startsWith ('<')
         or name.startsWith ("leakDetector")
         or name.startsWith ("__vfptr")
-        or name == "juce::compileUnitMismatchSentinel";
+        or name.compare ("juce::compileUnitMismatchSentinel") == 0;
 }
 
 /** Extract a hexadecimal address from a debug engine value text string.
@@ -39,15 +39,17 @@ inline bool shouldSkipSymbol (const juce::String& name) noexcept
  *  @param valueText  Symbol value text that may start with a hex address.
  *  @return Parsed address, or 0 if the text does not start with "0x".
  */
-inline std::uint64_t parseHexAddress (const juce::String& valueText) noexcept
+inline std::uint64_t parseHexAddress (std::string_view valueText) noexcept
 {
-    const juce::String cleaned { valueText.replace ("`", "").trim () };
+    static constexpr int hexBase { 16 };
+    const jam::String cleaned { jam::String { valueText }.replace ("`", "").trim () };
     std::uint64_t address { 0 };
 
     if (cleaned.startsWith ("0x"))
     {
-        const juce::String hexPart { cleaned.substring (2).upToFirstOccurrenceOf (" ", false, false) };
-        address = static_cast<std::uint64_t> (hexPart.getHexValue64 ());
+        const jam::String hexPart { cleaned.substring (2).upTo (" ") };
+        const auto [end, error] { std::from_chars (hexPart.data (), hexPart.data () + hexPart.size (), address, hexBase) };
+        juce::ignoreUnused (end, error);
     }
 
     return address;
@@ -69,7 +71,7 @@ inline std::uint64_t parseHexAddress (const juce::String& valueText) noexcept
  *  @param input  Raw value string from dbgeng.
  *  @return String with all "0n" decimal prefixes removed.
  */
-juce::String stripDecimalPrefix (const juce::String& input) noexcept;
+jam::String stripDecimalPrefix (std::string_view input) noexcept;
 
 /** Format a raw symbol value string for display in the DAP variable panel.
  *
@@ -84,7 +86,7 @@ juce::String stripDecimalPrefix (const juce::String& input) noexcept;
  *  @param rawValue  Raw value text as returned by IDebugSymbolGroup2::GetSymbolValueText.
  *  @return Cleaned value string suitable for the DAP "value" field.
  */
-juce::String formatSymbolValue (const juce::String& rawValue) noexcept;
+jam::String formatSymbolValue (std::string_view rawValue) noexcept;
 
 /** Read a null-terminated narrow string from the target process's virtual memory.
  *
@@ -98,7 +100,7 @@ juce::String formatSymbolValue (const juce::String& rawValue) noexcept;
  *  @note Reads only narrow (char) strings. Wide string support is not implemented.
  *  @note Returns an empty string if address is null or the read fails.
  */
-juce::String readTargetString (IDebugDataSpaces4* dataSpaces, ULONG64 address) noexcept;
+jam::String readTargetString (IDebugDataSpaces4* dataSpaces, ULONG64 address) noexcept;
 
 /** Find a child symbol by name within an expanded symbol group.
  *
@@ -124,7 +126,7 @@ int findChildByName (IDebugSymbolGroup2* group, ULONG parentIndex,
  *  @param index  Zero-based index of the symbol in the group.
  *  @return Value text string, or empty on failure.
  */
-juce::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept;
+jam::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept;
 
 /** Attempt to pretty-print a symbol using its known type name.
  *
@@ -143,9 +145,9 @@ juce::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept;
  *  @note Returns empty for unrecognized types — caller should fall back to
  *        formatSymbolValue on the raw value text.
  */
-juce::String prettyPrint (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
-                           IDebugSymbols3* symbols, int symbolIndex,
-                           const juce::String& typeName) noexcept;
+jam::String prettyPrint (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
+                         IDebugSymbols3* symbols, int symbolIndex,
+                         const jam::String& typeName) noexcept;
 #endif // JUCE_WINDOWS
 
 #if JUCE_MAC
@@ -160,7 +162,7 @@ juce::String prettyPrint (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpac
  *  @param typeName  Type name string from LLDB (e.g. "juce::String").
  *  @return Formatted display string, or empty if the type is not recognized.
  */
-juce::String prettyPrint (lldb::SBValue& value, const juce::String& typeName) noexcept;
+jam::String prettyPrint (lldb::SBValue& value, const jam::String& typeName) noexcept;
 #endif // JUCE_MAC
 
 } // namespace debug

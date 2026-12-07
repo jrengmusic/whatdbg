@@ -23,7 +23,7 @@ public:
      * @param model   Shared Model whose state tree owns this session row.
      * @param handle  Unique UUID string identifying this debug session.
      */
-    Session (jam::Model& model, const juce::String& handle);
+    Session (jam::Model& model, const jam::String& handle);
 
     /**
      * @brief Stops the event wait timer and detaches this session row from the Model.
@@ -51,7 +51,7 @@ public:
      * @param document         Parsed JSON document holding the tool call arguments.
      * @param arguments        JSON object element containing the follow-up command arguments.
      */
-    void startHandshake (const juce::String& requestId,
+    void startHandshake (const jam::String& requestId,
                          std::string_view followUpCommand,
                          const jam::JsonDocument& document,
                          const jam::Document::Element& arguments);
@@ -64,7 +64,7 @@ public:
      * @param document   Parsed JSON document holding the tool call arguments.
      * @param arguments  JSON object element containing the tool call arguments.
      */
-    void send (const juce::String& requestId,
+    void send (const jam::String& requestId,
                std::string_view command,
                const jam::JsonDocument& document,
                const jam::Document::Element& arguments);
@@ -77,14 +77,14 @@ public:
      * @param requestId  MCP JSON-RPC request identifier for the events response.
      * @param timeoutMs  Maximum milliseconds to wait for an event; zero returns immediately.
      */
-    void requestEvents (const juce::String& requestId, int timeoutMs);
+    void requestEvents (const jam::String& requestId, int timeoutMs);
 
     /**
      * @brief Aborts an active events wait when the client cancels requestId.
      *
      * @param requestId  MCP JSON-RPC request identifier from a cancellation notification.
      */
-    void cancelRequest (const juce::String& requestId);
+    void cancelRequest (const jam::String& requestId);
 
     /**
      * @brief Drains complete Content-Length frames from stdio and fails the session on handshake error.
@@ -97,13 +97,13 @@ public:
     void setClosed();
 
     /** @brief Runs on the message thread with the request id and JSON response payload. */
-    std::function<void (const juce::String&, std::string_view)> onResponse;
+    std::function<void (const jam::String&, std::string_view)> onResponse;
 
     /** @brief Runs on the message thread with the request id and error text on failure. */
-    std::function<void (const juce::String&, std::string_view)> onToolError;
+    std::function<void (const jam::String&, std::string_view)> onToolError;
 
     /** @brief Runs on the message thread with the session handle when a handshake step fails. */
-    std::function<void (const juce::String&)> onFailed;
+    std::function<void (const jam::String&)> onFailed;
 
 private:
     /**
@@ -121,12 +121,12 @@ private:
      * @param prepareArguments  Serialized JSON arguments for prepareCommand, or empty.
      * @param sessionHandle     Session handle to return after launch or attach, or empty.
      */
-    void sendRequest (const juce::String& requestId,
+    void sendRequest (const jam::String& requestId,
                       std::string_view command,
                       std::string_view argumentsJson,
                       std::string_view prepareCommand,
                       std::string_view prepareArguments,
-                      const juce::String& sessionHandle);
+                      const jam::String& sessionHandle);
 
     /**
      * @brief Routes one parsed DAP message as either a response or a queued event.
@@ -150,7 +150,7 @@ private:
      *
      * @return JSON array text holding the queued DAP event objects in arrival order.
      */
-    std::string getQueuedEventsJson() const;
+    jam::String getQueuedEventsJson() const;
 
     /**
      * @brief Appends serialized key-value members from object into members, skipping excludedKey.
@@ -160,7 +160,7 @@ private:
      * @param object       JSON object element whose members to copy.
      * @param excludedKey  Member key to omit, or empty to copy all members.
      */
-    static void appendObjectMembers (std::string& members,
+    static void appendObjectMembers (jam::String& members,
                                      const jam::JsonDocument& document,
                                      const jam::Document::Element& object,
                                      std::string_view excludedKey);
@@ -187,13 +187,13 @@ private:
     static constexpr std::string_view emptyArray { "[]" };
 
     /** @brief ValueTree row storing session handle, sequence counter, waiting events id, and status. */
-    juce::ValueTree row { jam::Format::toType (Id::session) };
+    juce::ValueTree row { jam::Identifier::toType (Id::session).toJuceIdentifier() };
 
     /** @brief Child ValueTree holding raw DAP event payloads in arrival order until drained. */
-    juce::ValueTree eventsTree { jam::Format::toType (Id::events) };
+    juce::ValueTree eventsTree { jam::Identifier::toType (Id::events).toJuceIdentifier() };
 
     /** @brief Child ValueTree mapping in-flight DAP sequence numbers to MCP request ids and handshake state. */
-    juce::ValueTree pendingTree { jam::Format::toType (Id::pending) };
+    juce::ValueTree pendingTree { jam::Identifier::toType (Id::pending).toJuceIdentifier() };
 
     /** @brief Atomic read-batch counter; client.onBytesReady increments it off the message thread. */
     jam::Parameter<int> numMessages { Id::numMessages, 0, Id::numMessages };
@@ -206,7 +206,7 @@ private:
                                                             [this] (const juce::var& value)
                                                             {
                                                                 auto target { row };
-                                                                target.setProperty (Id::numMessages, value, nullptr);
+                                                                target.setProperty (Id::numMessages.toJuceIdentifier(), value, nullptr);
                                                             } };
 
     /** @brief Message-thread attachment syncing isOpen onto row to trigger ToolServer session cleanup. */
@@ -214,7 +214,7 @@ private:
                                                        [this] (const juce::var& value)
                                                        {
                                                            auto target { row };
-                                                           target.setProperty (Id::isOpen, value, nullptr);
+                                                           target.setProperty (Id::isOpen.toJuceIdentifier(), value, nullptr);
                                                        } };
 
     /** @brief Stdio subprocess client owning the child whatdbg DAP process and pipes. */

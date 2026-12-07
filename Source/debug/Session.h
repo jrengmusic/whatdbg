@@ -122,7 +122,7 @@ public:
      *  @note On macOS the process stays at its entry point until resume is called. On Windows the
      *        process runs once the attach completes.
      */
-    bool launch (const juce::String& program) noexcept;
+    bool launch (const jam::String& program) noexcept;
 
     /** Creates the channel that the Launcher uses to send its process ID and to get the attach reply.
      *
@@ -137,7 +137,7 @@ public:
      *
      *  @return The channel name. The adapter passes it to the Launcher as the comm file argument.
      */
-    juce::String createCommFile () noexcept;
+    jam::String createCommFile () noexcept;
 
     /** Attach to a running process by OS process ID.
      *
@@ -292,8 +292,8 @@ public:
      *          On macOS resolvedLine is 0 when the BP has no location yet; the
      *          caller then treats it as pending, and liblldb resolves it later.
      */
-    std::optional<BreakpointLocation> addBreakpointByLocation (const juce::String& filePath,
-                                                               std::uint16_t       line) noexcept;
+    std::optional<BreakpointLocation> addBreakpointByLocation (const jam::String& filePath,
+                                                               std::uint16_t      line) noexcept;
 
     /** Remove a previously created breakpoint by its engine ID.
      *
@@ -317,7 +317,7 @@ public:
      *                    by the moduleLoad event. Unused on macOS.
      *  @return juce::Result::ok() if the reload executed without error, or always on macOS.
      */
-    juce::Result loadModuleSymbols (const juce::String& imageName) noexcept;
+    juce::Result loadModuleSymbols (const jam::String& imageName) noexcept;
 
     /** Force-reload symbols for all currently loaded modules.
      *
@@ -401,7 +401,7 @@ public:
      *  @param path  Windows: a path, resolved to a full native path against the working directory.
      *               macOS: a path, appended to the LLDB command as given.
      */
-    void appendSymbolPath (const juce::String& path) noexcept;
+    void appendSymbolPath (const jam::String& path) noexcept;
 
     /** Append a path to the source search path.
      *
@@ -412,7 +412,7 @@ public:
      *  @param path  Windows: a path, resolved to a full native path against the working directory.
      *               macOS: a path, used as the target of the remap of ".".
      */
-    void appendSourcePath (const juce::String& path) noexcept;
+    void appendSourcePath (const jam::String& path) noexcept;
 
     /** Appends the stack frames of the current thread to json, as DAP stack frame objects.
      *
@@ -442,7 +442,7 @@ public:
      *
      *  @note Must be called while the target is stopped.
      */
-    int appendStackFrames (std::string& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept;
+    int appendStackFrames (jam::String& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept;
 
     /** Calls function for each local variable of a stack frame, in symbol order.
      *
@@ -460,7 +460,7 @@ public:
      *
      *  @note Must be called while the target is stopped.
      */
-    void applyToLocals (int frameIndex, const std::function<void (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex)>& function) noexcept;
+    void applyToLocals (int frameIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept;
 
     /** Calls function for each child of a variable, to expand it in DAP.
      *
@@ -477,7 +477,7 @@ public:
      *
      *  @note Must be called while the target is stopped.
      */
-    void applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex)>& function) noexcept;
+    void applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept;
 
     /** Evaluate a C++ expression in the context of a specific stack frame.
      *
@@ -500,7 +500,7 @@ public:
      *  @note Must be called while the target is stopped. Complex expressions may cause
      *        the engine to execute target code (function calls in expression).
      */
-    juce::String evaluateExpression (const juce::String& expression, int frameIndex, bool isHover) noexcept;
+    jam::String evaluateExpression (const jam::String& expression, int frameIndex, bool isHover) noexcept;
 
     /** Appends the threads of the target process to json, as DAP thread objects.
      *
@@ -518,7 +518,7 @@ public:
      *
      *  @note Must be called while the target is stopped.
      */
-    void appendThreads (std::string& json) noexcept;
+    void appendThreads (jam::String& json) noexcept;
 
     /** Return the OS thread ID of the thread that triggered the last debug event.
      *
@@ -662,13 +662,13 @@ private:
      *
      *  @param json  Output text that receives the thread objects.
      */
-    void appendUnreportedThreads (std::string& json) noexcept;
+    void appendUnreportedThreads (jam::String& json) noexcept;
 
-    void appendStackFrame (std::string& json, const DEBUG_STACK_FRAME& stackFrame, int frameId) noexcept;
+    void appendStackFrame (jam::String& json, const DEBUG_STACK_FRAME& stackFrame, int frameId) noexcept;
 
-    juce::String getThreadName (std::uint32_t systemId) noexcept;
+    jam::String getThreadName (std::uint32_t systemId) noexcept;
 
-    juce::String getFrameName (std::uint64_t instructionOffset) noexcept;
+    jam::String getFrameName (std::uint64_t instructionOffset) noexcept;
 
     /** Load dbgeng.dll via loader and obtain an IDebugClient5 pointer.
      *
@@ -706,7 +706,7 @@ private:
      *  @param commandLine  Native command line of the target.
      *  @return The HRESULT of attachSuspended, or E_FAIL when the target was not created.
      */
-    HRESULT launchCaptured (const juce::String& commandLine) noexcept;
+    HRESULT launchCaptured (const jam::String& commandLine) noexcept;
 
     /** Attaches the engine to a process with the resume-process flag and without an initial break.
      *
@@ -822,7 +822,7 @@ private:
      */
     void cacheFrameVariables (int frameIndex) noexcept;
 
-    void appendStackFrame (std::string& json, lldb::SBFrame frame, int frameId) noexcept;
+    void appendStackFrame (jam::String& json, lldb::SBFrame frame, int frameId) noexcept;
 
     /** The liblldb debugger instance owning target and process for this session's lifetime. */
     lldb::SBDebugger debugger;

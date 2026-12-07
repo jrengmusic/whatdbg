@@ -35,7 +35,7 @@ public:
      *  @param threadId  OS thread id that is recorded with each frame id.
      *  @return Number of frame objects appended.
      */
-    int onStackTrace (std::string& json, std::uint32_t threadId);
+    int onStackTrace (jam::String& json, std::uint32_t threadId);
 
     /** Creates a variables reference for the locals of a frame.
      *
@@ -54,7 +54,7 @@ public:
      *  @param json  Output text that receives the variable objects.
      *  @param ref   Variables reference from a scopes or variables response.
      */
-    void onVariables (std::string& json, int ref);
+    void onVariables (jam::String& json, int ref);
 
     /** Maps a frame id to its thread and frame index.
      *
@@ -68,9 +68,9 @@ public:
     std::pair<std::uint32_t, int> selectFrameFromId (int frameId);
 
 private:
-    void appendVariables (std::string& json, int ref);
+    void appendVariables (jam::String& json, int ref);
 
-    void appendVariable (std::string& json, const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex, int frameIndex);
+    void appendVariable (jam::String& json, std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex, int frameIndex);
 
     Session& session;
 

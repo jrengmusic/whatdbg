@@ -15,16 +15,16 @@
 namespace debug
 {
 
-static juce::String prettyPrintJuceString (lldb::SBValue& value) noexcept
+static jam::String prettyPrintJuceString (lldb::SBValue& value) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     auto textChild { value.GetChildMemberWithName ("text") };
     auto dataChild { textChild.IsValid ()
         ? textChild.GetChildMemberWithName ("data") : lldb::SBValue {} };
     const char* rawAddr { dataChild.IsValid () ? dataChild.GetValue () : nullptr };
     const auto address { rawAddr != nullptr
-        ? parseHexAddress (juce::String (rawAddr)) : std::uint64_t { 0 } };
+        ? parseHexAddress (rawAddr) : std::uint64_t { 0 } };
 
     if (address != 0)
     {
@@ -40,16 +40,16 @@ static juce::String prettyPrintJuceString (lldb::SBValue& value) noexcept
 
         if (not readError.Fail () and bytesRead > 0)
         {
-            result = "\"" + juce::String (buffer) + "\"";
+            result = "\"" + jam::String (buffer) + "\"";
         }
     }
 
     return result;
 }
 
-static juce::String prettyPrintUniquePtr (lldb::SBValue& value) noexcept
+static jam::String prettyPrintUniquePtr (lldb::SBValue& value) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     auto ptrChild { value.GetChildMemberWithName ("pointer") };
 
@@ -69,7 +69,7 @@ static juce::String prettyPrintUniquePtr (lldb::SBValue& value) noexcept
 
         if (rawAddr != nullptr)
         {
-            const auto address { parseHexAddress (juce::String (rawAddr)) };
+            const auto address { parseHexAddress (rawAddr) };
 
             if (address == 0)
             {
@@ -77,8 +77,8 @@ static juce::String prettyPrintUniquePtr (lldb::SBValue& value) noexcept
             }
             else
             {
-                result = "0x" + juce::String::toHexString (
-                    static_cast<juce::int64> (address));
+                result = "0x";
+                jam::Codec::Hex::appendEncoded (result, address);
             }
         }
     }
@@ -86,9 +86,9 @@ static juce::String prettyPrintUniquePtr (lldb::SBValue& value) noexcept
     return result;
 }
 
-juce::String prettyPrint (lldb::SBValue& value, const juce::String& typeName) noexcept
+jam::String prettyPrint (lldb::SBValue& value, const jam::String& typeName) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     if (typeName.contains ("juce::String"))
     {

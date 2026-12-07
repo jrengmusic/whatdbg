@@ -13,54 +13,57 @@
 extern char** environ;
 #endif
 
-Launcher::Launcher (const juce::String& newCommFile, const juce::StringArray& newLaunchTarget)
-    : commFile (newCommFile), launchTarget (newLaunchTarget)
+Launcher::Launcher (std::string_view newCommFile, jam::Strings newLaunchTarget)
+    : commFile (newCommFile), launchTarget (std::move (newLaunchTarget))
 {
 #if JUCE_WINDOWS
     jassert (not launchTarget.isEmpty ());
 
-    auto& program { launchTarget.getReference (0) };
-    program = juce::File::getCurrentWorkingDirectory ().getChildFile (program).getFullPathName ();
+    launchTarget.set (0, jam::String { juce::File::getCurrentWorkingDirectory ().getChildFile (launchTarget.at (0).toJuceString ()).getFullPathName () });
 
-    for (auto& element : launchTarget)
-        if (element.containsChar (' ') and not element.startsWithChar ('"'))
-            element = element.quoted ();
+    for (int i { 0 }; i < launchTarget.size (); ++i)
+    {
+        const auto element { launchTarget.getView (i) };
+
+        if (element.find (' ') != std::string_view::npos and element.at (0) != '"')
+            launchTarget.set (i, jam::String { element }.quoted ());
+    }
 #endif
 }
 
 void Launcher::sendPid (std::uint32_t processId)
 {
-    std::string json;
+    jam::String json;
 
-    jam::JsonWriter::appendObject (json, [processId] (std::string& members)
+    jam::JsonWriter::appendObject (json, [processId] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::kind);
         jam::JsonWriter::appendString (members, jam::Strings::getView (Id::pid.toString ()));
         jam::JsonWriter::appendKey (members, Id::pid);
-        jam::Format::appendDecimal (members, static_cast<int> (processId));
+        jam::String::appendDecimal (members, static_cast<int> (processId));
     });
 
-    json += '\n';
+    json.pushBack ('\n');
     writeLine (json);
 }
 
-void Launcher::sendError (const juce::String& text)
+void Launcher::sendError (std::string_view text)
 {
-    std::string json;
+    jam::String json;
 
-    jam::JsonWriter::appendObject (json, [text] (std::string& members)
+    jam::JsonWriter::appendObject (json, [text] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::kind);
         jam::JsonWriter::appendString (members, jam::Strings::getView (Id::error.toString ()));
         jam::JsonWriter::appendKey (members, Id::error);
-        jam::JsonWriter::appendString (members, jam::Strings::getView (text));
+        jam::JsonWriter::appendString (members, text);
     });
 
-    json += '\n';
+    json.pushBack ('\n');
     writeLine (json);
 }
 
-void Launcher::writeLine (const std::string& line)
+void Launcher::writeLine (std::string_view line)
 {
 #if JUCE_WINDOWS
     DWORD bytesWritten { 0 };
@@ -71,7 +74,7 @@ void Launcher::writeLine (const std::string& line)
 #endif
 
 #if JUCE_MAC
-    const int writeFifo { open (juce::File (commFile).getFullPathName ().toRawUTF8 (), O_WRONLY) };
+    const int writeFifo { open (juce::File (commFile.toJuceString ()).getFullPathName ().toRawUTF8 (), O_WRONLY) };
 
     jassert (writeFifo >= 0);
 
@@ -83,16 +86,16 @@ void Launcher::writeLine (const std::string& line)
 #endif
 }
 
-std::string Launcher::getLine ()
+jam::String Launcher::getLine ()
 {
-    std::string line;
+    jam::String line;
 
 #if JUCE_WINDOWS
     char character { 0 };
     DWORD bytesRead { 0 };
 
     while (ReadFile (pipe.get (), &character, 1, &bytesRead, nullptr) and bytesRead == 1 and character != '\n')
-        line.push_back (character);
+        line.pushBack (character);
 #endif
 
 #if JUCE_MAC
@@ -103,20 +106,20 @@ std::string Launcher::getLine ()
         if (character == EOF)
             clearerr (readFifo.get ());
         else
-            line.push_back (static_cast<char> (character));
+            line.pushBack (static_cast<char> (character));
     }
 #endif
 
     return line;
 }
 
-bool Launcher::isAttached (const std::string& line)
+bool Launcher::isAttached (std::string_view line)
 {
     const auto document (jam::JsonDocument::read (line));
 
     if (document != nullptr)
     {
-        return document->contains (*document->getRoot ()->firstChild, jam::Strings::getView (Id::kind.toString ())) and juce::Identifier { jam::Strings::fromView (document->getString (document->get (*document->getRoot ()->firstChild, jam::Strings::getView (Id::kind.toString ())))) } == Id::didAttach;
+        return document->contains (*document->getRoot ()->firstChild, jam::Strings::getView (Id::kind.toString ())) and jam::Identifier { document->getString (document->get (*document->getRoot ()->firstChild, jam::Strings::getView (Id::kind.toString ()))) } == Id::didAttach;
     }
 
     return false;
@@ -125,9 +128,9 @@ bool Launcher::isAttached (const std::string& line)
 #if JUCE_WINDOWS
 int Launcher::run ()
 {
-    pipe.reset (CreateFileW (commFile.toWideCharPointer (), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr));
+    pipe.reset (CreateFileW (commFile.toJuceString ().toWideCharPointer (), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr));
     jassert (pipe.get () != INVALID_HANDLE_VALUE);
-    std::wstring commandLine { launchTarget.joinIntoString (" ").toWideCharPointer () };
+    std::wstring commandLine { launchTarget.joinIntoString (" ").toJuceString ().toWideCharPointer () };
     STARTUPINFOW startupInfo { sizeof (STARTUPINFOW) };
     PROCESS_INFORMATION processInformation {};
     DWORD exitCode { static_cast<DWORD> (failedLaunchExitCode) };
@@ -163,14 +166,19 @@ int Launcher::run ()
 {
     static constexpr int signalExitBase { 128 };
 
-    const juce::File readFile { juce::File (commFile).withFileExtension (Id::didAttach.toString ()) };
+    const juce::File readFile { juce::File (commFile.toJuceString ()).withFileExtension (Id::didAttach.toString ().toJuceString ()) };
     // The spawned target inherits each open descriptor of this process that is not close-on-exec.
     // The target must not hold the reply FIFO.
     readFifo.reset (fdopen (open (readFile.getFullPathName ().toRawUTF8 (), O_RDWR | O_CLOEXEC), "r"));
+    std::vector<jam::String> ownedArguments;
+    ownedArguments.reserve (static_cast<size_t> (launchTarget.size ()));
     std::vector<char*> argumentPointers;
 
-    for (const auto& element : launchTarget)
-        argumentPointers.push_back (const_cast<char*> (element.toRawUTF8 ()));
+    for (const auto element : launchTarget)
+        ownedArguments.push_back (element);
+
+    for (auto& owned : ownedArguments)
+        argumentPointers.push_back (const_cast<char*> (owned.c_str ()));
 
     argumentPointers.push_back (nullptr);
 

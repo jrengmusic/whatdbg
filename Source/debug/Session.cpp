@@ -145,16 +145,16 @@ bool Session::initialize (const juce::File& sidecarDir) noexcept
     return isInitialized;
 }
 
-static juce::String getNativePath (const juce::String& path) noexcept
+static jam::String getNativePath (const jam::String& path) noexcept
 {
-    return juce::File::getCurrentWorkingDirectory ().getChildFile (path).getFullPathName ();
+    return jam::String { juce::File::getCurrentWorkingDirectory ().getChildFile (path.toJuceString ()).getFullPathName () };
 }
 
-static juce::String normalizeCommandLine (const juce::String& program) noexcept
+static jam::String normalizeCommandLine (const jam::String& program) noexcept
 {
-    juce::String normalized { getNativePath (program) };
+    jam::String normalized { getNativePath (program) };
 
-    if (normalized.containsChar (' ') and not normalized.startsWithChar ('"'))
+    if (normalized.contains (" ") and not normalized.startsWith ('"'))
         normalized = normalized.quoted ();
 
     return normalized;
@@ -195,18 +195,21 @@ static std::pair<std::vector<DEBUG_STACK_FRAME>, std::vector<CONTEXT>> getContex
     return { std::move (stackFrames), std::move (frameContexts) };
 }
 
-static juce::String getOutputPipeName (const jam::AsyncOutputStream& stream)
+static jam::String getOutputPipeName (const jam::AsyncOutputStream& stream)
 {
-    return "\\\\.\\pipe\\whatdbg-" + juce::String (static_cast<juce::int64> (GetCurrentProcessId ()))
-           + "-" + juce::String::toHexString (static_cast<juce::int64> (reinterpret_cast<std::uintptr_t> (&stream)));
+    jam::String pipeName { "\\\\.\\pipe\\whatdbg-" };
+    pipeName += jam::String (static_cast<juce::int64> (GetCurrentProcessId ()));
+    pipeName += "-";
+    jam::Codec::Hex::appendEncoded (pipeName, static_cast<std::uint64_t> (reinterpret_cast<std::uintptr_t> (&stream)));
+    return pipeName;
 }
 
 static constexpr DWORD maxPipeInstances { 1 };
 static constexpr DWORD defaultPipeTimeoutMs { 0 };
 
-static HANDLE createPipe (const juce::String& name, DWORD openMode)
+static HANDLE createPipe (const jam::String& name, DWORD openMode)
 {
-    return CreateNamedPipeW (name.toWideCharPointer (),
+    return CreateNamedPipeW (name.toJuceString ().toWideCharPointer (),
                              openMode,
                              PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT,
                              maxPipeInstances,
@@ -216,15 +219,15 @@ static HANDLE createPipe (const juce::String& name, DWORD openMode)
                              nullptr);
 }
 
-static juce::String getCommPipeName ()
+static jam::String getCommPipeName ()
 {
-    return "\\\\.\\pipe\\whatdbg-run-in-terminal-" + juce::String (static_cast<juce::int64> (GetCurrentProcessId ()));
+    return "\\\\.\\pipe\\whatdbg-run-in-terminal-" + jam::String (static_cast<juce::int64> (GetCurrentProcessId ()));
 }
 
-static std::unique_ptr<void, decltype (&CloseHandle)> createPipeClient (const juce::String& name) noexcept
+static std::unique_ptr<void, decltype (&CloseHandle)> createPipeClient (const jam::String& name) noexcept
 {
     SECURITY_ATTRIBUTES inheritableSecurity { sizeof (SECURITY_ATTRIBUTES), nullptr, TRUE };
-    const HANDLE client { CreateFileW (name.toWideCharPointer (), GENERIC_WRITE, 0, &inheritableSecurity, OPEN_EXISTING, 0, nullptr) };
+    const HANDLE client { CreateFileW (name.toJuceString ().toWideCharPointer (), GENERIC_WRITE, 0, &inheritableSecurity, OPEN_EXISTING, 0, nullptr) };
     jassert (client != INVALID_HANDLE_VALUE);
 
     return std::unique_ptr<void, decltype (&CloseHandle)> { client, &CloseHandle };
@@ -253,10 +256,10 @@ static auto getHandleAttributeList (std::array<HANDLE, 2>& inheritedHandles) noe
     return std::unique_ptr<std::remove_pointer_t<LPPROC_THREAD_ATTRIBUTE_LIST>, decltype (deleteList)> { attributeList, std::move (deleteList) };
 }
 
-static std::unique_ptr<void, decltype (&CloseHandle)> createSuspendedProcess (const juce::String& commandLine, HANDLE outputClient, HANDLE errorClient) noexcept
+static std::unique_ptr<void, decltype (&CloseHandle)> createSuspendedProcess (const jam::String& commandLine, HANDLE outputClient, HANDLE errorClient) noexcept
 {
     std::array<HANDLE, 2> inheritedHandles { outputClient, errorClient };
-    std::wstring commandLineBuffer { commandLine.toWideCharPointer () };
+    std::wstring commandLineBuffer { commandLine.toJuceString ().toWideCharPointer () };
     const auto attributeList (getHandleAttributeList (inheritedHandles));
 
     STARTUPINFOEXW startupInfo {};
@@ -272,20 +275,20 @@ static std::unique_ptr<void, decltype (&CloseHandle)> createSuspendedProcess (co
                                            nullptr, nullptr, &startupInfo.StartupInfo, &processInformation) };
 
 #if JUCE_DEBUG
-    jam::debug::Log::write (isCreated ? "WHATDBG: CreateProcessW pid=" + juce::String (static_cast<unsigned long> (processInformation.dwProcessId))
-                                      : "WHATDBG: CreateProcessW failed, error=" + juce::String (static_cast<unsigned long> (GetLastError ())));
+    jam::debug::Log::write (isCreated ? "WHATDBG: CreateProcessW pid=" + jam::String (static_cast<juce::int64> (processInformation.dwProcessId))
+                                      : "WHATDBG: CreateProcessW failed, error=" + jam::String (static_cast<juce::int64> (GetLastError ())));
 #endif
 
     const std::unique_ptr<void, decltype (&CloseHandle)> threadHandle { isCreated ? processInformation.hThread : nullptr, &CloseHandle };
     return std::unique_ptr<void, decltype (&CloseHandle)> { isCreated ? processInformation.hProcess : nullptr, &CloseHandle };
 }
 
-HRESULT Session::launchCaptured (const juce::String& commandLine) noexcept
+HRESULT Session::launchCaptured (const jam::String& commandLine) noexcept
 {
     static constexpr UINT failedAttachExitCode { 1 };
 
-    const juce::String outputPipeName { getOutputPipeName (standardOutput) };
-    const juce::String errorPipeName { getOutputPipeName (standardError) };
+    const jam::String outputPipeName { getOutputPipeName (standardOutput) };
+    const jam::String errorPipeName { getOutputPipeName (standardError) };
 
     standardOutput.onBytesReady = [this] (int) { wake (); };
     standardOutputPipe.reset (createPipe (outputPipeName, PIPE_ACCESS_INBOUND | FILE_FLAG_OVERLAPPED | FILE_FLAG_FIRST_PIPE_INSTANCE));
@@ -314,7 +317,9 @@ HRESULT Session::launchCaptured (const juce::String& commandLine) noexcept
         {
             TerminateProcess (process.get (), failedAttachExitCode);
 #if JUCE_DEBUG
-            jam::debug::Log::write ("WHATDBG: AttachProcess failed, hr=0x" + juce::String::toHexString (static_cast<unsigned long> (result)));
+            jam::String message { "WHATDBG: AttachProcess failed, hr=0x" };
+            jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (result)));
+            jam::debug::Log::write (message);
 #endif
         }
     }
@@ -327,7 +332,7 @@ HRESULT Session::attachSuspended (std::uint32_t processId) noexcept
     return client->AttachProcess (0, processId, DEBUG_ATTACH_INVASIVE_RESUME_PROCESS | DEBUG_ATTACH_INVASIVE_NO_INITIAL_BREAK);
 }
 
-bool Session::launch (const juce::String& program) noexcept
+bool Session::launch (const jam::String& program) noexcept
 {
     jassert (client != nullptr);
 
@@ -341,9 +346,9 @@ bool Session::launch (const juce::String& program) noexcept
     return SUCCEEDED (result);
 }
 
-juce::String Session::createCommFile () noexcept
+jam::String Session::createCommFile () noexcept
 {
-    const juce::String name { getCommPipeName () };
+    const jam::String name { getCommPipeName () };
     const HANDLE pipe { createPipe (name, PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED) };
     jassert (pipe != INVALID_HANDLE_VALUE);
     HANDLE duplicate { nullptr };
@@ -381,14 +386,14 @@ juce::String Session::createCommFile () noexcept
 
 void Session::sendDidAttach () noexcept
 {
-    std::string line;
+    jam::String line;
 
-    jam::JsonWriter::appendObject (line, [] (std::string& members)
+    jam::JsonWriter::appendObject (line, [] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::kind);
         jam::JsonWriter::appendString (members, jam::Strings::getView (Id::didAttach.toString ()));
     });
-    line += '\n';
+    line.pushBack ('\n');
 
     OVERLAPPED overlapped {};
     DWORD numBytes { 0 };
@@ -410,7 +415,7 @@ void Session::attachLaunchTarget (std::uint32_t processId) noexcept
     }
     else
     {
-        events.get (Id::error, juce::String { "Failed to attach to the target process" });
+        events.get (Id::error, jam::String { "Failed to attach to the target process" });
     }
 }
 
@@ -430,15 +435,15 @@ void Session::drainLauncherOutput () noexcept
             jassert (document != nullptr);
 
             const auto& message { *document->getRoot ()->firstChild };
-            const juce::Identifier type { jam::Strings::fromView (document->getString (document->get (message, jam::Strings::getView (Id::kind.toString ())))) };
+            const jam::Identifier type { document->getString (document->get (message, jam::Strings::getView (Id::kind.toString ()))) };
 
             if (type == Id::pid)
             {
-                attachLaunchTarget (jam::Format::getNumber<std::uint32_t> (document->getView (document->get (message, jam::Strings::getView (Id::pid.toString ())))));
+                attachLaunchTarget (jam::String::getNumber<std::uint32_t> (document->getView (document->get (message, jam::Strings::getView (Id::pid.toString ())))));
             }
             else if (type == Id::error)
             {
-                events.get (Id::error, jam::Strings::fromView (document->getString (document->get (message, jam::Strings::getView (Id::error.toString ())))));
+                events.get (Id::error, jam::String { document->getString (document->get (message, jam::Strings::getView (Id::error.toString ()))) });
             }
 
             connectSource.close ();
@@ -462,14 +467,15 @@ bool Session::attach (std::uint32_t processId) noexcept
     if (attached)
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: attached to process " + juce::String (static_cast<unsigned long> (processId)));
+        jam::debug::Log::write ("WHATDBG: attached to process " + jam::String (static_cast<juce::int64> (processId)));
 #endif
     }
     else
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: AttachProcess failed, hr=0x"
-                                 + juce::String::toHexString (static_cast<unsigned long> (attachResult)));
+        jam::String message { "WHATDBG: AttachProcess failed, hr=0x" };
+        jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (attachResult)));
+        jam::debug::Log::write (message);
 #endif
     }
 
@@ -660,21 +666,21 @@ void Session::resetCancel () noexcept
     control->GetInterrupt ();
 }
 
-void Session::appendSymbolPath (const juce::String& path) noexcept
+void Session::appendSymbolPath (const jam::String& path) noexcept
 {
-    const juce::String nativePath { getNativePath (path) };
+    const jam::String nativePath { getNativePath (path) };
 
-    symbols->AppendSymbolPath (nativePath.toRawUTF8 ());
+    symbols->AppendSymbolPath (nativePath.c_str ());
 #if JUCE_DEBUG
     jam::debug::Log::write ("WHATDBG: appended symbol path: " + nativePath);
 #endif
 }
 
-void Session::appendSourcePath (const juce::String& path) noexcept
+void Session::appendSourcePath (const jam::String& path) noexcept
 {
-    const juce::String nativePath { getNativePath (path) };
+    const jam::String nativePath { getNativePath (path) };
 
-    symbols->AppendSourcePath (nativePath.toRawUTF8 ());
+    symbols->AppendSourcePath (nativePath.c_str ());
 #if JUCE_DEBUG
     jam::debug::Log::write ("WHATDBG: appended source path: " + nativePath);
 #endif
@@ -714,7 +720,7 @@ void Session::interrupt (std::uint32_t processId) noexcept
             const BOOL isInterrupted { DebugBreakProcess (process.get ()) };
             jassert (isInterrupted);
 #if JUCE_DEBUG
-            jam::debug::Log::write ("WHATDBG: DebugBreakProcess PID=" + juce::String (static_cast<unsigned long> (processId)) + " result=" + juce::String (static_cast<int> (isInterrupted)) + " error=" + juce::String (GetLastError ()));
+            jam::debug::Log::write ("WHATDBG: DebugBreakProcess PID=" + jam::String (static_cast<juce::int64> (processId)) + " result=" + jam::String (static_cast<int> (isInterrupted)) + " error=" + jam::String (static_cast<juce::int64> (GetLastError ())));
 #endif
             juce::ignoreUnused (isInterrupted);
         }
@@ -738,27 +744,32 @@ void Session::terminateDebuggee (std::uint32_t processId) noexcept
         else
         {
 #if JUCE_DEBUG
-            jam::debug::Log::write ("WHATDBG: TerminateProcesses failed, hr=0x"
-                                     + juce::String::toHexString (static_cast<unsigned long> (result)));
+            jam::String message { "WHATDBG: TerminateProcesses failed, hr=0x" };
+            jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (result)));
+            jam::debug::Log::write (message);
 #endif
         }
     }
 }
 
-juce::Result Session::loadModuleSymbols (const juce::String& imageName) noexcept
+juce::Result Session::loadModuleSymbols (const jam::String& imageName) noexcept
 {
-    const juce::String basename { juce::File (imageName).getFileName () };
-    const juce::String command { ".reload /f " + basename.quoted () };
+    const jam::String basename { juce::File (imageName.toJuceString ()).getFileName () };
+    const jam::String command { ".reload /f " + basename.quoted () };
     const HRESULT hr { control->Execute (DEBUG_OUTCTL_IGNORE,
-                                         command.toRawUTF8 (),
+                                         command.c_str (),
                                          DEBUG_EXECUTE_NOT_LOGGED) };
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: .reload /f " + basename + " hr=0x"
-                             + juce::String::toHexString (static_cast<unsigned long> (hr)));
+    jam::String message { "WHATDBG: .reload /f " + basename + " hr=0x" };
+    jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
+    jam::debug::Log::write (message);
 #endif
-    return hr == S_OK ? juce::Result::ok ()
-                      : juce::Result::fail ("loadModuleSymbols: HRESULT 0x"
-                          + juce::String::toHexString (static_cast<int> (hr)));
+    if (hr == S_OK)
+        return juce::Result::ok ();
+
+    jam::String error { "loadModuleSymbols: HRESULT 0x" };
+    jam::Codec::Hex::appendEncoded (error, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
+    return juce::Result::fail (error.toJuceString ());
 }
 
 juce::Result Session::forceReloadAllSymbols () noexcept
@@ -767,12 +778,16 @@ juce::Result Session::forceReloadAllSymbols () noexcept
                                          ".reload /f",
                                          DEBUG_EXECUTE_NOT_LOGGED) };
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: .reload /f (all) hr=0x"
-                             + juce::String::toHexString (static_cast<unsigned long> (hr)));
+    jam::String message { "WHATDBG: .reload /f (all) hr=0x" };
+    jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
+    jam::debug::Log::write (message);
 #endif
-    return hr == S_OK ? juce::Result::ok ()
-                      : juce::Result::fail ("forceReloadAllSymbols: HRESULT 0x"
-                          + juce::String::toHexString (static_cast<int> (hr)));
+    if (hr == S_OK)
+        return juce::Result::ok ();
+
+    jam::String error { "forceReloadAllSymbols: HRESULT 0x" };
+    jam::Codec::Hex::appendEncoded (error, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
+    return juce::Result::fail (error.toJuceString ());
 }
 
 std::optional<std::int32_t> Session::addBreakpoint (std::uint64_t offset) noexcept
@@ -793,24 +808,25 @@ std::optional<std::int32_t> Session::addBreakpoint (std::uint64_t offset) noexce
     else
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: addBreakpoint: HRESULT 0x"
-            + juce::String::toHexString (static_cast<int> (hr)));
+        jam::String message { "WHATDBG: addBreakpoint: HRESULT 0x" };
+        jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
+        jam::debug::Log::write (message);
 #endif
     }
 
     return engineId;
 }
 
-std::optional<BreakpointLocation> Session::addBreakpointByLocation (const juce::String& filePath,
-                                                                    std::uint16_t       line) noexcept
+std::optional<BreakpointLocation> Session::addBreakpointByLocation (const jam::String& filePath,
+                                                                    std::uint16_t      line) noexcept
 {
     std::optional<BreakpointLocation> location;
     DEBUG_SYMBOL_SOURCE_ENTRY entry {};
     ULONG entriesAvailable { 0 };
-    const juce::String nativePath { getNativePath (filePath) };
+    const jam::String nativePath { getNativePath (filePath) };
 
     const HRESULT hr { symbols->GetSourceEntriesByLine (static_cast<ULONG> (line),
-                                                        nativePath.toRawUTF8 (),
+                                                        nativePath.c_str (),
                                                         DEBUG_GSEL_ALLOW_HIGHER | DEBUG_GSEL_NEAREST_ONLY,
                                                         &entry, 1, &entriesAvailable) };
 
@@ -833,13 +849,18 @@ juce::Result Session::removeBreakpoint (std::int32_t engineId) noexcept
     if (hr == S_OK and bp != nullptr)
     {
         const HRESULT hrRemove { control->RemoveBreakpoint2 (bp) };
-        return hrRemove == S_OK ? juce::Result::ok ()
-                                : juce::Result::fail ("removeBreakpoint: HRESULT 0x"
-                                    + juce::String::toHexString (static_cast<int> (hrRemove)));
+
+        if (hrRemove == S_OK)
+            return juce::Result::ok ();
+
+        jam::String error { "removeBreakpoint: HRESULT 0x" };
+        jam::Codec::Hex::appendEncoded (error, static_cast<std::uint64_t> (static_cast<unsigned long> (hrRemove)));
+        return juce::Result::fail (error.toJuceString ());
     }
 
-    return juce::Result::fail ("removeBreakpoint: GetBreakpointById2 HRESULT 0x"
-        + juce::String::toHexString (static_cast<int> (hr)));
+    jam::String error { "removeBreakpoint: GetBreakpointById2 HRESULT 0x" };
+    jam::Codec::Hex::appendEncoded (error, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
+    return juce::Result::fail (error.toJuceString ());
 }
 
 void Session::resetSymbolGroupCache () noexcept
@@ -892,21 +913,21 @@ IDebugSymbolGroup2* Session::getOrCreateSymbolGroup (int frameIndex) noexcept
 
 static constexpr const char* defaultThreadNamePrefix { "Thread " };
 
-static void appendThread (std::string& json, std::uint32_t systemId, const juce::String& name)
+static void appendThread (jam::String& json, std::uint32_t systemId, std::string_view name)
 {
     jam::JsonWriter::appendSeparator (json);
-    jam::JsonWriter::appendObject (json, [systemId, &name] (std::string& thread)
+    jam::JsonWriter::appendObject (json, [systemId, name] (jam::String& thread)
     {
         jam::JsonWriter::appendKey (thread, Id::id);
-        jam::Format::appendDecimal (thread, static_cast<int> (systemId));
+        jam::String::appendDecimal (thread, static_cast<int> (systemId));
         jam::JsonWriter::appendKey (thread, Id::name);
-        jam::JsonWriter::appendString (thread, jam::Strings::getView (name));
+        jam::JsonWriter::appendString (thread, name);
     });
 }
 
-juce::String Session::getThreadName (std::uint32_t systemId) noexcept
+jam::String Session::getThreadName (std::uint32_t systemId) noexcept
 {
-    juce::String name { defaultThreadNamePrefix + juce::String (systemId) };
+    jam::String name { defaultThreadNamePrefix + jam::String (static_cast<juce::int64> (systemId)) };
 
     ULONG64 handle { 0 };
     systemObjects->GetCurrentThreadHandle (&handle);
@@ -919,7 +940,7 @@ juce::String Session::getThreadName (std::uint32_t systemId) noexcept
 
         if (SUCCEEDED (descResult) and desc != nullptr)
         {
-            const juce::String threadName { desc };
+            const jam::String threadName { juce::String { desc } };
             LocalFree (desc);
 
             if (threadName.isNotEmpty ())
@@ -932,7 +953,7 @@ juce::String Session::getThreadName (std::uint32_t systemId) noexcept
     return name;
 }
 
-void Session::appendThreads (std::string& json) noexcept
+void Session::appendThreads (jam::String& json) noexcept
 {
     ULONG threadCount { 0 };
     systemObjects->GetNumberThreads (&threadCount);
@@ -958,7 +979,7 @@ void Session::appendThreads (std::string& json) noexcept
     appendUnreportedThreads (json);
 }
 
-void Session::appendUnreportedThreads (std::string& json) noexcept
+void Session::appendUnreportedThreads (jam::String& json) noexcept
 {
     auto* model { WHATDBGModel::getInstance () };
     const auto targetProcessId { static_cast<DWORD> (model->getParameter<jam::Parameter<int64_t>> (model->sessionTag, Id::targetProcessId)->getValue ()) };
@@ -972,7 +993,7 @@ void Session::appendUnreportedThreads (std::string& json) noexcept
 
         if (entry.th32OwnerProcessID == targetProcessId
             and FAILED (systemObjects->GetThreadIdBySystemId (static_cast<ULONG> (entry.th32ThreadID), &engineId)))
-            appendThread (json, entry.th32ThreadID, defaultThreadNamePrefix + juce::String (static_cast<unsigned long> (entry.th32ThreadID)));
+            appendThread (json, entry.th32ThreadID, defaultThreadNamePrefix + jam::String (static_cast<juce::int64> (entry.th32ThreadID)));
     }
 }
 
@@ -1025,30 +1046,30 @@ void Session::setCurrentThreadBySystemId (std::uint32_t systemId) noexcept
         resetSymbolGroupCache ();
 }
 
-static juce::String getSymbolTypeName (IDebugSymbolGroup2* group, ULONG index) noexcept
+static jam::String getSymbolTypeName (IDebugSymbolGroup2* group, ULONG index) noexcept
 {
     static constexpr int symbolTypeSize { 256 };
 
     char typeBuffer[symbolTypeSize] {};
     group->GetSymbolTypeName (index, typeBuffer, symbolTypeSize, nullptr);
 
-    return juce::String { typeBuffer };
+    return jam::String { typeBuffer };
 }
 
-static juce::String getSymbolValue (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
-                                    IDebugSymbols3* symbols, ULONG index,
-                                    const juce::String& typeName) noexcept
+static jam::String getSymbolValue (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
+                                   IDebugSymbols3* symbols, ULONG index,
+                                   const jam::String& typeName) noexcept
 {
     static constexpr int symbolValueSize { 512 };
 
     char valueBuffer[symbolValueSize] {};
     const HRESULT valueResult { group->GetSymbolValueText (index, valueBuffer, symbolValueSize, nullptr) };
 
-    juce::String displayValue { SUCCEEDED (valueResult)
-        ? formatSymbolValue (juce::String (valueBuffer))
-        : juce::String ("<unavailable>") };
+    jam::String displayValue { SUCCEEDED (valueResult)
+        ? formatSymbolValue (valueBuffer)
+        : jam::String ("<unavailable>") };
 
-    const juce::String prettyValue { prettyPrint (group, dataSpaces, symbols, static_cast<int> (index), typeName) };
+    const jam::String prettyValue { prettyPrint (group, dataSpaces, symbols, static_cast<int> (index), typeName) };
 
     if (prettyValue.isNotEmpty ())
         displayValue = prettyValue;
@@ -1075,12 +1096,12 @@ static void applyToSymbols (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSp
         {
             char nameBuffer[symbolNameSize] {};
             group->GetSymbolName (i, nameBuffer, symbolNameSize, nullptr);
-            const juce::String symbolName { nameBuffer };
+            const jam::String symbolName { nameBuffer };
 
             if (not shouldSkipSymbol (symbolName))
             {
-                const juce::String typeName { getSymbolTypeName (group, i) };
-                const juce::String displayValue { getSymbolValue (group, dataSpaces, symbols, i, typeName) };
+                const jam::String typeName { getSymbolTypeName (group, i) };
+                const jam::String displayValue { getSymbolValue (group, dataSpaces, symbols, i, typeName) };
 
                 function (symbolName, displayValue, typeName, params.SubElements > 0, static_cast<int> (i));
             }
@@ -1090,7 +1111,7 @@ static void applyToSymbols (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSp
     }
 }
 
-juce::String Session::getFrameName (std::uint64_t instructionOffset) noexcept
+jam::String Session::getFrameName (std::uint64_t instructionOffset) noexcept
 {
     static constexpr int nameBufferSize { 512 };
 
@@ -1101,10 +1122,10 @@ juce::String Session::getFrameName (std::uint64_t instructionOffset) noexcept
     const HRESULT nameResult { symbols->GetNameByOffset (
         instructionOffset, nameBuffer, nameBufferSize, &nameSize, &displacement) };
 
-    return SUCCEEDED (nameResult) ? juce::String (nameBuffer) : juce::String ("frame");
+    return SUCCEEDED (nameResult) ? jam::String (nameBuffer) : jam::String ("frame");
 }
 
-void Session::appendStackFrame (std::string& json, const DEBUG_STACK_FRAME& stackFrame, int frameId) noexcept
+void Session::appendStackFrame (jam::String& json, const DEBUG_STACK_FRAME& stackFrame, int frameId) noexcept
 {
     static constexpr int fileBufferSize { 1024 };
     static constexpr int firstColumn { 1 };
@@ -1113,29 +1134,29 @@ void Session::appendStackFrame (std::string& json, const DEBUG_STACK_FRAME& stac
 
     const HRESULT lineResult { symbols->GetLineByOffset (
         stackFrame.InstructionOffset, &line, fileBuffer, fileBufferSize, nullptr, nullptr) };
-    const juce::String filePath { fileBuffer };
+    const jam::String filePath { fileBuffer };
 
     jam::JsonWriter::appendSeparator (json);
-    jam::JsonWriter::appendObject (json, [this, frameId, line, lineResult, &stackFrame, &filePath] (std::string& frame)
+    jam::JsonWriter::appendObject (json, [this, frameId, line, lineResult, &stackFrame, &filePath] (jam::String& frame)
     {
         jam::JsonWriter::appendKey (frame, Id::id);
-        jam::Format::appendDecimal (frame, frameId);
+        jam::String::appendDecimal (frame, frameId);
         jam::JsonWriter::appendKey (frame, Id::name);
-        jam::JsonWriter::appendString (frame, jam::Strings::getView (getFrameName (stackFrame.InstructionOffset)));
+        jam::JsonWriter::appendString (frame, getFrameName (stackFrame.InstructionOffset));
 
         if (SUCCEEDED (lineResult))
         {
             jam::JsonWriter::appendKey (frame, Id::source);
-            dap::appendSource (frame, jam::Strings::getView (juce::File (filePath).getFileName ()), jam::Strings::getView (filePath.replace ("\\", "/")));
+            dap::appendSource (frame, jam::Strings::getView (juce::File (filePath.toJuceString ()).getFileName ()), filePath.replace ("\\", "/"));
             jam::JsonWriter::appendKey (frame, Id::line);
-            jam::Format::appendDecimal (frame, static_cast<int> (line));
+            jam::String::appendDecimal (frame, static_cast<int> (line));
             jam::JsonWriter::appendKey (frame, Id::column);
-            jam::Format::appendDecimal (frame, firstColumn);
+            jam::String::appendDecimal (frame, firstColumn);
         }
     });
 }
 
-int Session::appendStackFrames (std::string& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept
+int Session::appendStackFrames (jam::String& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept
 {
     jassert (maxFrames > 0);
 
@@ -1159,7 +1180,7 @@ int Session::appendStackFrames (std::string& json, int maxFrames, const std::fun
     return static_cast<int> (framesFilled);
 }
 
-void Session::applyToLocals (int frameIndex, const std::function<void (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex)>& function) noexcept
+void Session::applyToLocals (int frameIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
 {
     setScope (frameIndex);
     IDebugSymbolGroup2* group { getOrCreateSymbolGroup (frameIndex) };
@@ -1170,7 +1191,7 @@ void Session::applyToLocals (int frameIndex, const std::function<void (const juc
     }
 }
 
-void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex)>& function) noexcept
+void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
 {
     setScope (frameIndex);
     IDebugSymbolGroup2* group { getOrCreateSymbolGroup (frameIndex) };
@@ -1187,11 +1208,11 @@ void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const st
     }
 }
 
-juce::String Session::evaluateExpression (const juce::String& expression, int frameIndex, bool isHover) noexcept
+jam::String Session::evaluateExpression (const jam::String& expression, int frameIndex, bool isHover) noexcept
 {
     juce::ignoreUnused (isHover);
 
-    juce::String result;
+    jam::String result;
 
     setScope (frameIndex);
     IDebugSymbolGroup2* group { getOrCreateSymbolGroup (frameIndex) };
@@ -1204,7 +1225,7 @@ juce::String Session::evaluateExpression (const juce::String& expression, int fr
         const juce::ErasedScopeGuard optionsRestore { [this, previousOptions] { symbols->SetSymbolOptions (previousOptions); } };
 
         ULONG index { DEBUG_ANY_ID };
-        const HRESULT addResult { group->AddSymbol (expression.toRawUTF8 (), &index) };
+        const HRESULT addResult { group->AddSymbol (expression.c_str (), &index) };
 
         if (addResult == S_OK)
         {

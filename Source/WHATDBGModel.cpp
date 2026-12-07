@@ -5,7 +5,7 @@
 #include "debug/State.h"
 
 WHATDBGModel::WHATDBGModel ()
-    : jam::Model (jam::Format::toType (Id::whatdbg))
+    : jam::Model (jam::Identifier::toType (Id::whatdbg))
 {
     auto sessionRow { getOrCreateChildWithName (sessionTag) };
     auto exceptionRow { getOrCreateChildWithName (exceptionTag) };

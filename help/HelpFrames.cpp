@@ -14,7 +14,7 @@ static bool writeFrame (const juce::File& frameFile, const juce::MemoryOutputStr
     return false;
 }
 
-static bool writeHelpFrame (const juce::File& frameFile, const juce::String& documentName)
+static bool writeHelpFrame (const juce::File& frameFile, const jam::String& documentName)
 {
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     auto document { jam::MarkdownDocument::parse (BinaryData::getString (documentName), documentName) };
@@ -43,8 +43,8 @@ int main (int argc, char* argv[])
 
     for (int index { 3 }; index < argc; ++index)
     {
-        const auto documentName { juce::String::fromUTF8 (argv[index]) };
-        const auto frameFile { folder.getChildFile (documentName).withFileExtension (".frame") };
+        const jam::String documentName { argv[index] };
+        const auto frameFile { folder.getChildFile (documentName.toJuceString()).withFileExtension (".frame") };
         isWritten = writeHelpFrame (frameFile, documentName) and isWritten;
     }
 

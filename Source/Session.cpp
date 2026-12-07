@@ -1,12 +1,12 @@
 #include "Session.h"
 
-Session::Session (jam::Model& model, const juce::String& handle)
+Session::Session (jam::Model& model, const jam::String& handle)
 {
-    row.setProperty (Id::id, handle, nullptr);
-    row.setProperty (Id::nextSeq, 1, nullptr);
-    row.setProperty (Id::events, juce::String {}, nullptr);
-    row.setProperty (Id::numMessages, 0, nullptr);
-    row.setProperty (Id::isOpen, 1, nullptr);
+    row.setProperty (Id::id.toJuceIdentifier(), handle.toJuceString(), nullptr);
+    row.setProperty (Id::nextSeq.toJuceIdentifier(), 1, nullptr);
+    row.setProperty (Id::events.toJuceIdentifier(), juce::String {}, nullptr);
+    row.setProperty (Id::numMessages.toJuceIdentifier(), 0, nullptr);
+    row.setProperty (Id::isOpen.toJuceIdentifier(), 1, nullptr);
     row.appendChild (eventsTree, nullptr);
     row.appendChild (pendingTree, nullptr);
     model.state.appendChild (row, nullptr);
@@ -44,7 +44,7 @@ bool Session::open (const juce::File& whatdbgFile, const juce::File& workingDire
                         maximumPeriodMilliseconds);
 }
 
-void Session::startHandshake (const juce::String& requestId,
+void Session::startHandshake (const jam::String& requestId,
                               std::string_view followUpCommand,
                               const jam::JsonDocument& document,
                               const jam::Document::Element& arguments)
@@ -52,9 +52,9 @@ void Session::startHandshake (const juce::String& requestId,
     static constexpr std::string_view adapterIdKey { "adapterID" };
     static constexpr std::string_view adapterIdValue { "whatdbg-mcp" };
 
-    std::string followUpArguments;
+    jam::String followUpArguments;
 
-    jam::JsonWriter::appendObject (followUpArguments, [followUpCommand, &document, &arguments] (std::string& members)
+    jam::JsonWriter::appendObject (followUpArguments, [followUpCommand, &document, &arguments] (jam::String& members)
     {
         appendObjectMembers (members, document, arguments, {});
 
@@ -65,9 +65,9 @@ void Session::startHandshake (const juce::String& requestId,
         }
     });
 
-    std::string initializeArguments;
+    jam::String initializeArguments;
 
-    jam::JsonWriter::appendObject (initializeArguments, [] (std::string& members)
+    jam::JsonWriter::appendObject (initializeArguments, [] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, adapterIdKey);
         jam::JsonWriter::appendString (members, adapterIdValue);
@@ -83,14 +83,14 @@ void Session::startHandshake (const juce::String& requestId,
                  {});
 }
 
-void Session::send (const juce::String& requestId,
+void Session::send (const jam::String& requestId,
                     std::string_view command,
                     const jam::JsonDocument& document,
                     const jam::Document::Element& arguments)
 {
-    std::string argumentsJson;
+    jam::String argumentsJson;
 
-    jam::JsonWriter::appendObject (argumentsJson, [&document, &arguments] (std::string& members)
+    jam::JsonWriter::appendObject (argumentsJson, [&document, &arguments] (jam::String& members)
     {
         appendObjectMembers (members, document, arguments, jam::Strings::getView (Id::session.toString()));
     });
@@ -98,7 +98,7 @@ void Session::send (const juce::String& requestId,
     sendRequest (requestId, command, argumentsJson, {}, {}, {});
 }
 
-void Session::requestEvents (const juce::String& requestId, int timeoutMs)
+void Session::requestEvents (const jam::String& requestId, int timeoutMs)
 {
     static constexpr std::string_view eventsAlreadyWaitingMessage { "events already waiting" };
 
@@ -108,7 +108,7 @@ void Session::requestEvents (const juce::String& requestId, int timeoutMs)
         eventsTree.removeAllChildren (nullptr);
         onResponse (requestId, json);
     }
-    else if (row[Id::events].toString().isNotEmpty())
+    else if (row[Id::events.toJuceIdentifier()].toString().isNotEmpty())
     {
         onToolError (requestId, eventsAlreadyWaitingMessage);
     }
@@ -118,17 +118,17 @@ void Session::requestEvents (const juce::String& requestId, int timeoutMs)
     }
     else
     {
-        row.setProperty (Id::events, requestId, nullptr);
+        row.setProperty (Id::events.toJuceIdentifier(), requestId.toJuceString(), nullptr);
         startTimer (timeoutMs);
     }
 }
 
-void Session::cancelRequest (const juce::String& requestId)
+void Session::cancelRequest (const jam::String& requestId)
 {
-    if (row[Id::events].toString().compare (requestId) == 0)
+    if (jam::String { row[Id::events.toJuceIdentifier()].toString() }.compare (requestId) == 0)
     {
         stopTimer();
-        row.setProperty (Id::events, juce::String {}, nullptr);
+        row.setProperty (Id::events.toJuceIdentifier(), juce::String {}, nullptr);
     }
 }
 
@@ -151,7 +151,7 @@ void Session::setPendingMessages()
     });
 
     if (hasFailed)
-        onFailed (row[Id::id].toString());
+        onFailed (jam::String { row[Id::id.toJuceIdentifier()].toString() });
 }
 
 void Session::setClosed()
@@ -171,17 +171,17 @@ void Session::setClosed()
     while (pendingTree.getNumChildren() > 0)
     {
         const auto pendingRow { pendingTree.getChild (0) };
-        const auto requestId { pendingRow[Id::id].toString() };
+        const jam::String requestId { pendingRow[Id::id.toJuceIdentifier()].toString() };
 
         pendingTree.removeChild (0, nullptr);
         onToolError (requestId, sessionEndedMessage);
     }
 
-    const auto waitingId { row[Id::events].toString() };
+    const jam::String waitingId { row[Id::events.toJuceIdentifier()].toString() };
 
     if (waitingId.isNotEmpty())
     {
-        row.setProperty (Id::events, juce::String {}, nullptr);
+        row.setProperty (Id::events.toJuceIdentifier(), juce::String {}, nullptr);
         const auto json { getQueuedEventsJson() };
         eventsTree.removeAllChildren (nullptr);
         onResponse (waitingId, json);
@@ -192,54 +192,54 @@ void Session::timerCallback()
 {
     stopTimer();
 
-    const auto waitingId { row[Id::events].toString() };
+    const jam::String waitingId { row[Id::events.toJuceIdentifier()].toString() };
 
     if (waitingId.isNotEmpty())
     {
-        row.setProperty (Id::events, juce::String {}, nullptr);
+        row.setProperty (Id::events.toJuceIdentifier(), juce::String {}, nullptr);
         onResponse (waitingId, emptyArray);
     }
 }
 
-void Session::sendRequest (const juce::String& requestId,
+void Session::sendRequest (const jam::String& requestId,
                            std::string_view command,
                            std::string_view argumentsJson,
                            std::string_view prepareCommand,
                            std::string_view prepareArguments,
-                           const juce::String& sessionHandle)
+                           const jam::String& sessionHandle)
 {
-    const int seq { static_cast<int> (row[Id::nextSeq]) };
-    row.setProperty (Id::nextSeq, seq + 1, nullptr);
+    const int seq { static_cast<int> (row[Id::nextSeq.toJuceIdentifier()]) };
+    row.setProperty (Id::nextSeq.toJuceIdentifier(), seq + 1, nullptr);
 
-    std::string json;
+    jam::String json;
 
-    jam::JsonWriter::appendObject (json, [seq, command, argumentsJson] (std::string& members)
+    jam::JsonWriter::appendObject (json, [seq, command, argumentsJson] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::seq);
-        jam::Format::appendDecimal (members, seq);
+        jam::String::appendDecimal (members, seq);
         jam::JsonWriter::appendKey (members, Id::type);
         jam::JsonWriter::appendString (members, jam::Strings::getView (Id::request.toString()));
         jam::JsonWriter::appendKey (members, Id::command);
         jam::JsonWriter::appendString (members, command);
         jam::JsonWriter::appendKey (members, Id::arguments);
-        jam::Format::appendBytes (members, argumentsJson);
+        jam::String::appendBytes (members, argumentsJson);
     });
 
     jam::StdioProtocol::writeMessage (client, json);
 
-    juce::ValueTree pendingRow { jam::Format::toType (Id::row) };
+    juce::ValueTree pendingRow { jam::Identifier::toType (Id::row).toJuceIdentifier() };
 
-    pendingRow.setProperty (Id::requestSeq, seq, nullptr);
-    pendingRow.setProperty (Id::id, requestId, nullptr);
+    pendingRow.setProperty (Id::requestSeq.toJuceIdentifier(), seq, nullptr);
+    pendingRow.setProperty (Id::id.toJuceIdentifier(), requestId.toJuceString(), nullptr);
 
     if (not prepareCommand.empty())
     {
-        pendingRow.setProperty (Id::prepare, jam::Strings::fromView (prepareCommand), nullptr);
-        pendingRow.setProperty (Id::arguments, jam::Strings::fromView (prepareArguments), nullptr);
+        pendingRow.setProperty (Id::prepare.toJuceIdentifier(), jam::String { prepareCommand }.toJuceString(), nullptr);
+        pendingRow.setProperty (Id::arguments.toJuceIdentifier(), jam::String { prepareArguments }.toJuceString(), nullptr);
     }
 
     if (sessionHandle.isNotEmpty())
-        pendingRow.setProperty (Id::session, sessionHandle, nullptr);
+        pendingRow.setProperty (Id::session.toJuceIdentifier(), sessionHandle.toJuceString(), nullptr);
 
     pendingTree.appendChild (pendingRow, nullptr);
 }
@@ -261,17 +261,17 @@ bool Session::setMessage (std::string_view body)
 
             if (type.compare (jam::Strings::getView (Id::event.toString())) == 0)
             {
-                juce::ValueTree entry { jam::Format::toType (Id::row) };
+                juce::ValueTree entry { jam::Identifier::toType (Id::row).toJuceIdentifier() };
 
-                entry.setProperty (Id::output, juce::var { juce::MemoryBlock { body.data(), body.size() } }, nullptr);
+                entry.setProperty (Id::output.toJuceIdentifier(), juce::var { juce::MemoryBlock { body.data(), body.size() } }, nullptr);
                 eventsTree.appendChild (entry, nullptr);
 
-                const auto waitingId { row[Id::events].toString() };
+                const jam::String waitingId { row[Id::events.toJuceIdentifier()].toString() };
 
                 if (waitingId.isNotEmpty())
                 {
                     stopTimer();
-                    row.setProperty (Id::events, juce::String {}, nullptr);
+                    row.setProperty (Id::events.toJuceIdentifier(), juce::String {}, nullptr);
                     const auto json { getQueuedEventsJson() };
                     eventsTree.removeAllChildren (nullptr);
                     onResponse (waitingId, json);
@@ -290,15 +290,15 @@ bool Session::setResponse (const jam::JsonDocument& document, const jam::Documen
 
     if (document.contains (root, jam::Strings::getView (Id::requestSeq.toString())))
     {
-        const auto requestSeq { jam::Format::getNumber<int> (document.getView (document.get (root, jam::Strings::getView (Id::requestSeq.toString())))) };
-        const auto pendingRow { pendingTree.getChildWithProperty (Id::requestSeq, requestSeq) };
+        const auto requestSeq { jam::String::getNumber<int> (document.getView (document.get (root, jam::Strings::getView (Id::requestSeq.toString())))) };
+        const auto pendingRow { pendingTree.getChildWithProperty (Id::requestSeq.toJuceIdentifier(), requestSeq) };
 
         if (pendingRow.isValid())
         {
-            const auto requestId { pendingRow[Id::id].toString() };
-            const auto prepareCommand { pendingRow[Id::prepare].toString() };
-            const auto prepareArguments { pendingRow[Id::arguments].toString() };
-            const auto sessionHandle { pendingRow[Id::session].toString() };
+            const jam::String requestId { pendingRow[Id::id.toJuceIdentifier()].toString() };
+            const jam::String prepareCommand { pendingRow[Id::prepare.toJuceIdentifier()].toString() };
+            const jam::String prepareArguments { pendingRow[Id::arguments.toJuceIdentifier()].toString() };
+            const jam::String sessionHandle { pendingRow[Id::session.toJuceIdentifier()].toString() };
 
             pendingTree.removeChild (pendingRow, nullptr);
 
@@ -310,20 +310,20 @@ bool Session::setResponse (const jam::JsonDocument& document, const jam::Documen
                 if (prepareCommand.isNotEmpty())
                 {
                     sendRequest (requestId,
-                                 jam::Strings::getView (prepareCommand),
-                                 jam::Strings::getView (prepareArguments),
+                                 prepareCommand,
+                                 prepareArguments,
                                  {},
                                  {},
-                                 row[Id::id].toString());
+                                 jam::String { row[Id::id.toJuceIdentifier()].toString() });
                 }
                 else if (sessionHandle.isNotEmpty())
                 {
-                    std::string json;
+                    jam::String json;
 
-                    jam::JsonWriter::appendObject (json, [&sessionHandle] (std::string& members)
+                    jam::JsonWriter::appendObject (json, [&sessionHandle] (jam::String& members)
                     {
                         jam::JsonWriter::appendKey (members, Id::session);
-                        jam::JsonWriter::appendString (members, jam::Strings::getView (sessionHandle));
+                        jam::JsonWriter::appendString (members, sessionHandle);
                     });
 
                     onResponse (requestId, json);
@@ -343,7 +343,7 @@ bool Session::setResponse (const jam::JsonDocument& document, const jam::Documen
             {
                 const auto errorMessage { document.contains (root, jam::Strings::getView (Id::message.toString()))
                                               ? document.getString (document.get (root, jam::Strings::getView (Id::message.toString())))
-                                              : std::string { requestFailedMessage } };
+                                              : requestFailedMessage };
 
                 onToolError (requestId, errorMessage);
 
@@ -356,20 +356,20 @@ bool Session::setResponse (const jam::JsonDocument& document, const jam::Documen
     return true;
 }
 
-std::string Session::getQueuedEventsJson() const
+jam::String Session::getQueuedEventsJson() const
 {
-    std::string json;
+    jam::String json;
 
-    jam::JsonWriter::appendArray (json, [this] (std::string& entries)
+    jam::JsonWriter::appendArray (json, [this] (jam::String& entries)
     {
         for (int index { 0 }; index < eventsTree.getNumChildren(); ++index)
         {
             const auto entry { eventsTree.getChild (index) };
 
-            if (const auto* block { entry[Id::output].getBinaryData() }; block != nullptr)
+            if (const auto* block { entry[Id::output.toJuceIdentifier()].getBinaryData() }; block != nullptr)
             {
                 jam::JsonWriter::appendSeparator (entries);
-                jam::Format::appendBytes (entries, std::string_view { static_cast<const char*> (block->getData()), block->getSize() });
+                jam::String::appendBytes (entries, std::string_view { static_cast<const char*> (block->getData()), block->getSize() });
             }
         }
     });
@@ -377,7 +377,7 @@ std::string Session::getQueuedEventsJson() const
     return json;
 }
 
-void Session::appendObjectMembers (std::string& members,
+void Session::appendObjectMembers (jam::String& members,
                                    const jam::JsonDocument& document,
                                    const jam::Document::Element& object,
                                    std::string_view excludedKey)
@@ -391,7 +391,7 @@ void Session::appendObjectMembers (std::string& members,
         if (excludedKey.empty() or key.compare (excludedKey) != 0)
         {
             jam::JsonWriter::appendKey (members, key);
-            jam::Format::appendBytes (members, getValueView (document, object, tokens.at (index + 1)));
+            jam::String::appendBytes (members, getValueView (document, object, tokens.at (index + 1)));
         }
     }
 }

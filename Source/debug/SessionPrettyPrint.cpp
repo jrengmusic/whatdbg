@@ -19,26 +19,26 @@ namespace debug
 
 static constexpr const char* dbgengDecimalPrefix { "0n" };
 
-juce::String stripDecimalPrefix (const juce::String& input) noexcept
+jam::String stripDecimalPrefix (std::string_view input) noexcept
 {
-    juce::String result { input };
+    jam::String result { input };
     int searchPos { 0 };
 
-    while (searchPos < result.length () - 2)
+    while (searchPos < static_cast<int> (result.size ()) - 2)
     {
-        const int found { result.indexOf (searchPos, dbgengDecimalPrefix) };
+        const int found { result.indexOf (dbgengDecimalPrefix, searchPos) };
 
         if (found < 0)
         {
-            searchPos = result.length ();
+            searchPos = static_cast<int> (result.size ());
         }
         else
         {
             const int charAfter { found + 2 };
 
-            if (charAfter < result.length () and juce::CharacterFunctions::isDigit (result[charAfter]))
+            if (charAfter < static_cast<int> (result.size ()) and std::isdigit (static_cast<unsigned char> (result.at (static_cast<size_t> (charAfter)))))
             {
-                result = result.substring (0, found) + result.substring (charAfter);
+                result = result.substring (0, static_cast<size_t> (found)) + result.substring (static_cast<size_t> (charAfter));
             }
             else
             {
@@ -50,9 +50,9 @@ juce::String stripDecimalPrefix (const juce::String& input) noexcept
     return result;
 }
 
-juce::String formatSymbolValue (const juce::String& rawValue) noexcept
+jam::String formatSymbolValue (std::string_view rawValue) noexcept
 {
-    juce::String result { rawValue };
+    jam::String result { rawValue };
 
     result = result.replace ("`", "");
     result = stripDecimalPrefix (result);
@@ -63,7 +63,7 @@ juce::String formatSymbolValue (const juce::String& rawValue) noexcept
 
         if (spacePos > 0)
         {
-            result = result.substring (0, spacePos);
+            result = result.substring (0, static_cast<size_t> (spacePos));
         }
     }
 
@@ -75,9 +75,9 @@ juce::String formatSymbolValue (const juce::String& rawValue) noexcept
     return result;
 }
 
-juce::String readTargetString (IDebugDataSpaces4* dataSpaces, ULONG64 address) noexcept
+jam::String readTargetString (IDebugDataSpaces4* dataSpaces, ULONG64 address) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     if (dataSpaces != nullptr and address != 0)
     {
@@ -90,7 +90,7 @@ juce::String readTargetString (IDebugDataSpaces4* dataSpaces, ULONG64 address) n
 
         if (SUCCEEDED (hr) and bytesRead > 0)
         {
-            result = juce::String (buffer);
+            result = jam::String (buffer);
         }
     }
 
@@ -119,9 +119,9 @@ int findChildByName (IDebugSymbolGroup2* group, ULONG parentIndex,
     return -1;
 }
 
-juce::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept
+jam::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     if (index >= 0)
     {
@@ -132,7 +132,7 @@ juce::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept
 
         if (SUCCEEDED (hr))
         {
-            result = juce::String (buffer);
+            result = jam::String (buffer);
         }
     }
 
@@ -155,11 +155,11 @@ static int findMyval2 (IDebugSymbolGroup2* group, ULONG symbolIndex) noexcept
     return mypairIdx >= 0 ? findExpandedChild (group, static_cast<ULONG> (mypairIdx), "_Myval2") : -1;
 }
 
-static juce::String prettyPrintJuceString (IDebugSymbolGroup2* group,
-                                           IDebugDataSpaces4* dataSpaces,
-                                           int symbolIndex) noexcept
+static jam::String prettyPrintJuceString (IDebugSymbolGroup2* group,
+                                          IDebugDataSpaces4* dataSpaces,
+                                          int symbolIndex) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     const int textIdx { findExpandedChild (group, static_cast<ULONG> (symbolIndex), "text") };
 
@@ -169,12 +169,12 @@ static juce::String prettyPrintJuceString (IDebugSymbolGroup2* group,
 
         if (dataIdx >= 0)
         {
-            const juce::String dataValue { getChildValueText (group, dataIdx) };
+            const jam::String dataValue { getChildValueText (group, dataIdx) };
             const std::uint64_t address { parseHexAddress (dataValue) };
 
             if (address != 0)
             {
-                const juce::String content { readTargetString (dataSpaces, address) };
+                const jam::String content { readTargetString (dataSpaces, address) };
                 result = "\"" + content + "\"";
             }
         }
@@ -183,31 +183,31 @@ static juce::String prettyPrintJuceString (IDebugSymbolGroup2* group,
     return result;
 }
 
-static juce::String getStdStringText (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
-                                      int bxIdx, int stringSize) noexcept
+static jam::String getStdStringText (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
+                                     int bxIdx, int stringSize) noexcept
 {
-    juce::String result;
+    jam::String result;
     static constexpr int ssoThreshold { 16 };
 
     if (stringSize < ssoThreshold)
     {
         const int bufIdx { findExpandedChild (group, static_cast<ULONG> (bxIdx), "_Buf") };
-        const juce::String bufValue { getChildValueText (group, bufIdx) };
+        const jam::String bufValue { getChildValueText (group, bufIdx) };
         const int quoteStart { bufValue.indexOf ("\"") };
         const int quoteEnd { bufValue.lastIndexOf ("\"") };
 
         if (quoteStart >= 0 and quoteEnd > quoteStart)
-            result = bufValue.substring (quoteStart, quoteEnd + 1);
+            result = bufValue.substring (static_cast<size_t> (quoteStart), static_cast<size_t> (quoteEnd + 1));
     }
     else
     {
         const int ptrIdx { findExpandedChild (group, static_cast<ULONG> (bxIdx), "_Ptr") };
-        const juce::String ptrValue { getChildValueText (group, ptrIdx) };
+        const jam::String ptrValue { getChildValueText (group, ptrIdx) };
         const std::uint64_t address { parseHexAddress (ptrValue) };
 
         if (address != 0)
         {
-            const juce::String content { readTargetString (dataSpaces, address) };
+            const jam::String content { readTargetString (dataSpaces, address) };
             result = "\"" + content + "\"";
         }
     }
@@ -215,18 +215,18 @@ static juce::String getStdStringText (IDebugSymbolGroup2* group, IDebugDataSpace
     return result;
 }
 
-static juce::String prettyPrintStdString (IDebugSymbolGroup2* group,
-                                          IDebugDataSpaces4* dataSpaces,
-                                          int symbolIndex) noexcept
+static jam::String prettyPrintStdString (IDebugSymbolGroup2* group,
+                                         IDebugDataSpaces4* dataSpaces,
+                                         int symbolIndex) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     const int myval2Idx { findMyval2 (group, static_cast<ULONG> (symbolIndex)) };
 
     if (myval2Idx >= 0)
     {
         const int sizeIdx { findExpandedChild (group, static_cast<ULONG> (myval2Idx), "_Mysize") };
-        const juce::String sizeText { getChildValueText (group, sizeIdx) };
+        const jam::String sizeText { getChildValueText (group, sizeIdx) };
         const int stringSize { sizeText.replace (dbgengDecimalPrefix, "").getIntValue () };
 
         const int bxIdx { findExpandedChild (group, static_cast<ULONG> (myval2Idx), "_Bx") };
@@ -238,38 +238,45 @@ static juce::String prettyPrintStdString (IDebugSymbolGroup2* group,
     return result;
 }
 
-static juce::String prettyPrintUniquePtr (IDebugSymbolGroup2* group, int symbolIndex) noexcept
+static jam::String prettyPrintUniquePtr (IDebugSymbolGroup2* group, int symbolIndex) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     const int myval2Idx { findMyval2 (group, static_cast<ULONG> (symbolIndex)) };
 
     if (myval2Idx >= 0)
     {
-        const juce::String ptrValue { getChildValueText (group, myval2Idx) };
+        const jam::String ptrValue { getChildValueText (group, myval2Idx) };
         const std::uint64_t address { parseHexAddress (ptrValue) };
 
-        result = address == 0 ? juce::String ("null")
-                               : "0x" + juce::String::toHexString (static_cast<juce::int64> (address));
+        if (address == 0)
+        {
+            result = "null";
+        }
+        else
+        {
+            result = "0x";
+            jam::Codec::Hex::appendEncoded (result, address);
+        }
     }
 
     return result;
 }
 
-static juce::String getVectorSize (IDebugSymbolGroup2* group, IDebugSymbols3* symbols,
-                                   int firstIdx, std::uint64_t firstAddr, std::uint64_t lastAddr) noexcept
+static jam::String getVectorSize (IDebugSymbolGroup2* group, IDebugSymbols3* symbols,
+                                  int firstIdx, std::uint64_t firstAddr, std::uint64_t lastAddr) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     static constexpr int elemTypeSize { 256 };
     char elemTypeBuffer[elemTypeSize] {};
     group->GetSymbolTypeName (static_cast<ULONG> (firstIdx), elemTypeBuffer, elemTypeSize, nullptr);
 
-    juce::String elemType { elemTypeBuffer };
+    jam::String elemType { elemTypeBuffer };
 
     if (elemType.endsWith (" *"))
     {
-        elemType = elemType.dropLastCharacters (2);
+        elemType = elemType.dropLastBytes (2);
     }
 
     ULONG64 moduleBase { 0 };
@@ -278,7 +285,7 @@ static juce::String getVectorSize (IDebugSymbolGroup2* group, IDebugSymbols3* sy
     if (symbols != nullptr)
     {
         const HRESULT typeResult { symbols->GetSymbolTypeId (
-            elemType.toRawUTF8 (), &typeId, &moduleBase) };
+            elemType.c_str (), &typeId, &moduleBase) };
 
         if (SUCCEEDED (typeResult))
         {
@@ -289,7 +296,7 @@ static juce::String getVectorSize (IDebugSymbolGroup2* group, IDebugSymbols3* sy
             if (SUCCEEDED (sizeResult) and elemSize > 0)
             {
                 const std::uint64_t byteCount { lastAddr - firstAddr };
-                result = "size=" + juce::String (static_cast<juce::int64> (byteCount / elemSize));
+                result = "size=" + jam::String (static_cast<juce::int64> (byteCount / elemSize));
             }
         }
     }
@@ -297,17 +304,17 @@ static juce::String getVectorSize (IDebugSymbolGroup2* group, IDebugSymbols3* sy
     if (result.isEmpty () and lastAddr > firstAddr)
     {
         const std::uint64_t byteCount { lastAddr - firstAddr };
-        result = "size=" + juce::String (static_cast<juce::int64> (byteCount)) + " bytes";
+        result = "size=" + jam::String (static_cast<juce::int64> (byteCount)) + " bytes";
     }
 
     return result;
 }
 
-static juce::String prettyPrintVector (IDebugSymbolGroup2* group,
-                                       IDebugSymbols3* symbols,
-                                       int symbolIndex) noexcept
+static jam::String prettyPrintVector (IDebugSymbolGroup2* group,
+                                      IDebugSymbols3* symbols,
+                                      int symbolIndex) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     const int myval2Idx { findMyval2 (group, static_cast<ULONG> (symbolIndex)) };
 
@@ -318,8 +325,8 @@ static juce::String prettyPrintVector (IDebugSymbolGroup2* group,
 
         if (firstIdx >= 0 and lastIdx >= 0)
         {
-            const juce::String firstValue { getChildValueText (group, firstIdx) };
-            const juce::String lastValue  { getChildValueText (group, lastIdx) };
+            const jam::String firstValue { getChildValueText (group, firstIdx) };
+            const jam::String lastValue  { getChildValueText (group, lastIdx) };
 
             const std::uint64_t firstAddr { parseHexAddress (firstValue) };
             const std::uint64_t lastAddr  { parseHexAddress (lastValue) };
@@ -338,15 +345,15 @@ static juce::String prettyPrintVector (IDebugSymbolGroup2* group,
     return result;
 }
 
-juce::String prettyPrint (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
-                           IDebugSymbols3* symbols, int symbolIndex,
-                           const juce::String& typeName) noexcept
+jam::String prettyPrint (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
+                         IDebugSymbols3* symbols, int symbolIndex,
+                         const jam::String& typeName) noexcept
 {
-    juce::String result;
+    jam::String result;
 
     if (group != nullptr and dataSpaces != nullptr)
     {
-        const std::vector<std::pair<juce::String, std::function<juce::String ()>>> formatters
+        const std::vector<std::pair<std::string_view, std::function<jam::String ()>>> formatters
         {
             { "juce::String",           [&] { return prettyPrintJuceString (group, dataSpaces, symbolIndex); } },
             { "std::basic_string<char", [&] { return prettyPrintStdString (group, dataSpaces, symbolIndex); } },

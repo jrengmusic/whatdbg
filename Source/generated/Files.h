@@ -27,8 +27,8 @@ namespace files
 
 /** @brief File names whatdbg reads: help. */
 
-extern const juce::String whatdbgHelp; ///< Rendered help text.
-extern const juce::String whatdbgTools;///< MCP tool definitions.
+extern const jam::Identifier whatdbgHelp; ///< Rendered help text.
+extern const jam::Identifier whatdbgTools;///< MCP tool definitions.
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace files

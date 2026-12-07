@@ -25,7 +25,7 @@ void VariableManager::resetVariablesState () noexcept
     session.resetSymbolGroupCache ();
 }
 
-int VariableManager::onStackTrace (std::string& json, std::uint32_t threadId)
+int VariableManager::onStackTrace (jam::String& json, std::uint32_t threadId)
 {
     return session.appendStackFrames (json, maxStackFrames, [this, threadId] (int frameIndex)
     {
@@ -75,7 +75,7 @@ int VariableManager::onScopes (int frameId)
     return localsRef;
 }
 
-void VariableManager::onVariables (std::string& json, int ref)
+void VariableManager::onVariables (jam::String& json, int ref)
 {
     if (lastScopesThreadId > 0)
     {
@@ -85,7 +85,7 @@ void VariableManager::onVariables (std::string& json, int ref)
     appendVariables (json, ref);
 }
 
-void VariableManager::appendVariables (std::string& json, int ref)
+void VariableManager::appendVariables (jam::String& json, int ref)
 {
     const auto variablesEntry { variablesRefMap.find (ref) };
 
@@ -94,7 +94,7 @@ void VariableManager::appendVariables (std::string& json, int ref)
         const auto& [variablesKey, variablesLocation] { *variablesEntry };
         const auto& [frameIndex, symbolIndex] { variablesLocation };
 
-        const auto appendLocal = [this, &json, variableFrameIndex = frameIndex] (const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int childSymbolIndex)
+        const auto appendLocal = [this, &json, variableFrameIndex = frameIndex] (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int childSymbolIndex)
         {
             appendVariable (json, name, value, type, hasChildren, childSymbolIndex, variableFrameIndex);
         };
@@ -106,7 +106,7 @@ void VariableManager::appendVariables (std::string& json, int ref)
     }
 }
 
-void VariableManager::appendVariable (std::string& json, const juce::String& name, const juce::String& value, const juce::String& type, bool hasChildren, int symbolIndex, int frameIndex)
+void VariableManager::appendVariable (jam::String& json, std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex, int frameIndex)
 {
     int childRef { 0 };
 
@@ -117,16 +117,16 @@ void VariableManager::appendVariable (std::string& json, const juce::String& nam
     }
 
     jam::JsonWriter::appendSeparator (json);
-    jam::JsonWriter::appendObject (json, [&name, &value, &type, childRef] (std::string& members)
+    jam::JsonWriter::appendObject (json, [name, value, type, childRef] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::name);
-        jam::JsonWriter::appendString (members, jam::Strings::getView (name));
+        jam::JsonWriter::appendString (members, name);
         jam::JsonWriter::appendKey (members, Id::value);
-        jam::JsonWriter::appendString (members, jam::Strings::getView (value));
+        jam::JsonWriter::appendString (members, value);
         jam::JsonWriter::appendKey (members, Id::type);
-        jam::JsonWriter::appendString (members, jam::Strings::getView (type));
+        jam::JsonWriter::appendString (members, type);
         jam::JsonWriter::appendKey (members, Id::variablesReference);
-        jam::Format::appendDecimal (members, childRef);
+        jam::String::appendDecimal (members, childRef);
     });
 }
 

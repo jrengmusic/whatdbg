@@ -27,7 +27,7 @@ static HRESULT onBreakpoint (const DWORD& /*exceptionCode*/, WHATDBGModel* model
     }
     else
     {
-        static const std::array<std::pair<juce::Identifier, juce::Identifier>, 2> pendingEvents { {
+        static const std::array<std::pair<jam::Identifier, jam::Identifier>, 2> pendingEvents { {
             { Id::isPausePending, Id::pause },
             { Id::isBreakInPending, Id::breakIn }
         } };
@@ -82,7 +82,7 @@ static HRESULT onUnknownException (const DWORD& /*exceptionCode*/, WHATDBGModel*
 namespace debug
 {
 
-juce::String getExceptionName (std::uint32_t code, bool isMachException) noexcept
+jam::String getExceptionName (std::uint32_t code, bool isMachException) noexcept
 {
     juce::ignoreUnused (isMachException);
 
@@ -108,14 +108,15 @@ juce::String getExceptionName (std::uint32_t code, bool isMachException) noexcep
         { 0xE06D7363, "CPP_EXCEPTION"               },
     };
 
-    juce::String result { juce::String ("0x") + juce::String::toHexString (static_cast<juce::int64> (code)) };
+    jam::String result { "0x" };
+    jam::Codec::Hex::appendEncoded (result, static_cast<std::uint64_t> (code));
 
     const auto exceptionEntry { exceptionNames.find (static_cast<DWORD> (code)) };
 
     if (exceptionEntry != exceptionNames.end ())
     {
         const auto& [exceptionCode, exceptionName] { *exceptionEntry };
-        result = juce::String (exceptionName);
+        result = jam::String (exceptionName);
     }
 
     return result;
@@ -174,7 +175,7 @@ HRESULT OutputCallbacks::QueryInterface (REFIID interfaceId, PVOID* outInterface
 HRESULT OutputCallbacks::Output (ULONG /*mask*/, PCSTR text)
 {
 #if JUCE_DEBUG
-    jam::debug::Log::write (juce::String (text));
+    jam::debug::Log::write (text != nullptr ? text : "");
 #endif
     return S_OK;
 }
@@ -202,7 +203,7 @@ HRESULT OutputCallbacks::Output2 (ULONG which, ULONG flags, ULONG64 arg, PCWSTR 
 
         if (isDebuggeeOutput)
         {
-            events.get (Id::console, juce::String (text));
+            events.get (Id::console, jam::String { juce::String (text) });
         }
     }
 
@@ -273,7 +274,7 @@ HRESULT EventCallbacks::Breakpoint (PDEBUG_BREAKPOINT bp)
     events.get (Id::breakpoint, static_cast<int> (engineId));
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: Breakpoint hit, engineId=" + juce::String (engineId));
+    jam::debug::Log::write ("WHATDBG: Breakpoint hit, engineId=" + jam::String (static_cast<int> (engineId)));
 #endif
 
     return DEBUG_STATUS_BREAK;
@@ -282,9 +283,11 @@ HRESULT EventCallbacks::Breakpoint (PDEBUG_BREAKPOINT bp)
 HRESULT EventCallbacks::Exception (PEXCEPTION_RECORD64 exception, ULONG firstChance)
 {
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: Exception code=0x"
-                             + juce::String::toHexString (static_cast<unsigned long> (exception->ExceptionCode))
-                             + " firstChance=" + juce::String (static_cast<unsigned long> (firstChance)));
+    jam::String message { "WHATDBG: Exception code=0x" };
+    jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (exception->ExceptionCode)));
+    jam::String::appendBytes (message, " firstChance=");
+    jam::String::appendDecimal (message, static_cast<int> (firstChance));
+    jam::debug::Log::write (message);
 #endif
 
     static const auto exceptions ([] {
@@ -329,9 +332,9 @@ HRESULT EventCallbacks::CreateProcess (ULONG64 /*imageFileHandle*/, ULONG64 hand
     events.get (Id::targetProcessId, static_cast<int> (pid));
 
 #if JUCE_DEBUG
-    jam::debug::Log::write (juce::String ("WHATDBG: CreateProcess: ")
+    jam::debug::Log::write (jam::String { "WHATDBG: CreateProcess: " }
                              + (moduleName != nullptr ? moduleName : "(null)")
-                             + " (PID=" + juce::String (static_cast<unsigned long> (pid)) + ")");
+                             + " (PID=" + jam::String (static_cast<juce::int64> (pid)) + ")");
 #endif
 
     return DEBUG_STATUS_NO_CHANGE;
@@ -340,7 +343,7 @@ HRESULT EventCallbacks::CreateProcess (ULONG64 /*imageFileHandle*/, ULONG64 hand
 HRESULT EventCallbacks::ExitProcess (ULONG exitCode)
 {
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: ExitProcess: code=" + juce::String (static_cast<unsigned long> (exitCode)));
+    jam::debug::Log::write ("WHATDBG: ExitProcess: code=" + jam::String (static_cast<juce::int64> (exitCode)));
 #endif
     events.get (Id::exited, static_cast<int> (exitCode));
     return DEBUG_STATUS_NO_CHANGE;
@@ -352,7 +355,7 @@ HRESULT EventCallbacks::LoadModule (ULONG64 /*imageFileHandle*/, ULONG64 /*baseO
 {
     auto* model { WHATDBGModel::getInstance () };
 #if JUCE_DEBUG
-    jam::debug::Log::write (juce::String ("WHATDBG: LoadModule: ")
+    jam::debug::Log::write (jam::String { "WHATDBG: LoadModule: " }
                              + (moduleName != nullptr ? moduleName : "(null)")
                              + " (" + (imageName != nullptr ? imageName : "(null)") + ")");
 #endif
@@ -360,7 +363,7 @@ HRESULT EventCallbacks::LoadModule (ULONG64 /*imageFileHandle*/, ULONG64 /*baseO
     if (model->getParameter<jam::Parameter<int>> (model->sessionTag, Id::isStepPending)->getValue () != 0)
         return DEBUG_STATUS_NO_CHANGE;
 
-    events.get (Id::moduleLoad, imageName != nullptr ? juce::String (imageName) : juce::String ());
+    events.get (Id::moduleLoad, jam::String (imageName != nullptr ? imageName : ""));
     return DEBUG_STATUS_BREAK;
 }
 

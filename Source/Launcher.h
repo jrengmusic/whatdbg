@@ -18,7 +18,7 @@ public:
      *  @param newCommFile      Channel name from the adapter: a pipe name on Windows, a FIFO path on macOS.
      *  @param newLaunchTarget  Target program and its arguments, one element for each.
      */
-    Launcher (const juce::String& newCommFile, const juce::StringArray& newLaunchTarget);
+    Launcher (std::string_view newCommFile, jam::Strings newLaunchTarget);
 
     /** Starts the target and returns its exit code.
      *
@@ -50,14 +50,14 @@ private:
      *
      *  @param text  Failure text that the adapter shows in the failed launch response.
      */
-    void sendError (const juce::String& text);
+    void sendError (std::string_view text);
 
     /** Writes one line to the channel. Windows writes to the pipe. macOS opens the FIFO for writing,
      *  writes the line, and closes the FIFO.
      *
      *  @param line  Bytes to write. The callers include the trailing newline.
      */
-    void writeLine (const std::string& line);
+    void writeLine (std::string_view line);
 
     /** Reads one line from the channel and returns it without the newline.
      *
@@ -67,7 +67,7 @@ private:
      *
      *  @return The line text. Empty when the channel ends before any byte arrives.
      */
-    std::string getLine ();
+    jam::String getLine ();
 
     /** Tells whether a reply line is the didAttach message.
      *
@@ -75,7 +75,7 @@ private:
      *  @return true when the kind member of the JSON object is didAttach. false when the line
      *          does not parse as JSON, or when kind has another value.
      */
-    static bool isAttached (const std::string& line);
+    static bool isAttached (std::string_view line);
 
     /** Exit code that run returns when the target does not start or does not attach. */
     static constexpr int failedLaunchExitCode { 1 };
@@ -83,12 +83,12 @@ private:
     /** Channel name from the adapter. Windows opens it as a pipe. macOS writes to it, and reads the
      *  reply from the FIFO with the didAttach extension.
      */
-    juce::String commFile;
+    jam::String commFile;
 
     /** Target program and its arguments. Windows joins them with spaces into one command line.
      *  macOS passes them to posix_spawnp.
      */
-    juce::StringArray launchTarget;
+    jam::Strings launchTarget;
 
 #if JUCE_WINDOWS
     /** Handle of the channel pipe that run opens. Closed when the member is destroyed. Windows only. */

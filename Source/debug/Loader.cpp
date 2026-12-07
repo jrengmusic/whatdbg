@@ -53,8 +53,9 @@ IDebugClient5* Loader::createDebugClient () const noexcept
     if (FAILED (result))
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: DebugCreate failed, hr=0x"
-                                 + juce::String::toHexString (static_cast<unsigned long> (result)));
+        jam::String message { "WHATDBG: DebugCreate failed, hr=0x" };
+        jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (result)));
+        jam::debug::Log::write (message);
 #endif
     }
 
