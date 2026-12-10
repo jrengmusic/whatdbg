@@ -797,7 +797,7 @@ int Session::appendStackFrames (jam::String& json, int maxFrames, const std::fun
 
     auto thread { process.GetSelectedThread () };
     const int numFrames { static_cast<int> (thread.GetNumFrames ()) };
-    const int clampedMax { juce::jmin (maxFrames, numFrames) };
+    const int clampedMax { jam::Math::min (maxFrames, numFrames) };
 
     for (int i { 0 }; i < clampedMax; ++i)
         appendStackFrame (json, thread.GetFrameAtIndex (static_cast<std::uint32_t> (i)), addFrame (i));

@@ -29,7 +29,7 @@ whatdbg is a cross-platform DAP (Debug Adapter Protocol) debug adapter for C/C++
 ### Technology Stack
 
 - **Language:** C++17
-- **Framework:** JUCE 8.0.17 (`juce_core`, `juce_data_structures`, `juce_events`, `juce_graphics`, `juce_gui_basics`, `juce_audio_processors`) and JAM (`jam_core`, `jam_document`, `jam_markdown`, `jam_freetype`, `jam_graphics`, `jam_data_structures`, `jam_animation`, `jam_web`, `jam_style`, `jam_gui`, `jam_mermaid_diagram`, `jam_markdown_graphics`, `jam_terminal`, `jam_tui`), as `project-info.md` lists them
+- **Framework:** JUCE 8.0.17 (`juce_core`, `juce_data_structures`, `juce_events`, `juce_graphics`, `juce_gui_basics`, `juce_audio_processors`) and JAM (`jam_core`, `jam_document`, `jam_markdown`, `jam_freetype`, `jam_graphics`, `jam_data_structures`, `jam_web`, `jam_style`, `jam_gui`, `jam_mermaid_diagram`, `jam_markdown_graphics`, `jam_terminal`, `jam_tui`, `jam_model_context_protocol`), as `project-info.md` lists them
 - **Build System:** `cast` generates `CMakeLists.txt` and `Source/generated/*` from `project-info.md` and `cast/*.md`. CMake + Ninja underneath. Do not edit `CMakeLists.txt` or `Source/generated/*` by hand.
 - **Platforms:**
   - Windows: MSVC via vcvarsall
@@ -48,7 +48,7 @@ whatdbg is a cross-platform DAP (Debug Adapter Protocol) debug adapter for C/C++
 
 | Thread | Owns | Never does |
 |---|---|---|
-| Message thread (the main thread, the JUCE message loop) | `Whatdbg`, `WHATDBGModel`, `Processor::prepare` and `Processor::releaseResources` (each writes one request into the `requests` mailbox and calls `handleUpdateNow`), the `isRunning` listener | an engine call; a write to stdout |
+| Message thread (the main thread, the JUCE message loop) | `Whatdbg`, `WHATDBGModel`, `Processor::prepare` and `Processor::releaseResources` (each writes one request into the `requests` slot and calls `handleUpdateNow`), the `isRunning` listener | an engine call; a write to stdout |
 | Engine context (`Processor`, the `jam::AsyncUpdater` serial context) | `debug::Session`, `debug::BreakpointManager`, `debug::VariableManager`, `debug::StopManager`, the `commands` and `cancellations` tables, `applyPendingRequests`, `addMessage` | a touch of the `juce::ValueTree` |
 | Stdin readiness context (the default context, `nullptr`, of the `jam::AsyncOutputStream` in `jam::StdioServer`) | the read of stdin into the input ring; at the end of stdin, the release store of `Id::isInputClosed` | anything else |
 
@@ -58,18 +58,18 @@ The engine context is the serial context of `jam::AsyncUpdater`: a serial GCD qu
 
 `Whatdbg` derives from `juce::JUCEApplicationBase`. `runAdapter` (`Main.cpp`) sets `juce::JUCEApplicationBase::createInstance` and calls `juce::JUCEApplicationBase::main` with the sidecar path as the one parameter. `JUCEApplicationBase::main` creates `NSApp` on macOS (`juce_ApplicationBase.cpp:243`), makes the `ScopedJuceInitialiser_GUI`, creates `Whatdbg`, calls `initialise`, and runs `runDispatchLoop` (`:263-282`). On macOS `runDispatchLoop` is `[NSApp run]` (`juce_MessageManager_mac.mm:323-351`), so a loop with no `NSApp` returns at once. The application object is the only way to start it. `--help` and the macOS re-exec run in `main` before the application.
 
-### The rings and the mailbox
+### The rings and the request slot
 
 Each tick of the readiness context reads stdin straight into the input ring. `Processor` then calls `triggerAsyncUpdate` and `session.wake`, through the `onBytesReady` callback of `jam::StdioServer` (`Processor.cpp:22-29`). At the end of stdin the read result is -1. The callback then stores 1 to `Id::isInputClosed` with release order, before it notifies. The run ends when the engine context sets `Id::isRunning` to 0 (section End).
 
 | Transport | Type | Capacity | Writer | Reader |
 |---|---|---|---|---|
-| input ring | `jam::TerminalFIFO` in `jam::StdioServer` | `Processor::bufferSize` (1 MiB) | readiness context | engine context |
-| output ring | `jam::TerminalFIFO` in `jam::StdioServer` | 1 MiB | engine context | engine context (the flush drains it to stdout) |
-| `requests` | `jam::Mailbox<jam::JsonDocument>` | one slot | message thread (`prepare`, `releaseResources`) | engine context (`process`) |
-| Session rings | `jam::TerminalFIFO`: `launcherBytes` and `standardErrorBytes` (both platforms), `standardOutputBytes` (Windows) | | engine context (`writeFromTerminalTTY (Handle)`) | engine context (`applyPendingData`) |
+| input ring | `jam::ByteFIFO` in `jam::StdioServer` | `Processor::bufferSize` (1 MiB) | readiness context | engine context |
+| output ring | `jam::ByteFIFO` in `jam::StdioServer` | 1 MiB | engine context | engine context (the flush drains it to stdout) |
+| `requests` | `std::atomic<jam::JsonDocument*>` | one slot | message thread (`prepare`, `releaseResources`) | engine context (`process`) |
+| Session rings | `jam::ByteFIFO`: `launcherBytes` and `standardErrorBytes` (both platforms), `standardOutputBytes` (Windows) | | engine context (`writeFromHandle (Handle)`) | engine context (`applyPendingData`) |
 
-`process` first reads the input ring through `applyPendingRequests` (`Processor.cpp:136-153`). `jam::StdioProtocol::applyMessages` gives each complete `Content-Length` body as a view in the ring. `jam::JsonDocument::read` parses the body in place. The callback runs the `cancellations` entry for `disconnect` and `terminate`, then calls `onRequest`. `onRequest` runs the command at once, or, for a deferred command, interrupts the running target. The callback returns `false` for a deferred request, so `applyMessages` stops at its frame. The deferred frame and every later frame stay in the ring, in arrival order, until the target stops. An incomplete frame also stays in the ring. `process` then runs `drainInputClosed` (`Processor.cpp:72`) and the request in the `requests` mailbox (`Processor.cpp:74-75`).
+`process` first reads the input ring through `applyPendingRequests` (`Processor.cpp:136-153`). `jam::StdioProtocol::applyMessages` gives each complete `Content-Length` body as a view in the ring. `jam::JsonDocument::read` parses the body in place. The callback runs the `cancellations` entry for `disconnect` and `terminate`, then calls `onRequest`. `onRequest` runs the command at once, or, for a deferred command, interrupts the running target. The callback returns `false` for a deferred request, so `applyMessages` stops at its frame. The deferred frame and every later frame stay in the ring, in arrival order, until the target stops. An incomplete frame also stays in the ring. `process` then runs `drainInputClosed` (`Processor.cpp:72`) and the request in the `requests` slot (`Processor.cpp:74-75`).
 
 `addMessage` writes the `Content-Length` header and the body into the output ring and flushes it to stdout. It never touches the `juce::ValueTree`. The readiness callbacks of the `Session` rings only notify: the stderr stream calls `wake` (`Session_mac.cpp:267`), and the launcher stream reports `Id::runInTerminal` (`Session_mac.cpp:306`). The engine context fills and reads those rings.
 
@@ -108,7 +108,7 @@ Whatdbg (juce::JUCEApplicationBase; main, message thread)
     |       +-- debug::BreakpointManager (DAP-to-engine breakpoint registry)
     |       +-- debug::VariableManager (frameId and variablesReference registry)
     |       +-- debug::StopManager (the stops table and the stop drains)
-    |       +-- jam::Mailbox requests
+    |       +-- std::atomic<jam::JsonDocument*> requests
     |       +-- jam::StdioServer stdio (input and output rings, stdin readiness; the last member)
 dap::Types (DAP message builders over jam::JsonWriter)
 ```
@@ -119,7 +119,7 @@ dap::Types (DAP message builders over jam::JsonWriter)
 |--------|----------|----------------|
 | Whatdbg | `Source/Whatdbg.h/.cpp` | Main. `juce::JUCEApplicationBase` and `juce::ValueTree::Listener`. Holds `model`, `processor`, `events`, and `isRunningAttachment`, in that order. One `events` entry: `Id::isRunning` at 0 sets the application return value from `Id::adapterExitCode` and calls `quit`. `initialise` calls `processor.prepare`. |
 | WHATDBGModel | `Source/WHATDBGModel.h/.cpp` | `jam::Model` and `jam::Instance<WHATDBGModel>`. Root `Id::whatdbg`; rows `sessionTag` (`Id::session`) and `exceptionTag` (`Id::exception`). The constructor creates every parameter and stops the Model timer. |
-| Processor | `Source/Processor.h/.cpp` | `private jam::AsyncUpdater`. Owns the atoms, the `requests` mailbox, and `stdio` (`jam::StdioServer`), the last member, so that its readiness callback stops before every member it touches. `prepare` and `releaseResources` write one request and wait in `handleUpdateNow`; `prepare` then opens `stdio`, and `releaseResources` first closes it. `process` reads the input ring through `applyPendingRequests`, runs the request, polls the engine, runs the stop drain, and checks the terminate deadline. `applyPendingRequests` frames, parses, cancels, and calls `onRequest`; it leaves a deferred frame in the ring. `addMessage` writes one frame to the output ring. Holds the eighteen DAP command bodies, `onPrepare`, `onReleaseResources`, `drainProcessExited`, `drainTerminateTimeout`, `getEndModeForExit`, and the engine `events` entries that are no stop. |
+| Processor | `Source/Processor.h/.cpp` | `private jam::AsyncUpdater`. Owns the atoms, the `requests` slot, and `stdio` (`jam::StdioServer`), the last member, so that its readiness callback stops before every member it touches. `prepare` and `releaseResources` write one request and wait in `handleUpdateNow`; `prepare` then opens `stdio`, and `releaseResources` first closes it. `process` reads the input ring through `applyPendingRequests`, runs the request, polls the engine, runs the stop drain, and checks the terminate deadline. `applyPendingRequests` frames, parses, cancels, and calls `onRequest`; it leaves a deferred frame in the ring. `addMessage` writes one frame to the output ring. Holds the eighteen DAP command bodies, `onPrepare`, `onReleaseResources`, `drainProcessExited`, `drainTerminateTimeout`, `getEndModeForExit`, and the engine `events` entries that are no stop. |
 | debug::Session | `Source/debug/Session.h` | Cross-platform engine wrapper interface. `ComPtr<T>` (Windows) or SB API value types (macOS) behind one shared header. `events` is the `debug::Events` map through which the native code reports. |
 | debug::Session (Win) | `Source/debug/Session.cpp` | initialize, launch, attach, resume, pollEvents, shutdown, wake (stores `isWakePending`, and calls `SetInterrupt (DEBUG_INTERRUPT_EXIT)` while `isWaiting`), cancel (`SetInterrupt (DEBUG_INTERRUPT_EXIT)`), resetCancel (`GetInterrupt`), stepping, thread ops, breakpoint API, symbol path, variable inspection, expression evaluation. |
 | debug::Session pretty-print (Win) | `Source/debug/SessionPrettyPrint.cpp` | Formatters declared in `PrettyPrint.h`: prettyPrint, formatSymbolValue, stripDecimalPrefix, readTargetString, findChildByName, getChildValueText. |
@@ -132,10 +132,10 @@ dap::Types (DAP message builders over jam::JsonWriter)
 | debug::StopManager | `Source/debug/StopManager.h/.cpp` | The `stops` table keyed by `StopReason`, the six stop drains, and the stop `events` entries. `onStop (targetProgram)` returns the DAP messages of the current stop. |
 | debug::Callbacks | `Source/debug/Callbacks.h/.cpp` | COM callback classes. Report through `Session::events` during `WaitForEvent`. [Windows only] |
 | debug::Loader | `Source/debug/Loader.h/.cpp` | LoadLibrary from sidecar path, resolve DebugCreate. [Windows only] |
-| jam::StdioServer | `jam/jam_terminal/display/jam_StdioServer.h/.cpp` | A `juce::OutputStream` over two `jam::TerminalFIFO` rings and one `jam::AsyncOutputStream` on stdin. `open (context, bufferSize, maximumPeriodMilliseconds)`, `applyPendingData`, `write`, `flush`. `onBytesReady` receives the read result. |
-| jam::TerminalFIFO | `jam/jam_terminal/processor/jam_TerminalFIFO.h/.cpp` | The byte ring with one writer and one reader. `writeFromTerminalTTY (Handle)` and `writePendingData (Handle)` read and write a stdio handle. |
+| jam::StdioServer | `jam/jam_terminal/display/jam_StdioServer.h/.cpp` | A `juce::OutputStream` over two `jam::ByteFIFO` rings and one `jam::AsyncOutputStream` on stdin. `open (context, bufferSize, maximumPeriodMilliseconds)`, `applyPendingData`, `write`, `flush`. `onBytesReady` receives the read result. |
+| jam::ByteFIFO | `jam/jam_core/buffer/jam_ByteFIFO.h/.cpp` | The byte ring with one writer and one reader. `writeFromHandle (Handle)` and `writePendingData (Handle)` read and write a stdio handle. |
 | dap::Types | `Source/dap/Types.h/.cpp` | DAP message builders over `jam::JsonWriter`: `appendResponse`, `appendErrorResponse`, `appendEvent`, `appendBreakpointChangedEvent`, `appendSource`, `appendCapabilities`, `getRequest`, `getStoppedEvent`, `getExceptionStoppedEvent`, `getExceptionOutputEvent`, `getProcessEvent`, `getOutputEvent`, `getExceptionDescription`. `nextSeq` reads and stores `Id::nextSequenceNumber`. |
-| Help page | `Source/HELP.md`, `jam::TerminalPage` (`jam/jam_tui/page/jam_TerminalPage.h/.cpp`) | `whatdbg --help` parses `HELP.md` with `jam::MarkdownDocument`, paints it through `jam::TerminalPage`, a `juce::Component` that paints with the terminal graphics context, and writes the frame to stdout. The style sheet is `jam/jam_tui/page/style.css`, embedded as BinaryData. |
+| Help page | `Source/HELP.md`, `jam::TerminalPage` (`jam/jam_tui/page/jam_TerminalPage.h/.cpp`) | `whatdbg --help` parses `HELP.md` with `jam::MarkdownDocument`, paints it through `jam::TerminalPage`, a `jam::Component` that paints with the terminal graphics context, and writes the frame to stdout. The style sheet is `jam/jam_tui/page/style.css`, embedded as BinaryData. |
 
 ---
 
@@ -521,8 +521,8 @@ whatdbg/
 | WaitForEvent | Blocking dbgeng call (Windows) that processes debug events. |
 | SSOT | Single Source of Truth. |
 | Engine context | The serial context of `Processor`'s `jam::AsyncUpdater`. Every engine call runs on it. |
-| Ring | A `jam::TerminalFIFO` byte ring: the `jam::StdioServer` input and output, and the Session rings. |
-| Mailbox | A `jam::Mailbox`, one slot. |
+| Ring | A `jam::ByteFIFO` byte ring: the `jam::StdioServer` input and output, and the Session rings. |
+| Request slot | `Processor::requests`, a `std::atomic<jam::JsonDocument*>`. |
 | SPSC | Single Producer Single Consumer. |
 | prettyPrint | Per-type value formatter for juce::String, std::string, std::unique_ptr, std::vector. |
 | dispatch table | `commands`, a `jam::Function::Map<juce::String, jam::Function::pointerCapacity, void (const jam::JsonDocument&)>`, in `Processor`. `onCommand` looks up the DAP command name. |
@@ -531,7 +531,7 @@ whatdbg/
 | `jam::Instance<T>` | CRTP base in jam_core. It gives `getInstance()`. `WHATDBGModel` derives from it. |
 | `jam::Union` | Packed transport type in jam_core. `BreakpointLocation` uses it. |
 | BreakpointLocation | `jam::Union<std::int32_t, std::uint16_t>`. It carries an engine breakpoint ID and a resolved line. |
-| `jam::TerminalPage` | `juce::Component` of `jam_tui` that paints a markdown document with the terminal graphics context. The `--help` page. |
+| `jam::TerminalPage` | `jam::Component` of `jam_tui` that paints a markdown document with the terminal graphics context. The `--help` page. |
 
 ---
 

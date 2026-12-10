@@ -109,7 +109,6 @@ namespace Id
     const jam::Identifier session                            { "session" };
     const jam::Identifier setBreakpoints                     { "setBreakpoints" };
     const jam::Identifier shouldTerminateOnExit              { "shouldTerminateOnExit" };
-    const jam::Identifier source                             { "source" };
     const jam::Identifier stackFrames                        { "stackFrames" };
     const jam::Identifier stackTrace                         { "stackTrace" };
     const jam::Identifier standardError                      { "stderr" };

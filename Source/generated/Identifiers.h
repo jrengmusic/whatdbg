@@ -113,7 +113,6 @@ extern const jam::Identifier seq;
 extern const jam::Identifier session;
 extern const jam::Identifier setBreakpoints;
 extern const jam::Identifier shouldTerminateOnExit;
-extern const jam::Identifier source;
 extern const jam::Identifier stackFrames;
 extern const jam::Identifier stackTrace;
 extern const jam::Identifier standardError;

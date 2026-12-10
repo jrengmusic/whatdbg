@@ -93,7 +93,6 @@
 | session                            | `session`                            |             |
 | setBreakpoints                     | `setBreakpoints`                     |             |
 | shouldTerminateOnExit              | `shouldTerminateOnExit`              |             |
-| source                             | `source`                             |             |
 | stackFrames                        | `stackFrames`                        |             |
 | stackTrace                         | `stackTrace`                         |             |
 | standardError                      | `stderr`                             |             |
