@@ -38,7 +38,7 @@ void BreakpointManager::setBreakpointLocation (BreakpointInfo& entryInfo) noexce
         entryInfo.resolvedLine = resolvedLine;
 
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: breakpoint set dapId="
+        jam::Logger::write ("WHATDBG: breakpoint set dapId="
                                  + jam::String (static_cast<int> (entryInfo.dapId))
                                  + " line=" + jam::String (static_cast<int> (resolvedLine))
                                  + " engineId=" + jam::String (engineId));
@@ -151,7 +151,7 @@ void BreakpointManager::addBreakpoint (const jam::String& rawSourcePath,
 #if JUCE_DEBUG
     if (not info.engineId.has_value ())
     {
-        jam::debug::Log::write ("WHATDBG: breakpoint pending (module not loaded) " + rawSourcePath + ":"
+        jam::Logger::write ("WHATDBG: breakpoint pending (module not loaded) " + rawSourcePath + ":"
                                  + jam::String (static_cast<int> (line)) + " dapId="
                                  + jam::String (static_cast<int> (dapId)));
     }
@@ -277,7 +277,7 @@ jam::Strings BreakpointManager::onSymbolsLoaded ()
                 events.add (event);
 
 #if JUCE_DEBUG
-                jam::debug::Log::write ("WHATDBG: deferred breakpoint resolved on module load"
+                jam::Logger::write ("WHATDBG: deferred breakpoint resolved on module load"
                                          " dapId=" + jam::String (static_cast<int> (entryDapId))
                                          + " requested=" + jam::String (static_cast<int> (entryInfo.line))
                                          + " resolved=" + jam::String (static_cast<int> (entryInfo.resolvedLine)));

@@ -130,7 +130,7 @@ jam::Strings StopManager::drainStepCompleted ()
     variableManager.resetVariablesState ();
     messages.addArray (breakpointManager.onReload (), 0, -1);
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] step completed, emitted stopped event");
+    jam::Logger::write ("[Whatdbg] step completed, emitted stopped event");
 #endif
 
     return messages;
@@ -145,7 +145,7 @@ jam::Strings StopManager::drainPauseCompleted ()
     messages.add (dap::getStoppedEvent (jam::Strings::getView (Id::pause.toString ()), static_cast<int> (session.getEventThreadSystemId ())));
     variableManager.resetVariablesState ();
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] pause completed, emitted stopped event");
+    jam::Logger::write ("[Whatdbg] pause completed, emitted stopped event");
 #endif
 
     return messages;
@@ -183,7 +183,7 @@ jam::Strings StopManager::drainExceptionStopped ()
     const int threadId { static_cast<int> (session.getEventThreadSystemId ()) };
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] exception stopped: " + exceptionName + " " + description
+    jam::Logger::write ("[Whatdbg] exception stopped: " + exceptionName + " " + description
                              + " (threadId=" + jam::String (threadId) + ")");
 #endif
 
@@ -220,7 +220,7 @@ jam::Strings StopManager::resumeAfterInitialBreak (const jam::String& targetProg
     messages.add (json);
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] resumed after initial break");
+    jam::Logger::write ("[Whatdbg] resumed after initial break");
 #endif
 
     return messages;

@@ -477,7 +477,7 @@ void Session::terminateDebuggee (std::uint32_t processId) noexcept
     if (error.Fail ())
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write (jam::String { "[Session_mac] terminateDebuggee failed: " }
+        jam::Logger::write (jam::String { "[Session_mac] terminateDebuggee failed: " }
                                  + (error.GetCString () != nullptr ? error.GetCString () : ""));
 #endif
         juce::ignoreUnused (process.Kill ());

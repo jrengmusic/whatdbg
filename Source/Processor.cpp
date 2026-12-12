@@ -280,7 +280,7 @@ void Processor::onCommand (const jam::JsonDocument& document)
     const int seq { getRequestSeq (document) };
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] command=" + command + " seq=" + jam::String (seq));
+    jam::Logger::write ("[Whatdbg] command=" + command + " seq=" + jam::String (seq));
 #endif
 
     const auto commandEntry { commands.find (command) };
@@ -308,7 +308,7 @@ void Processor::onRunInTerminal (const jam::JsonDocument& document)
         const jam::String text { "runInTerminal failed: " + getText (document, message, Id::message) };
 
 #if JUCE_DEBUG
-        jam::debug::Log::write ("[Whatdbg] " + text);
+        jam::Logger::write ("[Whatdbg] " + text);
 #endif
 
         addLaunchErrorResponse (text);
@@ -343,7 +343,7 @@ void Processor::drainProcessExited ()
     if (static_cast<debug::ExecutionState> (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::executionState)->getValue ()) != debug::ExecutionState::exited)
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("[Whatdbg] emitting exited (code=" + jam::String (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::processExitCode)->getValue ())
+        jam::Logger::write ("[Whatdbg] emitting exited (code=" + jam::String (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::processExitCode)->getValue ())
                                  + ") + terminated events");
 #endif
 
@@ -373,7 +373,7 @@ void Processor::drainTerminateTimeout ()
         and juce::Time::getMillisecondCounter () >= static_cast<std::uint32_t> (model.getParameter<jam::Parameter<int64_t>> (model.sessionTag, Id::terminateDeadlineMs)->getValue ()))
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("[Whatdbg] terminate timed out after "
+        jam::Logger::write ("[Whatdbg] terminate timed out after "
                                  + jam::String (static_cast<int> (terminateTimeoutMs)) + "ms, forcing exit");
 #endif
         model.storeValue (model.sessionTag, Id::terminateDeadlineMs, int64_t { 0 });
@@ -442,7 +442,7 @@ void Processor::onLaunch (const jam::JsonDocument& document)
     const jam::String console { getText (document, arguments, Id::console) };
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] launch: " + program);
+    jam::Logger::write ("[Whatdbg] launch: " + program);
 #endif
 
     if (console.isNotEmpty () and console.compare (jam::Strings::getView (Id::internalConsole.toString ())) == 0)
@@ -525,7 +525,7 @@ void Processor::onAttach (const jam::JsonDocument& document)
     jam::String json;
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] attach: pid=" + jam::String (static_cast<int> (pid)));
+    jam::Logger::write ("[Whatdbg] attach: pid=" + jam::String (static_cast<int> (pid)));
 #endif
 
     const bool isAttached { session.attach (pid) };
@@ -610,7 +610,7 @@ void Processor::onSetBreakpoints (const jam::JsonDocument& document)
     const auto* requestedBreakpoints { document.contains (arguments, jam::Strings::getView (Id::breakpoints.toString ())) ? document.getChildByToken (arguments, document.get (arguments, jam::Strings::getView (Id::breakpoints.toString ()))) : nullptr };
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] setBreakpoints: " + sourcePath + " ("
+    jam::Logger::write ("[Whatdbg] setBreakpoints: " + sourcePath + " ("
                              + jam::String (static_cast<int> (requestedBreakpoints != nullptr ? requestedBreakpoints->get<jam::Document::Tokens> (Id::tokens)->size () : 0))
                              + " breakpoints)");
 #endif
@@ -736,7 +736,7 @@ void Processor::onNext (const jam::JsonDocument& document)
     model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::running));
     model.storeValue (model.sessionTag, Id::isStepPending, 1);
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] next issued");
+    jam::Logger::write ("[Whatdbg] next issued");
 #endif
 
     jam::String json;
@@ -753,7 +753,7 @@ void Processor::onStepIn (const jam::JsonDocument& document)
     model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::running));
     model.storeValue (model.sessionTag, Id::isStepPending, 1);
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] stepIn issued");
+    jam::Logger::write ("[Whatdbg] stepIn issued");
 #endif
 
     jam::String json;
@@ -770,7 +770,7 @@ void Processor::onStepOut (const jam::JsonDocument& document)
     model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::running));
     model.storeValue (model.sessionTag, Id::isStepPending, 1);
 #if JUCE_DEBUG
-    jam::debug::Log::write ("[Whatdbg] stepOut issued");
+    jam::Logger::write ("[Whatdbg] stepOut issued");
 #endif
 
     jam::String json;

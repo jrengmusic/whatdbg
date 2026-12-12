@@ -59,7 +59,7 @@ static juce::File getConfigDirectory () noexcept
 static void onApplicationCrash (void* context) noexcept
 {
     juce::ignoreUnused (context);
-    jam::debug::Log::write (jam::String { "WHATDBG: CRASH\n" } + jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
+    jam::Logger::write (jam::String { "WHATDBG: CRASH\n" } + jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
 }
 
 static void onApplicationTerminate () noexcept
@@ -74,19 +74,19 @@ static void onApplicationTerminate () noexcept
         }
         catch (const std::exception& e)
         {
-            jam::debug::Log::write (jam::String { "WHATDBG: TERMINATE std::exception: " } + e.what ());
+            jam::Logger::write (jam::String { "WHATDBG: TERMINATE std::exception: " } + e.what ());
         }
         catch (...)
         {
-            jam::debug::Log::write ("WHATDBG: TERMINATE unknown exception");
+            jam::Logger::write ("WHATDBG: TERMINATE unknown exception");
         }
     }
     else
     {
-        jam::debug::Log::write ("WHATDBG: TERMINATE (no active exception)");
+        jam::Logger::write ("WHATDBG: TERMINATE (no active exception)");
     }
 
-    jam::debug::Log::write (jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
+    jam::Logger::write (jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
 
     std::abort ();
 }
@@ -168,11 +168,11 @@ static int runAdapter (const char* programPath)
 
 #if JUCE_DEBUG
     const juce::File logPath { getConfigDirectory ().getChildFile (logFileName) };
-    jam::debug::Log::Scope logScope { logPath };
+    jam::Logger logger { jam::File { jam::String { logPath.getFullPathName() } } };
     juce::SystemStats::setApplicationCrashHandler (&onApplicationCrash);
     std::set_terminate (&onApplicationTerminate);
 
-    jam::debug::Log::write ("WHATDBG: started");
+    jam::Logger::write ("WHATDBG: started");
 #endif
 
 #if JUCE_MAC
@@ -184,7 +184,7 @@ static int runAdapter (const char* programPath)
     if (sidecarDir != juce::File {})
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write (jam::String { "WHATDBG: sidecar at " } + jam::Strings::getView (sidecarDir.getFullPathName ()));
+        jam::Logger::write (jam::String { "WHATDBG: sidecar at " } + jam::Strings::getView (sidecarDir.getFullPathName ()));
 #endif
 
         const jam::String sidecarPath { sidecarDir.getFullPathName () };
@@ -196,13 +196,13 @@ static int runAdapter (const char* programPath)
     else
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: sidecar extraction failed");
+        jam::Logger::write ("WHATDBG: sidecar extraction failed");
 #endif
         exitCode = 1;
     }
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: exit code", exitCode);
+    jam::Logger::write ("WHATDBG: exit code", exitCode);
 #endif
 
     return exitCode;

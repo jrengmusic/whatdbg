@@ -175,7 +175,7 @@ HRESULT OutputCallbacks::QueryInterface (REFIID interfaceId, PVOID* outInterface
 HRESULT OutputCallbacks::Output (ULONG /*mask*/, PCSTR text)
 {
 #if JUCE_DEBUG
-    jam::debug::Log::write (text != nullptr ? text : "");
+    jam::Logger::write (text != nullptr ? text : "");
 #endif
     return S_OK;
 }
@@ -274,7 +274,7 @@ HRESULT EventCallbacks::Breakpoint (PDEBUG_BREAKPOINT bp)
     events.get (Id::breakpoint, static_cast<int> (engineId));
 
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: Breakpoint hit, engineId=" + jam::String (static_cast<int> (engineId)));
+    jam::Logger::write ("WHATDBG: Breakpoint hit, engineId=" + jam::String (static_cast<int> (engineId)));
 #endif
 
     return DEBUG_STATUS_BREAK;
@@ -287,7 +287,7 @@ HRESULT EventCallbacks::Exception (PEXCEPTION_RECORD64 exception, ULONG firstCha
     jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (exception->ExceptionCode)));
     jam::String::appendBytes (message, " firstChance=");
     jam::String::appendDecimal (message, static_cast<int> (firstChance));
-    jam::debug::Log::write (message);
+    jam::Logger::write (message);
 #endif
 
     static const auto exceptions ([] {
@@ -332,7 +332,7 @@ HRESULT EventCallbacks::CreateProcess (ULONG64 /*imageFileHandle*/, ULONG64 hand
     events.get (Id::targetProcessId, static_cast<int> (pid));
 
 #if JUCE_DEBUG
-    jam::debug::Log::write (jam::String { "WHATDBG: CreateProcess: " }
+    jam::Logger::write (jam::String { "WHATDBG: CreateProcess: " }
                              + (moduleName != nullptr ? moduleName : "(null)")
                              + " (PID=" + jam::String (static_cast<juce::int64> (pid)) + ")");
 #endif
@@ -343,7 +343,7 @@ HRESULT EventCallbacks::CreateProcess (ULONG64 /*imageFileHandle*/, ULONG64 hand
 HRESULT EventCallbacks::ExitProcess (ULONG exitCode)
 {
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: ExitProcess: code=" + jam::String (static_cast<juce::int64> (exitCode)));
+    jam::Logger::write ("WHATDBG: ExitProcess: code=" + jam::String (static_cast<juce::int64> (exitCode)));
 #endif
     events.get (Id::exited, static_cast<int> (exitCode));
     return DEBUG_STATUS_NO_CHANGE;
@@ -355,7 +355,7 @@ HRESULT EventCallbacks::LoadModule (ULONG64 /*imageFileHandle*/, ULONG64 /*baseO
 {
     auto* model { WHATDBGModel::getInstance () };
 #if JUCE_DEBUG
-    jam::debug::Log::write (jam::String { "WHATDBG: LoadModule: " }
+    jam::Logger::write (jam::String { "WHATDBG: LoadModule: " }
                              + (moduleName != nullptr ? moduleName : "(null)")
                              + " (" + (imageName != nullptr ? imageName : "(null)") + ")");
 #endif

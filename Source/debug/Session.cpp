@@ -138,7 +138,7 @@ bool Session::initialize (const juce::File& sidecarDir) noexcept
     {
         shutdown (EndMode::passive);
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: initialization failed");
+        jam::Logger::write ("WHATDBG: initialization failed");
 #endif
     }
 
@@ -275,7 +275,7 @@ static std::unique_ptr<void, decltype (&CloseHandle)> createSuspendedProcess (co
                                            nullptr, nullptr, &startupInfo.StartupInfo, &processInformation) };
 
 #if JUCE_DEBUG
-    jam::debug::Log::write (isCreated ? "WHATDBG: CreateProcessW pid=" + jam::String (static_cast<juce::int64> (processInformation.dwProcessId))
+    jam::Logger::write (isCreated ? "WHATDBG: CreateProcessW pid=" + jam::String (static_cast<juce::int64> (processInformation.dwProcessId))
                                       : "WHATDBG: CreateProcessW failed, error=" + jam::String (static_cast<juce::int64> (GetLastError ())));
 #endif
 
@@ -319,7 +319,7 @@ HRESULT Session::launchCaptured (const jam::String& commandLine) noexcept
 #if JUCE_DEBUG
             jam::String message { "WHATDBG: AttachProcess failed, hr=0x" };
             jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (result)));
-            jam::debug::Log::write (message);
+            jam::Logger::write (message);
 #endif
         }
     }
@@ -340,7 +340,7 @@ bool Session::launch (const jam::String& program) noexcept
 
 #if JUCE_DEBUG
     if (SUCCEEDED (result))
-        jam::debug::Log::write ("WHATDBG: launched process: " + program);
+        jam::Logger::write ("WHATDBG: launched process: " + program);
 #endif
 
     return SUCCEEDED (result);
@@ -467,7 +467,7 @@ bool Session::attach (std::uint32_t processId) noexcept
     if (attached)
     {
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: attached to process " + jam::String (static_cast<juce::int64> (processId)));
+        jam::Logger::write ("WHATDBG: attached to process " + jam::String (static_cast<juce::int64> (processId)));
 #endif
     }
     else
@@ -475,7 +475,7 @@ bool Session::attach (std::uint32_t processId) noexcept
 #if JUCE_DEBUG
         jam::String message { "WHATDBG: AttachProcess failed, hr=0x" };
         jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (attachResult)));
-        jam::debug::Log::write (message);
+        jam::Logger::write (message);
 #endif
     }
 
@@ -600,7 +600,7 @@ void Session::pollEvents (std::uint32_t timeoutMs) noexcept
         events.get (Id::step);
 
 #if JUCE_DEBUG
-        jam::debug::Log::write ("WHATDBG: step completed");
+        jam::Logger::write ("WHATDBG: step completed");
 #endif
     }
 }
@@ -672,7 +672,7 @@ void Session::appendSymbolPath (const jam::String& path) noexcept
 
     symbols->AppendSymbolPath (nativePath.c_str ());
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: appended symbol path: " + nativePath);
+    jam::Logger::write ("WHATDBG: appended symbol path: " + nativePath);
 #endif
 }
 
@@ -682,7 +682,7 @@ void Session::appendSourcePath (const jam::String& path) noexcept
 
     symbols->AppendSourcePath (nativePath.c_str ());
 #if JUCE_DEBUG
-    jam::debug::Log::write ("WHATDBG: appended source path: " + nativePath);
+    jam::Logger::write ("WHATDBG: appended source path: " + nativePath);
 #endif
 }
 
@@ -720,7 +720,7 @@ void Session::interrupt (std::uint32_t processId) noexcept
             const BOOL isInterrupted { DebugBreakProcess (process.get ()) };
             jassert (isInterrupted);
 #if JUCE_DEBUG
-            jam::debug::Log::write ("WHATDBG: DebugBreakProcess PID=" + jam::String (static_cast<juce::int64> (processId)) + " result=" + jam::String (static_cast<int> (isInterrupted)) + " error=" + jam::String (static_cast<juce::int64> (GetLastError ())));
+            jam::Logger::write ("WHATDBG: DebugBreakProcess PID=" + jam::String (static_cast<juce::int64> (processId)) + " result=" + jam::String (static_cast<int> (isInterrupted)) + " error=" + jam::String (static_cast<juce::int64> (GetLastError ())));
 #endif
             juce::ignoreUnused (isInterrupted);
         }
@@ -738,7 +738,7 @@ void Session::terminateDebuggee (std::uint32_t processId) noexcept
         if (SUCCEEDED (result))
         {
 #if JUCE_DEBUG
-            jam::debug::Log::write ("WHATDBG: TerminateProcesses success");
+            jam::Logger::write ("WHATDBG: TerminateProcesses success");
 #endif
         }
         else
@@ -746,7 +746,7 @@ void Session::terminateDebuggee (std::uint32_t processId) noexcept
 #if JUCE_DEBUG
             jam::String message { "WHATDBG: TerminateProcesses failed, hr=0x" };
             jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (result)));
-            jam::debug::Log::write (message);
+            jam::Logger::write (message);
 #endif
         }
     }
@@ -762,7 +762,7 @@ juce::Result Session::loadModuleSymbols (const jam::String& imageName) noexcept
 #if JUCE_DEBUG
     jam::String message { "WHATDBG: .reload /f " + basename + " hr=0x" };
     jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
-    jam::debug::Log::write (message);
+    jam::Logger::write (message);
 #endif
     if (hr == S_OK)
         return juce::Result::ok ();
@@ -780,7 +780,7 @@ juce::Result Session::forceReloadAllSymbols () noexcept
 #if JUCE_DEBUG
     jam::String message { "WHATDBG: .reload /f (all) hr=0x" };
     jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
-    jam::debug::Log::write (message);
+    jam::Logger::write (message);
 #endif
     if (hr == S_OK)
         return juce::Result::ok ();
@@ -810,7 +810,7 @@ std::optional<std::int32_t> Session::addBreakpoint (std::uint64_t offset) noexce
 #if JUCE_DEBUG
         jam::String message { "WHATDBG: addBreakpoint: HRESULT 0x" };
         jam::Codec::Hex::appendEncoded (message, static_cast<std::uint64_t> (static_cast<unsigned long> (hr)));
-        jam::debug::Log::write (message);
+        jam::Logger::write (message);
 #endif
     }
 
