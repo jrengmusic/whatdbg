@@ -84,11 +84,15 @@ jam::Strings BreakpointManager::onBreakpointLocationFound (std::int32_t engineId
     if (breakpointEntry != breakpoints.end() and resolvedLine != 0)
     {
         auto& [matchedDapId, matchedInfo] { *breakpointEntry };
-        matchedInfo.resolvedLine = resolvedLine;
 
-        jam::String event;
-        dap::appendBreakpointChangedEvent (event, static_cast<int> (matchedDapId), resolvedLine);
-        events.add (event);
+        if (matchedInfo.resolvedLine != resolvedLine)
+        {
+            matchedInfo.resolvedLine = resolvedLine;
+
+            jam::String event;
+            dap::appendBreakpointChangedEvent (event, static_cast<int> (matchedDapId), resolvedLine);
+            events.add (event);
+        }
     }
 
     return events;

@@ -28,7 +28,7 @@
 source file includes the one framework header `<jam.h>`, and `cast` generates the module list from
 `## modules`  
 **Date Completed:** 2026-12-18  
-**Status:** Builds on macOS arm64 in Debug with no warning, after the third audit (2026-12-18). That binary passes the 22 DAP scenarios and the MCP scenario. Not run: the Release and signed lanes, and each Windows build. The last Windows results are from before Sprint 41: 22/22 scenarios (2026-11-17), and scout `benchmark/exit-windows.md` (EVE close and exit under nvim-dap) epoch 6.05 s against 24.94 s.
+**Status:** The signed macOS arm64 Release build (2026-12-18) is installed in `~/.local/bin` and on GitHub release `v0.0.1`. It builds with no warning and passes the 22 DAP scenarios and the MCP scenario. Not run: the unsigned Release lane, and each Windows build. The last Windows results are from before Sprint 41: 22/22 scenarios (2026-11-17), and scout `benchmark/exit-windows.md` (EVE close and exit under nvim-dap) epoch 6.05 s against 24.94 s.
 
 **Active ODE:** None  
 **Active Debt:** None.

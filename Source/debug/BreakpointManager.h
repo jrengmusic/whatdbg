@@ -107,15 +107,16 @@ public:
      */
     void appendBreakpointStoppedEvent (jam::String& json, std::int32_t engineId, std::uint32_t threadId) const;
 
-    /** Stores the resolved line of the breakpoint that holds engineId, and returns its changed event.
+    /** Stores a new resolved line of the breakpoint that holds engineId, and returns its changed event.
      *
      *  Processor calls it when the session fires breakpointLocationFound. Only the macOS
-     *  session fires that event, after liblldb resolves a location.
+     *  session fires that event, after liblldb adds or resolves a location. liblldb sends
+     *  both for one breakpoint, so a line that the entry already holds gives no event.
      *
      *  @param engineId      The engine breakpoint ID.
      *  @param resolvedLine  The source line the engine resolved the breakpoint to.
-     *  @return One DAP breakpoint changed event for the matched entry, or an empty array
-     *          when no entry holds engineId.
+     *  @return One DAP breakpoint changed event when the resolved line changes, or an empty
+     *          array when no entry holds engineId or the line is the same.
      */
     jam::Strings onBreakpointLocationFound (std::int32_t engineId, int resolvedLine);
 

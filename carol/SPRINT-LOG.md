@@ -168,6 +168,7 @@
 - Third audit, resolved in the tables: the sidecar files have their own table `## sidecar` in `project-info.md`, with one column for each platform. The old mixed rows put two Windows DLL names and `liblldb.dylib` in one list and removed the `value` column of `## binary`, so `ling` could not read the manifest. The macOS binary embeds `liblldb.dylib` only. Unused identifiers and texts are deleted.
 - Third audit, rejected: engine context F6, F18, F19 and F20; the finding that asks for another access than `.at()`, because CODING.md requires `.at()`. F18 was withdrawn by its auditor.
 - Third audit, not proven and not changed: Windows engine F22 (breakpoint gaps on resume, depends on dbgeng behavior), and formatter F20 and F21. They need a Windows run.
+- Signed Release lane, first run: scenario 16 failed with one `breakpoint changed` event where the baseline had two. liblldb sends "locations added" and "locations resolved" for one breakpoint, and each gave an identical event after the `setBreakpoints` response had already reported the line. How many arrived before the stop depended on timing; 10 repeat runs on each build gave two. `BreakpointManager::onBreakpointLocationFound` now sends the event only when the resolved line changes (MANIFESTO S, D). The macOS transcripts now match Windows: only scenario 21, a pending breakpoint, sends one event. 16 macOS baselines lost the duplicate lines.
 - F17: `jam::ArgumentList::getValueForOption` gives the text after `=` for a long option (`jam/jam_core/misc/jam_ArgumentList.h:148`). The launcher options pass the value as the next argument, so the index form stays.
 - F39, F52, F74: `jam::JsonDocument::read` gives a complete document or null, and the callers check null. A second check is defensive programming (MANIFESTO D).
 - The framework banner comes from `jam/modules.md` `## framework`. `cast` generates it for the configure step and for the Debug console, so no project holds it.
@@ -176,6 +177,7 @@
 - Windows nested variables. A variables reference held an index in the dbgeng symbol group. Microsoft Learn, Scopes and Symbol Groups: *"Each time a symbol is added to or removed from a symbol group -- for example, by expanding a symbol -- the index of all the symbols in the symbol group may change."* A change of frame or thread also made a new group. The reference now names a record in `variables`.
 
 ### Verification
+- `cast cast/spell.md` on macOS arm64 with the breakpoint event fix (2026-12-18): no compiler error and no warning; signed, notarized (Accepted), stapled; the `.pkg` is on GitHub release `v0.0.1`; `~/.local/bin/whatdbg` is this binary. Conformance of the installed binary: 23 pass and 0 fail.
 - `cast cast/spell.md --debug` on macOS arm64, after the fixes of the third audit (2026-12-18): no compiler error and no warning. Each code line of the sprint is in this build, except the Windows code.
 - Conformance of that binary: 23 pass and 0 fail (22 DAP scenarios and the MCP scenario).
 - Other runs of that binary: `pause` stops a target that writes without a stop in 117 ms, and the adapter then exits; 3000 of 3000 euro signs arrive with no damage; the target has `HOME` and `PATH`, and not `WHATDBG_REEXEC` or `DYLD_LIBRARY_PATH`; a start by bare name works; a pause before `configurationDone` stops the target after it; two disconnects get two responses; a missing program, no program and a missing reply FIFO each give an error; `threads` and `events` after the exit of an MCP session answer as designed.
@@ -187,7 +189,7 @@
 - The reason of that stop in scenario 04 depends on how early `pause` comes after the start of the program. With 0 to 50 ms, the JUCE binary gives mostly `exception` and the new binary mostly `step`. With 300 ms, both give `exception` 0x11 in 12 of 12 runs.
 
 ### State for Continuation
-- The Windows build, the unsigned Release run and the signed lane are open: Step 17 in `jam/TODO-jam-clean-room-juce.md`.
+- The Windows build and the unsigned Release run (`--no-sign`) are open: Step 17 in `jam/TODO-jam-clean-room-juce.md`. The signed macOS lane is done.
 - The third audit read the files that the second audit did not read.
 - The conformance runs used a script outside the repository. The Lua files in `tests/` are not run (ARCHITECT's ruling), and no replacement suite is in the repository.
 - The Windows code of the sprint and of the two last audits is not compiled and not run. Test: expand one struct, then a second struct below it, then a nested value after a change of frame and back. Test `terminate`: its events now leave after `WaitForEvent` returns, not inside the callback. Test a step on another thread, a pause at the initial break, a pause during continuous output, and the display of `std::string`, `std::unique_ptr` and `std::vector`.
