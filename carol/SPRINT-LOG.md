@@ -112,6 +112,95 @@
 
 ## SPRINT HISTORY
 
+## Sprint 41: whatdbg without JUCE, on the clean-room JAM infrastructure ✅
+
+**Date:** 2026-12-17, second and third audit closed on 2026-12-18
+**Duration:** Not measured. One day, several sessions and context compactions.
+**Scope:** `jam/PLAN-jam-clean-room-juce.md` Stage 0, Stage 1 (Steps 3.1 to 13) and Stage 2 (Steps 14 to 17), then the audit findings of the adversary brief. ARCHITECT: *"this sprint objective is whatdbg juce free. you test cast why?"*, *"project should never cherry pick module. it's messy. should have just include one header, convenient and familiar pattern."*, *"no magic strings allowed anywhere, currently there's a lot of violations, all strings must be declared with cast table, use Id or text for long messages"*, *"i want the banner showing for ALL BUILD at building. showing on console for debug build"*, *"not harcoded to project. this is from framework"*, *"WE HAVE ABANDON LUA FOR TESTING, FORBIDDEN"*.
+
+### Agents Participated
+- CONDUCTOR (main session): plan, delegation, validation of each return by read, document fixes, resolution of the findings, doxygen corrections, conformance runs, this log.
+- Engineer (agy workers): the code steps, the three fix slices of the first audit, and the two fix batches of the second audit.
+- ORACLE (adversary session, Gemini Web): first audit of the sprint, findings F1 to F102.
+- Auditor (agy workers): second audit. Reports on `VariableManager.cpp`, `Session_mac.cpp`, `Processor.cpp`, `StopManager.cpp`, `BreakpointManager.cpp`, `debug/Session.cpp` from line 890, `Callbacks.cpp`, `Loader.cpp`, `ToolServer.cpp` and `Source/Session.cpp`.
+- Auditor (Claude Code agents): third audit, six slices, all finished. Engine context; entry, launcher and MCP sources; breakpoints; Windows engine; formatters and message builders; tables and documents.
+- Engineer (Claude Code agent): the fix batches of the third audit.
+- Librarian: Microsoft documentation of the dbgeng symbol groups, the DLL search order and the output callback formats.
+- Housekeeper (`caroline --mcp`): module and git evidence, doxygen blocks of `Processor.h` and `StopManager.h`.
+- Instrumentalist (`caroline --mcp`): the `cast` builds.
+
+### Files Modified (120 in whatdbg by `git-status`, 774 in jam, and the build tables of 10 projects)
+- `Source/` — every `juce::` type is a JAM type. Each file includes the one framework header `<jam.h>`. The messages are `jam::String` text that `dap::` builders write, and `jam::Parameters` holds the session state.
+- `Source/Processor.{h,cpp}` — the program path and the launch sequence number are in `WHATDBGModel`, not in members. Requests route by `jam::Identifier`.
+- `Source/debug/VariableManager.{h,cpp}` — a variables reference records its thread, its frame index and its symbol index, so the references of two threads stay valid at the same time.
+- `Source/debug/Session.{h,cpp}` — `variables` records each value that a stop gave out: its parent record and its position below that parent. `findVariable` finds the group index again for each request. A change of the thread discards only the cached symbol group.
+- `Source/debug/Session_mac.cpp` — `variables` holds each value that a stop gave out, and the symbol index is the position in that list. `cacheFrameVariables` and `cachedFrameIndex` are deleted on macOS.
+- `Source/ToolServer.{h,cpp}`, `Source/Session.{h,cpp}` — one hash probe for each session lookup. The stdio callbacks write only `jam::Parameters`.
+- `cast/{identifiers,files,text}.md` — every identifier, file name and message text of the program. `cast/text.md` and `Source/generated/Text.h` are new.
+- `project-info.md`, `cast/{spell.md,cmake.cast,source.cast,installer.cast}` — the tables `## modules` and `## help modules`, and the shared build blocks of `jam/cast/jam.cast`. The install copy runs only for a signed Release build.
+- `README.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `SPEC.md`, `Source/HELP.md` — equal to the code. Sidecar and logs are in `~/.config/whatdbg`.
+- `jam/` — JUCE folder structure of the modules, `modules.md` and `index.md`, generated `<jam.h>`, `SystemStats`, `File`, `TemporaryFile`, `ZipFile`, `URL`, `BigInteger`, `IPAddress`, `RelativeTime`, scope guards, and the framework banner. `jam/carol/SPRINT-LOG.md` Sprint 217 holds the list.
+- `caroline`, `cast`, `tit`, `saw`, `ling`, `scout`, `ggwp`, `stamp`, `end`, `eve` — build tables for the new manifest names, the install gate and the banner. `~/.config/nvim/lua/core/build.lua` prints the banner.
+- Deleted: `RFC-macos-create-target-preload.md`, `PLAN-whatdbg-juce-free.md`, `ADVERSARY-whatdbg-juce-free.md`.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+- [ ] The Windows code is not compiled. This host is macOS.
+
+### Problems Solved
+- First audit: 102 findings. F2, F16, F17, F18, F39, F52, F61, F74, F102 and one part of F84 are rejected, each with the read that refutes it. All others are resolved.
+- Second audit, resolved in the engine context (`Source/Processor.cpp`, `Source/debug/StopManager.cpp`): the stop messages leave before the waiting requests run; the exit events leave after the poll; a continue or a step of a target that is not stopped gets an error response; a terminate gives `exited` and `terminated`, and no `stopped` event for the kill; the variable references end at the resume; three step handlers are one `onStep`; the `cancel` path that had no use is deleted.
+- Second audit, resolved in the Windows engine (`Source/debug/Session.cpp`, `Callbacks.cpp`, `Loader.cpp`): no symbol group index stays in use after an expansion; `evaluate` uses its own symbol group; a scope that does not set gives no values; `LoadLibraryExW` finds the dependencies of `dbgeng.dll` in the sidecar folder; the output callback asks for plain text only.
+- Second audit, resolved in the macOS engine (`Source/debug/Session_mac.cpp`): the SB handles end before `SBDebugger::Destroy`; a variable shows 1024 children at most; signal and exception names; `settings append target.source-map` keeps each earlier entry.
+- Second audit, resolved in the MCP server (`Source/ToolServer.cpp`, `Source/Session.cpp`): a closed session is destroyed after its callback returns; a cancelled start of a target ends that target.
+- Second audit, resolved in `Source/debug/BreakpointManager.cpp:117`: the source path match ignores case when `jam::File::areFileNamesCaseSensitive` is false.
+- Second audit, rejected, each with the read that refutes it: a pending break-in flag must survive another stop; the `IUnknown` cast of `OutputCallbacks` is not ambiguous (`IDebugOutputCallbacks2` has `IUnknown` as its base); the reference count has one thread; `jam::Logger::write` takes each arithmetic type; no CONTRACT clause forbids two small objects in one file; a structured binding cannot leave out a name.
+- Third audit, confirmed by a run before the fix and resolved: continuous output of the target held the engine context, so `pause` got no answer and `disconnect` hung (`Processor::drainOutput` now reads each stream once while the target runs); the macOS target got an empty environment (`Session::launch` in `Session_mac.cpp`); a start of `whatdbg` by its bare name failed at the re-exec (`Main.cpp`, `execWithSidecar`).
+- Third audit, resolved in the engine context: a pause during the initial break or a break-in stays pending until the target runs; a step uses the thread of its request; a second disconnect gets its response only; `interrupt` reports its result.
+- Third audit, resolved in the output path: `jam::ByteFIFO::applyPendingText` gives complete UTF-8 characters only, so a character that two reads split is not damaged.
+- Third audit, resolved in the launch channel: one `closeCommFile` and one `closeOutput` own the cleanup on both platforms; a failed launch leaves no pipe or FIFO open; a terminal launch after a failed one works; a launch with no program gets a failed response; a Windows launcher that ends without a message gives an error.
+- Third audit, resolved in the MCP server: the events of a target that ended stay readable one more time, then the session closes; a tool call after the end gets `session ended`.
+- Third audit, resolved in the Windows engine, not compiled: `Microsoft::WRL::ComPtr` from `Loader::createDebugClient`; one quoting rule, `jam::ChildProcess::getCommandLine`; `WaitForEvent` with a timeout of zero in place of a skipped wait, so debug events arrive during continuous output.
+- Third audit, resolved in the Windows formatters, not compiled: a name inside template arguments selects no formatter (`isTypeNamed`); a string uses its size and its capacity, so an embedded or long string shows correctly; text inside quotes stays unchanged; an empty vector shows `size=0`.
+- Third audit, resolved in the messages: `initialize` sends the five capabilities that the adapter has; `runInTerminal` always sends `cwd`, because DAP requires it.
+- Third audit, resolved in the tables: the sidecar files have their own table `## sidecar` in `project-info.md`, with one column for each platform. The old mixed rows put two Windows DLL names and `liblldb.dylib` in one list and removed the `value` column of `## binary`, so `ling` could not read the manifest. The macOS binary embeds `liblldb.dylib` only. Unused identifiers and texts are deleted.
+- Third audit, rejected: engine context F6, F18, F19 and F20; the finding that asks for another access than `.at()`, because CODING.md requires `.at()`. F18 was withdrawn by its auditor.
+- Third audit, not proven and not changed: Windows engine F22 (breakpoint gaps on resume, depends on dbgeng behavior), and formatter F20 and F21. They need a Windows run.
+- F17: `jam::ArgumentList::getValueForOption` gives the text after `=` for a long option (`jam/jam_core/misc/jam_ArgumentList.h:148`). The launcher options pass the value as the next argument, so the index form stays.
+- F39, F52, F74: `jam::JsonDocument::read` gives a complete document or null, and the callers check null. A second check is defensive programming (MANIFESTO D).
+- The framework banner comes from `jam/modules.md` `## framework`. `cast` generates it for the configure step and for the Debug console, so no project holds it.
+- Doxygen: a run over `Source/` and over the three changed `jam_core` headers gives zero warnings after the third audit.
+- macOS nested variables. `applyToVariableChildren` gave the index of a child in its parent, and the next expansion read that index in the top-level list of the frame. A variable at level 2 or deeper expanded a different variable. The JUCE binary had the same defect: `worker > __t_` of the smoke fixture gave no children. The new binary gives `__sig,__cleanup_stack,__opaque`, level 3 expands, and the reference stays valid after a change of frame.
+- Windows nested variables. A variables reference held an index in the dbgeng symbol group. Microsoft Learn, Scopes and Symbol Groups: *"Each time a symbol is added to or removed from a symbol group -- for example, by expanding a symbol -- the index of all the symbols in the symbol group may change."* A change of frame or thread also made a new group. The reference now names a record in `variables`.
+
+### Verification
+- `cast cast/spell.md --debug` on macOS arm64, after the fixes of the third audit (2026-12-18): no compiler error and no warning. Each code line of the sprint is in this build, except the Windows code.
+- Conformance of that binary: 23 pass and 0 fail (22 DAP scenarios and the MCP scenario).
+- Other runs of that binary: `pause` stops a target that writes without a stop in 117 ms, and the adapter then exits; 3000 of 3000 euro signs arrive with no damage; the target has `HOME` and `PATH`, and not `WHATDBG_REEXEC` or `DYLD_LIBRARY_PATH`; a start by bare name works; a pause before `configurationDone` stops the target after it; two disconnects get two responses; a missing program, no program and a missing reply FIFO each give an error; `threads` and `events` after the exit of an MCP session answer as designed.
+- The nested variable check passes with the same binary: level 2, level 3, and again after a change of frame.
+- The conformance run after the second audit: 23 pass and 0 fail. The macOS baselines 04, 08, 09, 14 and 16 lost their last `stopped` line, the one for the kill. The Windows baselines never had that line.
+- Conformance before the nested variable fix: 22 DAP scenarios and the MCP scenario, 23 pass and 0 fail. The last JUCE binary: 22 pass and 1 fail (the `exited,terminated` line of the MCP scenario, timing).
+- Conformance before the second audit, with the nested variable fix: 22 pass and 1 fail. Scenario 04 did not send the stop after `terminate`. 176 later runs of the same sequence all sent it.
+- Message by message against the JUCE binary: 17 scenarios are equal. 04, 12, 13, 15 and 19 differ in output chunks, in the sampled thread, or in the reason of the stop after `terminate`.
+- The reason of that stop in scenario 04 depends on how early `pause` comes after the start of the program. With 0 to 50 ms, the JUCE binary gives mostly `exception` and the new binary mostly `step`. With 300 ms, both give `exception` 0x11 in 12 of 12 runs.
+
+### State for Continuation
+- The Windows build, the unsigned Release run and the signed lane are open: Step 17 in `jam/TODO-jam-clean-room-juce.md`.
+- The third audit read the files that the second audit did not read.
+- The conformance runs used a script outside the repository. The Lua files in `tests/` are not run (ARCHITECT's ruling), and no replacement suite is in the repository.
+- The Windows code of the sprint and of the two last audits is not compiled and not run. Test: expand one struct, then a second struct below it, then a nested value after a change of frame and back. Test `terminate`: its events now leave after `WaitForEvent` returns, not inside the callback. Test a step on another thread, a pause at the initial break, a pause during continuous output, and the display of `std::string`, `std::unique_ptr` and `std::vector`.
+- An incomplete UTF-8 character at the exit of the target is not sent.
+- A `pause` while the execution state is `launching` gets a failed response.
+- `cast/signing.md` names no timestamp server, so the signature of a Windows build has no timestamp.
+- The doxygen XML in `docs/xml` is older than the last header edits. `<leader>bd` writes it again.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
 ## Sprint 40: macOS launch crash fixed — liblldb 23.1.6 from a child cast chain, host architecture only ✅
 
 **Date:** 2026-11-24
@@ -322,77 +411,6 @@
 - macOS build and `tests/smoke` against `baseline/macos/` are not run after Sprint 37. Check `Main.cpp:41`, `:169`.
 - `_NO_DEBUG_HEAP=1` also reaches the children of each target, and it overrides a user's `_NO_DEBUG_HEAP=0` (`Main.cpp:241-245`).
 - The cast build copies the artefact to `~/.local/bin/whatdbg.exe`. `~/.local/bin/whatdbg.old` is the 03:12 binary that the RFC tested.
-
-### Debts Paid
-- None
-
-### Debts Deferred
-- None
-
-## Sprint 36: jam::AsyncUpdater owns the native events — no native type in a public signature; the macOS launcher starts the target suspended ✅
-
-**Date:** 2026-11-17
-**Duration:** one session, continued across several context compactions
-**Scope:** `ling/PLAN-async-updater-events.md` Steps 1-9, for jam (jam_core, jam_terminal), eve and whatdbg. Then the whatdbg launcher and the smoke baseline, which ARCHITECT added after the audit. ARCHITECT's rulings: *"FIX THE CONTRACT VIOLATIONS"*; *"why is our AsyncUpdater not simply wrap juce::ThreadPool and manage the events, whatever we need without needed to poke native OS API and create our own branch?"*; the AskUserQuestion answer **"Updater owns events"**; *"follow established pattern VERBATIM"*; *"FULLY EVENT DRIVEN. no manual callbacks, no manual state machine management, use framework API to its fullest extent. DESIGN BY CONTRACT. NO HANDROLL"*; *"exact same result at runtime"*; *"as long as the runtime result and speed on parity with old binary"*; *"windows will conform when we get there"*; *"make it RAII … why by hand?"*; *"we cant wrap this sprint if whatdbg unresolved. investigate"*; the AskUserQuestion answer **"Baseline + launcher"**; on the launcher wait: *"what's the most DETERMINISTIC? most BLESSED approach?"*, then `/go`.
-
-### Agents Participated
-- COUNSELOR: the plan, every brief, the validation of each return by read, the audit filter, the whatdbg CPU investigation, the scout manifests, the doxygen validation and corrections, this log.
-- Pathfinder (haiku): the inventory reads, the scout runs (EVE replay and live, whatdbg smoke, the test-22 split, the baseline record), the doxygen passes.
-- Engineer (haiku): the jam, eve and whatdbg code steps, the audit fixes, the launcher change.
-- Librarian (haiku): the lldb `darwin-debug` launch path, the debugserver attach and resume path, the XNU `ptrace`, `wait4`, `reap_child_locked` and `EVFILT_PROC` sources.
-- Auditor (opus): one audit of jam, eve and whatdbg — 22 findings.
-
-### Files Modified (36 total: jam 22, eve 7, whatdbg 6, ling 1, by `git status`)
-- jam `jam_core/concurrency/jam_AsyncUpdater.h`, `.cpp` — the `Context` alias and the native members leave the header. `struct Native` holds the GCD queue and DATA_OR source (macOS), or the one-thread pool and work (Windows). `getContext()` returns `AsyncUpdater*`. The new nested event API: `Handle`, `Source` (readiness of one handle with its own one-shot timer: `open`, `close`, `arm`, `startTimer`, `onReady`, `onTimer`), `Signal` (macOS: `open`, `close`, `onSignal`), `Work` (`open`, `close`, `submit`, `onWork`). Each native body moved from its consumer. Each destructor calls `close()`.
-- jam `jam_core/jam_core.mm:1`, `jam_terminal/jam_terminal.mm:1` — `#define OS_OBJECT_USE_OBJC 0` deleted. Each file is its unity include only.
-- jam `jam_terminal/tty/jam_AsyncOutputStream.h`, `native/jam_AsyncOutputStream_mac.cpp`, `native/jam_AsyncOutputStream_windows.cpp` — `using Handle = AsyncUpdater::Handle;`; `open (Handle, AsyncUpdater*, int, double)`; each Native holds an `AsyncUpdater::Source` and keeps the clock logic of HEAD. Windows: `~Native()` deleted; the member `juce::ErasedScopeGuard readCancellation` (`_windows.cpp:169-184`) cancels and waits for the overlapped read, and member destruction orders it after `source` (audit finding 3, ARCHITECT: *"make it RAII"*).
-- jam `jam_terminal/tty/jam_TerminalTTY.h`, `native/jam_TerminalTTY_posix.h`, `.cpp`, `native/jam_TerminalTTY_windows.h`, `.cpp` — `open` takes `AsyncUpdater*`; Windows `resizeWork` becomes `AsyncUpdater::Work`, `writeWait` becomes `AsyncUpdater::Source` on `writeEvent`.
-- jam `jam_terminal/display/jam_TerminalDisplay.h`, `native/jam_TerminalDisplay_posix.h`, `.cpp`, `native/jam_TerminalDisplay_windows.h`, `.cpp` — `open` takes `AsyncUpdater*`; `addSources`, `resizeSource` and `cancelled` become one `AsyncUpdater::Signal resize`; `<dispatch/dispatch.h>` leaves the posix header.
-- jam `jam_terminal/display/jam_StdioServer.h`, `.cpp` — `open` takes `AsyncUpdater*`.
-- jam `jam_terminal/display/jam_StdioProtocol.h:30` — `@param callback` added (doxygen warning at `:23`).
-- jam `jam_audio_devices/audio_io/jam_VirtualDevice.h:99-101` — doxygen of `getContext`.
-- jam `jam_subprocess/subprocess/native/jam_ChildProcess_posix.cpp:6` — one include (a DCF edit outside the named file set).
-- eve `Source/TerminalMemoryTTY.h`, `.cpp` — `open (jam::AsyncUpdater*, …)`; `dispatch_async_f` becomes an `AsyncUpdater::Work`; `~TerminalMemoryTTY() { close(); }` and `close() { tty->close(); cancelPendingUpdate(); }`, the sibling pattern of `jam_TerminalTTY_posix.cpp:173-176`, `jam_TerminalDisplay_posix.cpp:9-12` and `jam_VirtualDevice.cpp:8-11`; `tty` stays at its HEAD position (first member).
-- eve `Source/EVETerminalProcessor.cpp` — the `applyNames` change (a DCF edit outside the named file set).
-- eve `benchmark/live-report.md`, `live-samples.md`, `replay-report.md`, `replay-samples.md` — scout outputs.
-- whatdbg `Source/Launcher.cpp:4-14` — macOS includes `<spawn.h>`, `<signal.h>`, `<sys/event.h>`, `<sys/wait.h>` and `extern char** environ;` (the sibling `jam_ChildProcess_posix.cpp:8`); `<cstring>` removed.
-- whatdbg `Source/Launcher.cpp:158-221` — macOS `run`: the reply FIFO opens with `O_CLOEXEC` (`:166`); `posix_spawnp` with `POSIX_SPAWN_START_SUSPENDED`, the attributes released by `juce::ErasedScopeGuard attributesDestroy` (`:174-182`); a kqueue `EVFILT_PROC` watch with `NOTE_EXIT | NOTE_EXITSTATUS` is registered before `sendPid` (`:187-198`); after `didAttach`, one blocking `kevent` gives the exit status, and a signal gives `signalExitBase` 128 plus the signal number (the jam `ChildProcess` mapping, `jam_ChildProcess_posix.cpp:42`, `:107-111`); otherwise `SIGKILL`; a spawn failure sends the error. `execvp` is gone.
-- whatdbg `Source/Launcher.h` — the class, `run`, `sendPid`, `launchTarget` and `readFifo` doxygen state the suspended spawn and the kqueue wait; no `execvp` remains.
-- whatdbg `tests/smoke/baseline/macos/22_run_in_terminal.txt` — one `event breakpoint changed` line deleted. The old flow attached to the whatdbg image before the exec, which gave a third location event. The new sequence equals the direct launch (`01_launch_bp_continue.txt:8-9`).
-- whatdbg `benchmark/smoke-report-baseline.md` — recorded again for the 22-scenario workload: 7 epochs, epoch 4.7065e10 ns, user 1.993e9 ns, system 1.120e9 ns (17-11-2026 02:43).
-- whatdbg `benchmark/smoke-report.md` — scout output.
-- whatdbg `carol/SPRINT-LOG.md` — the Sprint 35 lines that stated the `OS_OBJECT_USE_OBJC` define as a fix are corrected (Step 9.1); this entry.
-- ling `PLAN-async-updater-events.md` — the locked plan.
-
-### Alignment Check
-- [x] BLESSED principles followed
-- [x] NAMES.md adhered
-- [x] MANIFESTO.md principles applied
-- [ ] Windows code (`jam_AsyncUpdater.cpp` Windows blocks, `jam_AsyncOutputStream_windows.cpp`, `jam_TerminalTTY_windows.*`, `jam_TerminalDisplay_windows.*`) is not compiled on this macOS host. ARCHITECT: *"windows will conform when we get there"*.
-
-### Problems Solved
-- The link fault that the define hid: `AsyncUpdater::Context` was `dispatch_queue_t` in public `open` signatures, so a `.mm` definition and a `.cpp` call mangled differently. No native type is in a public signature now, and both defines are gone.
-- Every native event object (READ, TIMER and SIGNAL sources, pool waits, timers and work) has one owner, a nested RAII class of `jam::AsyncUpdater`. The consumers create no native object.
-- Audit: 22 findings, each resolved by a read-checked fix or rejected with the read that refutes it. Findings 11-13 were plan-text corrections. Finding 3 is the `readCancellation` RAII member.
-- Doxygen pass findings: F1 rejected (`jam_TerminalTTY_windows.cpp:751`, the jassert is the precondition form); F2 rejected (the zero count matches HEAD, `jam_TerminalTTY_posix.h:33`); F3 accepted (the TerminalMemoryTTY destruction order).
-- whatdbg CPU. The old 21-scenario baseline measured a different workload. Scenario 22, added in d17013b, made the HEAD user time 6.884e9 ns. The cause was the macOS launcher: it sent its own pid and called `execvp` only after `didAttach`, so lldb attached to the 90.7 MB whatdbg image (which embeds liblldb). It now starts the target suspended and sends the target pid, as Windows does (`Launcher.cpp:127-132`). debugserver itself spawns suspended, then attaches with `PT_ATTACHEXC` (llvm `MachProcess.mm:3723`, `:3672`).
-- The launcher wait. `PT_ATTACHEXC` makes the debugger the parent of the target (XNU `mach_process.c:285-292`), so `waitpid` in the launcher returns ECHILD (`kern_exit.c:2926`, `:3080-3082`). debugserver reaps the target (llvm `DNB.cpp:521`, `:165`, `:271`). The reap returns the target to the launcher and posts the exit event (`kern_exit.c:2754-2761`). The original parent can register the kqueue watch (`kern_event.c:1125-1128`), and the event carries the exit status (`:1234-1238`).
-
-### Verification
-- whatdbg smoke (`benchmark/smoke.sh`): pass=22 fail=0.
-- whatdbg scout (`benchmark/smoke.md`, 7 epochs, Release), against the old baseline: epoch 4.6992e10 ns (−25.1%), user 2.002e9 ns (−7.7%), system 1.115e9 ns (−28.7%). HEAD on the same workload: user 6.884e9 ns.
-- whatdbg scenario 22 alone (3 epochs): user 5.068e9 ns before, 1.019e8 ns after; epoch 3.602e9 ns before, 2.737e9 ns after.
-- After each run, `ps` showed no launcher or fixture process.
-- EVE replay (Step 8): 1.623e9 ns against the Step 1 baseline 2.295e9 ns; round 4, after the TerminalMemoryTTY close fix: 1.684e9 ns, exit 0. EVE live: epoch +0.32% (p=0.34), user +0.18% (p=0.49). EVE Profile build: OK.
-- ling `benchmark/build.md`: exit 0.
-
-### State for Continuation
-- Windows build and runs are ARCHITECT's: whatdbg `benchmark/smoke-windows.md`, EVE `launch-windows*.md`.
-- KANJUT `kuassa_AsyncUpdater` is not synced. It syncs from jam through cast (jam `carol/SPRINT-LOG.md:414`).
-- END, TIT, CAKE and CAROLINE are not rebuilt against the new `AsyncUpdater` API.
-- The doxygen XML is not regenerated. ARCHITECT runs `<leader>bd`, then checks that the `jam_StdioProtocol.h:23` warning is gone.
-- The launcher no longer execs. `Session_mac.cpp:228-233` still sets `target.process.stop-on-exec` to `false`.
-- The comment edits in `Launcher.h` and `Launcher.cpp:164-165`, `:184-186` came after the last build.
 
 ### Debts Paid
 - None

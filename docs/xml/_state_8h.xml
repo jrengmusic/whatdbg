@@ -8,7 +8,7 @@
     <includedby refid="_w_h_a_t_d_b_g_model_8cpp" local="yes">WHATDBGModel.cpp</includedby>
     <includedby refid="_callbacks_8cpp" local="yes">debug/Callbacks.cpp</includedby>
     <includedby refid="_callbacks_8h" local="yes">debug/Callbacks.h</includedby>
-    <includedby refid="_session_8h" local="yes">debug/Session.h</includedby>
+    <includedby refid="debug_2_session_8h" local="yes">debug/Session.h</includedby>
     <includedby refid="_session__mac_8cpp" local="yes">debug/Session_mac.cpp</includedby>
     <includedby refid="_stop_manager_8h" local="yes">debug/StopManager.h</includedby>
     <incdepgraph>
@@ -113,11 +113,11 @@
       </node>
       <node id="15">
         <label>debug/Session.cpp</label>
-        <link refid="_session_8cpp"/>
+        <link refid="debug_2_session_8cpp"/>
       </node>
       <node id="5">
         <label>debug/Session.h</label>
-        <link refid="_session_8h"/>
+        <link refid="debug_2_session_8h"/>
         <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
@@ -225,9 +225,9 @@
 <codeline lineno="53" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>breakIn</highlight></codeline>
 <codeline lineno="54"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="55"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61" refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" kindref="member">Events</ref><sp/>=<sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="classjuce_1_1Identifier" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(<ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="D:/Poems/JUCE/docs/tagfile.xml">juce::int64</ref>,<sp/><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="D:/Poems/JUCE/docs/tagfile.xml">juce::int64</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;),<sp/>void<sp/>(std::string_view)&gt;;</highlight></codeline>
+<codeline lineno="61" refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref><sp/>=<sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(<ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref>,<sp/><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;),<sp/>void<sp/>(std::string_view)&gt;;</highlight></codeline>
 <codeline lineno="62"><highlight class="normal"></highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="namespacedebug_1a2b622860668f5e41e30cda00fe8ff764" kindref="member">getExceptionName</ref><sp/>(std::uint32_t<sp/><ref refid="juce__UnityPluginInterface_8h_1a45a5b7c00a796a23f01673cef1dbe0a9" kindref="member" external="D:/Poems/JUCE/docs/tagfile.xml">code</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isMachException)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" kindref="member">getExceptionName</ref><sp/>(std::uint32_t<sp/><ref refid="juce__UnityPluginInterface_8h_1a45a5b7c00a796a23f01673cef1dbe0a9" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">code</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isMachException)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="81"><highlight class="normal"></highlight></codeline>
 <codeline lineno="82"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>

@@ -16,6 +16,7 @@
 
 #pragma once
 
-#include "ProjectInfo.h" ///< Product name, version, and source commit.
+#include "ProjectInfo.h" ///< Product name and version.
 #include "Identifiers.h" ///< Every Id:: name.
+#include "Text.h" ///< Diagnostic and token string constants.
 #include "Files.h" ///< File names whatdbg reads.

@@ -14,8 +14,8 @@
 **Root Directory:** `/Users/jreng/Documents/Poems/dev/whatdbg`
 
 **Technology Stack:**
-- **Language:** C++17. JUCE modules: juce_core, juce_data_structures, juce_events, juce_graphics, juce_gui_basics, juce_audio_processors. JAM modules: jam_core, jam_document, jam_markdown, jam_freetype, jam_graphics, jam_data_structures, jam_animation, jam_web, jam_style, jam_gui, jam_mermaid_diagram, jam_markdown_graphics, jam_terminal, jam_tui (`project-info.md`)
-- **Build System:** `cast` generates `CMakeLists.txt` + `Source/generated/ProjectInfo.h` from `project-info.md`. CMake + Ninja underneath. `CMakeLists.txt` is generated — never edit it.
+- **Language:** C++17. No JUCE dependency. JAM modules of the program: jam_core, jam_events, jam_data_structures, jam_terminal, jam_model_context_protocol (`project-info.md`, `## modules`). Modules of the help page build tool: `## help modules`. Each source file includes one framework header, `<jam.h>`
+- **Build System:** `cast` generates `CMakeLists.txt` + `Source/generated/*` from `project-info.md` and `cast/*.md`. CMake + Ninja underneath. `CMakeLists.txt` is generated — never edit it.
 - **Platforms:** Windows 10+ (x64, ARM64) / macOS 12+ Monterey (arm64, x86_64)
 - **Debug Engines:** Windows dbgeng COM API / macOS liblldb SB API (both sidecar-embedded as BinaryData)
 - **Protocol:** Debug Adapter Protocol over stdin/stdout
@@ -24,12 +24,11 @@
 
 ## Current State
 
-**Last Sprint:** Sprint 37, Windows runInTerminal: `Session` connects each pipe before its
-`jam::AsyncOutputStream` opens (overlapped `ConnectNamedPipe` and an `AsyncUpdater::Source` for
-the launcher channel); the Windows Launcher resolves a relative target to a full path; `main`
-sets `_NO_DEBUG_HEAP=1` on Windows, so each target that whatdbg creates uses the normal heap  
-**Date Completed:** 2026-11-17  
-**Status:** Windows: `tests/smoke` 22/22 against `baseline/windows/` (2026-11-17); scout `benchmark/exit-windows.md` (EVE close and exit under nvim-dap) epoch 6.05 s against 24.94 s. macOS: `tests/smoke` 22/22 against `baseline/macos/` (2026-11-17, Sprint 36); the Sprint 37 changes are inside `#if JUCE_WINDOWS` and are not built on macOS.
+**Last Sprint:** Sprint 41, whatdbg without JUCE: every type of the program is a JAM type, each
+source file includes the one framework header `<jam.h>`, and `cast` generates the module list from
+`## modules`  
+**Date Completed:** 2026-12-18  
+**Status:** Builds on macOS arm64 in Debug with no warning, after the third audit (2026-12-18). That binary passes the 22 DAP scenarios and the MCP scenario. Not run: the Release and signed lanes, and each Windows build. The last Windows results are from before Sprint 41: 22/22 scenarios (2026-11-17), and scout `benchmark/exit-windows.md` (EVE close and exit under nvim-dap) epoch 6.05 s against 24.94 s.
 
 **Active ODE:** None  
 **Active Debt:** None.
@@ -47,9 +46,9 @@ sets `_NO_DEBUG_HEAP=1` on Windows, so each target that whatdbg creates uses the
 ## Layer Order & Key Source Directories
 
 ```
-Whatdbg (juce::JUCEApplicationBase, message thread; Model listener, isRunning quit)
+Whatdbg (jam::ApplicationBase, message thread; isRunning attachment, quit)
   ├─ WHATDBGModel (jam::Model; SESSION and EXCEPTION rows)
-  ├─ Processor (jam::AsyncUpdater engine context; commands table, command bodies, process)
+  ├─ Processor (jam::SerialContext engine context; commands table, command bodies, process)
   │    ├─ debug::Session (cross-platform debug engine wrapper)
   │    │    ├─ [Windows] Session.cpp / SessionPrettyPrint.cpp / Callbacks.cpp / Loader.cpp
   │    │    └─ [macOS]   Session_mac.cpp / SessionPrettyPrint_mac.cpp
@@ -60,6 +59,7 @@ Whatdbg (juce::JUCEApplicationBase, message thread; Model listener, isRunning qu
   │    └─ jam::StdioServer stdio (input and output rings, stdin readiness; the last member)
 dap::Types (DAP message builders over jam::JsonWriter)
 Launcher (launcher mode of whatdbg for runInTerminal; Main.cpp dispatches it on --comm-file and --launch-target)
+ToolServer (jam::ApplicationBase; the --mcp mode; owns one Session (Source/Session.h) for each MCP debug session)
 debug::State.h (enums ExecutionState, StopReason; alias Events)
 ```
 
@@ -67,20 +67,21 @@ debug::State.h (enums ExecutionState, StopReason; alias Events)
 
 | Directory | Purpose |
 |-----------|---------|
-| `Source/` | Entry point (`Main.cpp`), main (`Whatdbg.h/.cpp`), Model (`WHATDBGModel.h/.cpp`), engine context (`Processor.h/.cpp`), `runInTerminal` launcher (`Launcher.h/.cpp`), help page (`HELP.md`) |
+| `Source/` | Entry point (`Main.cpp`), main (`Whatdbg.h/.cpp`), Model (`WHATDBGModel.h/.cpp`), engine context (`Processor.h/.cpp`), `runInTerminal` launcher (`Launcher.h/.cpp`), MCP server (`ToolServer.h/.cpp`, `Session.h/.cpp`), MCP tool list (`tools.json`), help page (`HELP.md`) |
 | `Source/debug/` | Debug engine layer: `Session.h`, `Session.cpp`, `Session_mac.cpp`, `SessionPrettyPrint.cpp`, `SessionPrettyPrint_mac.cpp`, `PrettyPrint.h`, `State.h`, `BreakpointManager`, `VariableManager`, `StopManager`, `Callbacks` and `Loader` (Windows) |
 | `Source/dap/` | DAP protocol layer: `Types` (message builders). The stdio frames are `jam::StdioServer` over two `jam::ByteFIFO` rings (jam_core) |
-| `Source/generated/` | Generated by cast: `ProjectInfo.h`, `Generated.h/.cpp`, `Identifiers.h`, `Files.h` |
-| `benchmark/` | scout manifests and launchers (`smoke.md`/`smoke.sh`, `smoke-windows.md`/`smoke.cmd`) and the timing reports |
+| `Source/generated/` | Generated by cast: `ProjectInfo.h`, `Generated.h/.cpp`, `Identifiers.h`, `Files.h`, `Text.h` |
+| `benchmark/` | scout manifests and launchers (`smoke.md`/`smoke.sh`, `smoke-windows.md`/`smoke.cmd`, `mcp.md`/`mcp.sh`, `exit-windows*.md`/`.cmd`) and the timing reports |
 | `Resources/windows/{x64,arm64}/` | Sidecar dbgeng DLLs (dbgeng.dll, dbghelp.dll, dbgcore.dll, symsrv.dll) |
 | `Resources/macos/<arch>/` | Sidecar liblldb.dylib per architecture (built by the `liblldb/` cast chain, versioned via Git LFS) |
 | `Resources/macos/include/lldb/` | liblldb headers of the pinned tag: `lldb-*.h` and `API/` (staged by the `liblldb/` cast chain) |
-| `tests/smoke/` | DAP smoke test suite: `run_smoke.lua` orchestrator, `scenario_breakpoint.lua`, `scenario_process.lua`, `scenario_terminate.lua`, `scenario_inspect.lua`, `scenario_terminal.lua`, `scenario_runner.lua`, `dap_client.lua`, `report.lua`, `spell.md` (cast builds the fixtures into `build/`), plus fixtures `fixture.cpp`, `fixture_wait.cpp`, `fixture_crash.cpp`, `fixture_module.cpp`, `fixture_load.cpp`. 22 scenarios (`01`–`22`), each compared with its transcript in `baseline/<platform>/`. `run_smoke.lua` takes `<whatdbg> <fixture> <fixture_wait> <fixture.cpp> <fixture_crash> [--record]` as positional args under `nvim --headless -l`. |
-| `cast/` | `spell.md` (output rows, toolchain wiring), `cmake.cast` (CMakeLists template), `identifiers.md` (`Id::` vocabulary), `files.md` (BinaryData file names) |
+| `tests/smoke/` | Debuggee fixtures: `fixture.cpp`, `fixture_wait.cpp`, `fixture_crash.cpp`, `fixture_module.cpp`, `fixture_load.cpp`. `spell.md` builds them into `build/`. `baseline/<platform>/` holds the DAP transcripts of the 22 scenarios (`01`–`22`) |
+| `tests/mcp/` | Runner of the MCP scenario for `benchmark/mcp.sh` |
+| `cast/` | `spell.md` (output rows, toolchain wiring), `cmake.cast` (CMakeLists template), `source.cast` (templates of the generated headers), `signing.md` (signing identities, entitlements), `identifiers.md` (`Id::` vocabulary), `files.md` (`files::` names: BinaryData, config folder, sidecar, FIFO and pipe names), `text.md` (`text::` strings: diagnostics and tokens) |
 | `liblldb/` | Child cast project: `ExternalProject` builds the pinned LLVM `liblldb` for the host architecture and stages the dylib, the SB API headers and the LLVM license into `Resources/macos/`. On macOS each `cast` lane runs it first through `liblldbBundle.cmake` |
 | `build.sh` | Escape hatch, a copy of `cast/build.sh`: on Windows it imports the vcvarsall x64 environment, then runs cmake and ninja (Release) |
 | `cast/installer.cast` | Installer templates: `distribution.xml` (macOS pkg), `installer.nsi` (Windows NSIS), `RELEASE.md` |
-| `cast/installer/resources/` | Installer artwork: `background.png`, `background-dark.png`, `header.bmp`, `welcome.bmp` |
+| `cast/installer/resources/` | Installer artwork: `background.png`, `background-dark.png` |
 
 ---
 
@@ -88,12 +89,13 @@ debug::State.h (enums ExecutionState, StopReason; alias Events)
 
 | Document | Purpose | Status | Last Updated |
 |----------|---------|--------|--------------|
-| **ARCHITECTURE.md** | System design, threading model, module map, data flow, design decisions, glossary | Current (v0.8.0) | 2026-11-16 |
-| **SPEC.md** | Feature specification, 11 DAP features (launch, attach, breakpoints, stepping, pause, variables, evaluation, output, multi-thread, terminate, exception info) | Complete (v1.0) | 2026-11-14 |
-| **project-info.md** | Build manifest — modules, architectures, toolchain rows, signing, BinaryData. `cast` reads it. | Active | 2026-11-14 |
-| **cast/spell.md** | Output rows and toolchain wiring for `cast` | Active | 2026-11-14 |
-| **CMakeLists.txt** | GENERATED by `cast` from `cast/cmake.cast`. Never edit by hand. | Generated | 2026-11-14 |
-| **carol/SPRINT-LOG.md** | Long-term context memory, completed sprints, technical decisions, problem resolutions | Active | Sprint 25 |
+| **ARCHITECTURE.md** | System design, threading model, module map, data flow, design decisions, glossary | Current | 2026-12-18 |
+| **SPEC.md** | Feature specification, 11 DAP features (launch, attach, breakpoints, stepping, pause, variables, evaluation, output, multi-thread, terminate, exception info) | Complete (v1.0) | 2026-12-18 |
+| **project-info.md** | Build manifest — modules, architectures, toolchain rows, BinaryData, sidecar files. `cast` reads it. | Active | 2026-12-18 |
+| **cast/signing.md** | Signing identities and entitlements | Active | — |
+| **cast/spell.md** | Output rows and toolchain wiring for `cast` | Active | 2026-12-18 |
+| **CMakeLists.txt** | GENERATED by `cast` from `cast/cmake.cast`. Never edit by hand. | Generated | 2026-12-18 |
+| **carol/SPRINT-LOG.md** | Long-term context memory, completed sprints, technical decisions, problem resolutions | Active | Sprint 41 |
 | **NAMES.md** | (inherited from ~/.carol/) | Referenced for identifier contracts | — |
 | **MANIFESTO.md** | (inherited from ~/.carol/) | BLESSED compliance reference | — |
 | **CODING.md** | (inherited from ~/.carol/) | Code standards reference | — |
@@ -105,57 +107,57 @@ debug::State.h (enums ExecutionState, StopReason; alias Events)
 Doxygen lives in headers; the header is the canonical doc. The `doxygen-writer` skill governs it.
 
 **Headers (doxygen home):**
-- `Source/Whatdbg.h` — main: application, Model listener, isRunning quit
+- `Source/debug/PrettyPrint.h` — shared helpers (`shouldSkipSymbol`, `isTypeNamed`) and the type formatters
 - `Source/WHATDBGModel.h` — the Model and its rows
 - `Source/Processor.h` — engine context, rings, request slot, command bodies
-- `Source/debug/State.h` — enums `ExecutionState`, `StopReason`; alias `Events`; `getExceptionName`
+- `Source/debug/State.h` — enums `ExecutionState`, `StopReason`; alias `Events`
 - `Source/Launcher.h` — runInTerminal launcher mode
-- `Source/debug/Session.h` — cross-platform engine wrapper interface
-- `Source/debug/BreakpointManager.h` — breakpoint registry, `BreakpointInfo`, `BreakpointLocation`
+- `Source/ToolServer.h`, `Source/Session.h` — MCP server mode, one child adapter for each session
+- `Source/debug/Session.h` — cross-platform engine wrapper interface, `BreakpointLocation`, `getExceptionName`
+- `Source/debug/BreakpointManager.h` — breakpoint registry, `BreakpointInfo`
 - `Source/debug/VariableManager.h` — frameId and variablesReference registry
 - `Source/debug/StopManager.h` — stops table and stop drains
 - `Source/debug/Callbacks.h`, `Source/debug/Loader.h` — [Windows] COM callbacks, sidecar loader
-- `Source/debug/PrettyPrint.h` — shared helpers (`shouldSkipSymbol`, `parseHexAddress`)
+- `Source/debug/PrettyPrint.h` — shared helpers (`shouldSkipSymbol`, `isTypeNamed`) and the type formatters
 - `Source/dap/Types.h` — DAP message builders
 
-The classes and members of the 2026-11-14 rewrite carry no doxygen yet. Header prose is a dedicated pass, run after the audit. The XML index is `docs/xml`.
+The headers carry doxygen. Header prose is a dedicated pass, run after the audit. The XML index is `docs/xml`.
 
 **Framework Doxygen (referenced, not actively maintained by whatdbg):**
-- JUCE — via `#include <JuceHeader.h>`
-- JAM — `jam::Model`, `jam::AsyncUpdater`, `jam::Instance`, `jam::Union`, `jam::JsonDocument`, `jam::JsonWriter`, `jam::TerminalPage`, `jam::StdioServer`, `jam::ByteFIFO`, `jam::Array`, `jam::debug::Log`
+- JAM — via `#include <jam.h>`: `jam::ApplicationBase`, `jam::Model`, `jam::Parameters`, `jam::SerialContext`, `jam::Instance`, `jam::Union`, `jam::JsonDocument`, `jam::JsonWriter`, `jam::StdioServer`, `jam::ByteFIFO`, `jam::Array`, `jam::Logger`
 
 **Excluded (not applicable or actively obsolete):**
 - KANJUT, CIUM, END framework doxygen — separate projects
 - `Source/jam/Context.h` — deleted; `jam::Instance` in jam_core replaces it
-- `Source/Log.h` — deleted; `jam::debug::Log` replaces it
+- `Source/Log.h` — deleted; `jam::Logger` replaces it
 
 ---
 
 ## Build Notes
 
-**Generator:** `cast`. It reads `project-info.md` and `cast/spell.md`, writes `CMakeLists.txt`, `Source/generated/ProjectInfo.h`, `gh.cmake`, `liblldbBundle.cmake`, `RELEASE.md`, `cast/installer/mac/distribution.xml` and `cast/installer/win/installer.nsi`, then runs the toolchain row you select.
+**Generator:** `cast`. It reads `project-info.md`, `cast/spell.md` and the other `cast/*.md` tables, writes `CMakeLists.txt`, `Source/generated/*`, `gh.cmake`, `liblldbBundle.cmake`, `RELEASE.md`, `entitlements.plist`, `cast/installer/mac/distribution.xml` and `cast/installer/win/installer.nsi`, then runs the toolchain row you select.
 
-**Commands:** `cast cast/spell.md` (Release, signed, installer, GitHub upload through `cmake -P gh.cmake`), `cast cast/spell.md --debug`, `cast cast/spell.md --no-sign`. On Windows, run them from the MSVC shell of the host architecture.
+**Commands:** `cast cast/spell.md` (Release, signed, installer, GitHub upload through `cmake -P gh.cmake`), `cast cast/spell.md --debug`, `cast cast/spell.md --no-sign`. On Windows, run them from the MSVC shell of the host architecture. Each lane first runs `liblldbBundle.cmake`, then `cast ../jam/cast/spell.md`.
 
 **Release:** each host uploads its installer to the GitHub release `v<versionString>` of `jrengmusic/whatdbg`. The first host creates the release with `RELEASE.md` as its notes; the other hosts add their asset.
 
 **Architecture:** native. CMake reads `uname -m` and sets `CMAKE_OSX_ARCHITECTURES` to it by default, then selects the matching sidecar from `Resources/macos/`. There is no universal binary.
 
-**Primary Build Target:** `juce_add_console_app(${PROJECT_NAME} …)` in the generated `CMakeLists.txt`.
+**Primary Build Target:** `add_executable(${PROJECT_NAME})` in the generated `CMakeLists.txt` (the `console-app` block of `jam/cast/jam.cast`).
 
 **Platform-Specific Behavior:**
 
 **Windows:**
 - Toolchain: MSVC (via vcvarsall)
-- Sidecar path: `%APPDATA%\whatdbg\dbgeng\` (DLLs embedded as BinaryData, extracted at startup)
-- Binaries: x64, ARM64 (per CMAKE_GENERATOR_PLATFORM)
+- Sidecar path: `~/.config/whatdbg/dbgeng/` (DLLs embedded as BinaryData, extracted at startup)
+- Binaries: x64, ARM64 (`CMAKE_CXX_COMPILER_ARCHITECTURE_ID` selects the sidecar)
 - Linking: ole32, oleaut32 (COM APIs)
-- Signing: Release only. makensis signs `whatdbg.exe`, the installer and the uninstaller with signtool and the `identityWindows` thumbprint (`cast/signing.md`). The NSIS installer puts `whatdbg.exe` in `%USERPROFILE%\.local\bin` and adds that folder to the user PATH (EnVar plugin).
+- Signing: Release only. makensis signs `whatdbg.exe`, the installer and the uninstaller with signtool and the `identityWindows` thumbprint (`cast/signing.md`). The NSIS installer puts `whatdbg.exe` in `%USERPROFILE%\.local\bin` and adds that folder to the user PATH (registry value `HKCU\Environment\Path`).
 
 **macOS:**
 - Toolchain: Xcode clang
 - Architecture: native. CMake reads `uname -m`, sets `CMAKE_OSX_ARCHITECTURES` to it by default, and selects the matching sidecar, which the `liblldb/` chain stages for the host architecture.
-- Sidecar path: `~/Library/whatdbg/liblldb/` (per-arch liblldb.dylib, extracted + re-exec trampoline)
+- Sidecar path: `~/.config/whatdbg/liblldb/` (per-arch liblldb.dylib, extracted + re-exec trampoline)
 - Re-exec pattern: Main.cpp extracts liblldb.dylib, sets DYLD_LIBRARY_PATH, execv's itself
 - Linking: direct link against `Resources/macos/<arch>/liblldb.dylib`. At run time `Main.cpp` extracts the sidecar copy, sets `DYLD_LIBRARY_PATH`, and re-execs so dyld resolves the SB API symbols.
 - Signing: Release only. The generated `CMakeLists.txt` runs strip, `xattr -cr`, `codesign` with `entitlements.plist`, `pkgbuild`, `productbuild` (with `cast/installer/mac/distribution.xml`), `productsign`, `notarytool submit --wait`, then `stapler staple`. The project owns `entitlements.plist` — it depends on no shared signing directory.
@@ -165,17 +167,17 @@ The classes and members of the 2026-11-14 rewrite carry no doxygen yet. Header p
 - `Builds/Release/` and `Builds/Debug/` — CMake out-of-source trees, one per build type (generated)
 - `../Release/whatdbg v<version> macOS <arch>.pkg` — macOS installer (signed, notarized, stapled), one per mac architecture
 - `../Release/whatdbg v<version> Windows <arch>.exe` — Windows installer (signed), x64 or arm64
-- `~/.local/bin/whatdbg` — post-build copy on every non-Windows build
+- `~/.local/bin/whatdbg` — post-build copy of a signed Release build (`CMAKE_BUILD_TYPE` is `Release` and `CAST_SIGN` is `ON`)
 
 **Build Scripts:**
 - `liblldb/` — child cast project, run first by every macOS lane through `liblldbBundle.cmake`. The first lane on a machine builds all of LLVM. Later lanes rebuild it when `llvmTag` or an `## llvm option` row changes, and stage it again when the stage script changes or the staged dylib is missing. Also writes `Resources/macos/licenses/LLVM-LICENSE.TXT`.
 - `build.sh` — escape hatch, a copy of `cast/build.sh`.
 
 **Special Notes:**
-- BinaryData embedding: `juce_add_binary_data` consumes `WHATDBG_BINARY_FILES`, which the generated CMake fills per architecture from `BINARY_DATA_DIR`
+- BinaryData embedding: `cast --binary` writes `BinaryData.h/.cpp` from the help frames, `Source/tools.json` (`CAST_BINARY_FILES`) and the sidecar files (`CAST_SIDECAR_FILES`), through the `binary-data` block of `jam/cast/jam.cast`
 - `-DCAST_SIGN=ON` on the default row, `OFF` on `no-sign`. `CMakeLists.txt` defaults the option to `ON`.
 - Sidecar DLLs/dylibs versioned via Git LFS (`.gitattributes` rules)
-- `~/.local/bin` is the only install location, on both platforms. The generated CMake post-build block copies the artefact there on every build, atomically via a `.tmp` rename. The `.pkg` payload stages to `/private/tmp/whatdbg_pkg_root`; its postinstall script resolves the real user's home, moves the binary to `~/.local/bin/whatdbg`, then removes the staging directory. Nothing is installed outside `~/.local/bin`.
+- `~/.local/bin` is the one folder on the PATH. The post-build block of a signed Release build copies the artefact there, through a `.tmp` rename. `--debug` and `--no-sign` builds do not install. The `.pkg` installs the binary to `/opt/whatdbg/whatdbg`; its postinstall script resolves the home of the real user and links `~/.local/bin/whatdbg` to it.
 
 ---
 

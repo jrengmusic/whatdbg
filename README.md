@@ -31,13 +31,13 @@ Features apply to both Windows and macOS unless noted.
 
 **Variable Inspection**
 - Full locals panel with struct/class expansion
-- Type pretty-printing: `juce::String` shows `"actual content"`, `std::vector` shows `size=N`, `std::unique_ptr` shows address or `null`
+- Type pretty-printing: `jam::String` shows `"actual content"`, `std::vector` shows `size=N` (Windows), `std::unique_ptr` shows address or `null` (Windows). On macOS liblldb formats the standard library types
 - Compiler internals filtered: no `leakDetector`, no `__vfptr`, no range-for temporaries
 
 **Expression Evaluation**
 - C++ expression evaluator in the DAP REPL
 - Member access (`this->processor`), pointer dereference, arithmetic, casts, sizeof
-- `juce::String` expressions auto-resolve to string content
+- `jam::String` expressions auto-resolve to string content
 
 **Multi-Thread**
 - Thread enumeration with OS thread IDs. Windows resolves real thread names via `GetThreadDescription`; macOS reports `SBThread::GetName()`, which has no equivalent OS-level naming API behind it
@@ -49,10 +49,14 @@ Features apply to both Windows and macOS unless noted.
 - macOS: the target's own stdout/stderr streams are drained and forwarded to nvim-dap
 - Engine noise filtered -- only debuggee output forwarded
 
+**Model Context Protocol**
+- `whatdbg --mcp` serves debug sessions as Model Context Protocol tools on stdin and stdout. Each session is a child whatdbg process
+- `whatdbg --help` prints the help page
+
 **Architecture**
-- One-way data flow on both platforms: the stdin reader thread feeds a request lane; the engine context (`Processor`) owns the debug engine; the message thread writes stdout
-- Sidecar debug engine embedded in the binary via JUCE BinaryData, extracted at runtime -- no external dependencies
-- Debug-only file logging (`#if JUCE_DEBUG`) -- zero overhead in Release
+- One-way data flow on both platforms: the stdin readiness callback feeds the input ring; the engine context (`Processor`) owns the debug engine and writes stdout; the message thread starts and ends the run
+- Sidecar debug engine embedded in the binary as BinaryData, extracted at runtime into `~/.config/whatdbg` -- no external dependencies
+- Debug-only file logging to `~/.config/whatdbg/whatdbg.log` (`#if JAM_DEBUG`) -- zero overhead in Release
 - BLESSED-compliant: no bail-out guards, RAII resource management, named constants, dispatch table
 - macOS termination kills and reaps the debuggee's exit through the normal event
   loop -- no unreapable zombie left behind after `terminate`
@@ -72,7 +76,7 @@ Features apply to both Windows and macOS unless noted.
 - MSVC toolchain (Visual Studio 2022)
 - CMake 3.25+
 - Ninja
-- JUCE 8
+- JAM modules, from the `@user-module` path of `project-info.md`
 - `cast` build generator. Run `cast cast/spell.md` from the MSVC shell of the host architecture.
 
 ### macOS
@@ -86,7 +90,7 @@ Features apply to both Windows and macOS unless noted.
 - Xcode clang toolchain
 - CMake 3.25+
 - Ninja
-- JUCE 8
+- JAM modules, from the `@user-module` path of `project-info.md`
 - `cast` build generator, CMake + Ninja underneath
 - liblldb.dylib built from LLVM source by the `liblldb/` cast chain
 
@@ -94,21 +98,21 @@ Features apply to both Windows and macOS unless noted.
 
 ## Get Started
 
-`cast` builds whatdbg. It reads `project-info.md`, writes `CMakeLists.txt`, `Source/generated/ProjectInfo.h`, `gh.cmake`, `liblldbBundle.cmake` and `RELEASE.md`, then runs the toolchain row you select. One command generates and builds.
+`cast` builds whatdbg. It reads `project-info.md` and `cast/*.md`, writes `CMakeLists.txt`, `Source/generated/*`, `gh.cmake`, `liblldbBundle.cmake`, `RELEASE.md`, `entitlements.plist`, `cast/installer/mac/distribution.xml` and `cast/installer/win/installer.nsi`, then runs the toolchain row you select. One command generates and builds.
 
 Do not edit `CMakeLists.txt`. `cast` overwrites it.
 
 ### macOS
 
 ```bash
-cast              # Release, signed and notarized
-cast --debug      # Debug (file logging on)
-cast --no-sign    # Release, unsigned
+cast cast/spell.md              # Release, signed and notarized
+cast cast/spell.md --debug      # Debug (file logging on)
+cast cast/spell.md --no-sign    # Release, unsigned
 ```
 
 The build targets the machine's own architecture. CMake reads `uname -m`, then picks the matching sidecar `liblldb.dylib` from `Resources/macos/`.
 
-The build installs the binary to `~/.local/bin/whatdbg`.
+A signed Release build installs the binary to `~/.local/bin/whatdbg`. `--debug` and `--no-sign` builds do not install.
 
 On macOS each lane runs the `liblldb/` child project first. The first lane on a machine builds all of LLVM. Later lanes rebuild `liblldb.dylib` when its pin or options change, and stage it again when the stage script changes or the staged dylib is missing.
 
@@ -170,8 +174,8 @@ dap.configurations.cpp = {
 }
 ```
 
-whatdbg reads `cwd` (source/symbol search path), `console` (launch), and `pid`
-(attach target) from the DAP arguments — `sourcePath`, `symbolPath`, and
+whatdbg reads `program` and `console` (launch), `pid` (attach target), and `cwd`
+(source and symbol search path) from the DAP arguments — `sourcePath`, `symbolPath`, and
 `processId` are not read by `Source/Processor.cpp` and have no effect if supplied.
 
 `console = "internalConsole"` runs the program with no window and forwards its
@@ -191,19 +195,6 @@ the client's terminal through the DAP `runInTerminal` request (nvim-dap supports
 ```
 
 Launch DAW, load your plugin, set breakpoints in plugin code, hit them.
-
----
-
-## Testing
-
-`tests/smoke/` runs whatdbg end-to-end through an nvim-headless Lua DAP client
-(`run_smoke.lua`, driving `scenario_breakpoint.lua`, `scenario_process.lua`,
-`scenario_terminate.lua`, `scenario_inspect.lua`, and `scenario_terminal.lua` against
-the fixtures `fixture`, `fixture_wait`, `fixture_crash`, `fixture_module`, and
-`fixture_load`). 22 scenarios cover launch, breakpoints, stepping, attach, pause,
-variables, evaluate, output, crash, terminate, disconnect, threads, pending
-breakpoints, and `runInTerminal`. Each one is compared with its transcript in
-`baseline/<platform>/`.
 
 ---
 

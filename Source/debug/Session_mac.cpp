@@ -15,20 +15,21 @@
  *
  *  Lifecycle: initialize → (launch | attach) → pollEvents loop → shutdown.
  */
-#include <JuceHeader.h>
 #include "Session.h"
-#include "State.h"
 #include "PrettyPrint.h"
 #include "../dap/Types.h"
-#include <csignal>
+#include "../WHATDBGModel.h"
 
-#if JUCE_MAC
+#if JAM_MAC
+#include <csignal>
+#include <mach/exception_types.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
 static void onBreakpointStop (const lldb::StopReason& /*stopReason*/, debug::Events& events, lldb::SBThread& thread) noexcept
 {
@@ -37,29 +38,29 @@ static void onBreakpointStop (const lldb::StopReason& /*stopReason*/, debug::Eve
 
 static void onStepStop (const lldb::StopReason& /*stopReason*/, debug::Events& events, lldb::SBThread& thread) noexcept
 {
-    juce::ignoreUnused (thread);
+    jam::ignoreUnused (thread);
     events.get (Id::step);
 }
 
 static void onInterruptStop (const lldb::StopReason& /*stopReason*/, debug::Events& events, lldb::SBThread& thread) noexcept
 {
-    juce::ignoreUnused (thread);
+    jam::ignoreUnused (thread);
     events.get (Id::pause);
 }
 
 static void onSignalStop (const lldb::StopReason& /*stopReason*/, debug::Events& events, lldb::SBThread& thread) noexcept
 {
     events.get (Id::exception,
-                static_cast<juce::int64> (static_cast<std::uint32_t> (thread.GetStopReasonDataAtIndex (0))),
-                static_cast<juce::int64> (thread.GetSelectedFrame ().GetPC ()),
+                static_cast<int64_t> (static_cast<std::uint32_t> (thread.GetStopReasonDataAtIndex (0))),
+                static_cast<int64_t> (thread.GetSelectedFrame().GetPC()),
                 0);
 }
 
 static void onExceptionStop (const lldb::StopReason& /*stopReason*/, debug::Events& events, lldb::SBThread& thread) noexcept
 {
     events.get (Id::exception,
-                static_cast<juce::int64> (static_cast<std::uint32_t> (thread.GetStopReasonDataAtIndex (0))),
-                static_cast<juce::int64> (thread.GetSelectedFrame ().GetPC ()),
+                static_cast<int64_t> (static_cast<std::uint32_t> (thread.GetStopReasonDataAtIndex (0))),
+                static_cast<int64_t> (thread.GetSelectedFrame().GetPC()),
                 1);
 }
 
@@ -68,26 +69,15 @@ static constexpr std::uint32_t allEventsMask { ~0u };
 static constexpr std::uint32_t wakeEventMask { 1u << 0 };
 static constexpr int commFileBufferSize { 4096 };
 
-static void drainProcessStdio (debug::Events& events, lldb::SBProcess& process) noexcept
+static std::string_view getView (const char* text) noexcept
 {
-    char buffer [stdioReadBufferSize];
-    std::size_t bytesRead { 0 };
-
-    do
-    {
-        bytesRead = process.GetSTDOUT (buffer, sizeof (buffer));
-
-        if (bytesRead > 0)
-        {
-            events.get (Id::standardOutput, std::string_view { buffer, bytesRead });
-        }
-    }
-    while (bytesRead > 0);
+    return text != nullptr ? std::string_view { text } : std::string_view {};
 }
 
 static void onStopReason (WHATDBGModel& model, debug::Events& events, lldb::SBThread& thread, lldb::StopReason lldbStopReason) noexcept
 {
-    static const auto stopReasons ([] {
+    static const auto stopReasons ([]
+    {
         jam::Function::Map<lldb::StopReason, jam::Function::pointerCapacity, void (debug::Events&, lldb::SBThread&)> stopReasons;
 
         stopReasons.add (lldb::eStopReasonBreakpoint,   onBreakpointStop);
@@ -97,9 +87,9 @@ static void onStopReason (WHATDBGModel& model, debug::Events& events, lldb::SBTh
         stopReasons.add (lldb::eStopReasonSignal,       onSignalStop);
         stopReasons.add (lldb::eStopReasonException,    onExceptionStop);
         return stopReasons;
-    } ());
+    }());
 
-    if (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::isPausePending)->getValue () != 0)
+    if (model.getParameters().load<int> (model.sessionTag, Id::isPausePending) != 0)
     {
         onInterruptStop (lldbStopReason, events, thread);
     }
@@ -107,7 +97,7 @@ static void onStopReason (WHATDBGModel& model, debug::Events& events, lldb::SBTh
     {
         const auto stopReasonEntry { stopReasons.find (lldbStopReason) };
 
-        if (stopReasonEntry != stopReasons.end ())
+        if (stopReasonEntry != stopReasons.end())
         {
             const auto& [stopReasonCode, stopReasonCallback] { *stopReasonEntry };
             stopReasonCallback (stopReasonCode, events, thread);
@@ -116,53 +106,54 @@ static void onStopReason (WHATDBGModel& model, debug::Events& events, lldb::SBTh
 }
 
 static void onProcessStateStopped (const lldb::StateType& /*stateType*/,
-                                   WHATDBGModel* model,
+                                   WHATDBGModel& model,
                                    debug::Events& events,
                                    lldb::SBProcess& process,
                                    lldb::SBEvent& event) noexcept
 {
     if (not lldb::SBProcess::GetRestartedFromEvent (event))
     {
-        auto thread { process.GetSelectedThread () };
+        auto thread { process.GetSelectedThread() };
 
-        if (static_cast<debug::ExecutionState> (model->getParameter<jam::Parameter<int>> (model->sessionTag, Id::executionState)->getValue ()) == debug::ExecutionState::launching)
+        if (static_cast<debug::ExecutionState> (model.getParameters().load<int> (model.sessionTag, Id::executionState)) == debug::ExecutionState::launching)
         {
             events.get (Id::initialBreak);
         }
         else
         {
-            onStopReason (*model, events, thread, thread.GetStopReason ());
+            onStopReason (model, events, thread, thread.GetStopReason());
         }
     }
 }
 
 static void onProcessStateExited (const lldb::StateType& /*stateType*/,
-                                  WHATDBGModel* model,
+                                  WHATDBGModel& model,
                                   debug::Events& events,
                                   lldb::SBProcess& process,
                                   lldb::SBEvent& event) noexcept
 {
-    juce::ignoreUnused (model, event);
-    events.get (Id::exited, static_cast<int> (process.GetExitStatus ()));
+    jam::ignoreUnused (model, event);
+    events.get (Id::exited, static_cast<int> (process.GetExitStatus()));
 }
 
 static void onProcessStateRunning (const lldb::StateType& /*stateType*/,
-                                   WHATDBGModel* model,
+                                   WHATDBGModel& model,
                                    debug::Events& events,
                                    lldb::SBProcess& process,
                                    lldb::SBEvent& event) noexcept
 {
-    juce::ignoreUnused (model, process, event);
+    jam::ignoreUnused (model, process, event);
     events.get (Id::running);
 }
 
-static void onProcessEvent (WHATDBGModel* model,
+static void onProcessEvent (WHATDBGModel& model,
                             debug::Events& events,
                             lldb::SBProcess& process,
                             lldb::SBEvent& event) noexcept
 {
-    static const auto processStates ([] {
-        jam::Function::Map<lldb::StateType, jam::Function::pointerCapacity, void (WHATDBGModel*, debug::Events&, lldb::SBProcess&, lldb::SBEvent&)> processStates;
+    static const auto processStates ([]
+    {
+        jam::Function::Map<lldb::StateType, jam::Function::pointerCapacity, void (WHATDBGModel&, debug::Events&, lldb::SBProcess&, lldb::SBEvent&)> processStates;
 
         processStates.add (lldb::eStateStopped,   onProcessStateStopped);
         processStates.add (lldb::eStateCrashed,   onProcessStateStopped);
@@ -171,12 +162,12 @@ static void onProcessEvent (WHATDBGModel* model,
         processStates.add (lldb::eStateRunning,   onProcessStateRunning);
         processStates.add (lldb::eStateStepping,  onProcessStateRunning);
         return processStates;
-    } ());
+    }());
 
     const auto processState { lldb::SBProcess::GetStateFromEvent (event) };
     const auto processStateEntry { processStates.find (processState) };
 
-    if (processStateEntry != processStates.end ())
+    if (processStateEntry != processStates.end())
     {
         const auto& [stateCode, stateCallback] { *processStateEntry };
         stateCallback (stateCode, model, events, process, event);
@@ -192,145 +183,176 @@ static void onBreakpointEvent (debug::Events& events, lldb::SBEvent& event) noex
 
     if (isResolved)
     {
-        auto bp { lldb::SBBreakpoint::GetBreakpointFromEvent (event) };
+        auto breakpoint { lldb::SBBreakpoint::GetBreakpointFromEvent (event) };
 
-        if (bp.IsValid () and bp.GetNumLocations () > 0)
+        if (breakpoint.IsValid() and breakpoint.GetNumLocations() > 0)
         {
-            auto loc { bp.GetLocationAtIndex (0) };
-            auto lineEntry { loc.GetAddress ().GetLineEntry () };
+            auto location { breakpoint.GetLocationAtIndex (0) };
+            auto lineEntry { location.GetAddress().GetLineEntry() };
 
             events.get (Id::breakpointLocationFound,
-                        static_cast<int> (bp.GetID ()),
-                        static_cast<int> (lineEntry.IsValid () ? lineEntry.GetLine () : 0u));
+                        static_cast<int> (breakpoint.GetID()),
+                        static_cast<int> (lineEntry.IsValid() ? lineEntry.GetLine() : 0u));
         }
     }
 }
 
-Session::Session ()
+Session::Session()
 {
     launcherBytes.prepare (commFileBufferSize);
     standardErrorBytes.prepare (static_cast<int> (stdioReadBufferSize));
+    standardOutputBytes.prepare (static_cast<int> (stdioReadBufferSize));
 }
 
-Session::~Session ()
+Session::~Session()
 {
     shutdown (EndMode::passive);
 }
 
-bool Session::initialize (const juce::File& sidecarDir) noexcept
+bool Session::initialize (const jam::File& sidecarDir) noexcept
 {
-    juce::ignoreUnused (sidecarDir);
+    jam::ignoreUnused (sidecarDir);
 
-    lldb::SBDebugger::Initialize ();
+    lldb::SBDebugger::Initialize();
+    broadcaster = lldb::SBBroadcaster { Id::whatdbg.toString().c_str() };
     debugger = lldb::SBDebugger::Create (false);
     debugger.SetAsync (true);
 
-    static constexpr const char* stopOnExecVariable { "target.process.stop-on-exec" };
-    static constexpr const char* stopOnExecValue { "false" };
-
-    const lldb::SBError stopOnExecResult { lldb::SBDebugger::SetInternalVariable (stopOnExecVariable, stopOnExecValue, debugger.GetInstanceName ()) };
-    jassert (stopOnExecResult.Success ());
-    juce::ignoreUnused (stopOnExecResult);
+    const lldb::SBError stopOnExecResult { lldb::SBDebugger::SetInternalVariable (text::Tokens::stopOnExecVariable.data(), Id::tokenFalse.toString().c_str(), debugger.GetInstanceName()) };
+    EXPECT (stopOnExecResult.Success());
+    jam::ignoreUnused (stopOnExecResult);
 
     // Redirect the debugger's own input to /dev/null. jam::StdioServer reads the DAP
     // frames from stdin, so liblldb must not read stdin.
-    FILE* nullInput { std::fopen ("/dev/null", "r") };
-    jassert (nullInput != nullptr);
+    FILE* nullInput { std::fopen (files::nullDevice.toString().c_str(), text::Tokens::readMode.data()) };
+    EXPECT (nullInput != nullptr);
     debugger.SetInputFile (lldb::SBFile (nullInput, true));
 
-    listener = debugger.GetListener ();
+    listener = debugger.GetListener();
     broadcaster.AddListener (listener, wakeEventMask);
 
-    return debugger.IsValid ();
+    return debugger.IsValid();
 }
 
 bool Session::launch (const jam::String& program) noexcept
 {
-    target = debugger.CreateTarget (program.c_str ());
+    bool isLaunched { false };
+    target = debugger.CreateTarget (program.c_str());
 
-    if (target.IsValid ())
+    if (target.IsValid())
     {
-        listener.StartListeningForEvents (target.GetBroadcaster (), allEventsMask);
+        listener.StartListeningForEvents (target.GetBroadcaster(), allEventsMask);
+
+        lldb::SBEnvironment environment { target.GetEnvironment() };
+        environment.Unset (Id::reexecMarker.toString().c_str());
+        environment.Unset (Id::dyldLibraryPath.toString().c_str());
 
         lldb::SBLaunchInfo launchInfo { nullptr };
         launchInfo.SetLaunchFlags (lldb::eLaunchFlagDebug
+                                 | lldb::eLaunchFlagInheritTCCFromParent
                                  | lldb::eLaunchFlagStopAtEntry);
+        launchInfo.SetEnvironment (environment, false);
 
-        standardErrorFile = juce::File::getSpecialLocation (juce::File::tempDirectory).getNonexistentChildFile ("whatdbg-stderr", "");
+        standardErrorFile = jam::File::getTempDirectory().getNonexistentChildFile (files::standardErrorPrefix, {});
 
-        const jam::String standardErrorPath { standardErrorFile.getFullPathName () };
-        const bool isCreated { mkfifo (standardErrorPath.c_str (), S_IRUSR | S_IWUSR) == 0 };
-        jassert (isCreated);
-        juce::ignoreUnused (isCreated);
+        const jam::String standardErrorPath { standardErrorFile.getFullPathName() };
+        const bool isCreated { mkfifo (standardErrorPath.c_str(), S_IRUSR | S_IWUSR) == 0 };
+        EXPECT (isCreated);
+        jam::ignoreUnused (isCreated);
 
-        standardError.onBytesReady = [this] (int) { wake (); };
+        standardError.onBytesReady = [this] (int) { wake(); };
 
-        standardErrorHandle.emplace (::open (standardErrorPath.c_str (), O_RDWR | O_NONBLOCK));
+        standardErrorHandle.emplace (::open (standardErrorPath.c_str(), O_RDWR | O_NONBLOCK));
 
         const bool isOpen { standardError.open (*standardErrorHandle, nullptr, static_cast<int> (stdioReadBufferSize), maximumPeriodMilliseconds) };
-        jassert (isOpen);
-        juce::ignoreUnused (isOpen);
+        EXPECT (isOpen);
+        jam::ignoreUnused (isOpen);
 
-        const bool isRedirected { launchInfo.AddOpenFileAction (STDERR_FILENO, standardErrorPath.c_str (), false, true) };
-        juce::ignoreUnused (isRedirected);
+        const bool isRedirected { launchInfo.AddOpenFileAction (STDERR_FILENO, standardErrorPath.c_str(), false, true) };
+        jam::ignoreUnused (isRedirected);
 
         lldb::SBError error;
         process = target.Launch (launchInfo, error);
+        isLaunched = error.Success() and process.IsValid();
 
-        if (error.Success () and process.IsValid ())
-        {
-            events.get (Id::targetProcessId, static_cast<int> (process.GetProcessID ()));
-        }
+        if (isLaunched)
+            events.get (Id::targetProcessId, static_cast<int64_t> (process.GetProcessID()));
+        else
+            closeOutput();
     }
 
-    return target.IsValid () and process.IsValid ();
+    return isLaunched;
 }
 
-static juce::File getDidAttachFile (const juce::File& commFile) noexcept
+static jam::File getDidAttachFile (const jam::File& commFile) noexcept
 {
-    return commFile.withFileExtension (Id::didAttach.toString ().toJuceString ());
+    return commFile.withFileExtension (Id::didAttach);
 }
 
-jam::String Session::createCommFile () noexcept
+jam::String Session::createCommFile() noexcept
 {
-    commFile = juce::File::getSpecialLocation (juce::File::tempDirectory).getNonexistentChildFile ("whatdbg-run-in-terminal", "");
+    closeCommFile();
 
-    const jam::String path { commFile.getFullPathName () };
-    const bool isCreated { mkfifo (path.c_str (), S_IRUSR | S_IWUSR) == 0
-                           and mkfifo (getDidAttachFile (commFile).getFullPathName ().toRawUTF8 (), S_IRUSR | S_IWUSR) == 0 };
-    jassert (isCreated);
-    juce::ignoreUnused (isCreated);
+    commFile = jam::File::getTempDirectory().getNonexistentChildFile (files::commFilePrefix, {});
+
+    const jam::String path { commFile.getFullPathName() };
+    const bool isCreated { mkfifo (path.c_str(), S_IRUSR | S_IWUSR) == 0
+                           and mkfifo (getDidAttachFile (commFile).getFullPathName().c_str(), S_IRUSR | S_IWUSR) == 0 };
+    EXPECT (isCreated);
+    jam::ignoreUnused (isCreated);
 
     launcherOutput.onBytesReady = [this] (int) { events.get (Id::runInTerminal); };
 
-    launcherHandle.emplace (::open (path.c_str (), O_RDWR | O_NONBLOCK));
+    launcherHandle.emplace (::open (path.c_str(), O_RDWR | O_NONBLOCK));
+    didAttachHandle.emplace (::open (getDidAttachFile (commFile).getFullPathName().c_str(), O_RDWR | O_NONBLOCK | O_CLOEXEC));
 
     const bool isOpen { launcherOutput.open (*launcherHandle, nullptr, commFileBufferSize, maximumPeriodMilliseconds) };
-    jassert (isOpen);
-    juce::ignoreUnused (isOpen);
+    EXPECT (isOpen);
+    jam::ignoreUnused (isOpen);
 
     return path;
 }
 
-void Session::sendDidAttach () noexcept
+void Session::closeCommFile() noexcept
+{
+    if (launcherHandle.has_value())
+    {
+        launcherOutput.close();
+        ::close (*launcherHandle);
+        launcherHandle.reset();
+        ::close (*didAttachHandle);
+        didAttachHandle.reset();
+
+        for (const auto& file : { commFile, getDidAttachFile (commFile) })
+            file.deleteFile();
+    }
+}
+
+void Session::closeOutput() noexcept
+{
+    if (standardErrorHandle.has_value())
+    {
+        standardError.close();
+        ::close (*standardErrorHandle);
+        standardErrorHandle.reset();
+        standardErrorFile.deleteFile();
+    }
+}
+
+void Session::sendDidAttach() noexcept
 {
     jam::String line;
 
     jam::JsonWriter::appendObject (line, [] (jam::String& members)
     {
-        jam::JsonWriter::appendKey (members, Id::kind);
-        jam::JsonWriter::appendString (members, jam::Strings::getView (Id::didAttach.toString ()));
+        jam::JsonWriter::appendKey (members, Id::type);
+        jam::JsonWriter::appendString (members, Id::didAttach);
     });
-    line.pushBack ('\n');
+    line.pushBack (static_cast<char> (Chars::newline));
 
-    const int fd { ::open (getDidAttachFile (commFile).getFullPathName ().toRawUTF8 (), O_WRONLY | O_NONBLOCK) };
-    jassert (fd >= 0);
-
-    const auto bytesWritten { ::write (fd, line.data (), line.size ()) };
-    jassert (bytesWritten == static_cast<decltype (bytesWritten)> (line.size ()));
-    juce::ignoreUnused (bytesWritten);
-
-    ::close (fd);
+    const auto bytesWritten { ::write (*didAttachHandle, line.data(), line.size()) };
+    EXPECT (bytesWritten == static_cast<decltype (bytesWritten)> (line.size()));
+    jam::ignoreUnused (bytesWritten);
 }
 
 void Session::attachLaunchTarget (std::uint32_t processId) noexcept
@@ -339,20 +361,20 @@ void Session::attachLaunchTarget (std::uint32_t processId) noexcept
 
     if (attach (processId))
     {
-        sendDidAttach ();
-        events.get (Id::didAttach, static_cast<int> (processId));
+        sendDidAttach();
+        events.get (Id::didAttach, static_cast<int64_t> (processId));
     }
     else
     {
-        events.get (Id::error, jam::String { "Failed to attach to the target process" });
+        events.get (Id::error, jam::String { text::Diagnostics::failAttachTarget });
     }
 
     debugger.SetAsync (true);
 }
 
-void Session::drainLauncherOutput () noexcept
+void Session::drainLauncherOutput() noexcept
 {
-    if (launcherHandle.has_value ())
+    if (launcherHandle.has_value())
     {
         launcherBytes.writeFromHandle (*launcherHandle);
 
@@ -360,28 +382,26 @@ void Session::drainLauncherOutput () noexcept
         {
             const std::string_view view { data, static_cast<size_t> (size) };
 
-            if (view.find ('\n') == std::string_view::npos) return 0;
+            const auto lineSize { view.find (static_cast<char> (Chars::newline)) };
 
-            const auto document { jam::JsonDocument::read (view.substr (0, view.find ('\n'))) };
-            jassert (document != nullptr);
+            if (lineSize == std::string_view::npos) return 0;
 
-            const auto& message { *document->getRoot ()->firstChild };
-            const jam::Identifier type { document->getString (document->get (message, jam::Strings::getView (Id::kind.toString ()))) };
+            const auto document { jam::JsonDocument::read (view.substr (0, lineSize)) };
+            EXPECT (document != nullptr);
+
+            const auto& message { *document->getRoot()->firstChild };
+            const jam::Identifier type { document->getString (document->get (message, Id::type)) };
 
             if (type == Id::pid)
             {
-                attachLaunchTarget (jam::String::getNumber<std::uint32_t> (document->getView (document->get (message, jam::Strings::getView (Id::pid.toString ())))));
+                attachLaunchTarget (jam::String::getNumber<std::uint32_t> (document->getView (document->get (message, Id::pid))));
             }
             else if (type == Id::error)
             {
-                events.get (Id::error, jam::String { document->getString (document->get (message, jam::Strings::getView (Id::error.toString ()))) });
+                events.get (Id::error, jam::String { document->getString (document->get (message, Id::error)) });
             }
-            launcherOutput.close ();
-            ::close (*launcherHandle);
-            launcherHandle.reset ();
 
-            for (const auto& file : { commFile, getDidAttachFile (commFile) })
-                file.deleteFile ();
+            closeCommFile();
 
             return size;
         });
@@ -390,11 +410,11 @@ void Session::drainLauncherOutput () noexcept
 
 bool Session::attach (std::uint32_t processId) noexcept
 {
-    target = debugger.CreateTarget ("");
+    target = debugger.CreateTarget (jam::String {}.c_str());
 
-    if (target.IsValid ())
+    if (target.IsValid())
     {
-        listener.StartListeningForEvents (target.GetBroadcaster (), allEventsMask);
+        listener.StartListeningForEvents (target.GetBroadcaster(), allEventsMask);
 
         lldb::SBError error;
         process = target.AttachToProcessWithID (listener,
@@ -402,13 +422,12 @@ bool Session::attach (std::uint32_t processId) noexcept
                                                 error);
     }
 
-    // Processor::onAttach stores the target process id once this call returns true.
-    return target.IsValid () and process.IsValid ();
+    return target.IsValid() and process.IsValid();
 }
 
-void Session::resume () noexcept
+void Session::resume() noexcept
 {
-    process.Continue ();
+    process.Continue();
 }
 
 void Session::pollEvents (std::uint32_t timeoutMs) noexcept
@@ -425,7 +444,7 @@ void Session::pollEvents (std::uint32_t timeoutMs) noexcept
 
     if (hasEvent)
     {
-        auto* model { WHATDBGModel::getInstance () };
+        auto& model { *WHATDBGModel::getInstance() };
 
         if (lldb::SBProcess::EventIsProcessEvent (event))
         {
@@ -436,158 +455,124 @@ void Session::pollEvents (std::uint32_t timeoutMs) noexcept
             onBreakpointEvent (events, event);
         }
     }
-
-    drainOutput ();
 }
 
-void Session::wake () noexcept
+void Session::wake() noexcept
 {
-    broadcaster.BroadcastEventByType (wakeEventMask);
+    broadcaster.BroadcastEventByType (wakeEventMask, true);
 }
 
-void Session::cancel () noexcept
+bool Session::sendOutput() noexcept
 {
-    wake ();
+    const int numOutput { standardOutputBytes.writeFromDevice ([this] (char* data, int maxBytes) { return static_cast<int> (process.GetSTDOUT (data, static_cast<size_t> (maxBytes))); }) };
+    const int numError { standardErrorHandle.has_value() ? standardErrorBytes.writeFromHandle (*standardErrorHandle) : 0 };
+
+    standardOutputBytes.applyPendingText ([this] (std::string_view text) { events.get (Id::standardOutput, text); });
+    standardErrorBytes.applyPendingText ([this] (std::string_view text) { events.get (Id::standardError, text); });
+
+    return numOutput > 0 or numError > 0;
 }
 
-void Session::resetCancel () noexcept
+void Session::terminateDebuggee() noexcept
 {
-}
-
-void Session::drainOutput () noexcept
-{
-    drainProcessStdio (events, process);
-
-    if (standardErrorHandle.has_value ())
-    {
-        while (standardErrorBytes.writeFromHandle (*standardErrorHandle) > 0)
-            standardErrorBytes.applyPendingData ([this] (const char* data, int size)
-            {
-                events.get (Id::standardError, std::string_view { data, static_cast<size_t> (size) });
-                return size;
-            });
-    }
-}
-
-void Session::terminateDebuggee (std::uint32_t processId) noexcept
-{
-    juce::ignoreUnused (processId);
     const lldb::SBError error { process.Signal (SIGKILL) };
 
-    if (error.Fail ())
+    if (error.Fail())
     {
-#if JUCE_DEBUG
-        jam::Logger::write (jam::String { "[Session_mac] terminateDebuggee failed: " }
-                                 + (error.GetCString () != nullptr ? error.GetCString () : ""));
+#if JAM_DEBUG
+        jam::Logger::write (text::Diagnostics::failTerminateDebuggee, getView (error.GetCString()));
 #endif
-        juce::ignoreUnused (process.Kill ());
+        jam::ignoreUnused (process.Kill());
     }
     else
     {
-        resume ();
+        resume();
     }
 }
 
 void Session::shutdown (EndMode mode) noexcept
 {
-    launcherOutput.close ();
+    closeCommFile();
+    closeOutput();
 
-    if (launcherHandle.has_value ())
-    {
-        ::close (*launcherHandle);
-        launcherHandle.reset ();
-    }
-
-    standardError.close ();
-
-    if (standardErrorHandle.has_value ())
-    {
-        ::close (*standardErrorHandle);
-        standardErrorHandle.reset ();
-    }
-
-    for (const auto& file : { commFile, getDidAttachFile (commFile), standardErrorFile })
-        file.deleteFile ();
-
-    // Idempotent: after the first call the debugger is invalid, so a second call
-    // does nothing and does not terminate the SB subsystem twice.
-    if (debugger.IsValid ())
+    if (debugger.IsValid())
     {
         switch (mode)
         {
             case EndMode::detach:
-                process.Detach ();
+                process.Detach();
                 break;
             case EndMode::terminate:
-                juce::ignoreUnused (process.Signal (SIGKILL));
-                resume ();
+                jam::ignoreUnused (process.Signal (SIGKILL));
+                resume();
                 break;
             case EndMode::passive:
                 break;
         }
 
+        resetSymbolGroupCache();
+        process.Clear();
+        target = lldb::SBTarget {};
+        broadcaster.Clear();
+        listener.Clear();
         lldb::SBDebugger::Destroy (debugger);
-        lldb::SBDebugger::Terminate ();
-        debugger = lldb::SBDebugger ();
+        lldb::SBDebugger::Terminate();
+        debugger = lldb::SBDebugger {};
     }
 }
 
-void Session::stepOver () noexcept
+void Session::stepOver() noexcept
 {
-    process.GetSelectedThread ().StepOver (lldb::eOnlyDuringStepping);
+    process.GetSelectedThread().StepOver (lldb::eOnlyDuringStepping);
 }
 
-void Session::stepInto () noexcept
+void Session::stepInto() noexcept
 {
-    process.GetSelectedThread ().StepInto ();
+    process.GetSelectedThread().StepInto();
 }
 
-void Session::stepOut () noexcept
+void Session::stepOut() noexcept
 {
-    auto thread { process.GetSelectedThread () };
-    auto frame  { thread.GetSelectedFrame () };
+    auto thread { process.GetSelectedThread() };
+    auto frame  { thread.GetSelectedFrame() };
     thread.StepOutOfFrame (frame);
 }
 
-void Session::interrupt (std::uint32_t processId) noexcept
+bool Session::interrupt (std::uint32_t processId) noexcept
 {
-    // macOS: the bound process member already knows the target; processId is unused.
-    juce::ignoreUnused (processId);
-    process.SendAsyncInterrupt ();
+    jam::ignoreUnused (processId);
+    process.SendAsyncInterrupt();
+    return process.IsValid();
 }
 
 std::optional<std::int32_t> Session::addBreakpoint (std::uint64_t offset) noexcept
 {
-    auto bp { target.BreakpointCreateByAddress (static_cast<lldb::addr_t> (offset)) };
+    auto breakpoint { target.BreakpointCreateByAddress (static_cast<lldb::addr_t> (offset)) };
     std::optional<std::int32_t> engineId;
 
-    if (bp.IsValid ())
-        engineId = bp.GetID ();
+    if (breakpoint.IsValid())
+        engineId = breakpoint.GetID();
 
     return engineId;
 }
 
-std::optional<BreakpointLocation> Session::addBreakpointByLocation (const jam::String& filePath,
-                                                                    std::uint16_t      line) noexcept
+std::optional<BreakpointLocation> Session::addBreakpointByLocation (const jam::String& filePath, int line) noexcept
 {
-    auto bp { target.BreakpointCreateByLocation (filePath.c_str (), line) };
+    auto breakpoint { target.BreakpointCreateByLocation (filePath.c_str(), static_cast<std::uint32_t> (line)) };
     std::optional<BreakpointLocation> location;
 
-    if (bp.IsValid ())
+    if (breakpoint.IsValid())
     {
-        const std::int32_t   engineId     { bp.GetID () };
-        const std::uint32_t  numLocations { static_cast<std::uint32_t> (bp.GetNumLocations ()) };
-        std::uint16_t        resolvedLine { 0 };
+        const std::int32_t  engineId     { breakpoint.GetID() };
+        const std::uint32_t numLocations { static_cast<std::uint32_t> (breakpoint.GetNumLocations()) };
+        std::int32_t        resolvedLine { 0 };
 
         if (numLocations > 0)
         {
-            auto loc { bp.GetLocationAtIndex (0) };
-            auto lineEntry { loc.GetAddress ().GetLineEntry () };
+            auto breakpointLocation { breakpoint.GetLocationAtIndex (0) };
+            auto lineEntry { breakpointLocation.GetAddress().GetLineEntry() };
 
-            if (lineEntry.IsValid ())
-                resolvedLine = static_cast<std::uint16_t> (lineEntry.GetLine ());
-            else
-                resolvedLine = line;
+            resolvedLine = lineEntry.IsValid() ? static_cast<std::int32_t> (lineEntry.GetLine()) : line;
         }
 
         location = BreakpointLocation::pack (engineId, resolvedLine);
@@ -596,65 +581,62 @@ std::optional<BreakpointLocation> Session::addBreakpointByLocation (const jam::S
     return location;
 }
 
-juce::Result Session::removeBreakpoint (std::int32_t engineId) noexcept
+void Session::removeBreakpoint (std::int32_t engineId) noexcept
 {
-    const bool removed { target.BreakpointDelete (engineId) };
-    return removed ? juce::Result::ok ()
-                   : juce::Result::fail ("BreakpointDelete failed");
+    const bool isRemoved { target.BreakpointDelete (engineId) };
+    EXPECT (isRemoved);
+    jam::ignoreUnused (isRemoved);
 }
 
-juce::Result Session::loadModuleSymbols (const jam::String& imageName) noexcept
+void Session::loadModuleSymbols (const jam::String& imageName) noexcept
 {
-    juce::ignoreUnused (imageName);
-    return juce::Result::ok ();
+    jam::ignoreUnused (imageName);
 }
 
-juce::Result Session::forceReloadAllSymbols () noexcept
+void Session::forceReloadAllSymbols() noexcept
 {
-    return juce::Result::ok ();
 }
 
 void Session::appendSymbolPath (const jam::String& path) noexcept
 {
-    const jam::String command { "settings append target.debug-file-search-paths " + path };
-    debugger.HandleCommand (command.c_str ());
+    jam::String command { text::Tokens::symbolFilePathsCommand };
+    command.append (path.quoted());
+    debugger.HandleCommand (command.c_str());
 }
 
 void Session::appendSourcePath (const jam::String& path) noexcept
 {
-    // LLDB has no additive source search path; target.source-map is from->to remap.
-    // Mirrors lldb-dap DAP.cpp:1101 — remap "." to the given dir when caller supplies
-    // a single path. "settings set" replaces the full map; current callers invoke once.
-    const jam::String command { "settings set target.source-map \".\" \"" + path + "\"" };
-    debugger.HandleCommand (command.c_str ());
+    jam::String command { text::Tokens::sourceMapCommand };
+    command.append (path.quoted());
+    debugger.HandleCommand (command.c_str());
 }
 
 void Session::appendThreads (jam::String& json) noexcept
 {
-    const std::uint32_t numThreads { process.GetNumThreads () };
+    const std::uint32_t numThreads { process.GetNumThreads() };
 
     for (std::uint32_t i { 0 }; i < numThreads; ++i)
     {
         auto thread { process.GetThreadAtIndex (i) };
-        const char* rawName { thread.GetName () };
-        const lldb::tid_t tid { thread.GetThreadID () };
-        jassert (tid <= std::numeric_limits<std::uint32_t>::max ());
+        const char* rawName { thread.GetName() };
+        const lldb::tid_t tid { thread.GetThreadID() };
+        EXPECT (tid <= std::numeric_limits<std::uint32_t>::max());
 
         jam::JsonWriter::appendSeparator (json);
         jam::JsonWriter::appendObject (json, [tid, rawName] (jam::String& threadEntry)
         {
             jam::JsonWriter::appendKey (threadEntry, Id::id);
-            jam::String::appendDecimal (threadEntry, static_cast<int> (static_cast<std::uint32_t> (tid)));
+            jam::String::appendDecimal (threadEntry, static_cast<int64_t> (tid));
             jam::JsonWriter::appendKey (threadEntry, Id::name);
-            jam::JsonWriter::appendString (threadEntry, rawName != nullptr ? rawName : "");
+            jam::JsonWriter::appendString (threadEntry, getView (rawName));
         });
     }
 }
 
-std::uint32_t Session::getEventThreadSystemId () noexcept
+std::uint32_t Session::getEventThreadSystemId() noexcept
 {
-    const lldb::tid_t tid { process.GetSelectedThread ().GetThreadID () };
-    jassert (tid <= std::numeric_limits<std::uint32_t>::max ());
+    const lldb::tid_t tid { process.GetSelectedThread().GetThreadID() };
+    EXPECT (tid <= std::numeric_limits<std::uint32_t>::max());
     return static_cast<std::uint32_t> (tid);
 }
 
@@ -663,43 +645,42 @@ void Session::setCurrentThreadBySystemId (std::uint32_t systemId) noexcept
     process.SetSelectedThreadByID (static_cast<lldb::tid_t> (systemId));
 }
 
-void Session::resetSymbolGroupCache () noexcept
+void Session::resetSymbolGroupCache() noexcept
 {
-    cachedFrameVariables.Clear ();
-    cachedFrameIndex = -1;
+    variables.Clear();
 }
 
 jam::String getExceptionName (std::uint32_t code, bool isMachException) noexcept
 {
-    static const jam::HashMap<std::uint32_t, const char*> machExceptionNames
+    static const jam::HashMap<std::uint32_t, jam::Identifier> machExceptionNames
     {
-        { 1,  "EXC_BAD_ACCESS"      },
-        { 2,  "EXC_BAD_INSTRUCTION" },
-        { 3,  "EXC_ARITHMETIC"      },
-        { 4,  "EXC_EMULATION"       },
-        { 5,  "EXC_SOFTWARE"        },
-        { 6,  "EXC_BREAKPOINT"      },
-        { 7,  "EXC_SYSCALL"         },
-        { 8,  "EXC_MACH_SYSCALL"    },
-        { 9,  "EXC_RPC_ALERT"       },
-        { 10, "EXC_CRASH"           }
+        { EXC_BAD_ACCESS,      Id::machBadAccess      },
+        { EXC_BAD_INSTRUCTION, Id::machBadInstruction },
+        { EXC_ARITHMETIC,      Id::machArithmetic     },
+        { EXC_EMULATION,       Id::machEmulation      },
+        { EXC_SOFTWARE,        Id::machSoftware       },
+        { EXC_BREAKPOINT,      Id::machBreakpoint     },
+        { EXC_SYSCALL,         Id::machSyscall        },
+        { EXC_MACH_SYSCALL,    Id::machKernelSyscall  },
+        { EXC_RPC_ALERT,       Id::machRpcAlert       },
+        { EXC_CRASH,           Id::machCrash          }
     };
 
-    static const jam::HashMap<std::uint32_t, const char*> signalNames
+    static const jam::HashMap<std::uint32_t, jam::Identifier> signalNames
     {
-        { 1,  "SIGHUP"                     },
-        { 2,  "SIGINT"                     },
-        { 3,  "SIGQUIT"                    },
-        { 4,  machExceptionNames.at (2)    },
-        { 5,  machExceptionNames.at (6)    },
-        { 6,  "SIGABRT"                    },
-        { 8,  machExceptionNames.at (3)    },
-        { 9,  "SIGKILL"                    },
-        { 10, machExceptionNames.at (1)    },
-        { 11, machExceptionNames.at (1)    },
-        { 13, "SIGPIPE"                    },
-        { 14, "SIGALRM"                    },
-        { 15, "SIGTERM"                    }
+        { SIGHUP,  Id::signalHangup                              },
+        { SIGINT,  Id::signalInterrupt                           },
+        { SIGQUIT, Id::signalQuit                                },
+        { SIGILL,  machExceptionNames.at (EXC_BAD_INSTRUCTION)   },
+        { SIGTRAP, machExceptionNames.at (EXC_BREAKPOINT)        },
+        { SIGABRT, Id::signalAbort                               },
+        { SIGFPE,  machExceptionNames.at (EXC_ARITHMETIC)        },
+        { SIGKILL, Id::signalKill                                },
+        { SIGBUS,  machExceptionNames.at (EXC_BAD_ACCESS)        },
+        { SIGSEGV, machExceptionNames.at (EXC_BAD_ACCESS)        },
+        { SIGPIPE, Id::signalPipe                                },
+        { SIGALRM, Id::signalAlarm                               },
+        { SIGTERM, Id::signalTerminate                           }
     };
 
     const auto& table { isMachException
@@ -710,61 +691,68 @@ jam::String getExceptionName (std::uint32_t code, bool isMachException) noexcept
 
     jam::String result;
 
-    if (entry != table.end ())
+    if (entry != table.end())
     {
         const auto& [exceptionCode, exceptionName] { *entry };
-        result = jam::String { exceptionName };
+        result = exceptionName.toString();
     }
     else
     {
-        result = "0x";
-        jam::Codec::Hex::appendEncoded (result, static_cast<std::uint64_t> (code));
+        result = jam::Codec::Hex::getPrefixed (static_cast<std::uint64_t> (code));
     }
 
     return result;
-}
-
-void Session::cacheFrameVariables (int frameIndex) noexcept
-{
-    if (cachedFrameIndex != frameIndex)
-    {
-        auto frame { process.GetSelectedThread ().GetFrameAtIndex (static_cast<std::uint32_t> (frameIndex)) };
-        cachedFrameVariables = frame.GetVariables (true, true, false, true);
-        cachedFrameIndex = frameIndex;
-    }
 }
 
 static jam::String getDisplayValue (lldb::SBValue& value, const jam::String& typeName) noexcept
 {
     const jam::String prettyValue { prettyPrint (value, typeName) };
 
-    if (prettyValue.isNotEmpty ())
+    if (prettyValue.isNotEmpty())
         return prettyValue;
 
-    if (value.GetValue () != nullptr)
-        return jam::String { value.GetValue () };
+    if (const char* rawValue { value.GetValue() }; rawValue != nullptr)
+        return jam::String { rawValue };
 
-    if (value.GetSummary () != nullptr)
-        return jam::String { value.GetSummary () };
+    if (const char* rawSummary { value.GetSummary() }; rawSummary != nullptr)
+        return jam::String { rawSummary };
 
-    return jam::String ();
+    return jam::String {};
 }
 
 template <typename Function>
-static void applyToVariable (lldb::SBValue& value, std::string_view name, int symbolIndex, const Function& function) noexcept
+static void applyToVariable (lldb::SBValueList& variables, lldb::SBValue value, const Function& function) noexcept
 {
-    const char* rawType { value.GetTypeName () };
-    const jam::String typeName { rawType != nullptr ? rawType : "" };
-    const jam::String displayValue { getDisplayValue (value, typeName) };
+    if (value.IsValid())
+    {
+        const char* rawName { value.GetName() };
+        const jam::String name { getView (rawName) };
 
-    function (name, value.GetError ().Fail () ? std::string_view { "<unavailable>" } : std::string_view { displayValue }, typeName, value.MightHaveChildren (), symbolIndex);
+        if (not shouldSkipSymbol (name))
+        {
+            const char* rawType { value.GetTypeName() };
+            const jam::String typeName { getView (rawType) };
+            const bool isUnavailable { value.GetError().Fail() };
+            const jam::String displayValue { isUnavailable ? jam::String {} : getDisplayValue (value, typeName) };
+            const bool hasChildren { not isUnavailable and value.MightHaveChildren() };
+            int symbolIndex { 0 };
+
+            if (hasChildren)
+            {
+                symbolIndex = static_cast<int> (variables.GetSize());
+                variables.Append (value);
+            }
+
+            function (name, isUnavailable ? text::Tokens::unavailableValue : std::string_view { displayValue }, typeName, hasChildren, symbolIndex);
+        }
+    }
 }
 
 void Session::appendStackFrame (jam::String& json, lldb::SBFrame frame, int frameId) noexcept
 {
     static constexpr int firstColumn { 1 };
-    const char* rawName { frame.GetFunctionName () };
-    auto lineEntry { frame.GetLineEntry () };
+    const char* rawName { frame.GetFunctionName() };
+    auto lineEntry { frame.GetLineEntry() };
 
     jam::JsonWriter::appendSeparator (json);
     jam::JsonWriter::appendObject (json, [rawName, frameId, &lineEntry] (jam::String& frameEntry)
@@ -772,32 +760,37 @@ void Session::appendStackFrame (jam::String& json, lldb::SBFrame frame, int fram
         jam::JsonWriter::appendKey (frameEntry, Id::id);
         jam::String::appendDecimal (frameEntry, frameId);
         jam::JsonWriter::appendKey (frameEntry, Id::name);
-        jam::JsonWriter::appendString (frameEntry, rawName != nullptr ? rawName : "??");
+        jam::JsonWriter::appendString (frameEntry, rawName != nullptr ? std::string_view { rawName } : text::Tokens::defaultFrameName);
 
-        if (lineEntry.IsValid ())
+        if (lineEntry.IsValid())
         {
-            const char* rawFileName { lineEntry.GetFileSpec ().GetFilename () };
-            const char* rawFilePath { lineEntry.GetFileSpec ().GetDirectory () };
-            const jam::String fileName { rawFileName != nullptr ? rawFileName : "" };
-            const jam::String dirPath  { rawFilePath  != nullptr ? rawFilePath  : "" };
-            const jam::String filePath { dirPath.isNotEmpty () ? dirPath + "/" + fileName : fileName };
+            const char* rawFileName { lineEntry.GetFileSpec().GetFilename() };
+            const char* rawFilePath { lineEntry.GetFileSpec().GetDirectory() };
+            const jam::String fileName { getView (rawFileName) };
+            jam::String filePath { getView (rawFilePath) };
+
+            if (filePath.isNotEmpty())
+                filePath.pushBack (static_cast<char> (Chars::slash));
+
+            filePath.append (fileName);
+
             jam::JsonWriter::appendKey (frameEntry, Id::source);
             dap::appendSource (frameEntry, fileName, filePath);
             jam::JsonWriter::appendKey (frameEntry, Id::line);
-            jam::String::appendDecimal (frameEntry, static_cast<int> (lineEntry.GetLine ()));
+            jam::String::appendDecimal (frameEntry, static_cast<int> (lineEntry.GetLine()));
             jam::JsonWriter::appendKey (frameEntry, Id::column);
             jam::String::appendDecimal (frameEntry, firstColumn);
         }
     });
 }
 
-int Session::appendStackFrames (jam::String& json, int maxFrames, const std::function<int (int frameIndex)>& addFrame) noexcept
+int Session::appendStackFrames (jam::String& json, int maxFrames, const jam::FixedSizeFunction<jam::Function::pointerCapacity * 4, int (int frameIndex)>& addFrame) noexcept
 {
-    jassert (maxFrames > 0);
+    EXPECT (maxFrames > 0);
 
-    auto thread { process.GetSelectedThread () };
-    const int numFrames { static_cast<int> (thread.GetNumFrames ()) };
-    const int clampedMax { jam::Math::min (maxFrames, numFrames) };
+    auto thread { process.GetSelectedThread() };
+    const int numFrames { static_cast<int> (thread.GetNumFrames()) };
+    const int clampedMax { std::min (maxFrames, numFrames) };
 
     for (int i { 0 }; i < clampedMax; ++i)
         appendStackFrame (json, thread.GetFrameAtIndex (static_cast<std::uint32_t> (i)), addFrame (i));
@@ -805,67 +798,48 @@ int Session::appendStackFrames (jam::String& json, int maxFrames, const std::fun
     return clampedMax;
 }
 
-void Session::applyToLocals (int frameIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
+void Session::applyToLocals (int frameIndex, const jam::FixedSizeFunction<jam::Function::pointerCapacity * 4, void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
 {
-    cacheFrameVariables (frameIndex);
+    auto frame { process.GetSelectedThread().GetFrameAtIndex (static_cast<std::uint32_t> (frameIndex)) };
+    auto locals { frame.GetVariables (true, true, false, true) };
 
-    for (std::uint32_t i { 0 }; i < cachedFrameVariables.GetSize (); ++i)
-    {
-        auto value { cachedFrameVariables.GetValueAtIndex (i) };
-        const char* rawName { value.GetName () };
-        const jam::String name { rawName != nullptr ? rawName : "" };
-
-        if (not shouldSkipSymbol (name))
-        {
-            applyToVariable (value, name, static_cast<int> (i), function);
-        }
-    }
+    for (std::uint32_t i { 0 }; i < locals.GetSize(); ++i)
+        applyToVariable (variables, locals.GetValueAtIndex (i), function);
 }
 
-void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const std::function<void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
+void Session::applyToVariableChildren (int frameIndex, int symbolIndex, const jam::FixedSizeFunction<jam::Function::pointerCapacity * 4, void (std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)>& function) noexcept
 {
-    cacheFrameVariables (frameIndex);
+    jam::ignoreUnused (frameIndex);
 
-    if (symbolIndex >= 0
-        and symbolIndex < static_cast<int> (cachedFrameVariables.GetSize ()))
-    {
-        auto parent { cachedFrameVariables.GetValueAtIndex (static_cast<std::uint32_t> (symbolIndex)) };
-        const std::uint32_t numChildren { parent.GetNumChildren () };
+    static constexpr std::uint32_t maxVariableChildren { 1024 };
+    auto parent { variables.GetValueAtIndex (static_cast<std::uint32_t> (symbolIndex)) };
+    const std::uint32_t numChildren { std::min (parent.GetNumChildren (maxVariableChildren), maxVariableChildren) };
 
-        for (std::uint32_t i { 0 }; i < numChildren; ++i)
-        {
-            auto child { parent.GetChildAtIndex (i) };
-            const char* rawName { child.GetName () };
-            const jam::String name { rawName != nullptr ? rawName : "" };
-
-            if (not shouldSkipSymbol (name))
-            {
-                applyToVariable (child, name, static_cast<int> (i), function);
-            }
-        }
-    }
+    for (std::uint32_t i { 0 }; i < numChildren; ++i)
+        applyToVariable (variables, parent.GetChildAtIndex (i), function);
 }
 
 jam::String Session::evaluateExpression (const jam::String& expression, int frameIndex, bool isHover) noexcept
 {
     jam::String result;
-    auto thread { process.GetSelectedThread () };
+    auto thread { process.GetSelectedThread() };
     auto frame { thread.GetFrameAtIndex (static_cast<std::uint32_t> (frameIndex)) };
-    auto value { frame.GetValueForVariablePath (expression.c_str (), lldb::eDynamicDontRunTarget) };
+    auto value { frame.GetValueForVariablePath (expression.c_str(), lldb::eDynamicDontRunTarget) };
 
-    if (value.GetError ().Fail () and not isHover)
-        value = frame.EvaluateExpression (expression.c_str ());
+    if (value.GetError().Fail() and not isHover)
+        value = frame.EvaluateExpression (expression.c_str());
 
-    if (value.IsValid () and value.GetError ().Success ())
+    if (value.IsValid() and value.GetError().Success())
     {
-        const char* rawType { value.GetTypeName () };
-        const jam::String typeName { rawType != nullptr ? rawType : "" };
+        const char* rawType { value.GetTypeName() };
+        const jam::String typeName { getView (rawType) };
         result = getDisplayValue (value, typeName);
     }
 
     return result;
 }
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug
 
 #endif

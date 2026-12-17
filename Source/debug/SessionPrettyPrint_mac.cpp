@@ -1,107 +1,32 @@
 /** @file SessionPrettyPrint_mac.cpp
- *  @brief macOS pretty-print formatters for common C++ types via liblldb SB API.
+ *  @brief macOS pretty-print formatter for jam::String via liblldb SB API.
  *
- *  Platform counterpart to SessionPrettyPrint.cpp (Windows dbgeng). Provides
- *  human-readable display strings for juce::String, std::unique_ptr, and other
- *  types that liblldb's default formatters don't handle well in DAP context.
+ *  Platform counterpart to SessionPrettyPrint.cpp (Windows dbgeng). liblldb has its own
+ *  formatters for the types of the standard library, and none for jam::String.
  */
 
-#include <JuceHeader.h>
-#include "Session.h"
 #include "PrettyPrint.h"
 
-#if JUCE_MAC
+#if JAM_MAC
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
-static jam::String prettyPrintJuceString (lldb::SBValue& value) noexcept
+static jam::String prettyPrintJamString (lldb::SBValue& value) noexcept
 {
-    jam::String result;
+    auto storageChild { value.GetChildMemberWithName (Id::storage.toString().c_str()) };
+    const char* summary { storageChild.GetSummary() };
 
-    auto textChild { value.GetChildMemberWithName ("text") };
-    auto dataChild { textChild.IsValid ()
-        ? textChild.GetChildMemberWithName ("data") : lldb::SBValue {} };
-    const char* rawAddr { dataChild.IsValid () ? dataChild.GetValue () : nullptr };
-    const auto address { rawAddr != nullptr
-        ? parseHexAddress (rawAddr) : std::uint64_t { 0 } };
-
-    if (address != 0)
-    {
-        lldb::SBProcess proc { value.GetProcess () };
-
-        static constexpr std::size_t maxStringReadSize { 256 };
-        char buffer[maxStringReadSize] {};
-        lldb::SBError readError;
-
-        const std::size_t bytesRead { proc.ReadCStringFromMemory (
-            static_cast<lldb::addr_t> (address),
-            buffer, maxStringReadSize, readError) };
-
-        if (not readError.Fail () and bytesRead > 0)
-        {
-            result = "\"" + jam::String (buffer) + "\"";
-        }
-    }
-
-    return result;
-}
-
-static jam::String prettyPrintUniquePtr (lldb::SBValue& value) noexcept
-{
-    jam::String result;
-
-    auto ptrChild { value.GetChildMemberWithName ("pointer") };
-
-    if (not ptrChild.IsValid ())
-    {
-        auto ptrMember { value.GetChildMemberWithName ("__ptr_") };
-
-        if (ptrMember.IsValid ())
-        {
-            ptrChild = ptrMember.GetChildMemberWithName ("__value_");
-        }
-    }
-
-    if (ptrChild.IsValid ())
-    {
-        const char* rawAddr { ptrChild.GetValue () };
-
-        if (rawAddr != nullptr)
-        {
-            const auto address { parseHexAddress (rawAddr) };
-
-            if (address == 0)
-            {
-                result = "null";
-            }
-            else
-            {
-                result = "0x";
-                jam::Codec::Hex::appendEncoded (result, address);
-            }
-        }
-    }
-
-    return result;
+    return summary != nullptr ? jam::String { summary } : jam::String {};
 }
 
 jam::String prettyPrint (lldb::SBValue& value, const jam::String& typeName) noexcept
 {
-    jam::String result;
-
-    if (typeName.contains ("juce::String"))
-    {
-        result = prettyPrintJuceString (value);
-    }
-    else if (typeName.contains ("std::unique_ptr<"))
-    {
-        result = prettyPrintUniquePtr (value);
-    }
-
-    return result;
+    return isTypeNamed (typeName, text::Tokens::jamStringType) ? prettyPrintJamString (value) : jam::String {};
 }
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug
 
-#endif // JUCE_MAC
+#endif // JAM_MAC

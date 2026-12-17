@@ -4,42 +4,42 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "generated/Generated.h"
 
 /**
  * @class Session
  * @brief Bridges one MCP debug session to a child whatdbg DAP process over stdio.
  *
- * Stores session, pending-request, and queued-event state in a Model ValueTree row so
+ * Stores session, pending-request, and queued-event state in a properties row of the Model so
  * reader-thread callbacks marshal safely to the message thread.
  */
-class Session : private juce::Timer
+class Session : private jam::Timer
 {
 public:
     /**
      * @brief Registers a new session row and child trees under the shared Model.
      *
-     * @param model   Shared Model whose state tree owns this session row.
+     * @param model   Shared Model whose properties own this session row.
      * @param handle  Unique UUID string identifying this debug session.
      */
     Session (jam::Model& model, const jam::String& handle);
 
     /**
-     * @brief Stops the event wait timer and detaches this session row from the Model.
+     * @brief Detaches this session row from the Model. The timer base stops the events wait.
      */
     ~Session() override;
 
     /**
      * @brief Binds stdio reader callbacks and launches the child whatdbg adapter process.
      *
-     * Callers must assign onResponse, onToolError, and onFailed before this call.
+     * Callers must assign onResponse and onToolError before this call.
      *
      * @param whatdbgFile       Executable file for the child whatdbg adapter process.
      * @param workingDirectory  Working directory for the child adapter process.
      * @return True when the child process opens.
      */
-    bool open (const juce::File& whatdbgFile, const juce::File& workingDirectory);
+    bool open (const jam::File& whatdbgFile, const jam::File& workingDirectory);
 
     /**
      * @brief Sends DAP initialize and queues the follow-up launch or attach request.
@@ -52,12 +52,14 @@ public:
      * @param arguments        JSON object element containing the follow-up command arguments.
      */
     void startHandshake (const jam::String& requestId,
-                         std::string_view followUpCommand,
+                         const jam::Identifier& followUpCommand,
                          const jam::JsonDocument& document,
                          const jam::Document::Element& arguments);
 
     /**
      * @brief Forwards one MCP tool call as a DAP request, omitting the session handle.
+     *
+     * A session whose child process ended gets an error.
      *
      * @param requestId  MCP JSON-RPC request identifier for the tool response.
      * @param command    DAP command name to dispatch to the adapter.
@@ -72,42 +74,48 @@ public:
     /**
      * @brief Delivers queued DAP events immediately or arms a wait timer up to timeoutMs.
      *
-     * Returns an error when another events request already waits on this session.
+     * Gives an error when another events request already waits on this session.
      *
      * @param requestId  MCP JSON-RPC request identifier for the events response.
      * @param timeoutMs  Maximum milliseconds to wait for an event; zero returns immediately.
+     * @return True while the child process is open. False lets the caller close the session.
      */
-    void requestEvents (const jam::String& requestId, int timeoutMs);
+    bool requestEvents (const jam::String& requestId, int timeoutMs);
 
     /**
-     * @brief Aborts an active events wait when the client cancels requestId.
+     * @brief Cancels the events wait or the pending request of requestId.
+     *
+     * A cancelled start of the target ends the target: terminate for a launch, disconnect for an attach.
+     * The client gets no response for a cancelled request.
      *
      * @param requestId  MCP JSON-RPC request identifier from a cancellation notification.
      */
     void cancelRequest (const jam::String& requestId);
 
     /**
-     * @brief Drains complete Content-Length frames from stdio and fails the session on handshake error.
+     * @brief Drains complete Content-Length frames from stdio.
+     *
+     * @return False when a handshake step failed, or when one frame is larger than bufferSize,
+     *         so the caller closes the session.
      */
-    void setPendingMessages();
+    bool setPendingMessages();
 
     /**
      * @brief Drains remaining stdio frames, fails pending requests, and flushes any waiting events call.
+     *
+     * @return True when events are still queued, so the caller keeps the session for an events call.
      */
-    void setClosed();
+    bool setClosed();
 
     /** @brief Runs on the message thread with the request id and JSON response payload. */
-    std::function<void (const jam::String&, std::string_view)> onResponse;
+    jam::FixedSizeFunction<jam::Function::pointerCapacity * 4, void (const jam::String&, std::string_view)> onResponse;
 
     /** @brief Runs on the message thread with the request id and error text on failure. */
-    std::function<void (const jam::String&, std::string_view)> onToolError;
-
-    /** @brief Runs on the message thread with the session handle when a handshake step fails. */
-    std::function<void (const jam::String&)> onFailed;
+    jam::FixedSizeFunction<jam::Function::pointerCapacity * 4, void (const jam::String&, std::string_view)> onToolError;
 
 private:
     /**
-     * @brief Completes an expired events wait with an empty JSON array.
+     * @brief Answers an expired events wait with the queued events, which is an empty JSON array.
      */
     void timerCallback() override;
 
@@ -119,14 +127,12 @@ private:
      * @param argumentsJson     Serialized JSON object string for the DAP arguments field.
      * @param prepareCommand    Follow-up DAP command to chain after initialize, or empty.
      * @param prepareArguments  Serialized JSON arguments for prepareCommand, or empty.
-     * @param sessionHandle     Session handle to return after launch or attach, or empty.
      */
     void sendRequest (const jam::String& requestId,
                       std::string_view command,
                       std::string_view argumentsJson,
                       std::string_view prepareCommand,
-                      std::string_view prepareArguments,
-                      const jam::String& sessionHandle);
+                      std::string_view prepareArguments);
 
     /**
      * @brief Routes one parsed DAP message as either a response or a queued event.
@@ -153,6 +159,13 @@ private:
     jam::String getQueuedEventsJson() const;
 
     /**
+     * @brief Answers an events request with the queued events, empties the queue, and ends the events wait.
+     *
+     * @param requestId  MCP JSON-RPC request identifier for the events response.
+     */
+    void sendQueuedEvents (const jam::String& requestId);
+
+    /**
      * @brief Appends serialized key-value members from object into members, skipping excludedKey.
      *
      * @param members      Destination JSON member buffer.
@@ -177,48 +190,47 @@ private:
                                           const jam::Document::Element& container,
                                           const jam::Document::Token& valueToken);
 
-    /** @brief FIFO buffer capacity in bytes for reading child adapter stdout without backpressure. */
+    /** @brief Byte capacity of the stdio rings of the child process. A DAP frame must fit in it. */
     static constexpr int bufferSize { 1 << 20 };
 
-    /** @brief Polling period limit in milliseconds; zero dispatches reads without throttling. */
-    static constexpr double maximumPeriodMilliseconds { 0.0 };
+    /** @brief Properties row storing session handle, sequence counter, waiting events id, and status. */
+    jam::Properties row { jam::Identifier::toType (Id::session) };
 
-    /** @brief Empty JSON array that an events request returns when no events wait. */
-    static constexpr std::string_view emptyArray { "[]" };
+    /** @brief Child row holding raw DAP event payloads in arrival order until drained. */
+    jam::Properties eventsTree { jam::Identifier::toType (Id::events) };
 
-    /** @brief ValueTree row storing session handle, sequence counter, waiting events id, and status. */
-    juce::ValueTree row { jam::Identifier::toType (Id::session).toJuceIdentifier() };
+    /** @brief Child row mapping in-flight DAP sequence numbers to MCP request ids and handshake state. */
+    jam::Properties pendingTree { jam::Identifier::toType (Id::pending) };
 
-    /** @brief Child ValueTree holding raw DAP event payloads in arrival order until drained. */
-    juce::ValueTree eventsTree { jam::Identifier::toType (Id::events).toJuceIdentifier() };
+    /** @brief Parameters that the stdio callbacks write off the message thread, and that the attachments read on it. */
+    jam::Parameters parameters;
 
-    /** @brief Child ValueTree mapping in-flight DAP sequence numbers to MCP request ids and handshake state. */
-    juce::ValueTree pendingTree { jam::Identifier::toType (Id::pending).toJuceIdentifier() };
+    /** @brief Slot of the read-batch counter; client.onBytesReady increments it off the message thread. */
+    const int numMessagesSlot { parameters.addInt (Id::session, Id::numMessages, 0) };
 
-    /** @brief Atomic read-batch counter; client.onBytesReady increments it off the message thread. */
-    jam::Parameter<int> numMessages { Id::numMessages, 0, Id::numMessages };
-
-    /** @brief Atomic open flag; client.onExit sets it to zero when the child process exits. */
-    jam::Parameter<int> isOpen { Id::isOpen, 1, Id::isOpen };
+    /** @brief Slot of the open flag; client.onExit sets it to zero when the child process exits. */
+    const int isOpenSlot { parameters.addInt (Id::session, Id::isOpen, 1) };
 
     /** @brief Message-thread attachment syncing numMessages onto row to wake ToolServer draining. */
-    jam::Model::ParameterAttachment numMessagesAttachment { numMessages,
-                                                            [this] (const juce::var& value)
-                                                            {
-                                                                auto target { row };
-                                                                target.setProperty (Id::numMessages.toJuceIdentifier(), value, nullptr);
-                                                            } };
+    jam::Parameters::Attachment numMessagesAttachment { parameters,
+                                                        Id::session,
+                                                        Id::numMessages,
+                                                        [this] (const jam::PropertyValue& value)
+                                                        {
+                                                            row.setProperty (Id::numMessages, value);
+                                                        } };
 
     /** @brief Message-thread attachment syncing isOpen onto row to trigger ToolServer session cleanup. */
-    jam::Model::ParameterAttachment isOpenAttachment { isOpen,
-                                                       [this] (const juce::var& value)
-                                                       {
-                                                           auto target { row };
-                                                           target.setProperty (Id::isOpen.toJuceIdentifier(), value, nullptr);
-                                                       } };
+    jam::Parameters::Attachment isOpenAttachment { parameters,
+                                                   Id::session,
+                                                   Id::isOpen,
+                                                   [this] (const jam::PropertyValue& value)
+                                                   {
+                                                       row.setProperty (Id::isOpen, value);
+                                                   } };
 
     /** @brief Stdio subprocess client owning the child whatdbg DAP process and pipes. */
     jam::StdioClient client;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Session)
+    JAM_DECLARE_NON_COPYABLE (Session)
 };

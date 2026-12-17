@@ -1,5 +1,5 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 
 /** Runs in the terminal that the client opens for a launch.
  *
@@ -13,7 +13,6 @@ public:
      *
      *  On Windows, the first element is resolved to a full path against the working directory.
      *  CreateProcessW fails with error 2 for a relative target such as build/fixture.exe.
-     *  On Windows, an element that contains a space and does not start with a quote is quoted.
      *
      *  @param newCommFile      Channel name from the adapter: a pipe name on Windows, a FIFO path on macOS.
      *  @param newLaunchTarget  Target program and its arguments, one element for each.
@@ -25,7 +24,7 @@ public:
      *  Windows creates the target suspended, sends its process ID, and reads the reply. When the
      *  reply says didAttach, it waits for the target to exit. Otherwise it terminates the target.
      *  When the target cannot be created, it sends an error message.
-     *  macOS opens the reply FIFO with close-on-exec.
+     *  macOS opens the reply FIFO with close-on-exec. When the open fails, it writes the error text to stderr.
      *  It spawns the target with POSIX_SPAWN_START_SUSPENDED.
      *  It watches the exit of the target with a kqueue.
      *  It sends the process ID of the target.
@@ -37,16 +36,16 @@ public:
      *  @return The exit code of the target on both platforms. failedLaunchExitCode when the target does not
      *          start or does not attach.
      */
-    int run ();
+    int run();
 
 private:
-    /** Writes the process ID message: a JSON object with kind pid and the process ID, on one line.
+    /** Writes the process ID message: a JSON object with type pid and the process ID, on one line.
      *
      *  @param processId  Process ID of the target.
      */
     void sendPid (std::uint32_t processId);
 
-    /** Writes the error message: a JSON object with kind error and the text, on one line.
+    /** Writes the error message: a JSON object with type error and the text, on one line.
      *
      *  @param text  Failure text that the adapter shows in the failed launch response.
      */
@@ -67,13 +66,13 @@ private:
      *
      *  @return The line text. Empty when the channel ends before any byte arrives.
      */
-    jam::String getLine ();
+    jam::String getLine();
 
     /** Tells whether a reply line is the didAttach message.
      *
      *  @param line  Reply line from the adapter.
-     *  @return true when the kind member of the JSON object is didAttach. false when the line
-     *          does not parse as JSON, or when kind has another value.
+     *  @return true when the type member of the JSON object is didAttach. false when the line
+     *          does not parse as JSON, or when type is absent or has another value.
      */
     static bool isAttached (std::string_view line);
 
@@ -85,22 +84,22 @@ private:
      */
     jam::String commFile;
 
-    /** Target program and its arguments. Windows joins them with spaces into one command line.
+    /** Target program and its arguments. Windows joins them with jam::ChildProcess::getCommandLine.
      *  macOS passes them to posix_spawnp.
      */
     jam::Strings launchTarget;
 
-#if JUCE_WINDOWS
+#if JAM_WINDOWS
     /** Handle of the channel pipe that run opens. Closed when the member is destroyed. Windows only. */
     std::unique_ptr<void, decltype (&CloseHandle)> pipe { nullptr, &CloseHandle };
 #endif
 
-#if JUCE_MAC
+#if JAM_MAC
     /** Stream of the reply FIFO that run opens with close-on-exec, so the target does not inherit it.
      *  Closed when the member is destroyed. macOS only.
      */
     std::unique_ptr<FILE, decltype (&fclose)> readFifo { nullptr, &fclose };
 #endif
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Launcher)
+    JAM_DECLARE_NON_COPYABLE (Launcher)
 };

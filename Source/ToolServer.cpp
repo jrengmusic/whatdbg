@@ -4,10 +4,10 @@ ToolServer::ToolServer()
 {
     for (const auto& command : { Id::launch, Id::attach })
     {
-        server.addTool (jam::Strings::getView (command.toString()),
+        server.addTool (command,
                         [this] (const jam::Identifier& name, const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
                         {
-                            startSession (requestId, jam::Strings::getView (name.toString()), document, arguments);
+                            startSession (requestId, name, document, arguments);
                         });
     }
 
@@ -16,14 +16,14 @@ ToolServer::ToolServer()
                                  Id::stepOut, Id::pause, Id::exceptionInfo, Id::evaluate, Id::disconnect,
                                  Id::terminate })
     {
-        server.addTool (jam::Strings::getView (command.toString()),
+        server.addTool (command,
                         [this] (const jam::Identifier& name, const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
                         {
-                            sendToSession (requestId, jam::Strings::getView (name.toString()), document, arguments);
+                            sendToSession (requestId, name, document, arguments);
                         });
     }
 
-    server.addTool (jam::Strings::getView (Id::events.toString()),
+    server.addTool (Id::events,
                     [this] (const jam::Identifier&, const jam::String& requestId, const jam::JsonDocument& document, const jam::Document::Element& arguments)
                     {
                         requestSessionEvents (requestId, document, arguments);
@@ -33,41 +33,36 @@ ToolServer::ToolServer()
     {
         for (auto& [handle, session] : sessions)
         {
-            juce::ignoreUnused (handle);
+            jam::ignoreUnused (handle);
             session->cancelRequest (requestId);
         }
     };
 
     server.onInputClosed = [this]
     {
-        sessions.clear();
         quit();
     };
 
-    model.state.addListener (this);
+    model.stopAutoFlush();
+    model.getProperties().addListener (this);
 }
 
 ToolServer::~ToolServer()
 {
-    model.state.removeListener (this);
+    model.getProperties().removeListener (this);
 }
 
-const juce::String ToolServer::getApplicationName()
+const jam::String ToolServer::getApplicationName()
 {
-    return ProjectInfo::projectName;
+    return jam::String { ProjectInfo::projectName };
 }
 
-const juce::String ToolServer::getApplicationVersion()
+const jam::String ToolServer::getApplicationVersion()
 {
-    return ProjectInfo::versionString;
+    return jam::String { ProjectInfo::versionString };
 }
 
-bool ToolServer::moreThanOneInstanceAllowed()
-{
-    return true;
-}
-
-void ToolServer::initialise (const juce::String&)
+void ToolServer::initialise (const jam::String&)
 {
     server.start();
 }
@@ -76,60 +71,57 @@ void ToolServer::shutdown()
 {
 }
 
-void ToolServer::anotherInstanceStarted (const juce::String&)
+void ToolServer::propertyChanged (jam::Properties& tree, const jam::Identifier& property)
 {
-}
-
-void ToolServer::systemRequestedQuit()
-{
-    quit();
-}
-
-void ToolServer::suspended()
-{
-}
-
-void ToolServer::resumed()
-{
-}
-
-void ToolServer::unhandledException (const std::exception*, const juce::String&, int)
-{
-}
-
-void ToolServer::valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property)
-{
-    if (tree.hasType (jam::Identifier::toType (Id::session).toJuceIdentifier()))
+    if (tree.hasType (jam::Identifier::toType (Id::session)))
     {
-        const jam::String handle { tree[Id::id.toJuceIdentifier()].toString() };
+        const jam::String handle { jam::PropertyConvert::toString (tree.getProperty (Id::id)) };
 
-        if (sessions.contains (handle))
+        const auto sessionEntry { sessions.find (handle) };
+
+        if (sessionEntry != sessions.end())
         {
-            const jam::Identifier propertyId { property };
-            if (propertyId == Id::numMessages)
+            const auto& [sessionHandle, session] { *sessionEntry };
+            jam::ignoreUnused (sessionHandle);
+
+            if (property == Id::numMessages)
             {
-                sessions.at (handle)->setPendingMessages();
+                if (not session->setPendingMessages())
+                {
+                    jam::ignoreUnused (session->setClosed());
+                    closeSession (handle);
+                }
             }
-            else if (propertyId == Id::isOpen and static_cast<int> (tree[property]) == 0)
+            else if (property == Id::isOpen and jam::PropertyConvert::toInt (tree.getProperty (property)) == 0)
             {
-                sessions.at (handle)->setClosed();
-                sessions.erase (handle);
+                if (not session->setClosed())
+                    closeSession (handle);
             }
         }
     }
 }
 
+void ToolServer::handleAsyncUpdate()
+{
+    closedSessions.clear();
+}
+
+void ToolServer::closeSession (const jam::String& handle)
+{
+    closedSessions.add (std::move (sessions.at (handle)));
+    sessions.erase (handle);
+    triggerAsyncUpdate();
+}
+
 void ToolServer::startSession (const jam::String& requestId,
-                               std::string_view command,
+                               const jam::Identifier& command,
                                const jam::JsonDocument& document,
                                const jam::Document::Element& arguments)
 {
-    static constexpr std::string_view openFailedMessage { "failed to open whatdbg session" };
-
-    const auto workingDirectory { document.contains (arguments, jam::Strings::getView (Id::cwd.toString()))
-                                      ? juce::File { jam::String { document.getString (document.get (arguments, jam::Strings::getView (Id::cwd.toString()))) }.toJuceString() }
-                                      : juce::File::getCurrentWorkingDirectory() };
-    const jam::String handle { juce::Uuid().toDashedString() };
+    const auto workingDirectory { document.contains (arguments, Id::cwd)
+                                      ? jam::File { document.getString (document.get (arguments, Id::cwd)) }
+                                      : jam::File::getCurrentWorkingDirectory() };
+    const jam::String handle { jam::UUID {}.value };
     auto session { std::make_unique<Session> (model, handle) };
 
     session->onResponse = [this] (const jam::String& id, std::string_view content)
@@ -142,21 +134,19 @@ void ToolServer::startSession (const jam::String& requestId,
         server.sendToolError (id, text);
     };
 
-    session->onFailed = [this] (const jam::String& failedHandle)
-    {
-        sessions.erase (failedHandle);
-    };
-
-    const bool isOpened { session->open (juce::File::getSpecialLocation (juce::File::currentExecutableFile), workingDirectory) };
+    const bool isOpened { session->open (jam::File::getCurrentExecutableFile(), workingDirectory) };
 
     if (isOpened)
     {
-        sessions.emplace (handle, std::move (session));
-        sessions.at (handle)->startHandshake (requestId, command, document, arguments);
+        const auto [sessionEntry, isAdded] { sessions.emplace (handle, std::move (session)) };
+        EXPECT (isAdded);
+        jam::ignoreUnused (isAdded);
+        const auto& [sessionHandle, openedSession] { *sessionEntry };
+        openedSession->startHandshake (requestId, command, document, arguments);
     }
     else
     {
-        server.sendToolError (requestId, openFailedMessage);
+        server.sendToolError (requestId, text::Diagnostics::failSessionOpen);
     }
 }
 
@@ -165,34 +155,47 @@ void ToolServer::sendToSession (const jam::String& requestId,
                                 const jam::JsonDocument& document,
                                 const jam::Document::Element& arguments)
 {
-    const jam::String handle { document.getString (document.get (arguments, jam::Strings::getView (Id::session.toString()))) };
+    const jam::String handle { document.getString (document.get (arguments, Id::session)) };
 
-    if (sessions.contains (handle))
-        sessions.at (handle)->send (requestId, command, document, arguments);
+    const auto sessionEntry { sessions.find (handle) };
+
+    if (sessionEntry != sessions.end())
+    {
+        const auto& [sessionHandle, session] { *sessionEntry };
+        session->send (requestId, command, document, arguments);
+    }
     else
+    {
         sendUnknownSessionError (requestId, handle);
+    }
 }
 
 void ToolServer::requestSessionEvents (const jam::String& requestId,
                                        const jam::JsonDocument& document,
                                        const jam::Document::Element& arguments)
 {
-    const jam::String handle { document.getString (document.get (arguments, jam::Strings::getView (Id::session.toString()))) };
-    const auto timeoutMs { jam::String::getNumber<int> (document.getView (document.get (arguments, jam::Strings::getView (Id::timeoutMs.toString())))) };
+    const jam::String handle { document.getString (document.get (arguments, Id::session)) };
+    const auto timeoutMs { jam::String::getNumber<int> (document.getView (document.get (arguments, Id::timeoutMs))) };
 
-    if (sessions.contains (handle))
-        sessions.at (handle)->requestEvents (requestId, timeoutMs);
+    const auto sessionEntry { sessions.find (handle) };
+
+    if (sessionEntry != sessions.end())
+    {
+        const auto& [sessionHandle, session] { *sessionEntry };
+
+        if (not session->requestEvents (requestId, timeoutMs))
+            closeSession (handle);
+    }
     else
+    {
         sendUnknownSessionError (requestId, handle);
+    }
 }
 
 void ToolServer::sendUnknownSessionError (const jam::String& requestId, std::string_view handle)
 {
-    static constexpr std::string_view unknownSessionPrefix { "unknown session: " };
+    jam::String errorText { text::Diagnostics::failUnknownSession };
 
-    jam::String errorText;
-
-    jam::String::appendBytes (errorText, unknownSessionPrefix);
-    jam::String::appendBytes (errorText, handle);
+    errorText.append (handle);
     server.sendToolError (requestId, errorText);
 }

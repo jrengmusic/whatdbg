@@ -1,9 +1,10 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "../generated/Generated.h"
 
 namespace dap
 {
+/*____________________________________________________________________________*/
 
 /** Return the next DAP sequence number and store the value after it.
  *
@@ -11,7 +12,10 @@ namespace dap
  *
  *  @return The sequence number of the message being built.
  */
-int nextSeq () noexcept;
+int nextSeq() noexcept;
+
+/** Sequence number of a request that the adapter writes for itself. Such a request does not go to the client. */
+static constexpr int internalSeq { 0 };
 
 /** Append the members of a response object: seq, type, request_seq, command, and success.
  *
@@ -38,22 +42,14 @@ void appendEventMembers (jam::String& json, std::string_view event);
  *  The caller opens and closes the object.
  *
  *  @param json     Output text that receives the members.
+ *  @param seq      Sequence number of the request.
  *  @param command  DAP command name.
  */
-void appendRequestMembers (jam::String& json, std::string_view command);
-
-/** Append the seq and type members that the response, event, and request objects share.
- *
- *  Each call takes the next sequence number through nextSeq. The caller opens and closes the object.
- *
- *  @param json  Output text that receives the members.
- *  @param type  Message type: request, response, or event.
- */
-void appendMessageMembers (jam::String& json, std::string_view type);
+void appendRequestMembers (jam::String& json, int seq, std::string_view command);
 
 /** Append a response object that has a body.
  *
- *  @tparam Function  Callable that takes a std::string& and appends the body members.
+ *  @tparam Function  Callable that takes a jam::String& and appends the body members.
  *  @param json        Output text that receives the response object.
  *  @param requestSeq  Sequence number of the request that this response answers.
  *  @param command     DAP command name.
@@ -91,7 +87,7 @@ void appendErrorResponse (jam::String& json, int requestSeq, std::string_view co
 
 /** Append an event object that has a body.
  *
- *  @tparam Function  Callable that takes a std::string& and appends the body members.
+ *  @tparam Function  Callable that takes a jam::String& and appends the body members.
  *  @param json        Output text that receives the event object.
  *  @param event       DAP event name.
  *  @param appendBody  Appends the members of the body object.
@@ -116,25 +112,26 @@ void appendEvent (jam::String& json, std::string_view event);
 
 /** Append a request object that has an arguments object.
  *
- *  @tparam Function        Callable that takes a std::string& and appends the argument members.
+ *  @tparam Function        Callable that takes a jam::String& and appends the argument members.
  *  @param json             Output text that receives the request object.
+ *  @param seq              Sequence number of the request.
  *  @param command          DAP command name.
  *  @param appendArguments  Appends the members of the arguments object.
  */
 template <typename Function>
-void appendRequest (jam::String& json, std::string_view command, const Function& appendArguments)
+void appendRequest (jam::String& json, int seq, std::string_view command, const Function& appendArguments)
 {
-    jam::JsonWriter::appendObject (json, [command, &appendArguments] (jam::String& members)
+    jam::JsonWriter::appendObject (json, [seq, command, &appendArguments] (jam::String& members)
     {
-        appendRequestMembers (members, command);
+        appendRequestMembers (members, seq, command);
         jam::JsonWriter::appendKey (members, Id::arguments);
         jam::JsonWriter::appendObject (members, appendArguments);
     });
 }
 
-/** Return a request document with a command and an arguments object.
+/** Return a request document with a command and an arguments object. Its sequence number is internalSeq.
  *
- *  @tparam Function       Callable that takes a std::string& and appends the argument members.
+ *  @tparam Function       Callable that takes a jam::String& and appends the argument members.
  *  @param command         DAP command name.
  *  @param appendArguments Appends the members of the arguments object.
  *  @return The parsed request document.
@@ -144,12 +141,12 @@ jam::JsonDocument getRequest (std::string_view command, const Function& appendAr
 {
     jam::String json;
 
-    appendRequest (json, command, appendArguments);
+    appendRequest (json, internalSeq, command, appendArguments);
 
     return std::move (*jam::JsonDocument::parse (std::move (json)));
 }
 
-/** Return a request document with a command and no arguments member.
+/** Return a request document with a command and no arguments member. Its sequence number is internalSeq.
  *
  *  @param command  DAP command name.
  *  @return The parsed request document.
@@ -174,7 +171,8 @@ void appendSource (jam::String& json, std::string_view name, std::string_view pa
 
 /** Append the capability flags of the initialize response.
  *
- *  The flags are key and value pairs. The caller opens and closes the object.
+ *  Only the capabilities that the adapter has are written, each one with the value true. DAP reads an
+ *  absent flag as false. The caller opens and closes the object.
  *
  *  @param json  Output text that receives the flags.
  */
@@ -182,14 +180,14 @@ void appendCapabilities (jam::String& json);
 
 /** Append the members of the arguments object of a runInTerminal request: kind, cwd, and args.
  *
- *  The caller opens and closes the object. cwd is written only when it is not empty.
+ *  The caller opens and closes the object. cwd is always written, because DAP requires it.
  *
  *  @param json  Output text that receives the members.
  *  @param type  Terminal type that the client uses, such as external or integrated.
- *  @param cwd   Working directory of the target.
+ *  @param cwd   Working directory of the target. Empty when the launch request has none.
  *  @param args  Command line of the Launcher, one element for each argument.
  */
-void appendRunInTerminalArguments (jam::String& json, const jam::Identifier& type, std::string_view cwd, const jam::Strings& args);
+void appendRunInTerminalArguments (jam::String& json, jam::Identifier type, std::string_view cwd, const jam::Strings& args);
 
 /** Return a stopped event for a stop reason on one thread, with allThreadsStopped set to true.
  *
@@ -197,7 +195,7 @@ void appendRunInTerminalArguments (jam::String& json, const jam::Identifier& typ
  *  @param threadId  OS thread id of the thread that stopped.
  *  @return The serialized event.
  */
-jam::String getStoppedEvent (std::string_view reason, int threadId);
+jam::String getStoppedEvent (std::string_view reason, std::uint32_t threadId);
 
 /** Return the text of an exception: its code and its address, in hexadecimal.
  *
@@ -205,7 +203,7 @@ jam::String getStoppedEvent (std::string_view reason, int threadId);
  *  @param exceptionAddress  Address where the exception occurred.
  *  @return Text in the form 0x\<code\> at 0x\<address\>, in hexadecimal digits.
  */
-jam::String getExceptionDescription (juce::int64 exceptionCode, juce::int64 exceptionAddress);
+jam::String getExceptionDescription (int64_t exceptionCode, int64_t exceptionAddress);
 
 /** Return a stopped event with reason exception.
  *
@@ -214,7 +212,7 @@ jam::String getExceptionDescription (juce::int64 exceptionCode, juce::int64 exce
  *  @param threadId       OS thread id of the thread that stopped.
  *  @return The serialized event.
  */
-jam::String getExceptionStoppedEvent (std::string_view exceptionName, std::string_view description, int threadId);
+jam::String getExceptionStoppedEvent (std::string_view exceptionName, std::string_view description, std::uint32_t threadId);
 
 /** Return an output event on standard error that reports an unhandled exception.
  *
@@ -241,4 +239,5 @@ jam::String getProcessEvent (std::string_view name, std::uint32_t processId, std
  */
 jam::String getOutputEvent (std::string_view category, std::string_view output);
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace dap

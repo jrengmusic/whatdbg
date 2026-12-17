@@ -5,16 +5,17 @@
 
 ## Overview
 
-**Purpose:** whatdbg is a DAP debug adapter for C/C++ development with neovim. On Windows it uses Microsoft's dbgeng (the engine behind WinDbg). On macOS it uses LLVM's liblldb (the engine behind Xcode's debugger). Both backends are embedded as BinaryData and extracted at runtime (sidecar pattern).
+**Purpose:** whatdbg is a DAP debug adapter for C/C++ development with neovim. On Windows it uses Microsoft's dbgeng (the engine behind WinDbg). On macOS it uses LLVM's liblldb (the engine behind Xcode's debugger). Both backends are embedded as BinaryData and extracted at runtime into `~/.config/whatdbg` (sidecar pattern).
 **Target End-User:** C/C++ developer using neovim + nvim-dap on Windows or macOS.
 **Core Workflow:** Launch or attach to any native executable (standalone apps, DAW-hosted plugins, services), set breakpoints, step through code, inspect variables, evaluate expressions — all from nvim-dap.
+**Other modes:** `whatdbg --mcp` serves debug sessions as Model Context Protocol tools on stdin and stdout. Each session is a child whatdbg process. `whatdbg --help` prints the help page.
 
 ---
 
 ## Technology Stack
 
 - **Language:** C++17
-- **Framework:** JUCE (console application, no GUI)
+- **Framework:** JAM (console application, no GUI, no JUCE dependency)
 - **Debug Engine:** Microsoft dbgeng COM API (Windows) / LLVM liblldb SB API (macOS) — both sidecar, embedded via BinaryData
 - **Protocol:** Debug Adapter Protocol (DAP) over stdin/stdout
 - **DAP Client:** nvim-dap + nvim-dap-ui
@@ -29,26 +30,29 @@
 
    | Thread | Owns | Never does |
    |---|---|---|
-   | Message thread (the main thread, the JUCE message loop) | `Whatdbg`, `WHATDBGModel`, `Processor::prepare`, `Processor::releaseResources`, the `isRunning` listener | an engine call; a write to stdout |
-   | Engine context (`Processor`, the `jam::AsyncUpdater` serial context) | `Session`, `BreakpointManager`, `VariableManager`, `StopManager`, the `commands` and `cancellations` tables, the stdout frames (`addMessage`) | a touch of the `juce::ValueTree` |
-   | Stdin readiness context (the default context of the `jam::AsyncOutputStream` in `jam::StdioServer`) | the read of stdin into the input ring; at the end of stdin, the release store of `Id::isInputClosed` | anything else |
+   | Message thread (the main thread, the `jam::MessageManager` loop) | `Whatdbg`, `WHATDBGModel`, `Processor::prepare`, `Processor::releaseResources`, the `isRunning` attachment | an engine call; a write to stdout |
+   | Engine context (`Processor`, a `jam::SerialContext`) | `Session`, `BreakpointManager`, `VariableManager`, `StopManager`, the `commands` table, the stdout frames (`addMessage`) | a touch of the `jam::Properties` tree |
+   | Stdin readiness context (Windows: the default context of the `jam::AsyncOutputStream` in `jam::StdioServer`; macOS: the message loop) | the read of stdin into the input ring; at the end of stdin, the release store of `Id::isInputClosed` | anything else |
 
-   The data flows one way: stdin → readiness context → `jam::StdioServer` input ring → engine context (`applyPendingRequests`, `onRequest`, `onCommand`) → `addMessage` → `jam::StdioServer` output ring → stdout. Model parameters flow from the engine context to the message thread. The end of stdin flows one way too: readiness context → `Id::isInputClosed` in the Model → engine context (`drainInputClosed`) → `Id::isRunning` → message thread.
+   The data flows one way: stdin → readiness context → `jam::StdioServer` input ring → engine context (`drainPendingRequests`, `onRequest`, `onCommand`) → `addMessage` → `jam::StdioServer` output ring → stdout. Model parameters flow from the engine context to the message thread. The end of stdin flows one way too: readiness context → `Id::isInputClosed` in the Model → engine context (`drainInputClosed`) → `Id::isRunning` → message thread.
 2. **Engine events:** the platform backend (COM callbacks on Windows, `pollEvents` on macOS) reports through `Session::events`, keyed by `Id::`:
 
    | Key | Owner | Effect |
    |---|---|---|
-   | `initialBreak`, `pause`, `exception`, `breakpoint`, `step`, `moduleLoad` | `StopManager` | stores `stopReason` and its payload in the Model; `process` then runs one stop drain |
+   | `initialBreak`, `pause`, `exception`, `breakpoint`, `step`, `breakIn`, `moduleLoad` | `StopManager` | stores `stopReason` and its payload in the Model; `process` then runs one stop drain |
    | `targetProcessId` | `Processor` | stores `targetProcessId` |
-   | `exited`, `terminated` | `Processor` | `drainProcessExited`: `exited` and `terminated` events |
+   | `exited`, `terminated` | `Processor` | `executionState = exited`; `process` then runs `drainProcessExited`: `exited` and `terminated` events |
    | `running` | `Processor` | `executionState = running` |
    | `breakpointLocationFound` | `Processor` | `BreakpointManager::onBreakpointLocationFound` events |
    | `console`, `standardOutput`, `standardError` | `Processor` | one `output` event for each report |
+   | `runInTerminal` | `Processor` | calls `triggerAsyncUpdate`; `process` then reads the launch channel |
+   | `didAttach` | `Processor` | stores the attached state and sends the successful `launch` response |
+   | `error` | `Processor` | sends a failed `launch` response with the error text |
 
    The backend never writes to stdout.
-3. **Sidecar Isolation:** Debug engine DLLs/dylibs are extracted from BinaryData at startup. LoadLibrary/dlopen from extracted path ensures deterministic version. On macOS, a re-exec trampoline sets DYLD_LIBRARY_PATH before the second invocation.
+3. **Sidecar Isolation:** Debug engine DLLs/dylibs are extracted from BinaryData at startup. On Windows, `LoadLibraryExW` loads the extracted `dbgeng.dll`. On macOS, the process re-execs itself with `DYLD_LIBRARY_PATH` set, and dyld loads the extracted `liblldb.dylib`.
 4. **BLESSED Compliance:** All code follows Bound, Lean, Explicit, SSOT, Stateless, Encapsulation, Deterministic principles.
-5. **Debug-Only Logging:** File logging via `jam::debug::Log`, installed by a `jam::debug::Log::Scope` compiled out in Release builds (`#if JUCE_DEBUG`).
+5. **Debug-Only Logging:** File logging via `jam::Logger` into `~/.config/whatdbg/whatdbg.log`, compiled out in Release builds (`#if JAM_DEBUG`).
 
 ---
 
@@ -59,9 +63,9 @@
 **User Flow (Happy Path), Windows:**
 1. User starts debug session in nvim-dap with launch configuration
 2. whatdbg receives DAP `launch` request with program path
-3. whatdbg calls `CreateProcess2` with `DEBUG_ONLY_THIS_PROCESS | CREATE_NEW_CONSOLE`
-4. DAW launches in a new console window
-5. whatdbg captures PID from `CreateProcess` callback via `GetProcessId(handle)`
+3. With `console` set to `internalConsole`, whatdbg calls `CreateProcessW` with `CREATE_SUSPENDED | CREATE_NO_WINDOW`, then `AttachProcess` on the suspended process. Any other `console` value sends the `runInTerminal` reverse request; `Launcher` (`whatdbg --comm-file … --launch-target …`) creates the suspended target in the terminal of the client, and the adapter attaches to it. When the client does not support `runInTerminal`, the `launch` request gets an error response
+4. The program starts with captured stdout and stderr (`internalConsole`), or in the terminal of the client (`runInTerminal`)
+5. whatdbg stores the process id in `Id::targetProcessId`
 6. Initial `EXCEPTION_BREAKPOINT` (INT3) fires — whatdbg holds target stopped
 7. User's DAP client sends `configurationDone`
 8. whatdbg emits DAP `process` event with `name` (the program path), `systemProcessId`, `isLocalProcess: true`, and `startMethod: "launch"`
@@ -71,7 +75,7 @@
 **User Flow (Happy Path), macOS:**
 1. User starts debug session in nvim-dap with launch configuration
 2. whatdbg receives DAP `launch` request with program path
-3. whatdbg builds an `SBLaunchInfo` with `eLaunchFlagDebug | eLaunchFlagStopAtEntry` and calls `target.Launch`
+3. With `console` set to `internalConsole`, whatdbg builds an `SBLaunchInfo` with `eLaunchFlagDebug | eLaunchFlagInheritTCCFromParent | eLaunchFlagStopAtEntry` and calls `target.Launch`. The target inherits the environment of the adapter, without the two variables of the re-exec. Any other `console` value goes through `runInTerminal` and `Launcher`, as on Windows
 4. whatdbg captures PID from the returned `SBProcess`
 5. The target stops at entry (liblldb's own stop-at-entry, not an injected breakpoint)
 6. User's DAP client sends `configurationDone`
@@ -80,9 +84,9 @@
 9. The program runs normally, user works with it
 
 **Edge Cases:**
-- Program path with spaces: quoted automatically (`"C:\Program Files\..."`) on Windows; macOS passes argv entries unquoted through `SBLaunchInfo`
-- Program not found: `CreateProcess2` (Windows) / `target.Launch` (macOS) returns failure, DAP error response sent
-- Target crashes during launch: exit is observed via the platform's own event path (Windows `ExitProcess` callback, macOS `onProcessStateStopped`/`eStateExited`), DAP `exited` + `terminated` events emitted; no `process` event is sent — the session never reaches the initial-break resume, and there is no live process to identify
+- Program path with spaces: quoted automatically (`"C:\Program Files\..."`) on Windows; macOS passes the path to `SBDebugger::CreateTarget` without quotes
+- Program not found: `CreateProcessW` (Windows) fails, or `CreateTarget` or `target.Launch` (macOS) gives no valid process; whatdbg sends a DAP error response
+- Target crashes during launch: exit is observed via the platform's own event path (Windows `ExitProcess` callback, macOS `onProcessStateExited`), DAP `exited` + `terminated` events emitted; no `process` event is sent — the session never reaches the initial-break resume, and there is no live process to identify
 
 **Error Handling:**
 
@@ -90,6 +94,7 @@
 |-----------|-----------|---------------|
 | Invalid program path | DAP error response | Launch call fails, logged |
 | Launch failure | DAP error response | Error logged, session not started |
+| Client without `runInTerminal`, `console` not `internalConsole` | DAP error response | Session not started |
 
 ---
 
@@ -105,7 +110,7 @@
 
 **Edge Cases:**
 - Invalid PID: attach call returns failure on both platforms
-- Process exits during attach: observed via the platform's own event path (Windows `ExitProcess` callback, macOS `onProcessStateStopped`/`eStateExited`)
+- Process exits during attach: observed via the platform's own event path (Windows `ExitProcess` callback, macOS `onProcessStateExited`)
 
 ---
 
@@ -114,31 +119,31 @@
 **User Flow (Happy Path):**
 1. User sets breakpoint in a source file via nvim-dap
 2. DAP `setBreakpoints` request received with source path and line numbers
-3. whatdbg calls `Session::addBreakpointByLocation`, which internally calls `getOffsetStatus`, then `getOffset`, then `addBreakpoint` on both platforms
+3. whatdbg calls `Session::addBreakpointByLocation` — Windows: `GetSourceEntriesByLine`, then `addBreakpoint` at the returned offset; macOS: `target.BreakpointCreateByLocation`
 4. If resolved: response has `verified: true`
-5. If not resolved (module not loaded yet): the registry entry keeps an empty `engineId`, response has `verified: false`
+5. If not resolved (module not loaded yet): the registry entry keeps `resolvedLine` 0, response has `verified: false`. On Windows `engineId` is also empty; on macOS it holds the pending liblldb breakpoint
 6. When a module loads: pending BPs are retried — Windows via the `LoadModule` callback after a per-module `.reload /f`; macOS via `onBreakpointEvent` (locations resolved or added), which reports `Session::events (breakpointLocationFound)`; the `Processor` entry calls `BreakpointManager::onBreakpointLocationFound`
-7. When a BP hits: DAP `stopped` event with `reason: "breakpoint"` — Windows via the `Breakpoint` callback, macOS via `onProcessStateStopped`'s `lldb::eStopReasonBreakpoint` case
+7. When a BP hits: DAP `stopped` event with `reason: "breakpoint"` — Windows via the `Breakpoint` callback, macOS via the `lldb::eStopReasonBreakpoint` entry of the `stopReasons` table (`onBreakpointStop`)
 
 **Deferred Resolution:**
-- BPs set before module load: `engineId` is empty, resolved once the owning module loads
+- BPs set before module load: `resolvedLine` is 0 (on Windows `engineId` is also empty), resolved once the owning module loads
 - Windows: BPs set after module load call `forceReloadAllSymbols()` (global `.reload /f`) once, then retry
-- Resolution strategy: `getSourceOffset` (`Source/debug/Session.cpp`, a file-local `static` function — not a `Session` member) tries the full Windows path first. If that fails it retries with the basename, then matches the stored PDB path against the requested path before it returns the address. `Session` owns this match. The caller does not re-check it. macOS resolves via `getLineEntry` (`Session_mac.cpp`, file-local `static`), which scans every loaded module's compile units with `SBCompileUnit::FindLineEntryIndex` against an `SBFileSpec` for the requested path.
-- `BreakpointManager::hasUnresolvedBreakpoints()` (private) is the one truth for unresolved work. It derives the answer from the registry.
+- Resolution strategy: Windows calls `GetSourceEntriesByLine` with `DEBUG_GSEL_ALLOW_HIGHER | DEBUG_GSEL_NEAREST_ONLY`, so dbgeng gives the nearest executable line at or after the requested line. macOS calls `target.BreakpointCreateByLocation`, and liblldb resolves the line in every loaded module.
+- On Windows, `BreakpointManager::hasUnresolvedBreakpoints()` (private) is the one truth for unresolved work. It derives the answer from the registry. On macOS liblldb resolves pending breakpoints.
 
 **Edge Cases:**
 - BP on function signature line: resolves to first executable line inside body (PDB/MSVC behavior)
-- BP on blank/comment line: `lineSearchWindow` (4 lines) searches nearby executable lines
-- Module with `!` in name (e.g., "JRENG! Filter Strip"): `juce::String::quoted()` handles dbgeng command parsing
-- Plugin removed and re-added: `UnloadModule` + `LoadModule` — pending BPs re-resolve on new `LoadModule`
+- BP on blank/comment line: the engine moves it to the next executable line
+- Module with `!` in name (e.g., "JRENG! Filter Strip"): `jam::String::quoted()` handles dbgeng command parsing
+- Plugin removed and re-added: whatdbg retries only the breakpoints that are still pending when the new `LoadModule` arrives. dbgeng owns each breakpoint that is already resolved
 - BP removed while unresolved: `removeOrphanedBreakpoints` erases it from the registry
 
 **Error Handling:**
 
 | Condition | User Sees | System Action |
 |-----------|-----------|---------------|
-| Source file not in any loaded module | `verified: false`, pending message | Registry entry keeps an empty `engineId` |
-| `getOffsetStatus` E_UNEXPECTED | BP stays unresolved | `engineBusy` stops the line search, no crash |
+| Source file not in any loaded module | `verified: false`, pending message | Registry entry keeps `resolvedLine` 0; on Windows also an empty `engineId` |
+| `GetSourceEntriesByLine` gives no entry | BP stays unresolved | Registry entry keeps an empty `engineId`, no crash |
 | Module load storm (100+ modules) | Brief delay during startup | Per-module `.reload /f` (not global) |
 
 ---
@@ -165,7 +170,7 @@ stepOut (`gu`) uses an internal breakpoint at the return address. The `Breakpoin
 
 **Edge Cases:**
 - Step into system code (no source): cursor shows disassembly location in stack, no source mapping
-- Step during module load: handled by deferred event priority guards
+- Step during module load: on Windows the module load does not stop the step. After the step, `onReload` retries the pending breakpoints
 
 ---
 
@@ -195,8 +200,9 @@ stepOut (`gu`) uses an internal breakpoint at the return address. The `Breakpoin
 
 **Edge Cases:**
 - Windows: pause shows `ntdll!DbgBreakPoint` in stack — expected, the injected break-in thread
-- Continue after pause: resumes normally on both platforms (`SetExecutionStatus(DEBUG_STATUS_GO)` on Windows, `Session::resume`'s `SBProcess::Continue` on macOS)
-- Breakpoints after pause: work normally; Windows additionally runs `.reload /f` to ensure symbols are loaded
+- Pause before the target runs (initial break): the pause stays pending, and the target stops after the resume
+- Continue after pause: resumes normally on both platforms (Windows: `SetExecutionStatus` with `DEBUG_STATUS_GO`, or `DEBUG_STATUS_STEP_INTO` first when a breakpoint is at the current instruction; macOS: `SBProcess::Continue` in `Session::resume`)
+- Breakpoints after pause: work normally; on Windows, `setBreakpoints` runs `.reload /f` when a breakpoint is unresolved
 - nvim-dap "No thread to stop": fixed by emitting DAP `thread` event with `reason: "started"` on target start
 
 ---
@@ -210,47 +216,52 @@ stepOut (`gu`) uses an internal breakpoint at the return address. The `Breakpoin
 4. Sets thread context via `setCurrentThreadBySystemId`
 5. Returns "Locals" scope with `variablesReference`
 6. nvim-dap sends `variables` request with `variablesReference`
-7. whatdbg calls `getLocals(frameIndex)` or `getVariableChildren(frameIndex, symbolIndex)`
+7. whatdbg calls `applyToLocals (frameIndex, function)` or `applyToVariableChildren (frameIndex, symbolIndex, function)`
 8. Variables displayed with name, value, type, expand triangle for composite types
 
 **Symbol Group (Windows):**
 - `IDebugSymbolGroup2` via `GetScopeSymbolGroup2(DEBUG_SCOPE_GROUP_ALL)`
-- Cached per frame via `getOrCreateSymbolGroup`, invalidated on every stop event
-- Expansion via `ExpandSymbol` — children persist in cached group across requests
+- Cached per frame via `getOrCreateSymbolGroup`, discarded at each resume, each step and on a change of thread
+- Expansion via `ExpandSymbol`. Each expansion can change the index of every symbol in the group, so no code reads a group index after an expansion
+- `Session::variables` records each value that a stop gave out: the index of its parent record, and its position below that parent. `findVariable` finds the group index from the record, and `expandVariable` expands the path to it
 
 **Variable Values (macOS):**
-- `SBFrame::GetVariables` returns the frame's `SBValue`s directly; each is formatted through `getVariableObject`, which reads name/value/type and recurses into `SBValue::GetChildAtIndex` for expandable variables — no separate symbol-group cache is needed, liblldb owns that caching internally
+- `SBFrame::GetVariables` returns the frame's `SBValue`s directly; `applyToVariable` gives each one's name, `getDisplayValue` text and type to the callable. `applyToVariableChildren` reads `SBValue::GetChildAtIndex` for expandable variables
+- `Session::variables` holds each value that a stop gave out and that has children
+- A variable shows 1024 children at most
+
+**Symbol index (both platforms):** the position in `Session::variables`. A reference at any level stays valid after a change of frame or thread. `resetSymbolGroupCache` clears the list
 
 **Value Formatting (formatSymbolValue, Windows):**
 - `0n877` → `877` (dbgeng decimal prefix stripped)
 - `0x00000000\`10db01b0` → `0x0000000010db01b0` (backtick stripped)
 - `0x... class Foo *` → `0x...` (trailing type stripped from pointers)
-- `class juce::String` / `struct Foo` → empty (type column + triangle sufficient)
+- `class jam::String` / `struct Foo` → empty (type column + triangle sufficient)
 
 **Pretty-Printing (Windows, 4 types):**
-- `juce::String`: expand text → data → `ReadMultiByteStringVirtual` → `"actual content"`
-- `std::basic_string<char>`: SSO detection on `_Mysize < 16` (not `_Myres`) → `_Buf` if true, else `_Ptr` → `"content"`
+- `jam::String`: the `storage` child, formatted as `std::basic_string<char>` → `"actual content"`
+- `std::basic_string<char>`: SSO detection on `_Myres < 16` (the capacity) → `_Buf` if true, else `_Ptr` → `"content"`
 - `std::unique_ptr<T>`: `_Mypair._Myval2` → address or `null`
 - `std::vector<T>`: `_Myfirst`/`_Mylast` pointer diff / element type size → `size=N`
 
-**Pretty-Printing (macOS):** `SessionPrettyPrint_mac.cpp` formats `juce::String`, `std::unique_ptr<T>`, and the same filtered-symbol set below through liblldb's own `SBValue` summary/child API rather than raw memory reads.
+**Pretty-Printing (macOS):** `SessionPrettyPrint_mac.cpp` formats `jam::String` through the `SBValue` summary of its `storage` child. liblldb formats every other type. `Session_mac.cpp` applies the filtered symbols below.
 
 **Filtered Symbols (both platforms, `debug::shouldSkipSymbol`, `Source/debug/PrettyPrint.h`):**
 - Any name starting with `<` — covers MSVC range-for internals (`<begin>$L0`, `<end>$L0`, `<range>$L0`) and unavailable-value sentinels
 - `leakDetectorNNN` — JUCE leak detector members
 - `__vfptr` — vtable pointers
-- `juce::compileUnitMismatchSentinel` — per-TU compile-unit mismatch guard
+- `juce::compileUnitMismatchSentinel` and `jam::compileUnitMismatchSentinel` — per-TU compile-unit mismatch guards of JUCE and JAM targets
 
 **variablesReference Scheme:**
-- `nextVariablesRef` counter, resets on every stop event
-- Scope ref: maps to (frameIndex, -1) — top-level locals
-- Child ref: maps to (frameIndex, symbolIndex) — expanded variable's children
-- `variablesRefMap: std::unordered_map<int, std::pair<int, int>>`
+- `nextVariablesRef` counter, resets at each resume and each step
+- Scope ref: maps to (threadSystemId, frameIndex, -1) — top-level locals
+- Child ref: maps to (threadSystemId, frameIndex, symbolIndex) — expanded variable's children
+- `variablesRefMap: jam::HashMap<int, std::tuple<std::uint32_t, int, int>>`
 
 **Frame ID Scheme:**
-- `nextFrameId` counter, resets on every stop event
+- `nextFrameId` counter, resets at each resume and each step
 - `onStackTrace` assigns unique IDs per frame across all threads
-- `frameIdMap: std::unordered_map<int, std::pair<std::uint32_t, int>>` — frameId → (threadSystemId, frameIndex)
+- `frameIdMap: jam::HashMap<int, std::pair<std::uint32_t, int>>` — frameId → (threadSystemId, frameIndex)
 
 **Edge Cases:**
 - Windows: `static constexpr` members: `<Value unavailable error>` — compiler optimized out, no runtime address
@@ -264,10 +275,10 @@ stepOut (`gu`) uses an internal breakpoint at the return address. The `Breakpoin
 **User Flow (Happy Path), Windows:**
 1. Target stopped, user types expression in nvim-dap REPL
 2. DAP `evaluate` request received with expression string and optional frameId
-3. `Session::evaluateExpression` gets the scope symbol group with `getOrCreateSymbolGroup (frameIndex)`
+3. `Session::evaluateExpression` sets the scope of the frame with `setScope (frameIndex)` and creates a symbol group with `CreateSymbolGroup2`
 4. It adds `SYMOPT_NO_PUBLICS` to the symbol options. A scope guard restores the previous options.
 5. `AddSymbol (expression)` adds the expression to the group. Success needs the result `S_OK`.
-6. `getSymbolValue` reads the value through `formatSymbolValue` and `prettyPrint`. A scope guard removes the symbol.
+6. `getSymbolValue` reads the value through `formatSymbolValue` and `prettyPrint`. The group dies with the call.
 7. An empty result gives the error response `Could not evaluate: <expr>` from `Processor::onEvaluate`
 8. DAP evaluate response with formatted result
 
@@ -275,7 +286,7 @@ stepOut (`gu`) uses an internal breakpoint at the return address. The `Breakpoin
 1. Target stopped, user types expression in nvim-dap REPL
 2. DAP `evaluate` request received with expression string and optional frameId
 3. whatdbg calls `Session::evaluateExpression`, which selects the requested frame and reads the expression as a variable path with `SBFrame::GetValueForVariablePath`. Only when that fails, and the request `context` is not `hover`, it calls `SBFrame::EvaluateExpression`
-4. The resulting `SBValue` is formatted through the same `getVariableObject`/pretty-print path used for variable inspection
+4. The resulting `SBValue` is formatted through the same `getDisplayValue` path used for variable inspection
 5. DAP evaluate response with formatted result
 
 **Supported Expressions:**
@@ -288,12 +299,12 @@ stepOut (`gu`) uses an internal breakpoint at the return address. The `Breakpoin
 - sizeof: `sizeof(MyStruct)`
 
 **Not Supported, Windows:**
-- Method calls: `str.toRawUTF8()`, `vec.size()` — dbgeng's `??` cannot execute code in the target
+- Method calls: `str.toRawUTF8()`, `vec.size()` — `AddSymbol` does not run code in the target
 - Error text returned for unsupported expressions
 
 **macOS:** `SBFrame::EvaluateExpression` is Clang-based and can execute code in the
 target, so method-call support differs from Windows — not independently verified
-by this document's audit pass; treat as untested until confirmed against `tests/smoke`.
+by this document's audit pass; treat as untested.
 
 **Edge Cases:**
 - Hover evaluation: `supportsEvaluateForHovers: true` in capabilities
@@ -309,10 +320,11 @@ by this document's audit pass; treat as untested until confirmed against `tests/
 3. The callback reports `Session::events (console, text)`
 4. The `Processor` entry emits one DAP `output` event with `category: "console"` for each report
 5. Message appears in nvim-dap REPL panel
+6. With `internalConsole`, `Session::sendOutput` reads the stdout and stderr pipes of the target, and whatdbg sends `output` events with category `stdout` or `stderr`
 
 **User Flow (Happy Path), macOS:**
 1. Target writes to stdout or stderr
-2. `drainProcessStdio` (`Session_mac.cpp`, called from `pollEvents`) polls `SBProcess::GetSTDOUT`/`GetSTDERR`
+2. After each `pollEvents`, `Processor::drainOutput` calls `Session::sendOutput`, which reads `SBProcess::GetSTDOUT` and the stderr FIFO. It reads once for each pass while the target runs, and until no bytes remain after the target stops
 3. Each read reports `Session::events (standardOutput or standardError, text)`
 4. The `Processor` entry emits one DAP `output` event with category `"stdout"`/`"stderr"` for each report
 5. Message appears in nvim-dap REPL panel
@@ -333,15 +345,15 @@ by this document's audit pass; treat as untested until confirmed against `tests/
 **User Flow (Happy Path):**
 1. Target stopped, nvim-dap sends `threads` request
 2. whatdbg enumerates all threads — Windows: `IDebugSystemObjects::GetThreadIdsByIndex`; macOS: `SBProcess::GetThreadAtIndex`
-3. Thread names resolved — Windows: `GetThreadDescription` (Win10 1607+), fallback to "Thread <TID>"; macOS: `SBThread::GetName()`, which has no Windows-equivalent OS thread-description API behind it and returns liblldb's own fallback for unnamed threads
+3. Thread names resolved — Windows: `GetThreadDescription` (Win10 1607+), fallback to "Thread <TID>", and `appendUnreportedThreads` adds the threads that dbgeng does not report, from a Toolhelp snapshot; macOS: `SBThread::GetName()`, and an unnamed thread has an empty name
 4. OS TID used as DAP threadId
 5. nvim-dap shows thread list in stacks panel
 6. User clicks different thread → `stackTrace` request with that threadId
-7. whatdbg calls `setCurrentThreadBySystemId` before `getStackTrace`
+7. whatdbg calls `setCurrentThreadBySystemId` before `appendStackFrames`
 
 **Thread Context:**
 - `VariableManager::onScopes` decodes frameId → threadSystemId, sets thread context
-- `VariableManager::onVariables` restores from `lastScopesThreadId`
+- `VariableManager::onVariables` restores the thread that the variables reference carries
 - Stopped events use `getEventThreadSystemId()` for the real event thread's OS TID
 
 ---
@@ -349,16 +361,16 @@ by this document's audit pass; treat as untested until confirmed against `tests/
 ### Feature 10: Terminate / Disconnect
 
 **User Flow:**
-- `terminate` command, or `disconnect` with `terminateDebuggee: true` — kills the target process. Windows: `DEBUG_END_ACTIVE_TERMINATE`. macOS: `process.Signal (SIGKILL)` followed by `resume()`, so the kill's exit event is observed through the normal `pollEvents` path rather than torn down blind (see the zombie-termination fix below).
+- `terminate` command, or `disconnect` with `terminateDebuggee: true` — kills the target process. Windows: `terminateDebuggee` calls `TerminateProcesses`; `shutdown` uses `DEBUG_END_ACTIVE_TERMINATE` when the target is still alive. macOS: `process.Signal (SIGKILL)` followed by `resume()`, so the kill's exit event is observed through the normal `pollEvents` path rather than torn down blind (see the zombie-termination fix below).
 - `disconnect` without `terminateDebuggee` — detaches, target continues running. Windows: `DEBUG_END_ACTIVE_DETACH`. macOS: `process.Detach()`.
 
-**Two call sites, same `EndMode`:** `Processor::applyRequests`, on the engine context,
-calls `Session::cancel` for `disconnect` and `terminate` before it calls `onRequest`. `Processor::onDisconnect`
-first calls `Session::resetCancel`, sends the response, then sends the kill/detach
-signal and moves `executionState` to `running` with a 5 s terminate deadline, so the
+**Two call sites, same `EndMode`:** `Processor::onDisconnect`, on the engine context,
+sends the response. For a detach it sets `Id::isRunning` to 0, and `Session::shutdown`
+detaches in `onReleaseResources`. For a kill it calls `terminateDebuggee`,
+sets `executionState` to `running` and stores a 5 s terminate deadline, so the
 engine context keeps polling for the debuggee's exit, also after a kill that the
 engine reports first as a signal stop. The client receives `exited` and `terminated`
-when the exit arrives. `Session::shutdown (EndMode)` runs once more in
+when the exit arrives, and no `stopped` event for the kill. `Session::shutdown (EndMode)` runs once more in
 `Processor::onReleaseResources` (via `getEndModeForExit()`) to finish tearing down
 the session — `EndMode::passive` if the debuggee has already exited,
 `EndMode::terminate` if `shouldTerminateOnExit` was set, otherwise `EndMode::detach`.
@@ -370,12 +382,10 @@ followed immediately by `SBDebugger::Destroy()` with no reap of the debuggee's
 exit status in between, severing `debugserver`'s ptrace connection before the
 kernel collected the exit. The fix sends `SIGKILL` through `SBProcess::Signal`
 and then calls `resume()` so the kill's resulting exit event is observed via
-`pollEvents`/`onProcessStateStopped` — the same path every other stop already
-uses — before the session is torn down. `Session::shutdown` also guards
+`pollEvents`/`onProcessStateExited` before the session is torn down. `Session::shutdown` also guards
 `SBDebugger::Destroy`/`Terminate` behind `debugger.IsValid()`, making a second
 `shutdown()` call (the destructor calls it unconditionally after
-`onReleaseResources` already called it) a no-op instead of a double-terminate. Covered by
-`tests/smoke/scenario_terminate.lua`'s `scenarioTerminateNoZombie`.
+`onReleaseResources` already called it) a no-op instead of a double-terminate.
 
 ---
 
@@ -386,7 +396,7 @@ uses — before the session is torn down. `Session::shutdown` also guards
 **Trigger, macOS:** A POSIX signal or Mach exception stop (`lldb::eStopReasonSignal` or `lldb::eStopReasonException`) reported through `onProcessStateStopped`.
 
 **Detection:**
-- Windows: `onUnknownException` (`Source/debug/Callbacks.cpp`) reports `events (exception, code, address, 0)` on second-chance. `onBreakpoint` does the same for an int3 that is neither the initial break nor a pause. Both return `DEBUG_STATUS_BREAK`
+- Windows: `onUnknownException` (`Source/debug/Callbacks.cpp`) reports `events (exception, code, address, 0)` on second-chance. `onBreakpoint` does the same for an int3 that is not the initial break, a pause or a break-in. Both return `DEBUG_STATUS_BREAK`
 - macOS: `onSignalStop`/`onExceptionStop` (`Source/debug/Session_mac.cpp`) report the same event, with `isMach` 1 for a Mach exception and 0 for a POSIX signal
 - The `StopManager` entry stores `Id::stopReason = exception`, `Id::exceptionCode`, `Id::exceptionAddress`, `Id::isMachException`, and `Id::executionState = stopped`
 
@@ -398,10 +408,10 @@ uses — before the session is torn down. `Session::shutdown` also guards
 **`exceptionInfo` DAP Request Handler (`Processor::onExceptionInfo`, `Source/Processor.cpp`):**
 - Responds with `exceptionId` (name or hex fallback), `description`, `breakMode: "unhandled"`
 
-**Capability:** `supportsExceptionInfoRequest: true` advertised in `Source/dap/Types.h`.
+**Capability:** `supportsExceptionInfoRequest: true` advertised in `Source/dap/Types.cpp`. `appendCapabilities` writes only the capabilities that whatdbg has; an absent capability is not supported.
 
 **Exception-Name Lookup:**
-- Windows: NTSTATUS/SEH codes mapped to short names in `Source/debug/Callbacks.cpp`, accessed via `debug::getExceptionName`
+- Windows: NTSTATUS/SEH codes mapped to short names in `Source/debug/Session.cpp`, accessed via `debug::getExceptionName`
 - macOS: two tables in `Source/debug/Session_mac.cpp` — `machExceptionNames` (Mach exception types) and `signalNames` (POSIX signals, several entries reusing a Mach exception's name for the signal that maps to it), selected by `isMachException` and accessed via the same `debug::getExceptionName (code, isMachException)`
 - Both platforms fall back to `"0x<hex>"` for an unrecognized code
 
@@ -414,9 +424,9 @@ uses — before the session is torn down. `Session::shutdown` also guards
 - No magic numbers — named constants
 - `not`/`and`/`or` — never `!`/`&&`/`||`
 - Brace initialization everywhere
-- `#include <JuceHeader.h>` — never individual JUCE modules
+- `#include <jam.h>` — never individual JAM modules
 - Agents never run git commands
-- Ignore all LSP errors (JUCE module system false positives)
+- Ignore all LSP errors (module system false positives)
 
 ---
 
@@ -430,7 +440,7 @@ A user can, on both Windows and macOS unless noted:
 - [x] Pause a running target and see current location
 - [x] Inspect local variables with values at any stack frame
 - [x] Expand structs/classes to see member values
-- [x] See human-readable values for juce::String, std::string (Windows), std::unique_ptr
+- [x] See human-readable values for jam::String, std::string (Windows), std::unique_ptr
 - [x] Evaluate expressions in the REPL (member access, arithmetic, casts)
 - [x] See debuggee stdout/OutputDebugString/DBG() output in nvim-dap
 - [x] Switch between threads and inspect their stack traces
@@ -439,25 +449,19 @@ A user can, on both Windows and macOS unless noted:
 - [x] Disconnect and leave the target running (both platforms)
 
 The system:
-- [ ] Windows: compiles with MSVC — the Windows code of the audio-architecture rewrite
-      (2026-11-14) is not yet compiled; ARCHITECT builds and runs it on Windows
-      (PLAN Part 7 Step 5)
+- [ ] Windows: compiles with MSVC — the JUCE-free code (2026-12-17) is not yet compiled on Windows
 - [x] macOS: compiles with Xcode clang
 - [x] Follows BLESSED principles throughout
 - [x] Header doxygen present across `Source/Whatdbg.h`, `WHATDBGModel.h`,
-      `Processor.h`, `debug/State.h`, `debug/Session.h`, `debug/BreakpointManager.h`,
-      `debug/VariableManager.h`, `debug/StopManager.h`, `debug/Callbacks.h`,
-      `debug/Loader.h`, `debug/PrettyPrint.h`, `dap/Types.h`; the project doxygen
-      run gives no warning
+      `Processor.h`, `Launcher.h`, `ToolServer.h`, `Session.h`, `debug/State.h`,
+      `debug/Session.h`, `debug/BreakpointManager.h`, `debug/VariableManager.h`,
+      `debug/StopManager.h`, `debug/Callbacks.h`, `debug/Loader.h`,
+      `debug/PrettyPrint.h`, `dap/Types.h`; the project doxygen run gives no warning
 - [x] Has debug-only file logging (zero overhead in Release)
 - [x] Handles module load storms without freezing (per-module reload, Windows)
 - [x] Caches symbol groups for stepping performance (Windows; liblldb owns
       equivalent caching internally on macOS)
-- [x] `tests/smoke/` — 21 scenarios (`run_smoke.lua`, `scenario_breakpoint.lua`,
-      `scenario_process.lua`, `scenario_terminate.lua`, `scenario_inspect.lua`), each
-      compared with its transcript baseline. On macOS all 21 sequence checks pass in
-      ten of ten runs; scenario `17_evaluate_fail` fails its two evaluate checks
-      (`evaluate notAVariable` gives `success=true`), as it did before the rewrite
+- [x] `tests/smoke/baseline/` — one DAP transcript for each of the 22 scenarios, on each platform
 
 ---
 

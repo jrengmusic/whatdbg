@@ -888,7 +888,7 @@
         <location file="debug/Callbacks.h" line="325" column="11" bodyfile="debug/Callbacks.h" bodystart="325" bodyend="325"/>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" prot="private" static="no" mutable="no">
-        <type><ref refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" kindref="member">Events</ref> &amp;</type>
+        <type><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> &amp;</type>
         <definition>Events&amp; debug::EventCallbacks::events</definition>
         <argsstring></argsstring>
         <name>events</name>
@@ -910,7 +910,7 @@
         <name>EventCallbacks</name>
         <qualifiedname>debug::EventCallbacks::EventCallbacks</qualifiedname>
         <param>
-          <type><ref refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" kindref="member">Events</ref> &amp;</type>
+          <type><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> &amp;</type>
           <declname>newEvents</declname>
         </param>
         <briefdescription>
@@ -927,7 +927,7 @@
     </briefdescription>
     <detaileddescription>
 <para>Registered with IDebugClient5::SetEventCallbacks. Each handled callback fires an event on <ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref> and returns a status that tells dbgeng whether to keep the target stopped. Callbacks run on the engine context, inside WaitForEvent.</para>
-<para><ref refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" kindref="member">Events</ref> that each callback fires:<itemizedlist>
+<para><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> that each callback fires:<itemizedlist>
 <listitem><para>Breakpoint → breakpoint, with the engine breakpoint id. Returns DEBUG_STATUS_BREAK.</para>
 </listitem><listitem><para>Exception → EXCEPTION_BREAKPOINT fires initialBreak while launching, pause while isPausePending, and exception otherwise. Other codes fire exception on a second-chance notification only.</para>
 </listitem><listitem><para>LoadModule → moduleLoad, with the image name, unless a step is pending.</para>
@@ -964,15 +964,28 @@
           <edgelabel>events</edgelabel>
         </childnode>
       </node>
+      <node id="5">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
       <node id="3">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const juce::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="4">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
     </collaborationgraph>
     <location file="debug/Callbacks.h" line="129" column="1" bodyfile="debug/Callbacks.h" bodystart="130" bodyend="330"/>

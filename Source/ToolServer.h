@@ -4,19 +4,18 @@
  */
 
 #pragma once
-#include <JuceHeader.h>
-#include <BinaryData.h>
+#include <jam.h>
 #include "Session.h"
-#include "generated/Generated.h"
 
 /**
  * @class ToolServer
- * @brief Runs the JUCE application loop for the whatdbg MCP stdio server.
+ * @brief Runs the application loop for the whatdbg MCP stdio server.
  *
  * Registers MCP tool callbacks and dispatches child session events on the message thread.
  */
-class ToolServer : public juce::JUCEApplicationBase,
-                   private juce::ValueTree::Listener
+class ToolServer : public jam::ApplicationBase,
+                   private jam::Properties::Listener,
+                   private jam::AsyncUpdater
 {
 public:
     /**
@@ -25,7 +24,7 @@ public:
     ToolServer();
 
     /**
-     * @brief Detaches this listener from model.state before destroying sessions and server.
+     * @brief Detaches this listener from the properties of the model before destroying sessions and server.
      */
     ~ToolServer() override;
 
@@ -34,69 +33,47 @@ public:
      *
      * @return The project name string.
      */
-    const juce::String getApplicationName() override;
+    const jam::String getApplicationName() override;
 
     /**
      * @brief Returns the application version from ProjectInfo.
      *
      * @return The project version string.
      */
-    const juce::String getApplicationVersion() override;
-
-    /**
-     * @brief Permits concurrent MCP server processes for separate clients.
-     *
-     * @return Always returns true.
-     */
-    bool moreThanOneInstanceAllowed() override;
+    const jam::String getApplicationVersion() override;
 
     /**
      * @brief Starts the stdio MCP server loop on application startup.
      *
-     * @param commandLine  Unused startup command line text from JUCE.
+     * @param commandLine  Unused startup command line text.
      */
-    void initialise (const juce::String& commandLine) override;
+    void initialise (const jam::String& commandLine) override;
 
     /**
      * @brief Performs no extra shutdown work; input closure and destructors release state.
      */
     void shutdown() override;
 
-    /**
-     * @brief Ignores secondary launch notices because each stdio process serves one client.
-     *
-     * @param commandLine  Unused command line text from a secondary launch.
-     */
-    void anotherInstanceStarted (const juce::String& commandLine) override;
-
-    /**
-     * @brief Quits the JUCE message loop when the host OS requests termination.
-     */
-    void systemRequestedQuit() override;
-
-    /**
-     * @brief Ignores application suspend events in headless stdio mode.
-     */
-    void suspended() override;
-
-    /**
-     * @brief Ignores application resume events in headless stdio mode.
-     */
-    void resumed() override;
-
-    /**
-     * @brief Leaves unhandled exceptions unintercepted; required JUCEApplicationBase override.
-     */
-    void unhandledException (const std::exception*, const juce::String&, int) override;
-
 private:
     /**
      * @brief Handles message-thread notifications when a session row updates numMessages or closes.
      *
-     * @param tree      Modified ValueTree node inside model.state.
+     * @param tree      Modified row inside the properties of the model.
      * @param property  Identifier of the changed property on tree.
      */
-    void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier& property) override;
+    void propertyChanged (jam::Properties& tree, const jam::Identifier& property) override;
+
+    /** @brief Destroys the sessions in closedSessions, after the callback that closed them has returned. */
+    void handleAsyncUpdate() override;
+
+    /**
+     * @brief Moves a session to closedSessions and triggers its destruction.
+     *
+     * A callback of the session can be on the stack, so the destruction waits for handleAsyncUpdate.
+     *
+     * @param handle  Session handle. An unknown handle does nothing.
+     */
+    void closeSession (const jam::String& handle);
 
     /**
      * @brief Spawns a child whatdbg session and begins its DAP initialize handshake.
@@ -107,7 +84,7 @@ private:
      * @param arguments  JSON object element containing target options and optional cwd.
      */
     void startSession (const jam::String& requestId,
-                       std::string_view command,
+                       const jam::Identifier& command,
                        const jam::JsonDocument& document,
                        const jam::Document::Element& arguments);
 
@@ -143,7 +120,7 @@ private:
      */
     void sendUnknownSessionError (const jam::String& requestId, std::string_view handle);
 
-    /** @brief Shared Model owning child session ValueTree rows for message-thread dispatch. */
+    /** @brief Shared Model owning the child session rows for message-thread dispatch. */
     jam::Model model { Id::session };
 
     /** @brief JSON-RPC stdio server exposing tools from embedded whatdbgTools metadata. */
@@ -154,5 +131,8 @@ private:
     /** @brief Active child debug sessions keyed by UUID session handle. */
     jam::HashMap<jam::String, std::unique_ptr<Session>> sessions;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ToolServer)
+    /** @brief Closed sessions that wait for handleAsyncUpdate to destroy them. */
+    jam::Array<std::unique_ptr<Session>> closedSessions;
+
+    JAM_DECLARE_NON_COPYABLE (ToolServer)
 };

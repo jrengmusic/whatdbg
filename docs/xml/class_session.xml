@@ -1,0 +1,1225 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_session" kind="class" language="C++" prot="public">
+    <compoundname>Session</compoundname>
+    <basecompoundref refid="classjuce_1_1Timer" prot="private" virt="non-virtual">juce::Timer</basecompoundref>
+    <includes refid="_session_8h" local="no">Session.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_session_1accfc179ae3503a5962a7a5933819494c" prot="public" static="no" mutable="no">
+        <type>std::function&lt; void(const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;, std::string_view)&gt;</type>
+        <definition>std::function&lt;void (const jam::String&amp;, std::string_view)&gt; Session::onResponse</definition>
+        <argsstring></argsstring>
+        <name>onResponse</name>
+        <qualifiedname>Session::onResponse</qualifiedname>
+        <briefdescription>
+<para>Runs on the message thread with the request id and JSON response payload. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="100" column="19" bodyfile="Session.h" bodystart="100" bodyend="-1"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+        <referencedby refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" compoundref="_session_8cpp" startline="101" endline="124">requestEvents</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</referencedby>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</referencedby>
+        <referencedby refid="class_session_1a03a75d08255d54405cdd0b61b53b4cbe" compoundref="_session_8cpp" startline="191" endline="202">timerCallback</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a895c00fa4423a46a356448d563cf70b8" prot="public" static="no" mutable="no">
+        <type>std::function&lt; void(const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;, std::string_view)&gt;</type>
+        <definition>std::function&lt;void (const jam::String&amp;, std::string_view)&gt; Session::onToolError</definition>
+        <argsstring></argsstring>
+        <name>onToolError</name>
+        <qualifiedname>Session::onToolError</qualifiedname>
+        <briefdescription>
+<para>Runs on the message thread with the request id and error text on failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="103" column="19" bodyfile="Session.h" bodystart="103" bodyend="-1"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+        <referencedby refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" compoundref="_session_8cpp" startline="101" endline="124">requestEvents</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1ab61af8f6303dfcd07234476c56a0214d" prot="public" static="no" mutable="no">
+        <type>std::function&lt; void(const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;void (const jam::String&amp;)&gt; Session::onFailed</definition>
+        <argsstring></argsstring>
+        <name>onFailed</name>
+        <qualifiedname>Session::onFailed</qualifiedname>
+        <briefdescription>
+<para>Runs on the message thread with the session handle when a handshake step fails. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="106" column="19" bodyfile="Session.h" bodystart="106" bodyend="-1"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+        <referencedby refid="class_session_1ad54a071887745fd38ab79dae5eea4174" compoundref="_session_8cpp" startline="135" endline="155">setPendingMessages</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_session_1aab33002afdb849efcd8e32a2e5322cdc" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Session::bufferSize</definition>
+        <argsstring></argsstring>
+        <name>bufferSize</name>
+        <qualifiedname>Session::bufferSize</qualifiedname>
+        <initializer>{ 1 &lt;&lt; 20 }</initializer>
+        <briefdescription>
+<para>FIFO buffer capacity in bytes for reading child adapter stdout without backpressure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="181" column="26" bodyfile="Session.h" bodystart="181" bodyend="181"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1aa323cd88676fad2f9a5a1648571fc6b4" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>double</type>
+        <definition>double Session::maximumPeriodMilliseconds</definition>
+        <argsstring></argsstring>
+        <name>maximumPeriodMilliseconds</name>
+        <qualifiedname>Session::maximumPeriodMilliseconds</qualifiedname>
+        <initializer>{ 0.0 }</initializer>
+        <briefdescription>
+<para>Polling period limit in milliseconds; zero dispatches reads without throttling. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="184" column="29" bodyfile="Session.h" bodystart="184" bodyend="184"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a77244fe048d6d9f5140a1bf92fa16ba7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view Session::emptyArray</definition>
+        <argsstring></argsstring>
+        <name>emptyArray</name>
+        <qualifiedname>Session::emptyArray</qualifiedname>
+        <initializer>{ &quot;[]&quot; }</initializer>
+        <briefdescription>
+<para>Empty JSON array that an events request returns when no events wait. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="187" column="39" bodyfile="Session.h" bodystart="187" bodyend="187"/>
+        <referencedby refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" compoundref="_session_8cpp" startline="101" endline="124">requestEvents</referencedby>
+        <referencedby refid="class_session_1a03a75d08255d54405cdd0b61b53b4cbe" compoundref="_session_8cpp" startline="191" endline="202">timerCallback</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_session_1a52953c7c70c696f28fbcda58589c1760" prot="private" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree Session::row</definition>
+        <argsstring></argsstring>
+        <name>row</name>
+        <qualifiedname>Session::row</qualifiedname>
+        <initializer>{ <ref refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier::toType</ref> (<ref refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::session</ref>).toJuceIdentifier() }</initializer>
+        <briefdescription>
+<para>ValueTree row storing session handle, sequence counter, waiting events id, and status. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="190" column="21" bodyfile="Session.h" bodystart="190" bodyend="190"/>
+        <referencedby refid="class_session_1a20527ed37c844d02506828de203cf642" compoundref="_session_8cpp" startline="126" endline="133">cancelRequest</referencedby>
+        <referencedby refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" compoundref="_session_8cpp" startline="101" endline="124">requestEvents</referencedby>
+        <referencedby refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" compoundref="_session_8cpp" startline="204" endline="245">sendRequest</referencedby>
+        <referencedby refid="class_session_1a29d46012d895879a4c79a5c04bb2b9b2" compoundref="_session_8cpp" startline="3" endline="13">Session</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</referencedby>
+        <referencedby refid="class_session_1ad54a071887745fd38ab79dae5eea4174" compoundref="_session_8cpp" startline="135" endline="155">setPendingMessages</referencedby>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</referencedby>
+        <referencedby refid="class_session_1a03a75d08255d54405cdd0b61b53b4cbe" compoundref="_session_8cpp" startline="191" endline="202">timerCallback</referencedby>
+        <referencedby refid="class_session_1a0f31ff6c59ea04a520655cbc11cf63bc" compoundref="_session_8cpp" startline="15" endline="23">~Session</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" prot="private" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree Session::eventsTree</definition>
+        <argsstring></argsstring>
+        <name>eventsTree</name>
+        <qualifiedname>Session::eventsTree</qualifiedname>
+        <initializer>{ <ref refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier::toType</ref> (<ref refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::events</ref>).toJuceIdentifier() }</initializer>
+        <briefdescription>
+<para>Child ValueTree holding raw DAP event payloads in arrival order until drained. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="193" column="21" bodyfile="Session.h" bodystart="193" bodyend="193"/>
+        <referencedby refid="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" compoundref="_session_8cpp" startline="359" endline="378">getQueuedEventsJson</referencedby>
+        <referencedby refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" compoundref="_session_8cpp" startline="101" endline="124">requestEvents</referencedby>
+        <referencedby refid="class_session_1a29d46012d895879a4c79a5c04bb2b9b2" compoundref="_session_8cpp" startline="3" endline="13">Session</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a880679f9971619426a09ee7fdf880537" prot="private" static="no" mutable="no">
+        <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref></type>
+        <definition>juce::ValueTree Session::pendingTree</definition>
+        <argsstring></argsstring>
+        <name>pendingTree</name>
+        <qualifiedname>Session::pendingTree</qualifiedname>
+        <initializer>{ <ref refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier::toType</ref> (<ref refid="namespaceId_1a8b7637958b165ff6e6999f88886d47f4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::pending</ref>).toJuceIdentifier() }</initializer>
+        <briefdescription>
+<para>Child ValueTree mapping in-flight DAP sequence numbers to MCP request ids and handshake state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="196" column="21" bodyfile="Session.h" bodystart="196" bodyend="196"/>
+        <referencedby refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" compoundref="_session_8cpp" startline="204" endline="245">sendRequest</referencedby>
+        <referencedby refid="class_session_1a29d46012d895879a4c79a5c04bb2b9b2" compoundref="_session_8cpp" startline="3" endline="13">Session</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a51fdb00145a3a7c0520405bb0aa48074" prot="private" static="no" mutable="no">
+        <type>jam::Parameter&lt; int &gt;</type>
+        <definition>jam::Parameter&lt;int&gt; Session::numMessages</definition>
+        <argsstring></argsstring>
+        <name>numMessages</name>
+        <qualifiedname>Session::numMessages</qualifiedname>
+        <initializer>{ <ref refid="namespaceId_1abd562df0e96ea80221519bf770002f7a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::numMessages</ref>, 0, <ref refid="namespaceId_1abd562df0e96ea80221519bf770002f7a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::numMessages</ref> }</initializer>
+        <briefdescription>
+<para>Atomic read-batch counter; client.onBytesReady increments it off the message thread. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="199" column="20" bodyfile="Session.h" bodystart="199" bodyend="199"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a182ccca3748a3ca41d75479ef18bd7dd" prot="private" static="no" mutable="no">
+        <type>jam::Parameter&lt; int &gt;</type>
+        <definition>jam::Parameter&lt;int&gt; Session::isOpen</definition>
+        <argsstring></argsstring>
+        <name>isOpen</name>
+        <qualifiedname>Session::isOpen</qualifiedname>
+        <initializer>{ <ref refid="namespaceId_1a5bfdfaca67314910e317393fe07fb0bf" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::isOpen</ref>, 1, <ref refid="namespaceId_1a5bfdfaca67314910e317393fe07fb0bf" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::isOpen</ref> }</initializer>
+        <briefdescription>
+<para>Atomic open flag; client.onExit sets it to zero when the child process exits. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="202" column="20" bodyfile="Session.h" bodystart="202" bodyend="202"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1abc35c2aba85ba37055200777426f308e" prot="private" static="no" mutable="no">
+        <type>jam::Model::ParameterAttachment</type>
+        <definition>jam::Model::ParameterAttachment Session::numMessagesAttachment</definition>
+        <argsstring></argsstring>
+        <name>numMessagesAttachment</name>
+        <qualifiedname>Session::numMessagesAttachment</qualifiedname>
+        <initializer>{ <ref refid="class_session_1a51fdb00145a3a7c0520405bb0aa48074" kindref="member">numMessages</ref>,
+                                                            [this] (const <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref>&amp; value)
+                                                            {
+                                                                auto target { <ref refid="class_session_1a52953c7c70c696f28fbcda58589c1760" kindref="member">row</ref> };
+                                                                target.setProperty (Id::numMessages.toJuceIdentifier(), value, nullptr);
+                                                            } }</initializer>
+        <briefdescription>
+<para>Message-thread attachment syncing numMessages onto row to wake <ref refid="class_tool_server" kindref="compound">ToolServer</ref> draining. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="205" column="37" bodyfile="Session.h" bodystart="205" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1a208da1ec2627d2f6dde53c682aae666c" prot="private" static="no" mutable="no">
+        <type>jam::Model::ParameterAttachment</type>
+        <definition>jam::Model::ParameterAttachment Session::isOpenAttachment</definition>
+        <argsstring></argsstring>
+        <name>isOpenAttachment</name>
+        <qualifiedname>Session::isOpenAttachment</qualifiedname>
+        <initializer>{ <ref refid="class_session_1a182ccca3748a3ca41d75479ef18bd7dd" kindref="member">isOpen</ref>,
+                                                       [this] (const <ref refid="classjuce_1_1var" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::var</ref>&amp; value)
+                                                       {
+                                                           auto target { <ref refid="class_session_1a52953c7c70c696f28fbcda58589c1760" kindref="member">row</ref> };
+                                                           target.setProperty (Id::isOpen.toJuceIdentifier(), value, nullptr);
+                                                       } }</initializer>
+        <briefdescription>
+<para>Message-thread attachment syncing isOpen onto row to trigger <ref refid="class_tool_server" kindref="compound">ToolServer</ref> session cleanup. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="213" column="37" bodyfile="Session.h" bodystart="213" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" prot="private" static="no" mutable="no">
+        <type>jam::StdioClient</type>
+        <definition>jam::StdioClient Session::client</definition>
+        <argsstring></argsstring>
+        <name>client</name>
+        <qualifiedname>Session::client</qualifiedname>
+        <briefdescription>
+<para>Stdio subprocess client owning the child whatdbg DAP process and pipes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="221" column="22" bodyfile="Session.h" bodystart="221" bodyend="-1"/>
+        <referencedby refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" compoundref="_session_8cpp" startline="25" endline="45">open</referencedby>
+        <referencedby refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" compoundref="_session_8cpp" startline="204" endline="245">sendRequest</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1ad54a071887745fd38ab79dae5eea4174" compoundref="_session_8cpp" startline="135" endline="155">setPendingMessages</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_session_1a29d46012d895879a4c79a5c04bb2b9b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Session::Session</definition>
+        <argsstring>(jam::Model &amp;model, const jam::String &amp;handle)</argsstring>
+        <name>Session</name>
+        <qualifiedname>Session::Session</qualifiedname>
+        <param>
+          <type><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref> &amp;</type>
+          <declname>model</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>Registers a new session row and child trees under the shared Model. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>model</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shared Model whose state tree owns this session row. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique UUID string identifying this debug session. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="26" column="5" bodyfile="Session.cpp" bodystart="3" bodyend="13"/>
+        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" compoundref="_session_8h" startline="193" endline="193">eventsTree</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="namespaceId_1a5bfdfaca67314910e317393fe07fb0bf">Id::isOpen</references>
+        <references refid="namespaceId_1a0ddde169d82176173e5fc6ad568978d2" compoundref="_generated_8cpp" startline="88" endline="88">Id::nextSeq</references>
+        <references refid="namespaceId_1abd562df0e96ea80221519bf770002f7a">Id::numMessages</references>
+        <references refid="class_session_1a880679f9971619426a09ee7fdf880537" compoundref="_session_8h" startline="196" endline="196">pendingTree</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a0f31ff6c59ea04a520655cbc11cf63bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Session::~Session</definition>
+        <argsstring>() override</argsstring>
+        <name>~Session</name>
+        <qualifiedname>Session::~Session</qualifiedname>
+        <briefdescription>
+<para>Stops the event wait timer and detaches this session row from the Model. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="31" column="5" bodyfile="Session.cpp" bodystart="15" bodyend="23"/>
+        <references refid="classjuce_1_1ValueTree_1ab24fd944bc0bc40b8cfb5668c5931634">juce::ValueTree::getParent</references>
+        <references refid="classjam_1_1Identifier_1a9760d54245a3e8e229853306b49f6f08">jam::Identifier::isValid</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Session::open</definition>
+        <argsstring>(const juce::File &amp;whatdbgFile, const juce::File &amp;workingDirectory)</argsstring>
+        <name>open</name>
+        <qualifiedname>Session::open</qualifiedname>
+        <param>
+          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <declname>whatdbgFile</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <declname>workingDirectory</declname>
+        </param>
+        <briefdescription>
+<para>Binds stdio reader callbacks and launches the child whatdbg adapter process. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Callers must assign onResponse, onToolError, and onFailed before this call.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>whatdbgFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Executable file for the child whatdbg adapter process. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>workingDirectory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Working directory for the child adapter process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True when the child process opens. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="42" column="10" bodyfile="Session.cpp" bodystart="25" bodyend="45"/>
+        <references refid="class_session_1aab33002afdb849efcd8e32a2e5322cdc" compoundref="_session_8h" startline="181" endline="181">bufferSize</references>
+        <references refid="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" compoundref="_session_8h" startline="221">client</references>
+        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
+        <references refid="class_session_1a182ccca3748a3ca41d75479ef18bd7dd" compoundref="_session_8h" startline="202" endline="202">isOpen</references>
+        <references refid="class_session_1aa323cd88676fad2f9a5a1648571fc6b4" compoundref="_session_8h" startline="184" endline="184">maximumPeriodMilliseconds</references>
+        <references refid="class_session_1a51fdb00145a3a7c0520405bb0aa48074" compoundref="_session_8h" startline="199" endline="199">numMessages</references>
+        <references refid="class_session_1ab61af8f6303dfcd07234476c56a0214d" compoundref="_session_8h" startline="106">onFailed</references>
+        <references refid="class_session_1accfc179ae3503a5962a7a5933819494c" compoundref="_session_8h" startline="100">onResponse</references>
+        <references refid="class_session_1a895c00fa4423a46a356448d563cf70b8" compoundref="_session_8h" startline="103">onToolError</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a9417d27295e5f0f5fb5615d4442a28a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::startHandshake</definition>
+        <argsstring>(const jam::String &amp;requestId, std::string_view followUpCommand, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</argsstring>
+        <name>startHandshake</name>
+        <qualifiedname>Session::startHandshake</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>followUpCommand</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>arguments</declname>
+        </param>
+        <briefdescription>
+<para>Sends DAP initialize and queues the follow-up launch or attach request. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Forces launch requests to use internalConsole so the adapter skips runInTerminal.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the handshake response. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>followUpCommand</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DAP command name to send after initialize succeeds. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document holding the tool call arguments. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object element containing the follow-up command arguments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="54" column="10" bodyfile="Session.cpp" bodystart="47" bodyend="84"/>
+        <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
+        <references refid="class_session_1afe50431674e8733cf5e0cd8121e99824" compoundref="_session_8cpp" startline="380" endline="397">appendObjectMembers</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a6081fda3d69778fb7aa6f34ac6ae4e79" compoundref="_generated_8cpp" startline="43" endline="43">Id::console</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="namespaceId_1a7767a21f2921c4d0d77ba67706700582" compoundref="_generated_8cpp" startline="67" endline="67">Id::initialize</references>
+        <references refid="namespaceId_1adc41d44e28134a632e9e78f1cd85336d" compoundref="_generated_8cpp" startline="71" endline="71">Id::internalConsole</references>
+        <references refid="namespaceId_1a357959d85aeb7fb81c2645835ab74735" compoundref="_generated_8cpp" startline="82" endline="82">Id::launch</references>
+        <references refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" compoundref="_session_8cpp" startline="204" endline="245">sendRequest</references>
+        <references refid="namespaceId_1a4a741983e1cb96d0b1e928413274858b" compoundref="_generated_8cpp" startline="146" endline="146">Id::supportsRunInTerminalRequest</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a2d9212dc3f633c592224887a34aa5726" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::send</definition>
+        <argsstring>(const jam::String &amp;requestId, std::string_view command, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</argsstring>
+        <name>send</name>
+        <qualifiedname>Session::send</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>arguments</declname>
+        </param>
+        <briefdescription>
+<para>Forwards one MCP tool call as a DAP request, omitting the session handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the tool response. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>command</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DAP command name to dispatch to the adapter. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document holding the tool call arguments. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object element containing the tool call arguments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="67" column="10" bodyfile="Session.cpp" bodystart="86" bodyend="99"/>
+        <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
+        <references refid="class_session_1afe50431674e8733cf5e0cd8121e99824" compoundref="_session_8cpp" startline="380" endline="397">appendObjectMembers</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" compoundref="_session_8cpp" startline="204" endline="245">sendRequest</references>
+        <references refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" compoundref="_generated_8cpp" startline="109" endline="109">Id::session</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::requestEvents</definition>
+        <argsstring>(const jam::String &amp;requestId, int timeoutMs)</argsstring>
+        <name>requestEvents</name>
+        <qualifiedname>Session::requestEvents</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>timeoutMs</declname>
+        </param>
+        <briefdescription>
+<para>Delivers queued DAP events immediately or arms a wait timer up to timeoutMs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns an error when another events request already waits on this session.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the events response. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeoutMs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Maximum milliseconds to wait for an event; zero returns immediately. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="80" column="10" bodyfile="Session.cpp" bodystart="101" bodyend="124"/>
+        <references refid="class_session_1a77244fe048d6d9f5140a1bf92fa16ba7" compoundref="_session_8h" startline="187" endline="187">emptyArray</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" compoundref="_session_8h" startline="193" endline="193">eventsTree</references>
+        <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
+        <references refid="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" compoundref="_session_8cpp" startline="359" endline="378">getQueuedEventsJson</references>
+        <references refid="class_session_1accfc179ae3503a5962a7a5933819494c" compoundref="_session_8h" startline="100">onResponse</references>
+        <references refid="class_session_1a895c00fa4423a46a356448d563cf70b8" compoundref="_session_8h" startline="103">onToolError</references>
+        <references refid="classjuce_1_1ValueTree_1a87eeb715a70137178c0b7b9a37a836dd">juce::ValueTree::removeAllChildren</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjuce_1_1Timer_1acb43e06d5742106830080af3d50b422d">juce::Timer::startTimer</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a20527ed37c844d02506828de203cf642" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::cancelRequest</definition>
+        <argsstring>(const jam::String &amp;requestId)</argsstring>
+        <name>cancelRequest</name>
+        <qualifiedname>Session::cancelRequest</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <briefdescription>
+<para>Aborts an active events wait when the client cancels requestId. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier from a cancellation notification. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="87" column="10" bodyfile="Session.cpp" bodystart="126" bodyend="133"/>
+        <references refid="classjam_1_1String_1aeef68f09efe3db06572f701c91030275">jam::String::compare</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1ad54a071887745fd38ab79dae5eea4174" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::setPendingMessages</definition>
+        <argsstring>()</argsstring>
+        <name>setPendingMessages</name>
+        <qualifiedname>Session::setPendingMessages</qualifiedname>
+        <briefdescription>
+<para>Drains complete Content-Length frames from stdio and fails the session on handshake error. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="92" column="10" bodyfile="Session.cpp" bodystart="135" bodyend="155"/>
+        <references refid="structjam_1_1StdioProtocol_1a07c0f05d504d5ac346ac29ba5e524bef">jam::StdioProtocol::applyMessages</references>
+        <references refid="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" compoundref="_session_8h" startline="221">client</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="class_session_1ab61af8f6303dfcd07234476c56a0214d" compoundref="_session_8h" startline="106">onFailed</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::setClosed</definition>
+        <argsstring>()</argsstring>
+        <name>setClosed</name>
+        <qualifiedname>Session::setClosed</qualifiedname>
+        <briefdescription>
+<para>Drains remaining stdio frames, fails pending requests, and flushes any waiting events call. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="97" column="10" bodyfile="Session.cpp" bodystart="157" bodyend="189"/>
+        <references refid="structjam_1_1StdioProtocol_1a07c0f05d504d5ac346ac29ba5e524bef">jam::StdioProtocol::applyMessages</references>
+        <references refid="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" compoundref="_session_8h" startline="221">client</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" compoundref="_session_8h" startline="193" endline="193">eventsTree</references>
+        <references refid="classjuce_1_1ValueTree_1a4d635ee9293e16a674c1d9c271364ac2">juce::ValueTree::getChild</references>
+        <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
+        <references refid="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" compoundref="_session_8cpp" startline="359" endline="378">getQueuedEventsJson</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
+        <references refid="class_session_1accfc179ae3503a5962a7a5933819494c" compoundref="_session_8h" startline="100">onResponse</references>
+        <references refid="class_session_1a895c00fa4423a46a356448d563cf70b8" compoundref="_session_8h" startline="103">onToolError</references>
+        <references refid="class_session_1a880679f9971619426a09ee7fdf880537" compoundref="_session_8h" startline="196" endline="196">pendingTree</references>
+        <references refid="classjuce_1_1ValueTree_1a87eeb715a70137178c0b7b9a37a836dd">juce::ValueTree::removeAllChildren</references>
+        <references refid="classjuce_1_1ValueTree_1a290ee6cda9cfffd1ef393a68e8068c5b">juce::ValueTree::removeChild</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_session_1a03a75d08255d54405cdd0b61b53b4cbe" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void Session::timerCallback</definition>
+        <argsstring>() override</argsstring>
+        <name>timerCallback</name>
+        <qualifiedname>Session::timerCallback</qualifiedname>
+        <reimplements refid="classjuce_1_1Timer_1acd7b5a020cd4979f9270dfc5a5634290">timerCallback</reimplements>
+        <briefdescription>
+<para>Completes an expired events wait with an empty JSON array. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="112" column="10" bodyfile="Session.cpp" bodystart="191" bodyend="202"/>
+        <references refid="class_session_1a77244fe048d6d9f5140a1bf92fa16ba7" compoundref="_session_8h" startline="187" endline="187">emptyArray</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
+        <references refid="class_session_1accfc179ae3503a5962a7a5933819494c" compoundref="_session_8h" startline="100">onResponse</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a96d7f76b49d08bc819de7557a28b41fd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::sendRequest</definition>
+        <argsstring>(const jam::String &amp;requestId, std::string_view command, std::string_view argumentsJson, std::string_view prepareCommand, std::string_view prepareArguments, const jam::String &amp;sessionHandle)</argsstring>
+        <name>sendRequest</name>
+        <qualifiedname>Session::sendRequest</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>argumentsJson</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>prepareCommand</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>prepareArguments</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>sessionHandle</declname>
+        </param>
+        <briefdescription>
+<para>Writes one framed DAP request to the child process and records it in pendingTree. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier awaiting this DAP response. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>command</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DAP command name for the outbound request. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>argumentsJson</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Serialized JSON object string for the DAP arguments field. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>prepareCommand</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Follow-up DAP command to chain after initialize, or empty. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>prepareArguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Serialized JSON arguments for prepareCommand, or empty. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sessionHandle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_session" kindref="compound">Session</ref> handle to return after launch or attach, or empty. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="124" column="10" bodyfile="Session.cpp" bodystart="204" bodyend="245"/>
+        <references refid="classjam_1_1String_1a5de66541ad4cb697726b23f7ebf8047e">jam::String::appendBytes</references>
+        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a79c28cb5510f5c83ee6fef5c8e99e8be" compoundref="_generated_8cpp" startline="30" endline="30">Id::arguments</references>
+        <references refid="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" compoundref="_session_8h" startline="221">client</references>
+        <references refid="namespaceId_1aa5246cfd17290f2510af006ee790b76e">Id::command</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
+        <references refid="namespaceId_1a0ddde169d82176173e5fc6ad568978d2" compoundref="_generated_8cpp" startline="88" endline="88">Id::nextSeq</references>
+        <references refid="class_session_1a880679f9971619426a09ee7fdf880537" compoundref="_session_8h" startline="196" endline="196">pendingTree</references>
+        <references refid="namespaceId_1a9a9b1328c10580a05b583e0f71cd170b" compoundref="_generated_8cpp" startline="94" endline="94">Id::prepare</references>
+        <references refid="namespaceId_1a073a8d017d6039f04ec4eb9fb639c1b1" compoundref="_generated_8cpp" startline="101" endline="101">Id::request</references>
+        <references refid="namespaceId_1a8cf8ad9b711cb12a5f7d4cb0044aeb8a" compoundref="_generated_8cpp" startline="102" endline="102">Id::requestSeq</references>
+        <references refid="namespaceId_1aff9d11169c814c9d7ce3f85d4169a3cf">Id::row</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="namespaceId_1a295de9605ed8ea2915f96495d83a030e" compoundref="_generated_8cpp" startline="108" endline="108">Id::seq</references>
+        <references refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" compoundref="_generated_8cpp" startline="109" endline="109">Id::session</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="namespaceId_1a6934a22493dbd45657547036cb0bd0a9">Id::type</references>
+        <references refid="structjam_1_1StdioProtocol_1abb273883b323943f80508bb10b7822af">jam::StdioProtocol::writeMessage</references>
+        <referencedby refid="class_session_1a2d9212dc3f633c592224887a34aa5726" compoundref="_session_8cpp" startline="86" endline="99">send</referencedby>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</referencedby>
+        <referencedby refid="class_session_1a9417d27295e5f0f5fb5615d4442a28a9" compoundref="_session_8cpp" startline="47" endline="84">startHandshake</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1af3972380fee2512c3385e7b8efa3871d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Session::setMessage</definition>
+        <argsstring>(std::string_view body)</argsstring>
+        <name>setMessage</name>
+        <qualifiedname>Session::setMessage</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+<para>Routes one parsed DAP message as either a response or a queued event. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>body</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Raw JSON body of one Content-Length frame from the child adapter. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True to continue draining messages; false when a handshake step fails. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="137" column="10" bodyfile="Session.cpp" bodystart="247" bodyend="284"/>
+        <references refid="classjuce_1_1ValueTree_1a98d6f83140f913101a059e611b7dfade">juce::ValueTree::appendChild</references>
+        <references refid="namespaceId_1acb500ee77eba82474b7ffd87cbc3628f">Id::event</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" compoundref="_session_8h" startline="193" endline="193">eventsTree</references>
+        <references refid="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" compoundref="_session_8cpp" startline="359" endline="378">getQueuedEventsJson</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
+        <references refid="namespaceId_1aa4037a0b8758e6e7eebed2652f9fb9b7">Id::object</references>
+        <references refid="class_session_1accfc179ae3503a5962a7a5933819494c" compoundref="_session_8h" startline="100">onResponse</references>
+        <references refid="namespaceId_1a5b287d40a6a804d4820bf11914ae771d" compoundref="_identifiers_8h" startline="94">Id::output</references>
+        <references refid="structjam_1_1JsonDocument_1a90799dd13771233d118011eb2f2fdf85">jam::JsonDocument::read</references>
+        <references refid="classjuce_1_1ValueTree_1a87eeb715a70137178c0b7b9a37a836dd">juce::ValueTree::removeAllChildren</references>
+        <references refid="namespaceId_1af36e144d0674d304f11c1c40f1e3e5fc" compoundref="_generated_8cpp" startline="103" endline="103">Id::response</references>
+        <references refid="namespaceId_1aff9d11169c814c9d7ce3f85d4169a3cf">Id::row</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="classjuce_1_1ValueTree_1a86de4a6662eb049c21c30c627616fb0e">juce::ValueTree::setProperty</references>
+        <references refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</references>
+        <references refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0">juce::Timer::stopTimer</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+        <references refid="namespaceId_1a6934a22493dbd45657547036cb0bd0a9">Id::type</references>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1ad54a071887745fd38ab79dae5eea4174" compoundref="_session_8cpp" startline="135" endline="155">setPendingMessages</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Session::setResponse</definition>
+        <argsstring>(const jam::JsonDocument &amp;document, const jam::Document::Element &amp;root)</argsstring>
+        <name>setResponse</name>
+        <qualifiedname>Session::setResponse</qualifiedname>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>root</declname>
+        </param>
+        <briefdescription>
+<para>Matches a DAP response to pendingTree and advances handshakes or completes the MCP call. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document containing the DAP response message. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>root</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Root JSON object element of the DAP response message. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True to continue draining messages; false when a handshake step fails. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="146" column="10" bodyfile="Session.cpp" bodystart="286" bodyend="357"/>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a79c28cb5510f5c83ee6fef5c8e99e8be" compoundref="_generated_8cpp" startline="30" endline="30">Id::arguments</references>
+        <references refid="namespaceId_1a56b49473debc0dadf7469180ae20e4c9">Id::body</references>
+        <references refid="structjam_1_1JsonDocument_1ae74fbd4b7b71ef17ce0ffb9cf8306a61">jam::JsonDocument::contains</references>
+        <references refid="structjam_1_1JsonDocument_1a0dd2a6e56f40f9f1a2e8378ae1aa9f53">jam::JsonDocument::get</references>
+        <references refid="structjam_1_1JsonDocument_1aa064bc5de4a8cc38d64bd09aa6154169">jam::JsonDocument::getBoolean</references>
+        <references refid="classjuce_1_1ValueTree_1ae75bed92e299905f8e6a03ddfd63bea4">juce::ValueTree::getChildWithProperty</references>
+        <references refid="classjam_1_1String_1a62c48eed91d9267e185d4aafe5d00352">jam::String::getNumber</references>
+        <references refid="structjam_1_1JsonDocument_1a5eb8a33f1c8c115198cc926e1c03c90f">jam::JsonDocument::getString</references>
+        <references refid="class_session_1a66b2bf3c46f9e0de73e86608cb9b4621" compoundref="_session_8cpp" startline="399" endline="407">getValueView</references>
+        <references refid="structjam_1_1Document_1a87bb9275594c8b0da70139d14782597d">jam::Document::getView</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
+        <references refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4">Id::message</references>
+        <references refid="class_session_1accfc179ae3503a5962a7a5933819494c" compoundref="_session_8h" startline="100">onResponse</references>
+        <references refid="class_session_1a895c00fa4423a46a356448d563cf70b8" compoundref="_session_8h" startline="103">onToolError</references>
+        <references refid="class_session_1a880679f9971619426a09ee7fdf880537" compoundref="_session_8h" startline="196" endline="196">pendingTree</references>
+        <references refid="namespaceId_1a9a9b1328c10580a05b583e0f71cd170b" compoundref="_generated_8cpp" startline="94" endline="94">Id::prepare</references>
+        <references refid="classjuce_1_1ValueTree_1a290ee6cda9cfffd1ef393a68e8068c5b">juce::ValueTree::removeChild</references>
+        <references refid="namespaceId_1a8cf8ad9b711cb12a5f7d4cb0044aeb8a" compoundref="_generated_8cpp" startline="102" endline="102">Id::requestSeq</references>
+        <references refid="class_session_1a52953c7c70c696f28fbcda58589c1760" compoundref="_session_8h" startline="190" endline="190">row</references>
+        <references refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" compoundref="_session_8cpp" startline="204" endline="245">sendRequest</references>
+        <references refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" compoundref="_generated_8cpp" startline="109" endline="109">Id::session</references>
+        <references refid="namespaceId_1add2e56934de2e6927d7b7bdeabe5e808" compoundref="_generated_8cpp" startline="123" endline="123">Id::success</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <referencedby refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String Session::getQueuedEventsJson</definition>
+        <argsstring>() const</argsstring>
+        <name>getQueuedEventsJson</name>
+        <qualifiedname>Session::getQueuedEventsJson</qualifiedname>
+        <briefdescription>
+<para>Serializes all buffered event entries in eventsTree into one JSON array string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>JSON array text holding the queued DAP event objects in arrival order. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="153" column="17" bodyfile="Session.cpp" bodystart="359" bodyend="378"/>
+        <references refid="structjam_1_1JsonWriter_1a51d9dcb8a172acbdce89afcf7b754235">jam::JsonWriter::appendArray</references>
+        <references refid="classjam_1_1String_1a5de66541ad4cb697726b23f7ebf8047e">jam::String::appendBytes</references>
+        <references refid="structjam_1_1JsonWriter_1a938044cd32b406999b22e51819ee102d">jam::JsonWriter::appendSeparator</references>
+        <references refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" compoundref="_session_8h" startline="193" endline="193">eventsTree</references>
+        <references refid="classjuce_1_1ValueTree_1a4d635ee9293e16a674c1d9c271364ac2">juce::ValueTree::getChild</references>
+        <references refid="classjuce_1_1ValueTree_1a5862b376b4cf88dec5302297a3a0732c">juce::ValueTree::getNumChildren</references>
+        <references refid="namespaceId_1a5b287d40a6a804d4820bf11914ae771d" compoundref="_identifiers_8h" startline="94">Id::output</references>
+        <referencedby refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" compoundref="_session_8cpp" startline="101" endline="124">requestEvents</referencedby>
+        <referencedby refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" compoundref="_session_8cpp" startline="157" endline="189">setClosed</referencedby>
+        <referencedby refid="class_session_1af3972380fee2512c3385e7b8efa3871d" compoundref="_session_8cpp" startline="247" endline="284">setMessage</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_session_1afe50431674e8733cf5e0cd8121e99824" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Session::appendObjectMembers</definition>
+        <argsstring>(jam::String &amp;members, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;object, std::string_view excludedKey)</argsstring>
+        <name>appendObjectMembers</name>
+        <qualifiedname>Session::appendObjectMembers</qualifiedname>
+        <param>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>members</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>object</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>excludedKey</declname>
+        </param>
+        <briefdescription>
+<para>Appends serialized key-value members from object into members, skipping excludedKey. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>members</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Destination JSON member buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document backing object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>object</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object element whose members to copy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>excludedKey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Member key to omit, or empty to copy all members. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="163" column="17" bodyfile="Session.cpp" bodystart="380" bodyend="397"/>
+        <references refid="classjam_1_1String_1a5de66541ad4cb697726b23f7ebf8047e">jam::String::appendBytes</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonDocument_1a5eb8a33f1c8c115198cc926e1c03c90f">jam::JsonDocument::getString</references>
+        <references refid="class_session_1a66b2bf3c46f9e0de73e86608cb9b4621" compoundref="_session_8cpp" startline="399" endline="407">getValueView</references>
+        <references refid="structjam_1_1JsonDocument_1ac1f9b9881a66ec88f64a485dc3150db4">jam::JsonDocument::numMemberTokens</references>
+        <references refid="namespaceId_1a9580d20a00a9e7b919a6d0aeb00280d1">Id::tokens</references>
+        <referencedby refid="class_session_1a2d9212dc3f633c592224887a34aa5726" compoundref="_session_8cpp" startline="86" endline="99">send</referencedby>
+        <referencedby refid="class_session_1a9417d27295e5f0f5fb5615d4442a28a9" compoundref="_session_8cpp" startline="47" endline="84">startHandshake</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_session_1a66b2bf3c46f9e0de73e86608cb9b4621" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>std::string_view Session::getValueView</definition>
+        <argsstring>(const jam::JsonDocument &amp;document, const jam::Document::Element &amp;container, const jam::Document::Token &amp;valueToken)</argsstring>
+        <name>getValueView</name>
+        <qualifiedname>Session::getValueView</qualifiedname>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Token" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Token</ref> &amp;</type>
+          <declname>valueToken</declname>
+        </param>
+        <briefdescription>
+<para>Returns the raw JSON source slice for a scalar token or compound child element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document owning container and valueToken. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parent JSON element containing the value. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>valueToken</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Token representing the value within container. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>View of the raw JSON text for the value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Session.h" line="176" column="29" bodyfile="Session.cpp" bodystart="399" bodyend="407"/>
+        <references refid="classjam_1_1Array_1a24ad4d6d1444205b79eff834a15e39c7">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::at</references>
+        <references refid="structjam_1_1JsonDocument_1a85465831699f14d38b99629de0b1a713">jam::JsonDocument::getChildByToken</references>
+        <references refid="structjam_1_1Document_1a87bb9275594c8b0da70139d14782597d">jam::Document::getView</references>
+        <references refid="namespaceId_1a07cb9c3c32765c99ac11aefb3c949374">Id::range</references>
+        <referencedby refid="class_session_1afe50431674e8733cf5e0cd8121e99824" compoundref="_session_8cpp" startline="380" endline="397">appendObjectMembers</referencedby>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="286" endline="357">setResponse</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Bridges one MCP debug session to a child whatdbg DAP process over stdio. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Stores session, pending-request, and queued-event state in a Model ValueTree row so reader-thread callbacks marshal safely to the message thread. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>Session</label>
+        <link refid="class_session"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>juce::Timer</label>
+        <link refid="classjuce_1_1Timer" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>Session</label>
+        <link refid="class_session"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>emptyArray</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>eventsTree</edgelabel>
+          <edgelabel>pendingTree</edgelabel>
+          <edgelabel>row</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>juce::Timer</label>
+        <link refid="classjuce_1_1Timer" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="5">
+        <label>juce::ValueTree</label>
+        <link refid="classjuce_1_1ValueTree" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="4">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="3">
+        <label>std::string_view</label>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="Session.h" line="17" column="1" bodyfile="Session.h" bodystart="18" bodyend="224"/>
+    <listofallmembers>
+      <member refid="class_session_1afe50431674e8733cf5e0cd8121e99824" prot="private" virt="non-virtual"><scope>Session</scope><name>appendObjectMembers</name></member>
+      <member refid="class_session_1aab33002afdb849efcd8e32a2e5322cdc" prot="private" virt="non-virtual"><scope>Session</scope><name>bufferSize</name></member>
+      <member refid="classjuce_1_1Timer_1a5eb2dfa3e6810c268704c159ddcb37bc" prot="private" virt="non-virtual"><scope>Session</scope><name>callAfterDelay</name></member>
+      <member refid="classjuce_1_1Timer_1a6c366b7f5a5d70c270a1e85b8aa45888" prot="private" virt="non-virtual"><scope>Session</scope><name>callPendingTimersSynchronously</name></member>
+      <member refid="class_session_1a20527ed37c844d02506828de203cf642" prot="public" virt="non-virtual"><scope>Session</scope><name>cancelRequest</name></member>
+      <member refid="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" prot="private" virt="non-virtual"><scope>Session</scope><name>client</name></member>
+      <member refid="class_session_1a77244fe048d6d9f5140a1bf92fa16ba7" prot="private" virt="non-virtual"><scope>Session</scope><name>emptyArray</name></member>
+      <member refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" prot="private" virt="non-virtual"><scope>Session</scope><name>eventsTree</name></member>
+      <member refid="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" prot="private" virt="non-virtual"><scope>Session</scope><name>getQueuedEventsJson</name></member>
+      <member refid="classjuce_1_1Timer_1a3dd602cadcc8e2a3be6aeb6538b8d2c1" prot="private" virt="non-virtual"><scope>Session</scope><name>getTimerInterval</name></member>
+      <member refid="class_session_1a66b2bf3c46f9e0de73e86608cb9b4621" prot="private" virt="non-virtual"><scope>Session</scope><name>getValueView</name></member>
+      <member refid="class_session_1a182ccca3748a3ca41d75479ef18bd7dd" prot="private" virt="non-virtual"><scope>Session</scope><name>isOpen</name></member>
+      <member refid="class_session_1a208da1ec2627d2f6dde53c682aae666c" prot="private" virt="non-virtual"><scope>Session</scope><name>isOpenAttachment</name></member>
+      <member refid="classjuce_1_1Timer_1a525f38cc7afdc0696b467bd4ed3f17da" prot="private" virt="non-virtual"><scope>Session</scope><name>isTimerRunning</name></member>
+      <member refid="class_session_1aa323cd88676fad2f9a5a1648571fc6b4" prot="private" virt="non-virtual"><scope>Session</scope><name>maximumPeriodMilliseconds</name></member>
+      <member refid="class_session_1a51fdb00145a3a7c0520405bb0aa48074" prot="private" virt="non-virtual"><scope>Session</scope><name>numMessages</name></member>
+      <member refid="class_session_1abc35c2aba85ba37055200777426f308e" prot="private" virt="non-virtual"><scope>Session</scope><name>numMessagesAttachment</name></member>
+      <member refid="class_session_1ab61af8f6303dfcd07234476c56a0214d" prot="public" virt="non-virtual"><scope>Session</scope><name>onFailed</name></member>
+      <member refid="class_session_1accfc179ae3503a5962a7a5933819494c" prot="public" virt="non-virtual"><scope>Session</scope><name>onResponse</name></member>
+      <member refid="class_session_1a895c00fa4423a46a356448d563cf70b8" prot="public" virt="non-virtual"><scope>Session</scope><name>onToolError</name></member>
+      <member refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" prot="public" virt="non-virtual"><scope>Session</scope><name>open</name></member>
+      <member refid="class_session_1a880679f9971619426a09ee7fdf880537" prot="private" virt="non-virtual"><scope>Session</scope><name>pendingTree</name></member>
+      <member refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" prot="public" virt="non-virtual"><scope>Session</scope><name>requestEvents</name></member>
+      <member refid="class_session_1a52953c7c70c696f28fbcda58589c1760" prot="private" virt="non-virtual"><scope>Session</scope><name>row</name></member>
+      <member refid="class_session_1a2d9212dc3f633c592224887a34aa5726" prot="public" virt="non-virtual"><scope>Session</scope><name>send</name></member>
+      <member refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" prot="private" virt="non-virtual"><scope>Session</scope><name>sendRequest</name></member>
+      <member refid="class_session_1a29d46012d895879a4c79a5c04bb2b9b2" prot="public" virt="non-virtual"><scope>Session</scope><name>Session</name></member>
+      <member refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" prot="public" virt="non-virtual"><scope>Session</scope><name>setClosed</name></member>
+      <member refid="class_session_1af3972380fee2512c3385e7b8efa3871d" prot="private" virt="non-virtual"><scope>Session</scope><name>setMessage</name></member>
+      <member refid="class_session_1ad54a071887745fd38ab79dae5eea4174" prot="public" virt="non-virtual"><scope>Session</scope><name>setPendingMessages</name></member>
+      <member refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" prot="private" virt="non-virtual"><scope>Session</scope><name>setResponse</name></member>
+      <member refid="class_session_1a9417d27295e5f0f5fb5615d4442a28a9" prot="public" virt="non-virtual"><scope>Session</scope><name>startHandshake</name></member>
+      <member refid="classjuce_1_1Timer_1acb43e06d5742106830080af3d50b422d" prot="private" virt="non-virtual"><scope>Session</scope><name>startTimer</name></member>
+      <member refid="classjuce_1_1Timer_1a49a4cf0bb438ca956bfae44c1010b0f9" prot="private" virt="non-virtual"><scope>Session</scope><name>startTimerHz</name></member>
+      <member refid="classjuce_1_1Timer_1a2ff70b860a8c875658b4baa91c8bcef0" prot="private" virt="non-virtual"><scope>Session</scope><name>stopTimer</name></member>
+      <member refid="classjuce_1_1Timer_1a4517f6b34af45ee3edc05c468959146e" prot="private" virt="non-virtual"><scope>Session</scope><name>Timer</name></member>
+      <member refid="classjuce_1_1Timer_1a2ef75896b7a44dfc641ce2faea04682c" prot="private" virt="non-virtual"><scope>Session</scope><name>Timer</name></member>
+      <member refid="class_session_1a03a75d08255d54405cdd0b61b53b4cbe" prot="private" virt="virtual"><scope>Session</scope><name>timerCallback</name></member>
+      <member refid="class_session_1a0f31ff6c59ea04a520655cbc11cf63bc" prot="public" virt="non-virtual"><scope>Session</scope><name>~Session</name></member>
+      <member refid="classjuce_1_1Timer_1aa1de34211c34295dfa6a658474ae0ae0" prot="private" virt="virtual"><scope>Session</scope><name>~Timer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

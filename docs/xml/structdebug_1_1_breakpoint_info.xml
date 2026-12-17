@@ -4,9 +4,9 @@
     <compoundname>debug::BreakpointInfo</compoundname>
     <includes refid="_breakpoint_manager_8h" local="no">BreakpointManager.h</includes>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a082eee9bacbb823540beb00c68c99d6b" prot="public" static="no" mutable="no">
-        <type><ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
-        <definition>juce::String debug::BreakpointInfo::sourcePath</definition>
+      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a51041af16ba813b4afb8ef0752242b0d" prot="public" static="no" mutable="no">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String debug::BreakpointInfo::sourcePath</definition>
         <argsstring></argsstring>
         <name>sourcePath</name>
         <qualifiedname>debug::BreakpointInfo::sourcePath</qualifiedname>
@@ -81,7 +81,7 @@
         </briefdescription>
         <detaileddescription>
 <para>Empty until the engine has assigned one.</para>
-<para>Used to match a stop or a location change to its entry, and to call <ref refid="classdebug_1_1_session_1a6fc1ef3a09ce06aeb98a73863697770d" kindref="member">Session::removeBreakpoint</ref> during cleanup. </para>
+<para>Used to match a stop or a location change to its entry, and to call <ref refid="classdebug_1_1_session_1a066eb66ab2b227b7e8ce6b1062e4d105" kindref="member">Session::removeBreakpoint</ref> during cleanup. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -103,8 +103,19 @@
         </childnode>
       </node>
       <node id="2">
-        <label>juce::String</label>
-        <link refid="classjuce_1_1String" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="3">
+        <label>std::string</label>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
       </node>
     </collaborationgraph>
     <location file="debug/BreakpointManager.h" line="15" column="1" bodyfile="debug/BreakpointManager.h" bodystart="16" bodyend="39"/>
@@ -113,7 +124,7 @@
       <member refid="structdebug_1_1_breakpoint_info_1a3b417aa7c235babae8869f2bb37b7038" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>engineId</name></member>
       <member refid="structdebug_1_1_breakpoint_info_1a6be5a5941825d07e11457828a448e345" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>line</name></member>
       <member refid="structdebug_1_1_breakpoint_info_1adf813a68303f2d367c2ce418fadc0396" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>resolvedLine</name></member>
-      <member refid="structdebug_1_1_breakpoint_info_1a082eee9bacbb823540beb00c68c99d6b" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>sourcePath</name></member>
+      <member refid="structdebug_1_1_breakpoint_info_1a51041af16ba813b4afb8ef0752242b0d" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>sourcePath</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -1,13 +1,12 @@
 #pragma once
-#include <JuceHeader.h>
-#include "State.h"
-#include "Session.h"
+#include <jam.h>
 #include "BreakpointManager.h"
 #include "VariableManager.h"
-#include "../dap/Types.h"
+#include "../WHATDBGModel.h"
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
 /** Turns each stop of the target into DAP messages.
  *
@@ -22,44 +21,60 @@ public:
      *
      *  @param newSession             Session that fires the stop events. Not owned.
      *  @param newBreakpointManager   Breakpoint registry that builds the breakpoint messages. Not owned.
-     *  @param newVariableManager     Registry that the breakpoint, step, pause, and exception drains reset. Not owned.
+     *  @param newVariableManager     Registry that resumeExecution resets. Not owned.
      */
     StopManager (Session& newSession, BreakpointManager& newBreakpointManager, VariableManager& newVariableManager);
 
     /** Runs the drain for the stored stop reason, and returns the DAP messages it builds.
      *
      *  Processor::process calls it on each pass of the engine context. A stop reason of none
-     *  gives no messages.
+     *  gives no messages. While a terminate deadline is set, the drain runs and its messages are dropped,
+     *  so the client sees no stop for the kill.
      *
-     *  @param targetProgram  Program path of a launch. Empty for an attach.
      *  @return DAP messages to send, in order. Empty when no drain runs.
      */
-    jam::Strings onStop (const jam::String& targetProgram);
+    jam::Strings onStop();
+
+    /** Resets the variable references, clears the stop reason, resumes the target, and stores the running state. */
+    void resumeExecution();
 
 private:
-    void registerEvents ();
+    /** Adds the handlers of the session stop events. Each one stores the stop reason, so the drain runs later in onStop. */
+    void registerEvents();
 
-    jam::Strings drainInitialBreak (const jam::String& targetProgram);
+    /** Resumes the target after the initial break, when the client sent configurationDone.
+     *
+     *  Until then it keeps the stop reason, so the next pass tries again.
+     */
+    jam::Strings drainInitialBreak();
 
-    jam::Strings drainBreakpointHit ();
+    /** Returns the stopped event of the breakpoint that the engine reported. */
+    jam::Strings drainBreakpointHit();
 
-    jam::Strings drainStepCompleted ();
+    /** Returns the stopped event of a step and the changed breakpoint events. */
+    jam::Strings drainStepCompleted();
 
-    jam::Strings drainPauseCompleted ();
+    /** Returns the stopped event of a pause request. */
+    jam::Strings drainPauseCompleted();
 
-    jam::Strings drainModuleLoaded ();
+    /** Returns the breakpoint events that the loaded module causes, and resumes the target. The client sees no stop. */
+    jam::Strings drainModuleLoaded();
 
-    jam::Strings drainBreakIn ();
+    /** Resumes the target after the break-in that let a deferred request run. Returns no messages. */
+    jam::Strings drainBreakIn();
 
-    jam::Strings drainExceptionStopped ();
+    /** Returns the stopped event and the output event of an exception. */
+    jam::Strings drainExceptionStopped();
 
-    jam::Strings resumeAfterInitialBreak (const jam::String& targetProgram);
+    /** Resumes the target, and returns the events that start the session for the client.
+     *
+     *  The messages are the breakpoint events, the process event of a launch, and the thread event.
+     *  It reads the event thread before the resume, because the target then runs.
+     */
+    jam::Strings resumeAfterInitialBreak();
 
-    void resumeExecution ();
-
-    jam::Function::Map<StopReason, jam::Function::pointerCapacity, jam::Strings (const jam::String&)> stops;
-
-    jam::String lastLoadedImageName;
+    /** Maps each stop reason to its drain. A stop reason of none has no entry. */
+    jam::Function::Map<StopReason, jam::Function::pointerCapacity, jam::Strings()> stops;
 
     Session& session;
 
@@ -69,7 +84,8 @@ private:
 
     WHATDBGModel& model { *WHATDBGModel::getInstance() };
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (StopManager)
+    JAM_DECLARE_NON_COPYABLE (StopManager)
 };
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug

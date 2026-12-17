@@ -1,15 +1,18 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
+
+#if JAM_WINDOWS
 #include <dbgeng.h>
 #include "State.h"
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
 /** Receives debug output from dbgeng: the target's console text and the engine's own text.
  *
  *  Registered with IDebugClient5::SetOutputCallbacks. Implements IDebugOutputCallbacks2,
- *  and its GetInterestMask requests DEBUG_OUTCBI_ANY_FORMAT, so dbgeng calls Output2.
+ *  and its GetInterestMask requests DEBUG_OUTCBI_TEXT, so dbgeng calls Output2 with plain text only.
  *  Output2 fires Id::console on Session::events for text that carries the
  *  DEBUG_OUTPUT_DEBUGGEE mask bit.
  *
@@ -20,6 +23,10 @@ class OutputCallbacks : public IDebugOutputCallbacks,
                         public IDebugOutputCallbacks2
 {
 public:
+    /** Keeps a reference to the event map of the session that owns this object.
+     *
+     *  @param newEvents  Event map that receives the console text.
+     */
     explicit OutputCallbacks (Events& newEvents);
 
     /** @name IUnknown */
@@ -29,7 +36,7 @@ public:
      *
      *  @return Updated reference count.
      */
-    STDMETHOD_ (ULONG, AddRef) () override;
+    STDMETHOD_ (ULONG, AddRef)() override;
 
     /** Decrement the reference count.
      *
@@ -38,7 +45,7 @@ public:
      *  @note This object is a member of Session. The reference count is managed
      *        manually, and the object is never deleted through Release.
      */
-    STDMETHOD_ (ULONG, Release) () override;
+    STDMETHOD_ (ULONG, Release)() override;
 
     /** Return a pointer to the requested interface.
      *
@@ -57,7 +64,7 @@ public:
 
     /** Receives plain-text debug output.
      *
-     *  Writes the text to debug::Log in debug builds. Fires no event.
+     *  Writes the text to jam::Logger in debug builds. Fires no event.
      *
      *  @param mask  Output mask bits (e.g. DEBUG_OUTPUT_NORMAL, DEBUG_OUTPUT_ERROR).
      *  @param text  Null-terminated output text.
@@ -72,14 +79,14 @@ public:
 
     /** Reports which output formats this callback is interested in.
      *
-     *  Sets the mask to DEBUG_OUTCBI_ANY_FORMAT.
+     *  Sets the mask to DEBUG_OUTCBI_TEXT.
      *
      *  @param mask  Receives the interest mask bitmask.
      *  @return S_OK always.
      */
     STDMETHOD (GetInterestMask) (PULONG mask) override;
 
-    /** Receives output in every format. Fires Id::console for debuggee text.
+    /** Receives the output text. Fires Id::console for debuggee text.
      *
      *  When which is DEBUG_OUTCB_TEXT and the mask in arg has DEBUG_OUTPUT_DEBUGGEE,
      *  the text is fired as Id::console on Session::events. Other output is ignored.
@@ -100,10 +107,8 @@ private:
 
     Events& events;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (OutputCallbacks)
+    JAM_DECLARE_NON_COPYABLE (OutputCallbacks)
 };
-
-//==============================================================================
 
 /** Receives process, exception, breakpoint, and module-load events from dbgeng.
  *
@@ -129,6 +134,10 @@ private:
 class EventCallbacks : public IDebugEventCallbacks
 {
 public:
+    /** Keeps a reference to the event map of the session that owns this object.
+     *
+     *  @param newEvents  Event map that receives the engine events.
+     */
     explicit EventCallbacks (Events& newEvents);
 
     /** @name IUnknown */
@@ -138,13 +147,13 @@ public:
      *
      *  @return Updated reference count.
      */
-    STDMETHOD_ (ULONG, AddRef) () override;
+    STDMETHOD_ (ULONG, AddRef)() override;
 
     /** Decrement the reference count.
      *
      *  @return Updated reference count.
      */
-    STDMETHOD_ (ULONG, Release) () override;
+    STDMETHOD_ (ULONG, Release)() override;
 
     /** Return a pointer to the requested interface.
      *
@@ -326,7 +335,10 @@ private:
 
     Events& events;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EventCallbacks)
+    JAM_DECLARE_NON_COPYABLE (EventCallbacks)
 };
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug
+
+#endif

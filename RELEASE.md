@@ -1,4 +1,4 @@
-# whatdbg v0.1.0
+# whatdbg
 
 DAP adapter for Windows DbgEng / macOS liblldb
 
@@ -10,7 +10,7 @@ DAP adapter for Windows DbgEng / macOS liblldb
 - Breakpoints -- deferred resolution, pending breakpoints, per-module symbol reload
 - Stepping -- source-level next, step in, step out
 - Pause -- break into a running target
-- Variable Inspection -- full locals panel, struct/class expansion, pretty-printing for juce::String, std::string, std::unique_ptr, std::vector
+- Variable Inspection -- full locals panel, struct/class expansion, pretty-printing for jam::String, std::string, std::unique_ptr, std::vector
 - Expression Evaluation -- C++ expressions in DAP REPL (member access, pointer dereference, casts, sizeof)
 - Multi-Thread -- thread enumeration with names, per-thread stack trace and locals
 - Debug Output Capture -- OutputDebugString/DBG() forwarded to nvim-dap
@@ -21,12 +21,13 @@ DAP adapter for Windows DbgEng / macOS liblldb
 
 | Platform | Architecture       | Format                            |
 | -------- | ------------------ | --------------------------------- |
-| macOS    | universal          | .pkg (signed, notarized)          |
+| macOS    | arm64              | .pkg (signed, notarized)          |
+| macOS    | x86_64             | .pkg (signed, notarized)          |
 | Windows  | x64                | .exe installer                    |
 | Windows  | arm64              | .exe installer                    |
 
 ## Installation
 
-macOS: open the .pkg. It installs `whatdbg` on your PATH.
+macOS: open the .pkg. It links `whatdbg` into `~/.local/bin`.
 
 Windows: run the installer. It installs `whatdbg.exe` and adds its folder to your user PATH.

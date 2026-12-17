@@ -20,7 +20,7 @@
     <background file="background.png" mime-type="image/png" alignment="bottomleft" scaling="proportional"/>
     <background-darkAqua file="background-dark.png" mime-type="image/png" alignment="bottomleft" scaling="proportional"/>
     <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
-    <options customize="never" require-scripts="false" hostArchitectures="@CAST_HOST_ARCHITECTURES@"/>
+    <options customize="never" require-scripts="false" hostArchitectures="@CMAKE_OSX_ARCHITECTURES@"/>
     <volume-check>
         <allowed-os-versions>
             <os-version min="12.0"/>

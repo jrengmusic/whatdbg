@@ -26,7 +26,7 @@
     <name>BreakpointManager.h</name>
     <path>debug/</path>
     <filename>_breakpoint_manager_8h.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <includes id="_types_8h" name="Types.h" local="yes" import="no" module="no" objc="no">../dap/Types.h</includes>
     <class kind="struct">debug::BreakpointInfo</class>
     <class kind="class">debug::BreakpointManager</class>
@@ -68,24 +68,37 @@
   <compound kind="file">
     <name>Session.cpp</name>
     <path>debug/</path>
-    <filename>_session_8cpp.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <filename>debug_2_session_8cpp.html</filename>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <includes id="_pretty_print_8h" name="PrettyPrint.h" local="yes" import="no" module="no" objc="no">PrettyPrint.h</includes>
     <includes id="_types_8h" name="Types.h" local="yes" import="no" module="no" objc="no">../dap/Types.h</includes>
   </compound>
   <compound kind="file">
+    <name>Session.cpp</name>
+    <path></path>
+    <filename>_session_8cpp.html</filename>
+    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+  </compound>
+  <compound kind="file">
     <name>Session.h</name>
     <path>debug/</path>
-    <filename>_session_8h.html</filename>
+    <filename>debug_2_session_8h.html</filename>
     <includes id="_state_8h" name="State.h" local="yes" import="no" module="no" objc="no">State.h</includes>
     <class kind="class">debug::Session</class>
     <namespace>debug</namespace>
   </compound>
   <compound kind="file">
+    <name>Session.h</name>
+    <path></path>
+    <filename>_session_8h.html</filename>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <class kind="class">Session</class>
+  </compound>
+  <compound kind="file">
     <name>Session_mac.cpp</name>
     <path>debug/</path>
     <filename>_session__mac_8cpp.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <includes id="_state_8h" name="State.h" local="yes" import="no" module="no" objc="no">State.h</includes>
     <includes id="_pretty_print_8h" name="PrettyPrint.h" local="yes" import="no" module="no" objc="no">PrettyPrint.h</includes>
     <includes id="_types_8h" name="Types.h" local="yes" import="no" module="no" objc="no">../dap/Types.h</includes>
@@ -95,14 +108,14 @@
     <name>SessionPrettyPrint.cpp</name>
     <path>debug/</path>
     <filename>_session_pretty_print_8cpp.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <includes id="_pretty_print_8h" name="PrettyPrint.h" local="yes" import="no" module="no" objc="no">PrettyPrint.h</includes>
   </compound>
   <compound kind="file">
     <name>SessionPrettyPrint_mac.cpp</name>
     <path>debug/</path>
     <filename>_session_pretty_print__mac_8cpp.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <includes id="_pretty_print_8h" name="PrettyPrint.h" local="yes" import="no" module="no" objc="no">PrettyPrint.h</includes>
     <namespace>debug</namespace>
   </compound>
@@ -126,7 +139,7 @@
     <path>debug/</path>
     <filename>_stop_manager_8h.html</filename>
     <includes id="_state_8h" name="State.h" local="yes" import="no" module="no" objc="no">State.h</includes>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <includes id="_breakpoint_manager_8h" name="BreakpointManager.h" local="yes" import="no" module="no" objc="no">BreakpointManager.h</includes>
     <includes id="_variable_manager_8h" name="VariableManager.h" local="yes" import="no" module="no" objc="no">VariableManager.h</includes>
     <includes id="_types_8h" name="Types.h" local="yes" import="no" module="no" objc="no">../dap/Types.h</includes>
@@ -144,7 +157,7 @@
     <name>VariableManager.h</name>
     <path>debug/</path>
     <filename>_variable_manager_8h.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
     <class kind="class">debug::VariableManager</class>
     <namespace>debug</namespace>
   </compound>
@@ -204,6 +217,7 @@
     <filename>_main_8cpp.html</filename>
     <includes id="_whatdbg_8h" name="Whatdbg.h" local="yes" import="no" module="no" objc="no">Whatdbg.h</includes>
     <includes id="_launcher_8h" name="Launcher.h" local="yes" import="no" module="no" objc="no">Launcher.h</includes>
+    <includes id="_tool_server_8h" name="ToolServer.h" local="yes" import="no" module="no" objc="no">ToolServer.h</includes>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
     <member kind="function" static="yes">
       <type>static juce::File</type>
@@ -213,24 +227,17 @@
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::File</type>
-      <name>getOrCreateConfigDirectory</name>
+      <type>static bool</type>
+      <name>hasSidecarBinary</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>a1951d9cf65e38f5c80689cbd8f04c778</anchor>
-      <arglist>() noexcept</arglist>
-    </member>
-    <member kind="function" static="yes">
-      <type>static juce::File</type>
-      <name>getOrCreateSidecarDirectory</name>
-      <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>ae713e20d6c6b74bc5f07142d15972a4d</anchor>
-      <arglist>(const char *subdir) noexcept</arglist>
+      <anchor>a89f17094918ee4aef11b6c5b3b5f9ad8</anchor>
+      <arglist>(const juce::File &amp;sidecarFile, const char *data, int size) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static bool</type>
-      <name>applySidecarBinary</name>
+      <name>setSidecarBinary</name>
       <anchorfile>_main_8cpp.html</anchorfile>
-      <anchor>aa4780b3b04ec66c8de810082f76b6ba4</anchor>
+      <anchor>a7ff8c62dde0e17b91ead1e9fd09e91f8</anchor>
       <arglist>(const juce::File &amp;sidecarDir, const char *name, const char *data, int size) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
@@ -260,6 +267,20 @@
       <anchorfile>_main_8cpp.html</anchorfile>
       <anchor>a1ee175e4ac85212af9d1afec8473b7b3</anchor>
       <arglist>(const juce::ArgumentList &amp;arguments)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static juce::JUCEApplicationBase *</type>
+      <name>createToolServer</name>
+      <anchorfile>_main_8cpp.html</anchorfile>
+      <anchor>a16fa16977fc9ba47db25e3fe2a82021e</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static int</type>
+      <name>runToolServer</name>
+      <anchorfile>_main_8cpp.html</anchorfile>
+      <anchor>a15b9b330781dca52351a68dcf0e2fbf3</anchor>
+      <arglist>(const char *programPath)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -321,12 +342,26 @@
     <name>Processor.h</name>
     <path></path>
     <filename>_processor_8h.html</filename>
-    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">debug/Session.h</includes>
+    <includes id="debug_2_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">debug/Session.h</includes>
     <includes id="_breakpoint_manager_8h" name="BreakpointManager.h" local="yes" import="no" module="no" objc="no">debug/BreakpointManager.h</includes>
     <includes id="_variable_manager_8h" name="VariableManager.h" local="yes" import="no" module="no" objc="no">debug/VariableManager.h</includes>
     <includes id="_stop_manager_8h" name="StopManager.h" local="yes" import="no" module="no" objc="no">debug/StopManager.h</includes>
     <includes id="_types_8h" name="Types.h" local="yes" import="no" module="no" objc="no">dap/Types.h</includes>
     <class kind="class">Processor</class>
+  </compound>
+  <compound kind="file">
+    <name>ToolServer.cpp</name>
+    <path></path>
+    <filename>_tool_server_8cpp.html</filename>
+    <includes id="_tool_server_8h" name="ToolServer.h" local="yes" import="no" module="no" objc="no">ToolServer.h</includes>
+  </compound>
+  <compound kind="file">
+    <name>ToolServer.h</name>
+    <path></path>
+    <filename>_tool_server_8h.html</filename>
+    <includes id="_session_8h" name="Session.h" local="yes" import="no" module="no" objc="no">Session.h</includes>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <class kind="class">ToolServer</class>
   </compound>
   <compound kind="file">
     <name>Whatdbg.cpp</name>
@@ -359,10 +394,10 @@
     <name>debug::BreakpointInfo</name>
     <filename>structdebug_1_1_breakpoint_info.html</filename>
     <member kind="variable">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>sourcePath</name>
       <anchorfile>structdebug_1_1_breakpoint_info.html</anchorfile>
-      <anchor>a082eee9bacbb823540beb00c68c99d6b</anchor>
+      <anchor>a51041af16ba813b4afb8ef0752242b0d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -408,15 +443,15 @@
       <type>void</type>
       <name>onSetBreakpoints</name>
       <anchorfile>classdebug_1_1_breakpoint_manager.html</anchorfile>
-      <anchor>a553f53a84f2ffc1f40d83399dbcb37b0</anchor>
-      <arglist>(std::string &amp;json, const juce::String &amp;rawSourcePath, const jam::JsonDocument &amp;document, const jam::Document::Element *requestedBreakpoints)</arglist>
+      <anchor>a256a2e86b5d2a0205c0834791b4c4aaa</anchor>
+      <arglist>(jam::String &amp;json, const jam::String &amp;rawSourcePath, const jam::JsonDocument &amp;document, const jam::Document::Element *requestedBreakpoints)</arglist>
     </member>
     <member kind="function">
       <type>jam::Strings</type>
       <name>onModuleLoad</name>
       <anchorfile>classdebug_1_1_breakpoint_manager.html</anchorfile>
-      <anchor>a53dbffe8b2b58a9b6526011463e619fe</anchor>
-      <arglist>(const juce::String &amp;imageName)</arglist>
+      <anchor>a5df794529871401f65dfcee8c33fe496</anchor>
+      <arglist>(const jam::String &amp;imageName)</arglist>
     </member>
     <member kind="function">
       <type>jam::Strings</type>
@@ -429,8 +464,8 @@
       <type>void</type>
       <name>appendBreakpointStoppedEvent</name>
       <anchorfile>classdebug_1_1_breakpoint_manager.html</anchorfile>
-      <anchor>abdcf6c332786965d57904ca771da4b1b</anchor>
-      <arglist>(std::string &amp;json, std::int32_t engineId, std::uint32_t threadId) const</arglist>
+      <anchor>a76d67ff7b138b3bc7697c47ebae89046</anchor>
+      <arglist>(jam::String &amp;json, std::int32_t engineId, std::uint32_t threadId) const</arglist>
     </member>
     <member kind="function">
       <type>jam::Strings</type>
@@ -464,15 +499,15 @@
       <type>std::unordered_map&lt; std::uint16_t, std::uint16_t &gt;</type>
       <name>removeOrphanedBreakpoints</name>
       <anchorfile>classdebug_1_1_breakpoint_manager.html</anchorfile>
-      <anchor>a17b4dc2b534dafca568e5cd8b607284c</anchor>
-      <arglist>(const juce::String &amp;normalizedKey, const std::vector&lt; std::uint16_t &gt; &amp;requestedLines)</arglist>
+      <anchor>a6f55e0b50ea707a1044d353a7ccdecaa</anchor>
+      <arglist>(const jam::String &amp;normalizedKey, const std::vector&lt; std::uint16_t &gt; &amp;requestedLines)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>addBreakpoint</name>
       <anchorfile>classdebug_1_1_breakpoint_manager.html</anchorfile>
-      <anchor>a3cbdc59939bab61c6de38a6c0d7c4bd3</anchor>
-      <arglist>(const juce::String &amp;rawSourcePath, std::uint16_t line, std::uint16_t dapId)</arglist>
+      <anchor>ad6422e71218422a1e008dbda3d279967</anchor>
+      <arglist>(const jam::String &amp;rawSourcePath, std::uint16_t line, std::uint16_t dapId)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>std::vector&lt; std::uint16_t &gt;</type>
@@ -485,8 +520,8 @@
       <type>void</type>
       <name>appendBreakpoint</name>
       <anchorfile>classdebug_1_1_breakpoint_manager.html</anchorfile>
-      <anchor>a5f2aae3ed3cf48d9827df97ea3fc1661</anchor>
-      <arglist>(std::string &amp;json, const BreakpointInfo &amp;info, const juce::String &amp;rawSourcePath) const noexcept</arglist>
+      <anchor>adeaee123af5bad8d24432755fd821eb0</anchor>
+      <arglist>(jam::String &amp;json, const BreakpointInfo &amp;info, const jam::String &amp;rawSourcePath) const noexcept</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>Session &amp;</type>
@@ -780,8 +815,8 @@
       <type></type>
       <name>Launcher</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a2a7846008f307a53f65b510ba23787de</anchor>
-      <arglist>(const juce::String &amp;newCommFile, const juce::StringArray &amp;newLaunchTarget)</arglist>
+      <anchor>aec56ba36528c70c6cef907e3fe7b5d62</anchor>
+      <arglist>(std::string_view newCommFile, jam::Strings newLaunchTarget)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -801,42 +836,42 @@
       <type>void</type>
       <name>sendError</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a7e4c99bb3017c6566241551e1a3b65ed</anchor>
-      <arglist>(const juce::String &amp;text)</arglist>
+      <anchor>a52a0791063a5fe309715331b8a9b9cc2</anchor>
+      <arglist>(std::string_view text)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>writeLine</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a99a034a1529dd0619e6e4e244acaac17</anchor>
-      <arglist>(const std::string &amp;line)</arglist>
+      <anchor>a7f4638973e1aa18b108ad20b14f6a618</anchor>
+      <arglist>(std::string_view line)</arglist>
     </member>
     <member kind="function" protection="private">
-      <type>std::string</type>
+      <type>jam::String</type>
       <name>getLine</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a9b3454cf968a72631c18d0ba6a40ca4d</anchor>
+      <anchor>a8be52ad3e762a456a39f144d0c2fbc46</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static bool</type>
       <name>isAttached</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a15339e99eff42dc61d6772b3c36a79b4</anchor>
-      <arglist>(const std::string &amp;line)</arglist>
+      <anchor>ae809cd7a9a5b27e45d0d5d750ae3ac01</anchor>
+      <arglist>(std::string_view line)</arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>commFile</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a78ad078c3b33429905efe42e2434a461</anchor>
+      <anchor>ab96a681023edfd37d0adf441ead2ffd2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::StringArray</type>
+      <type>jam::Strings</type>
       <name>launchTarget</name>
       <anchorfile>class_launcher.html</anchorfile>
-      <anchor>a22833621fb3bd85e49c3e5e4a0236db2</anchor>
+      <anchor>aa13596b3d1a32db680d27e12685c95a4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -1019,7 +1054,6 @@
   <compound kind="class">
     <name>Processor</name>
     <filename>class_processor.html</filename>
-    <base protection="private">jam::AsyncUpdater</base>
     <member kind="function">
       <type></type>
       <name>Processor</name>
@@ -1143,15 +1177,15 @@
       <type>void</type>
       <name>launchInConsole</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a1c7c3524b82bf7df9f07ff1717970da2</anchor>
-      <arglist>(int seq, const juce::String &amp;program, const juce::String &amp;cwd)</arglist>
+      <anchor>a19b0308783ff705964b758f71be78307</anchor>
+      <arglist>(int seq, const jam::String &amp;program, const jam::String &amp;cwd)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>launchInTerminal</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a28403704dc0835af3681e56345b85d2e</anchor>
-      <arglist>(int seq, const juce::String &amp;program, const juce::String &amp;console, const juce::String &amp;cwd)</arglist>
+      <anchor>ab36c8ed5d28dae3a0ebecd5c2afaa78c</anchor>
+      <arglist>(int seq, const jam::String &amp;program, const jam::String &amp;console, const jam::String &amp;cwd)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1164,8 +1198,8 @@
       <type>void</type>
       <name>addSearchPaths</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>ab8672637da070c4b57ca72930ffcd355</anchor>
-      <arglist>(const juce::String &amp;cwd)</arglist>
+      <anchor>a20d9c2e8a56e6c9c228f87c96d00fa29</anchor>
+      <arglist>(const jam::String &amp;cwd)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1325,8 +1359,8 @@
       <type>void</type>
       <name>addLaunchErrorResponse</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a85d762de429f761d1ca7931efb1b4d5c</anchor>
-      <arglist>(const juce::String &amp;text)</arglist>
+      <anchor>a798ec32796e42610d2b4b8ed5937dc53</anchor>
+      <arglist>(std::string_view text)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1353,22 +1387,22 @@
       <type>static NumberType</type>
       <name>getNumber</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>ace5ba6a40fb701821a5a92056a66d225</anchor>
-      <arglist>(const jam::JsonDocument &amp;request, const jam::Document::Element &amp;object, const juce::Identifier &amp;key)</arglist>
+      <anchor>a77e66b27a4ca6bab97f8dc103ce38a2c</anchor>
+      <arglist>(const jam::JsonDocument &amp;request, const jam::Document::Element &amp;object, const jam::Identifier &amp;key)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>getText</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a19cb284dd543fcd31ff08aae754ebaa3</anchor>
-      <arglist>(const jam::JsonDocument &amp;request, const jam::Document::Element &amp;object, const juce::Identifier &amp;key)</arglist>
+      <anchor>a8884950b849cfdedf502c2a5e20f2dfb</anchor>
+      <arglist>(const jam::JsonDocument &amp;request, const jam::Document::Element &amp;object, const jam::Identifier &amp;key)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static void</type>
       <name>appendLocalsScope</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a01cea4d8ebd137a2673924b91e9cea3f</anchor>
-      <arglist>(std::string &amp;json, int localsRef)</arglist>
+      <anchor>ab14f87880d6a5a02be8884e04b6658ba</anchor>
+      <arglist>(jam::String &amp;json, int localsRef)</arglist>
     </member>
     <member kind="function" protection="private" static="yes">
       <type>static const jam::Document::Element &amp;</type>
@@ -1413,38 +1447,38 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::Array&lt; juce::Identifier &gt;</type>
+      <type>jam::Strings</type>
       <name>deferrals</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a6f5edeb97756bdb7924b835ee452d447</anchor>
+      <anchor>a05d0b39e296b1799cab6a5eb078bd650</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::Mailbox&lt; jam::JsonDocument &gt;</type>
+      <type>std::atomic&lt; jam::JsonDocument * &gt;</type>
       <name>requests</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a7d783335bdd038af107a66bbcdaa68e8</anchor>
+      <anchor>a268d5b8aaeb31ea4dcfb285eded5384c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::Function::Map&lt; juce::String, jam::Function::pointerCapacity, void(const jam::JsonDocument &amp;)&gt;</type>
+      <type>jam::Function::Map&lt; jam::String, jam::Function::pointerCapacity, void(const jam::JsonDocument &amp;)&gt;</type>
       <name>commands</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a45a224474371f023a1c90eb8d5082f4d</anchor>
+      <anchor>a92a765d1f219a5af637f7afc3505eebe</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::Function::Map&lt; juce::String, jam::Function::pointerCapacity, void()&gt;</type>
+      <type>jam::Function::Map&lt; jam::String, jam::Function::pointerCapacity, void()&gt;</type>
       <name>cancellations</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>a6a2cba26723ddaee3adb0570feb7ba16</anchor>
+      <anchor>a1b04c923a56c96eed29ad58222cdcd8f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>targetProgram</name>
       <anchorfile>class_processor.html</anchorfile>
-      <anchor>ab47709f9dc6f2ec2c11fd2318d5f0a4b</anchor>
+      <anchor>ac1b8d9af0bbceaacb0eb6ce79395ba03</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -1483,238 +1517,238 @@
       <type></type>
       <name>Session</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a67b2eaf06d253f6be6e978a39ce5fd5d</anchor>
+      <anchor>ad92ef09b872c9227e38a6efdd4d8a837</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
       <type></type>
       <name>~Session</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a2ae6441e2bb4fa3f6a616a6f8b0ce8d5</anchor>
+      <anchor>a8753bb9dee966b7d39abc9b7237cd665</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
       <name>initialize</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a9df5578465f53196e5db144251931a86</anchor>
+      <anchor>a6ffa2e4ee0e8de2ff6282ce0b9407642</anchor>
       <arglist>(const juce::File &amp;sidecarDir) noexcept</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
       <name>launch</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a549bd404dad4a7adda65f5967541f913</anchor>
-      <arglist>(const juce::String &amp;program) noexcept</arglist>
+      <anchor>a09add0ed7eafe397ff1812dd3fb68601</anchor>
+      <arglist>(const jam::String &amp;program) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>createCommFile</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>aa9caba28f79faae7696bc16f80f01b80</anchor>
+      <anchor>a982bdc7006835b27fef89682538155ac</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
       <name>attach</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a55d9a0e32a47ef6686a8b102c071f6fe</anchor>
+      <anchor>a0256ab4b53b6d1b4056adf934833d156</anchor>
       <arglist>(std::uint32_t processId) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>resume</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>aed762031a23079294c934e83ce792c40</anchor>
+      <anchor>a9f7c2e504324a2f1f505ce8797878835</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>pollEvents</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a14a9f1b159028358a6115c21592bb0d9</anchor>
+      <anchor>a4f8f6c065eb08299a27bd7e7aebbea63</anchor>
       <arglist>(std::uint32_t timeoutMs) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>shutdown</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>aae0c1bb004a500bd33192d03ac7f63b9</anchor>
+      <anchor>a46fe0c92fd2edc5251d39acf04b8ea34</anchor>
       <arglist>(EndMode mode) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>wake</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>ae55ea009e277df6240ced7cfdf1521f3</anchor>
+      <anchor>af8ec527c933d6a3b512337ee80efc530</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>cancel</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a3db51b94ef908f06ebe53b4f18f5fa01</anchor>
+      <anchor>a4498e4230a34dd3723f57a92801517c2</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>resetCancel</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a1012896227c475931dc65fbb9ff3342c</anchor>
+      <anchor>a3c9645d4da23d16897a45b18f0b30dc0</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>drainOutput</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a40050bf4c1c83fbc5d06acc65df561f5</anchor>
+      <anchor>aa980c166c6c34e835ef5100e37ae901e</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>drainLauncherOutput</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a550a1129e2afd0f14f72b60f96c5c449</anchor>
+      <anchor>aea85a71c179cb2babbeffb17a34d50df</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>std::optional&lt; std::int32_t &gt;</type>
       <name>addBreakpoint</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a02ef270b151bab75f4e20a5a48d84d41</anchor>
+      <anchor>a00245f416fba22c5bd673c0df8b85ecb</anchor>
       <arglist>(std::uint64_t offset) noexcept</arglist>
     </member>
     <member kind="function">
       <type>std::optional&lt; BreakpointLocation &gt;</type>
       <name>addBreakpointByLocation</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a0afce30b5eb95c22083d1516c3422d52</anchor>
-      <arglist>(const juce::String &amp;filePath, std::uint16_t line) noexcept</arglist>
+      <anchor>a6b574ad43691eedbe966a9722427e7b4</anchor>
+      <arglist>(const jam::String &amp;filePath, std::uint16_t line) noexcept</arglist>
     </member>
     <member kind="function">
       <type>juce::Result</type>
       <name>removeBreakpoint</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a6fc1ef3a09ce06aeb98a73863697770d</anchor>
+      <anchor>a066eb66ab2b227b7e8ce6b1062e4d105</anchor>
       <arglist>(std::int32_t engineId) noexcept</arglist>
     </member>
     <member kind="function">
       <type>juce::Result</type>
       <name>loadModuleSymbols</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a244b110c3c6cfa7e9371f2f6b5b61203</anchor>
-      <arglist>(const juce::String &amp;imageName) noexcept</arglist>
+      <anchor>a400fe52da5f07f0aea8294b1e7999da7</anchor>
+      <arglist>(const jam::String &amp;imageName) noexcept</arglist>
     </member>
     <member kind="function">
       <type>juce::Result</type>
       <name>forceReloadAllSymbols</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a915743cdb0adf4eadd461e03a6d6c5b4</anchor>
+      <anchor>a2504936da63d0f76c0d9b77ba6948c57</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>stepOver</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a60c1171499fc598e2124c6097a96d1ee</anchor>
+      <anchor>a401d91f0d5879904f6c5bffeaee9b924</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>stepInto</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a1816fd6de2ca88d638adacef4cd0e40f</anchor>
+      <anchor>a756fef2e7094d63e493078142b41da6b</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>stepOut</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>af2b1a168dd413d9aec686598fa733146</anchor>
+      <anchor>a25ed0420e8b12129a89856f4782dcc7d</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>interrupt</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>aa832ffd71e6bc996e0c82d6e824ac8e5</anchor>
+      <anchor>a40802e21c63e63c2bdfaa8b2857a78c4</anchor>
       <arglist>(std::uint32_t processId) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>terminateDebuggee</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>ac24c24c48d1bae46a1d5e29531076f45</anchor>
+      <anchor>af2bdc5593be87d27425d76257a785fc1</anchor>
       <arglist>(std::uint32_t processId) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendSymbolPath</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>af9887fd2d4f3e2f90a08a484ea953e3c</anchor>
-      <arglist>(const juce::String &amp;path) noexcept</arglist>
+      <anchor>a6444fd6ea12fe3773ac54485a0a5b4bf</anchor>
+      <arglist>(const jam::String &amp;path) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendSourcePath</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>ad856217672ddc790f06f8127f220c90d</anchor>
-      <arglist>(const juce::String &amp;path) noexcept</arglist>
+      <anchor>a3df23340473026e37a3ff08560e313b4</anchor>
+      <arglist>(const jam::String &amp;path) noexcept</arglist>
     </member>
     <member kind="function">
       <type>int</type>
       <name>appendStackFrames</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>aa25453f6ff0703dd42e955e72d68e5e3</anchor>
-      <arglist>(std::string &amp;json, int maxFrames, const std::function&lt; int(int frameIndex)&gt; &amp;addFrame) noexcept</arglist>
+      <anchor>a6523ae85d1b3e82d5e8dee19841208b9</anchor>
+      <arglist>(jam::String &amp;json, int maxFrames, const std::function&lt; int(int frameIndex)&gt; &amp;addFrame) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>applyToLocals</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a0955ac0713de975ade91eca75bcdffc7</anchor>
-      <arglist>(int frameIndex, const std::function&lt; void(const juce::String &amp;name, const juce::String &amp;value, const juce::String &amp;type, bool hasChildren, int symbolIndex)&gt; &amp;function) noexcept</arglist>
+      <anchor>a6f9a959a858c82c5e7eb9521cbd5bf03</anchor>
+      <arglist>(int frameIndex, const std::function&lt; void(std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)&gt; &amp;function) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>applyToVariableChildren</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a44d91c600d53774ef810614e1f663f15</anchor>
-      <arglist>(int frameIndex, int symbolIndex, const std::function&lt; void(const juce::String &amp;name, const juce::String &amp;value, const juce::String &amp;type, bool hasChildren, int symbolIndex)&gt; &amp;function) noexcept</arglist>
+      <anchor>ac8a1055b08658beca0476b1a99eeae16</anchor>
+      <arglist>(int frameIndex, int symbolIndex, const std::function&lt; void(std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex)&gt; &amp;function) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>evaluateExpression</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a42dae8d83b1aa51056caad8c4d595874</anchor>
-      <arglist>(const juce::String &amp;expression, int frameIndex, bool isHover) noexcept</arglist>
+      <anchor>ac61df82a03a9392487c396b49da22de5</anchor>
+      <arglist>(const jam::String &amp;expression, int frameIndex, bool isHover) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendThreads</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a926bbe2e4990905cf784fce5cfadc135</anchor>
-      <arglist>(std::string &amp;json) noexcept</arglist>
+      <anchor>a81e5c300dc2ecfc700b990c126fe6b62</anchor>
+      <arglist>(jam::String &amp;json) noexcept</arglist>
     </member>
     <member kind="function">
       <type>std::uint32_t</type>
       <name>getEventThreadSystemId</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>added27241e7e56cb23e1c114de9264f0</anchor>
+      <anchor>a6e6197c6b89133f5dcd6767cebbee6e9</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>setCurrentThreadBySystemId</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a646480ac23e228ae454fc527e67a064d</anchor>
+      <anchor>a0c83c136c18062136abaddc191383bc5</anchor>
       <arglist>(std::uint32_t systemId) noexcept</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>resetSymbolGroupCache</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a5c5046d5ee487d0d93ac0d8227b35613</anchor>
+      <anchor>a01eb6eb888c65d4dd30461363bafaf43</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="variable">
@@ -1735,29 +1769,29 @@
       <type>void</type>
       <name>sendDidAttach</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>ab17bfa72486464b873a658e0ecf6e40a</anchor>
+      <anchor>ac566224c9cc9a902fdc6389820b5d07f</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>attachLaunchTarget</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>ae0cff8943c2cdbd0906c0d3516addddf</anchor>
+      <anchor>a49143bfa071e7f4a6bd0f80e2c7dd541</anchor>
       <arglist>(std::uint32_t processId) noexcept</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>cacheFrameVariables</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a74164f64332a9f0d56d430a7e39b6337</anchor>
+      <anchor>aa6a84e59f8214e493cafedac1bc4a428</anchor>
       <arglist>(int frameIndex) noexcept</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>appendStackFrame</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a8c839b8c18d56cf2952df599fc1f2e3d</anchor>
-      <arglist>(std::string &amp;json, lldb::SBFrame frame, int frameId) noexcept</arglist>
+      <anchor>a83f7d1068d6d52de2ca049feeedfbdb5</anchor>
+      <arglist>(jam::String &amp;json, lldb::SBFrame frame, int frameId) noexcept</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>jam::AsyncOutputStream</type>
@@ -1767,10 +1801,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::TerminalFIFO</type>
+      <type>jam::ByteFIFO</type>
       <name>launcherBytes</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a34de68e4434147292a30f43af5833845</anchor>
+      <anchor>a9c1c598bb9eda56fe8f0e0e5f6cb1813</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -1781,10 +1815,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::TerminalFIFO</type>
+      <type>jam::ByteFIFO</type>
       <name>standardErrorBytes</name>
       <anchorfile>classdebug_1_1_session.html</anchorfile>
-      <anchor>a8f38e59c485f35f9fa57a941aa9b9aed</anchor>
+      <anchor>a41501f4c1c2dbb8213a6acd40ae024b2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -1866,6 +1900,221 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Session</name>
+    <filename>class_session.html</filename>
+    <base protection="private">juce::Timer</base>
+    <member kind="function">
+      <type></type>
+      <name>Session</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a29d46012d895879a4c79a5c04bb2b9b2</anchor>
+      <arglist>(jam::Model &amp;model, const jam::String &amp;handle)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~Session</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a0f31ff6c59ea04a520655cbc11cf63bc</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>open</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a69e3805d33cdd76d7d1e1515a00842f7</anchor>
+      <arglist>(const juce::File &amp;whatdbgFile, const juce::File &amp;workingDirectory)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>startHandshake</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a9417d27295e5f0f5fb5615d4442a28a9</anchor>
+      <arglist>(const jam::String &amp;requestId, std::string_view followUpCommand, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>send</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a2d9212dc3f633c592224887a34aa5726</anchor>
+      <arglist>(const jam::String &amp;requestId, std::string_view command, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>requestEvents</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>aa9b765cb864532c5e9c12448f4f2fb2e</anchor>
+      <arglist>(const jam::String &amp;requestId, int timeoutMs)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cancelRequest</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a20527ed37c844d02506828de203cf642</anchor>
+      <arglist>(const jam::String &amp;requestId)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setPendingMessages</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>ad54a071887745fd38ab79dae5eea4174</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setClosed</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>ac6fba1afe7ddfc3f3d0134044217e75a</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(const jam::String &amp;, std::string_view)&gt;</type>
+      <name>onResponse</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>accfc179ae3503a5962a7a5933819494c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(const jam::String &amp;, std::string_view)&gt;</type>
+      <name>onToolError</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a895c00fa4423a46a356448d563cf70b8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(const jam::String &amp;)&gt;</type>
+      <name>onFailed</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>ab61af8f6303dfcd07234476c56a0214d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>timerCallback</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a03a75d08255d54405cdd0b61b53b4cbe</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>sendRequest</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a96d7f76b49d08bc819de7557a28b41fd</anchor>
+      <arglist>(const jam::String &amp;requestId, std::string_view command, std::string_view argumentsJson, std::string_view prepareCommand, std::string_view prepareArguments, const jam::String &amp;sessionHandle)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>bool</type>
+      <name>setMessage</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>af3972380fee2512c3385e7b8efa3871d</anchor>
+      <arglist>(std::string_view body)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>bool</type>
+      <name>setResponse</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a918524f66bafd0cbda4faac17fe0c6c8</anchor>
+      <arglist>(const jam::JsonDocument &amp;document, const jam::Document::Element &amp;root)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>jam::String</type>
+      <name>getQueuedEventsJson</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>ae085fb0261c052ceb67d2f04d6ed9aea</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static void</type>
+      <name>appendObjectMembers</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>afe50431674e8733cf5e0cd8121e99824</anchor>
+      <arglist>(jam::String &amp;members, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;object, std::string_view excludedKey)</arglist>
+    </member>
+    <member kind="function" protection="private" static="yes">
+      <type>static std::string_view</type>
+      <name>getValueView</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a66b2bf3c46f9e0de73e86608cb9b4621</anchor>
+      <arglist>(const jam::JsonDocument &amp;document, const jam::Document::Element &amp;container, const jam::Document::Token &amp;valueToken)</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>row</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a52953c7c70c696f28fbcda58589c1760</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>eventsTree</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a62b0308f8ad9abfd8fa0f4f6102c1782</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>juce::ValueTree</type>
+      <name>pendingTree</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a880679f9971619426a09ee7fdf880537</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Parameter&lt; int &gt;</type>
+      <name>numMessages</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a51fdb00145a3a7c0520405bb0aa48074</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Parameter&lt; int &gt;</type>
+      <name>isOpen</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a182ccca3748a3ca41d75479ef18bd7dd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Model::ParameterAttachment</type>
+      <name>numMessagesAttachment</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>abc35c2aba85ba37055200777426f308e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Model::ParameterAttachment</type>
+      <name>isOpenAttachment</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a208da1ec2627d2f6dde53c682aae666c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::StdioClient</type>
+      <name>client</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>ab72f2ba22dc1fd4ce563ab9278b3bb84</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr int</type>
+      <name>bufferSize</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>aab33002afdb849efcd8e32a2e5322cdc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr double</type>
+      <name>maximumPeriodMilliseconds</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>aa323cd88676fad2f9a5a1648571fc6b4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private" static="yes">
+      <type>static constexpr std::string_view</type>
+      <name>emptyArray</name>
+      <anchorfile>class_session.html</anchorfile>
+      <anchor>a77244fe048d6d9f5140a1bf92fa16ba7</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>debug::StopManager</name>
     <filename>classdebug_1_1_stop_manager.html</filename>
     <member kind="function">
@@ -1879,8 +2128,8 @@
       <type>jam::Strings</type>
       <name>onStop</name>
       <anchorfile>classdebug_1_1_stop_manager.html</anchorfile>
-      <anchor>ae87d8d557aded2e5fa40b92f360fc887</anchor>
-      <arglist>(const juce::String &amp;targetProgram)</arglist>
+      <anchor>aaa8684490a3e26ceac1d93a49faa52e5</anchor>
+      <arglist>(const jam::String &amp;targetProgram)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1893,8 +2142,8 @@
       <type>jam::Strings</type>
       <name>drainInitialBreak</name>
       <anchorfile>classdebug_1_1_stop_manager.html</anchorfile>
-      <anchor>a23350ca0377ae83e11468a7301a41852</anchor>
-      <arglist>(const juce::String &amp;targetProgram)</arglist>
+      <anchor>ae08c21fce7c751038ffe1682cc0c8082</anchor>
+      <arglist>(const jam::String &amp;targetProgram)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>jam::Strings</type>
@@ -1942,8 +2191,8 @@
       <type>jam::Strings</type>
       <name>resumeAfterInitialBreak</name>
       <anchorfile>classdebug_1_1_stop_manager.html</anchorfile>
-      <anchor>a28aafcd2f5fca270a430feca6c263b67</anchor>
-      <arglist>(const juce::String &amp;targetProgram)</arglist>
+      <anchor>a17b31263a94ea47db80de27d2e6a42c5</anchor>
+      <arglist>(const jam::String &amp;targetProgram)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
@@ -1953,17 +2202,17 @@
       <arglist>()</arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::Function::Map&lt; StopReason, jam::Function::pointerCapacity, jam::Strings(const juce::String &amp;)&gt;</type>
+      <type>jam::Function::Map&lt; StopReason, jam::Function::pointerCapacity, jam::Strings(const jam::String &amp;)&gt;</type>
       <name>stops</name>
       <anchorfile>classdebug_1_1_stop_manager.html</anchorfile>
-      <anchor>aba708cf1c18f749844a203ea75644c06</anchor>
+      <anchor>a786cd3a0124b91df050bfb4d27f2f460</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>lastLoadedImageName</name>
       <anchorfile>classdebug_1_1_stop_manager.html</anchorfile>
-      <anchor>acb929fa1ec21f69d47ff7388dc285138</anchor>
+      <anchor>af20b0ab48a68af0c32f23554c2d01170</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -1996,6 +2245,152 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>ToolServer</name>
+    <filename>class_tool_server.html</filename>
+    <base>juce::JUCEApplicationBase</base>
+    <base protection="private">juce::ValueTree::Listener</base>
+    <member kind="function">
+      <type></type>
+      <name>ToolServer</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a02fc10d9f623b0840a9828ab2b1034c2</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~ToolServer</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a3cfbb1835d9962d3b70963a4104ed339</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>const juce::String</type>
+      <name>getApplicationName</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a31af82354bf12fa6d3a41782429fa064</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>const juce::String</type>
+      <name>getApplicationVersion</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a1b55a008966cef238db44bc598a9d265</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>moreThanOneInstanceAllowed</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>af43b0e57a737a5674afa04d5d9360e5f</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>initialise</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a4af67ca9c5072cdc5be506aa92c03c6c</anchor>
+      <arglist>(const juce::String &amp;commandLine) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>shutdown</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a67dfc9edb1a9f5281909593b081771fe</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>anotherInstanceStarted</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>aa299599f820fa8446a1436f1fe3b19cf</anchor>
+      <arglist>(const juce::String &amp;commandLine) override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>systemRequestedQuit</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a8b5d6f747e68809ff4f242232e5294d3</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>suspended</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a1d4d56a6a9d996a22275de87f8d2ad16</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>resumed</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>adf52b030d2835bd4b593fcad5f4b8389</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>unhandledException</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a1ed4198ef4a64aa94d268aceb7353406</anchor>
+      <arglist>(const std::exception *, const juce::String &amp;, int) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>valueTreePropertyChanged</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>ad3c7f1c07437d5bcb8c9dba5c37e8fcf</anchor>
+      <arglist>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>startSession</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>ac1496ae526514db2cc76913841ca880e</anchor>
+      <arglist>(const jam::String &amp;requestId, std::string_view command, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>sendToSession</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>abbab94dfb29cb3b99390918baf7b7655</anchor>
+      <arglist>(const jam::String &amp;requestId, std::string_view command, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>requestSessionEvents</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>ae044f7206416c56aeb73f1fa821265dd</anchor>
+      <arglist>(const jam::String &amp;requestId, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</arglist>
+    </member>
+    <member kind="function" protection="private">
+      <type>void</type>
+      <name>sendUnknownSessionError</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>aea4385be3c42bf114902963bca8d5b07</anchor>
+      <arglist>(const jam::String &amp;requestId, std::string_view handle)</arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::Model</type>
+      <name>model</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>adfc3b32dd76b39f3ea9ccf17b2f408d9</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::ModelContextServer</type>
+      <name>server</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a8c7c8300bffeecee023693f36d7ce2e7</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" protection="private">
+      <type>jam::HashMap&lt; jam::String, std::unique_ptr&lt; Session &gt; &gt;</type>
+      <name>sessions</name>
+      <anchorfile>class_tool_server.html</anchorfile>
+      <anchor>a369bd7c78c821f447e1d069675cba3a4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>debug::VariableManager</name>
     <filename>classdebug_1_1_variable_manager.html</filename>
     <member kind="function">
@@ -2016,8 +2411,8 @@
       <type>int</type>
       <name>onStackTrace</name>
       <anchorfile>classdebug_1_1_variable_manager.html</anchorfile>
-      <anchor>a29ae314c6fd001ecf45635d9e6dc2810</anchor>
-      <arglist>(std::string &amp;json, std::uint32_t threadId)</arglist>
+      <anchor>a2f5d0d100b4b20dea334e82b7be7286c</anchor>
+      <arglist>(jam::String &amp;json, std::uint32_t threadId)</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -2030,8 +2425,8 @@
       <type>void</type>
       <name>onVariables</name>
       <anchorfile>classdebug_1_1_variable_manager.html</anchorfile>
-      <anchor>a7106ef722eac53731b410153ec46d41c</anchor>
-      <arglist>(std::string &amp;json, int ref)</arglist>
+      <anchor>abc03340437b7192ad7fb1c2a0054cbc4</anchor>
+      <arglist>(jam::String &amp;json, int ref)</arglist>
     </member>
     <member kind="function">
       <type>std::pair&lt; std::uint32_t, int &gt;</type>
@@ -2044,15 +2439,15 @@
       <type>void</type>
       <name>appendVariables</name>
       <anchorfile>classdebug_1_1_variable_manager.html</anchorfile>
-      <anchor>a39c321a2a70e965d5f89bed3cf80974a</anchor>
-      <arglist>(std::string &amp;json, int ref)</arglist>
+      <anchor>ab86ee1821d4112c61a7b3bcba7be7ac3</anchor>
+      <arglist>(jam::String &amp;json, int ref)</arglist>
     </member>
     <member kind="function" protection="private">
       <type>void</type>
       <name>appendVariable</name>
       <anchorfile>classdebug_1_1_variable_manager.html</anchorfile>
-      <anchor>a82ca67d49aaa5603e2863eda36efed73</anchor>
-      <arglist>(std::string &amp;json, const juce::String &amp;name, const juce::String &amp;value, const juce::String &amp;type, bool hasChildren, int symbolIndex, int frameIndex)</arglist>
+      <anchor>acae3ef76bebcd1fca4d47797def8873b</anchor>
+      <arglist>(jam::String &amp;json, std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex, int frameIndex)</arglist>
     </member>
     <member kind="variable" protection="private">
       <type>Session &amp;</type>
@@ -2215,10 +2610,10 @@
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
-      <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(const juce::ValueTree &amp;)&gt;</type>
+      <type>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(const juce::ValueTree &amp;)&gt;</type>
       <name>events</name>
       <anchorfile>class_whatdbg.html</anchorfile>
-      <anchor>a29031ba4eb223a6dfa564e9f940c669c</anchor>
+      <anchor>a9c9595681276ce278548953093c28694</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" protection="private">
@@ -2242,17 +2637,17 @@
       <arglist>()</arglist>
     </member>
     <member kind="variable">
-      <type>const juce::Identifier</type>
+      <type>const jam::Identifier</type>
       <name>sessionTag</name>
       <anchorfile>class_w_h_a_t_d_b_g_model.html</anchorfile>
-      <anchor>a25941ed2ef3df8e031b8a9a048cbfd4a</anchor>
+      <anchor>a95aa2a9387a1802a78861ca72e38e9f3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>const juce::Identifier</type>
+      <type>const jam::Identifier</type>
       <name>exceptionTag</name>
       <anchorfile>class_w_h_a_t_d_b_g_model.html</anchorfile>
-      <anchor>acb63a9c5f8c93853d85b3688448741db</anchor>
+      <anchor>a1effb212d97ec8c2a44fb353b35c0363</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -2270,50 +2665,50 @@
       <type>void</type>
       <name>appendMessageMembers</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a302bfbcf89b497410095e68de509a548</anchor>
-      <arglist>(std::string &amp;json, std::string_view type)</arglist>
+      <anchor>a935541c90556035b38e6970ee88844f2</anchor>
+      <arglist>(jam::String &amp;json, std::string_view type)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendResponseMembers</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>acf6d5af6f8b52ae276176784f8255ee7</anchor>
-      <arglist>(std::string &amp;json, int requestSeq, std::string_view command, bool isSuccess)</arglist>
+      <anchor>a5ef979efacc9bb29757af30291daf539</anchor>
+      <arglist>(jam::String &amp;json, int requestSeq, std::string_view command, bool isSuccess)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendEventMembers</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>abef24a43f953f76738d1403d3abb17eb</anchor>
-      <arglist>(std::string &amp;json, std::string_view event)</arglist>
+      <anchor>a3d9204a932c8fd91c8676f1def92962c</anchor>
+      <arglist>(jam::String &amp;json, std::string_view event)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendRequestMembers</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a9017bb074f243c44e03c5884a4704e9a</anchor>
-      <arglist>(std::string &amp;json, std::string_view command)</arglist>
+      <anchor>a9c1fb04bd22f746b2e6cfeb7702c00f3</anchor>
+      <arglist>(jam::String &amp;json, std::string_view command)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendResponse</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a7b8aaaf08897d1545f485905b818c572</anchor>
-      <arglist>(std::string &amp;json, int requestSeq, std::string_view command, bool isSuccess)</arglist>
+      <anchor>a7c7d6f973f7ef0578dfc27de395456f2</anchor>
+      <arglist>(jam::String &amp;json, int requestSeq, std::string_view command, bool isSuccess)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendErrorResponse</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>ab92cf7854c6b2dbc40d249b04d8e276e</anchor>
-      <arglist>(std::string &amp;json, int requestSeq, std::string_view command, std::string_view message)</arglist>
+      <anchor>a66e440c72b2e6732350ae9f9a566e5d6</anchor>
+      <arglist>(jam::String &amp;json, int requestSeq, std::string_view command, std::string_view message)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a746c587ede8916be9ae4b54c83bbfdbf</anchor>
-      <arglist>(std::string &amp;json, std::string_view event)</arglist>
+      <anchor>a706ded1b8cbdf58e8e5f7d31ea8aef89</anchor>
+      <arglist>(jam::String &amp;json, std::string_view event)</arglist>
     </member>
     <member kind="function">
       <type>jam::JsonDocument</type>
@@ -2326,92 +2721,92 @@
       <type>void</type>
       <name>appendBreakpointChangedEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a2252839c7eb64619f5c79f9b0875ab18</anchor>
-      <arglist>(std::string &amp;json, int dapId, int line)</arglist>
+      <anchor>aa8fcbbc07fd946851e5b68d5f5e6eed1</anchor>
+      <arglist>(jam::String &amp;json, int dapId, int line)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendSource</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>aba2a832f89ae6f80a41bc63c1e7c99f8</anchor>
-      <arglist>(std::string &amp;json, std::string_view name, std::string_view path)</arglist>
+      <anchor>ab6fb08cb100704b64ac678d09bf4022f</anchor>
+      <arglist>(jam::String &amp;json, std::string_view name, std::string_view path)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendCapabilities</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a53abc2258fa27148ee3a3e7e2116d3a6</anchor>
-      <arglist>(std::string &amp;json)</arglist>
+      <anchor>af23d077efbf0f28c7a63b5d4bc199584</anchor>
+      <arglist>(jam::String &amp;json)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendRunInTerminalArguments</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a84f7acdd9b2452c53428cd5360edbd1f</anchor>
-      <arglist>(std::string &amp;json, const juce::Identifier &amp;type, const juce::String &amp;cwd, const juce::StringArray &amp;args)</arglist>
+      <anchor>ae3a46b12fc0dd3ff0dd2c07c6f898fa0</anchor>
+      <arglist>(jam::String &amp;json, const jam::Identifier &amp;type, std::string_view cwd, const jam::Strings &amp;args)</arglist>
     </member>
     <member kind="function">
-      <type>std::string</type>
+      <type>jam::String</type>
       <name>getStoppedEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a336d8b131f80128060f5206c3c233455</anchor>
+      <anchor>a00fc18f39953047c6254042e3eba02b2</anchor>
       <arglist>(std::string_view reason, int threadId)</arglist>
     </member>
     <member kind="function">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>getExceptionDescription</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a0323f66302b491c9ca350484ec955f68</anchor>
+      <anchor>a5da53c8fb40e090a02e0748d8afccf11</anchor>
       <arglist>(juce::int64 exceptionCode, juce::int64 exceptionAddress)</arglist>
     </member>
     <member kind="function">
-      <type>std::string</type>
+      <type>jam::String</type>
       <name>getExceptionStoppedEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a3cc8d3e9a0a173c7d0aafa0471b73731</anchor>
-      <arglist>(const juce::String &amp;exceptionName, const juce::String &amp;description, int threadId)</arglist>
+      <anchor>a4e3d8ee08677431e5578a2887297a017</anchor>
+      <arglist>(std::string_view exceptionName, std::string_view description, int threadId)</arglist>
     </member>
     <member kind="function">
-      <type>std::string</type>
+      <type>jam::String</type>
       <name>getExceptionOutputEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>aa487f84892d5c501840a4dbae03b7800</anchor>
-      <arglist>(const juce::String &amp;exceptionName, const juce::String &amp;description)</arglist>
+      <anchor>a3da32d4f419927d1f3896c7346c91f22</anchor>
+      <arglist>(std::string_view exceptionName, std::string_view description)</arglist>
     </member>
     <member kind="function">
-      <type>std::string</type>
+      <type>jam::String</type>
       <name>getProcessEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>aff116122c81f4bb50a0e85ec69b7f2b8</anchor>
-      <arglist>(const juce::String &amp;name, std::uint32_t processId, std::string_view startMethod)</arglist>
+      <anchor>a2ee1697fbfbdd60288ec9bb4ba30f5be</anchor>
+      <arglist>(std::string_view name, std::uint32_t processId, std::string_view startMethod)</arglist>
     </member>
     <member kind="function">
-      <type>std::string</type>
+      <type>jam::String</type>
       <name>getOutputEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a36ecaf74c4e93e9b1d9f4325dea08262</anchor>
+      <anchor>aa7f15c25db991589eb94ac841d3aa92c</anchor>
       <arglist>(std::string_view category, std::string_view output)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendResponse</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a091a5bef8652985ca095c5d8873da6f5</anchor>
-      <arglist>(std::string &amp;json, int requestSeq, std::string_view command, bool isSuccess, const Function &amp;appendBody)</arglist>
+      <anchor>a5d87a0f56b0772c2956eb9914909e7f1</anchor>
+      <arglist>(jam::String &amp;json, int requestSeq, std::string_view command, bool isSuccess, const Function &amp;appendBody)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendEvent</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>ad6158862d04add2ed2457780c3218ff7</anchor>
-      <arglist>(std::string &amp;json, std::string_view event, const Function &amp;appendBody)</arglist>
+      <anchor>a0a78c68c92c57e5612403fdf5d04e54c</anchor>
+      <arglist>(jam::String &amp;json, std::string_view event, const Function &amp;appendBody)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>appendRequest</name>
       <anchorfile>namespacedap.html</anchorfile>
-      <anchor>a1a49a406f7bc8ed527a5d1e9999994f6</anchor>
-      <arglist>(std::string &amp;json, std::string_view command, const Function &amp;appendArguments)</arglist>
+      <anchor>a1d8d75d6d3819950a3e57fc26c810f69</anchor>
+      <arglist>(jam::String &amp;json, std::string_view command, const Function &amp;appendArguments)</arglist>
     </member>
     <member kind="function">
       <type>jam::JsonDocument</type>
@@ -2440,10 +2835,10 @@
       <arglist></arglist>
     </member>
     <member kind="typedef">
-      <type>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const juce::String &amp;), void(std::string_view)&gt;</type>
+      <type>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</type>
       <name>Events</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a9de5674d30937ca1c5c07c56d85f34e0</anchor>
+      <anchor>a648b24be8c5329eb2c83e679ee125088</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumeration">
@@ -2484,32 +2879,32 @@
       <enumvalue file="namespacedebug.html" anchor="a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef">breakIn</enumvalue>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>normalizePath</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>ad59b60cb019c5f6433812ad6a56ecac8</anchor>
-      <arglist>(const juce::String &amp;path) noexcept</arglist>
+      <anchor>a11f94586221f8111c58282c457f02101</anchor>
+      <arglist>(std::string_view path) noexcept</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
       <name>shouldSkipSymbol</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a5f8bae060639d0487513b79a1e7ad204</anchor>
-      <arglist>(const juce::String &amp;name) noexcept</arglist>
+      <anchor>a6bbd4cc7b9ff3271c7b426c2f2e656d9</anchor>
+      <arglist>(const jam::String &amp;name) noexcept</arglist>
     </member>
     <member kind="function">
       <type>std::uint64_t</type>
       <name>parseHexAddress</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a7ac333b705ec6f55b0297b1cda1e85bd</anchor>
-      <arglist>(const juce::String &amp;valueText) noexcept</arglist>
+      <anchor>a68f4bdcc5ecea4f23da7fab1d42765a9</anchor>
+      <arglist>(std::string_view valueText) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>prettyPrint</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a427707e424eb066a294bab023d93796f</anchor>
-      <arglist>(lldb::SBValue &amp;value, const juce::String &amp;typeName) noexcept</arglist>
+      <anchor>a2b1ce48576dce9523e5289dbf7fedb18</anchor>
+      <arglist>(lldb::SBValue &amp;value, const jam::String &amp;typeName) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
@@ -2603,38 +2998,38 @@
       <arglist>(const juce::File &amp;commFile) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>juce::String</type>
+      <type>jam::String</type>
       <name>getExceptionName</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a2b622860668f5e41e30cda00fe8ff764</anchor>
+      <anchor>a1bda5368e9aef7a262de4decb16f99c6</anchor>
       <arglist>(std::uint32_t code, bool isMachException) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>getDisplayValue</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>aae344277204d1f68ff0786c669a43957</anchor>
-      <arglist>(lldb::SBValue &amp;value, const juce::String &amp;typeName) noexcept</arglist>
+      <anchor>a7f9437c77a903e582f1c4a386221e3f5</anchor>
+      <arglist>(lldb::SBValue &amp;value, const jam::String &amp;typeName) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
       <name>applyToVariable</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>afd758a95a808490ae01db58b21ff09ab</anchor>
-      <arglist>(lldb::SBValue &amp;value, const juce::String &amp;name, int symbolIndex, const Function &amp;function) noexcept</arglist>
+      <anchor>a947d5d383ffb942c8451035af8076383</anchor>
+      <arglist>(lldb::SBValue &amp;value, std::string_view name, int symbolIndex, const Function &amp;function) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>prettyPrintJuceString</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a443505e3302297a42af6a43992f0fe09</anchor>
+      <anchor>aee7d39780cf10f0f43910031512bf834</anchor>
       <arglist>(lldb::SBValue &amp;value) noexcept</arglist>
     </member>
     <member kind="function" static="yes">
-      <type>static juce::String</type>
+      <type>static jam::String</type>
       <name>prettyPrintUniquePtr</name>
       <anchorfile>namespacedebug.html</anchorfile>
-      <anchor>a8d57f7a4aa4bbdc7490b0ae2401bd2da</anchor>
+      <anchor>a78f06b840da614ad06a1e996ea73404b</anchor>
       <arglist>(lldb::SBValue &amp;value) noexcept</arglist>
     </member>
     <member kind="variable" static="yes">

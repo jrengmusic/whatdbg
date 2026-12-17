@@ -5,29 +5,30 @@
  *  handlers also store the execution state. onStop then runs the drain for the stored reason.
  */
 
-#include <JuceHeader.h>
 #include "StopManager.h"
+#include "../dap/Types.h"
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
 StopManager::StopManager (Session& newSession, BreakpointManager& newBreakpointManager, VariableManager& newVariableManager)
     : session { newSession },
       breakpointManager { newBreakpointManager },
       variableManager { newVariableManager }
 {
-    stops.add (StopReason::initialBreak, [this] (const StopReason&, const jam::String& targetProgram) { return drainInitialBreak (targetProgram); });
-    stops.add (StopReason::moduleLoad,   [this] (const StopReason&, const jam::String&) { return drainModuleLoaded (); });
-    stops.add (StopReason::breakpoint,   [this] (const StopReason&, const jam::String&) { return drainBreakpointHit (); });
-    stops.add (StopReason::step,         [this] (const StopReason&, const jam::String&) { return drainStepCompleted (); });
-    stops.add (StopReason::pause,        [this] (const StopReason&, const jam::String&) { return drainPauseCompleted (); });
-    stops.add (StopReason::breakIn,      [this] (const StopReason&, const jam::String&) { return drainBreakIn (); });
-    stops.add (StopReason::exception,    [this] (const StopReason&, const jam::String&) { return drainExceptionStopped (); });
+    stops.add (StopReason::initialBreak, [this] (const StopReason&) { return drainInitialBreak(); });
+    stops.add (StopReason::moduleLoad,   [this] (const StopReason&) { return drainModuleLoaded(); });
+    stops.add (StopReason::breakpoint,   [this] (const StopReason&) { return drainBreakpointHit(); });
+    stops.add (StopReason::step,         [this] (const StopReason&) { return drainStepCompleted(); });
+    stops.add (StopReason::pause,        [this] (const StopReason&) { return drainPauseCompleted(); });
+    stops.add (StopReason::breakIn,      [this] (const StopReason&) { return drainBreakIn(); });
+    stops.add (StopReason::exception,    [this] (const StopReason&) { return drainExceptionStopped(); });
 
-    registerEvents ();
+    registerEvents();
 }
 
-void StopManager::registerEvents ()
+void StopManager::registerEvents()
 {
     session.events.add (Id::initialBreak, [this] (const jam::Identifier&)
     {
@@ -44,16 +45,18 @@ void StopManager::registerEvents ()
 
     session.events.add (Id::breakIn, [this] (const jam::Identifier&)
     {
+        const bool isStepPending { model.getParameters().load<int> (model.sessionTag, Id::isStepPending) != 0 };
+
         model.storeValue (model.sessionTag, Id::isBreakInPending, 0);
-        model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::breakIn));
+        model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (isStepPending ? StopReason::step : StopReason::breakIn));
         model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (ExecutionState::stopped));
     });
 
-    session.events.add<juce::int64, juce::int64, int> (Id::exception, [this] (const jam::Identifier&, juce::int64 code, juce::int64 address, int isMach)
+    session.events.add<int64_t, int64_t, int> (Id::exception, [this] (const jam::Identifier&, int64_t code, int64_t address, int isMach)
     {
         model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::exception));
         model.storeValue (model.exceptionTag, Id::exceptionCode, static_cast<int64_t> (static_cast<std::uint32_t> (code)));
-        model.storeValue (model.exceptionTag, Id::exceptionAddress, static_cast<int64_t> (address));
+        model.storeValue (model.exceptionTag, Id::exceptionAddress, address);
         model.storeValue (model.exceptionTag, Id::isMachException, static_cast<int> (isMach != 0));
         model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (ExecutionState::stopped));
     });
@@ -70,42 +73,42 @@ void StopManager::registerEvents ()
         model.storeValue (model.sessionTag, Id::isStepPending, 0);
         model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (ExecutionState::stopped));
 
-        if (static_cast<StopReason> (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::stopReason)->getValue ()) == StopReason::none)
+        if (static_cast<StopReason> (model.getParameters().load<int> (model.sessionTag, Id::stopReason)) == StopReason::none)
             model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::step));
     });
 
     session.events.add<const jam::String&> (Id::moduleLoad, [this] (const jam::Identifier&, const jam::String& imageName)
     {
+        model.storeValue (model.sessionTag, Id::moduleLoad, imageName.c_str(), static_cast<int> (imageName.size()));
         model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::moduleLoad));
-        lastLoadedImageName = imageName;
     });
 }
 
-jam::Strings StopManager::onStop (const jam::String& targetProgram)
+jam::Strings StopManager::onStop()
 {
-    const auto stop { stops.find (static_cast<StopReason> (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::stopReason)->getValue ())) };
+    const auto stop { stops.find (static_cast<StopReason> (model.getParameters().load<int> (model.sessionTag, Id::stopReason))) };
 
-    if (stop != stops.end ())
+    if (stop != stops.end())
     {
         const auto& [stopReason, drain] { *stop };
-        return drain (stopReason, targetProgram);
+        auto messages { drain (stopReason) };
+
+        if (model.getParameters().load<int64_t> (model.sessionTag, Id::terminateDeadlineMs) == 0)
+            return messages;
     }
 
     return jam::Strings {};
 }
 
-jam::Strings StopManager::drainInitialBreak (const jam::String& targetProgram)
+jam::Strings StopManager::drainInitialBreak()
 {
-    if (model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::isConfigurationDone)->getValue () != 0)
-    {
-        model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
-        return resumeAfterInitialBreak (targetProgram);
-    }
+    if (model.getParameters().load<int> (model.sessionTag, Id::isConfigurationDone) != 0)
+        return resumeAfterInitialBreak();
 
     return jam::Strings {};
 }
 
-jam::Strings StopManager::drainBreakpointHit ()
+jam::Strings StopManager::drainBreakpointHit()
 {
     jam::Strings messages;
 
@@ -113,123 +116,124 @@ jam::Strings StopManager::drainBreakpointHit ()
 
     jam::String json;
 
-    breakpointManager.appendBreakpointStoppedEvent (json, model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::breakpointEngineId)->getValue (), session.getEventThreadSystemId ());
+    breakpointManager.appendBreakpointStoppedEvent (json, model.getParameters().load<int> (model.sessionTag, Id::breakpointEngineId), session.getEventThreadSystemId());
     messages.add (json);
-    variableManager.resetVariablesState ();
 
     return messages;
 }
 
-jam::Strings StopManager::drainStepCompleted ()
+jam::Strings StopManager::drainStepCompleted()
 {
     jam::Strings messages;
 
     model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
 
-    messages.add (dap::getStoppedEvent (jam::Strings::getView (Id::step.toString ()), static_cast<int> (session.getEventThreadSystemId ())));
-    variableManager.resetVariablesState ();
-    messages.addArray (breakpointManager.onReload (), 0, -1);
-#if JUCE_DEBUG
-    jam::Logger::write ("[Whatdbg] step completed, emitted stopped event");
+    messages.add (dap::getStoppedEvent (Id::step, session.getEventThreadSystemId()));
+    messages.addArray (breakpointManager.onReload());
+#if JAM_DEBUG
+    jam::Logger::write (text::Diagnostics::stepCompleted);
 #endif
 
     return messages;
 }
 
-jam::Strings StopManager::drainPauseCompleted ()
+jam::Strings StopManager::drainPauseCompleted()
 {
     jam::Strings messages;
 
     model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
 
-    messages.add (dap::getStoppedEvent (jam::Strings::getView (Id::pause.toString ()), static_cast<int> (session.getEventThreadSystemId ())));
-    variableManager.resetVariablesState ();
-#if JUCE_DEBUG
-    jam::Logger::write ("[Whatdbg] pause completed, emitted stopped event");
+    messages.add (dap::getStoppedEvent (Id::pause, session.getEventThreadSystemId()));
+#if JAM_DEBUG
+    jam::Logger::write (text::Diagnostics::pauseCompleted);
 #endif
 
     return messages;
 }
 
-jam::Strings StopManager::drainModuleLoaded ()
+jam::Strings StopManager::drainModuleLoaded()
 {
     jam::Strings messages;
 
     model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
 
-    messages.addArray (breakpointManager.onModuleLoad (lastLoadedImageName), 0, -1);
-    session.resume ();
+    const jam::String imageName { model.getParameters().getText (model.sessionTag, Id::moduleLoad) };
+
+    messages.addArray (breakpointManager.onModuleLoad (imageName));
+    session.resume();
 
     return messages;
 }
 
-jam::Strings StopManager::drainBreakIn ()
+jam::Strings StopManager::drainBreakIn()
 {
-    model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
-
-    resumeExecution ();
+    resumeExecution();
 
     return jam::Strings {};
 }
 
-jam::Strings StopManager::drainExceptionStopped ()
+jam::Strings StopManager::drainExceptionStopped()
 {
     jam::Strings messages;
 
     model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
 
-    const jam::String exceptionName { getExceptionName (static_cast<std::uint32_t> (model.getParameter<jam::Parameter<int64_t>> (model.exceptionTag, Id::exceptionCode)->getValue ()), model.getParameter<jam::Parameter<int>> (model.exceptionTag, Id::isMachException)->getValue () != 0) };
-    const jam::String description   { dap::getExceptionDescription (model.getParameter<jam::Parameter<int64_t>> (model.exceptionTag, Id::exceptionCode)->getValue (), model.getParameter<jam::Parameter<int64_t>> (model.exceptionTag, Id::exceptionAddress)->getValue ()) };
-    const int threadId { static_cast<int> (session.getEventThreadSystemId ()) };
+    const jam::String exceptionName { getExceptionName (static_cast<std::uint32_t> (model.getParameters().load<int64_t> (model.exceptionTag, Id::exceptionCode)), model.getParameters().load<int> (model.exceptionTag, Id::isMachException) != 0) };
+    const jam::String description   { dap::getExceptionDescription (model.getParameters().load<int64_t> (model.exceptionTag, Id::exceptionCode), model.getParameters().load<int64_t> (model.exceptionTag, Id::exceptionAddress)) };
+    const std::uint32_t threadId { session.getEventThreadSystemId() };
 
-#if JUCE_DEBUG
-    jam::Logger::write ("[Whatdbg] exception stopped: " + exceptionName + " " + description
-                             + " (threadId=" + jam::String (threadId) + ")");
+#if JAM_DEBUG
+    jam::Logger::write (text::Diagnostics::exceptionStopped, exceptionName, description, threadId);
 #endif
 
     messages.add (dap::getExceptionStoppedEvent (exceptionName, description, threadId));
     messages.add (dap::getExceptionOutputEvent (exceptionName, description));
-    variableManager.resetVariablesState ();
 
     return messages;
 }
 
-jam::Strings StopManager::resumeAfterInitialBreak (const jam::String& targetProgram)
+jam::Strings StopManager::resumeAfterInitialBreak()
 {
     jam::Strings messages;
 
-    messages.addArray (breakpointManager.onReload (), 0, -1);
+    messages.addArray (breakpointManager.onReload());
 
-    const bool isLaunchSession { targetProgram.isNotEmpty () };
+    const jam::String program { model.getParameters().getText (model.sessionTag, Id::program) };
+    const bool isLaunchSession { program.isNotEmpty() };
 
     if (isLaunchSession)
-        messages.add (dap::getProcessEvent (targetProgram, static_cast<std::uint32_t> (model.getParameter<jam::Parameter<int64_t>> (model.sessionTag, Id::targetProcessId)->getValue ()), jam::Strings::getView (Id::launch.toString ())));
+        messages.add (dap::getProcessEvent (program, static_cast<std::uint32_t> (model.getParameters().load<int64_t> (model.sessionTag, Id::targetProcessId)), Id::launch));
 
-    resumeExecution ();
+    const std::uint32_t threadId { session.getEventThreadSystemId() };
+
+    resumeExecution();
 
     jam::String json;
 
-    dap::appendEvent (json, jam::Strings::getView (Id::thread.toString ()), [this] (jam::String& body)
+    dap::appendEvent (json, Id::thread, [threadId] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::reason);
-        jam::JsonWriter::appendString (body, jam::Strings::getView (Id::started.toString ()));
+        jam::JsonWriter::appendString (body, Id::started);
         jam::JsonWriter::appendKey (body, Id::threadId);
-        jam::String::appendDecimal (body, static_cast<int> (session.getEventThreadSystemId ()));
+        jam::String::appendDecimal (body, static_cast<int64_t> (threadId));
     });
 
     messages.add (json);
 
-#if JUCE_DEBUG
-    jam::Logger::write ("[Whatdbg] resumed after initial break");
+#if JAM_DEBUG
+    jam::Logger::write (text::Diagnostics::initialBreakResumed);
 #endif
 
     return messages;
 }
 
-void StopManager::resumeExecution ()
+void StopManager::resumeExecution()
 {
-    session.resume ();
+    variableManager.resetVariablesState();
+    model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::none));
+    session.resume();
     model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (ExecutionState::running));
 }
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug

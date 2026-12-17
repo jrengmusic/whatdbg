@@ -37,11 +37,11 @@ DAP debug adapter for native C/C++ targets.
 ```
   -> initialize                          <- capabilities, initialized event
   -> launch {"program":"/path/to/bin","cwd":"/src/root","console":"internalConsole"}
-     (cwd is optional; it seeds symbol and source search paths)
+     (cwd is optional; it sets symbol and source search paths)
      (console is optional; "internalConsole" runs the program with no window
      and sends its stdout/stderr as output events; any other value, or
-     no value, sends the runInTerminal reverse request: "integratedTerminal" or
-     "externalTerminal" when the client supports runInTerminal)
+     no value, sends the runInTerminal reverse request, when the client
+     supports it: kind "external" for "externalTerminal", else "integrated")
   -> setBreakpoints {"source":{"path":...},"breakpoints":[{"line":N}]}
   -> configurationDone                   <- process event (name,
      systemProcessId, startMethod "launch"), thread event ("started");
@@ -53,6 +53,8 @@ DAP debug adapter for native C/C++ targets.
 ```
   -> attach {"pid":N,"cwd":"/src/root"}  <- process event, startMethod
      "attach", systemProcessId = the debuggee pid
+  -> configurationDone                   <- thread event ("started");
+     the target runs
 ```
 
 ## WHILE RUNNING
@@ -67,7 +69,7 @@ DAP debug adapter for native C/C++ targets.
 
 ```
   -> threads, stackTrace, scopes, variables
-     stacks and locals; juce::String, std::string, std::unique_ptr,
+     stacks and locals; jam::String, std::string, std::unique_ptr,
      std::vector pretty-printed (per platform)
   -> evaluate {"expression":"...","frameId":N}
      expressions in frame context (member access, arithmetic, casts)
@@ -97,15 +99,7 @@ DAP debug adapter for native C/C++ targets.
 
 ```
   Windows sidecar: ~/.config/whatdbg/dbgeng/
-  macOS sidecar:   ~/Library/Application Support/whatdbg/liblldb/
-                   (first run re-execs with DYLD_LIBRARY_PATH set)
-```
-
-## REFERENCE CLIENT
-
-```
-  tests/smoke/dap_client.lua in the whatdbg repository is a complete
-  scriptable DAP client (nvim --headless -l); tests/smoke/run_smoke.lua
-  shows full sessions: launch, breakpoints, crash triage, attach,
-  terminate.
+  macOS sidecar:   ~/.config/whatdbg/liblldb/
+                   (each start re-execs once with DYLD_LIBRARY_PATH set)
+  Debug build log: ~/.config/whatdbg/whatdbg.log
 ```

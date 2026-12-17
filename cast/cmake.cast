@@ -4,6 +4,9 @@ cmake_minimum_required(VERSION :::minimumVersion:::)
 set(CMAKE_CXX_STANDARD :::cxxStandard:::)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_OBJCXX_STANDARD :::cxxStandard:::)
+set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+set(CMAKE_OBJCXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE INTERNAL "")
 
 cmake_host_system_information(RESULT CAST_TOTAL_MEMORY QUERY TOTAL_PHYSICAL_MEMORY)
@@ -26,8 +29,6 @@ if(APPLE)
     set(CMAKE_OSX_ARCHITECTURES ":::architecture:::" CACHE STRING "macOS architectures")
 elseif(WIN32)
     set(CMAKE_MSVC_RUNTIME_LIBRARY :::msvcRuntime:::)
-    set(CMAKE_RC_FLAGS "/C65001")
-    set(CMAKE_NINJA_CMCLDEPS_RC OFF)
 endif()
 
 project(:::targetName:::
@@ -35,6 +36,10 @@ project(:::targetName:::
     LANGUAGES C CXX
     DESCRIPTION ":::projectDescription:::"
 )
+
+if(APPLE)
+    enable_language(OBJC OBJCXX)
+endif()
 
 find_program(CAST_CCACHE ccache NO_CACHE REQUIRED)
 get_property(CAST_LANGUAGES GLOBAL PROPERTY ENABLED_LANGUAGES)
@@ -45,19 +50,19 @@ endforeach()
 
 message(STATUS "\n:::banner:::")
 
-execute_process(
-    COMMAND git rev-parse --short HEAD
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    OUTPUT_VARIABLE CAST_COMMIT_HASH
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-)
-
 message(STATUS "CAST: configuring ${PROJECT_NAME} ${PROJECT_VERSION}")
 
 set(CMAKE_C_FLAGS_RELEASE "")
 set(CMAKE_CXX_FLAGS_RELEASE "")
 set(CMAKE_C_FLAGS_DEBUG "")
 set(CMAKE_CXX_FLAGS_DEBUG "")
+
+if(APPLE)
+    set(CMAKE_OBJC_FLAGS_RELEASE "")
+    set(CMAKE_OBJCXX_FLAGS_RELEASE "")
+    set(CMAKE_OBJC_FLAGS_DEBUG "")
+    set(CMAKE_OBJCXX_FLAGS_DEBUG "")
+endif()
 
 if(APPLE)
     set(CAST_RELEASE_COMPILE_FLAGS
@@ -97,46 +102,23 @@ elseif(WIN32)
     endif()
 endif()
 
-set(CAST_JUCE_PATH ":::jucePath:::")
 set(CAST_USER_MODULE_PATH ":::userModulePath:::")
 
-set(CAST_JUCE_VERSION :::juceVersion:::)
-
-:::patched-juce:::
+find_package(Threads REQUIRED)
 
 :::[list]:::
 
 :::[list]:::
+
+:::[list]:::
+
+:::[list]:::
+
+:::module-libraries:::
 
 message(STATUS "CAST: user modules added from :::userModulePath:::")
 
-set(CAST_CORE_FRAMEWORKS "")
-
-if(APPLE)
-    get_target_property(CAST_CORE_LINK_ITEMS juce_core INTERFACE_LINK_LIBRARIES)
-    set(CAST_CORE_FRAMEWORKS "${CAST_CORE_LINK_ITEMS}")
-    list(FILTER CAST_CORE_FRAMEWORKS INCLUDE REGEX "^-framework")
-    list(FILTER CAST_CORE_LINK_ITEMS EXCLUDE REGEX "^-framework")
-    set_target_properties(juce_core PROPERTIES INTERFACE_LINK_LIBRARIES "${CAST_CORE_LINK_ITEMS}")
-endif()
-
-:::juceTargetFunction:::(${PROJECT_NAME}
-    PRODUCT_NAME ":::productName:::"
-    VERSION :::versionString:::
-    BUILD_VERSION ":::buildVersion:::"
-    BUNDLE_ID ":::bundleIdentifier:::"
-    COMPANY_NAME :::companyName:::
-    COMPANY_COPYRIGHT ":::companyCopyright:::"
-    COMPANY_WEBSITE :::productWebsite:::
-    COMPANY_EMAIL :::companyEmail:::
-    DOCUMENT_EXTENSIONS :::documentExtensions:::
-    NEEDS_CURL :::needsCurl:::
-    NEEDS_WEB_BROWSER :::needsWebBrowser:::
-    NEEDS_WEBVIEW2 :::needsWebview2:::
-    NEEDS_STORE_KIT :::needsStoreKit:::
-)
-
-juce_generate_juce_header(${PROJECT_NAME})
+:::console-app:::
 
 file(GLOB_RECURSE CAST_SOURCE_FILES CONFIGURE_DEPENDS
 :::[list]:::
@@ -144,23 +126,7 @@ file(GLOB_RECURSE CAST_SOURCE_FILES CONFIGURE_DEPENDS
 
 target_sources(${PROJECT_NAME} PRIVATE ${CAST_SOURCE_FILES})
 
-target_precompile_headers(${PROJECT_NAME} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:<:::precompiledHeader:::$<ANGLE-R>>")
-
-if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    target_compile_options(${PROJECT_NAME} PRIVATE "SHELL:-Xclang -fno-pch-timestamp")
-endif()
-
-file(GLOB CAST_MODULE_SOURCES
-    "${CAST_JUCE_PATH}/modules/*/*.cpp"
-    "${CAST_JUCE_PATH}/modules/*/*.mm"
-    ":::userModulePath:::/*/*.cpp"
-    ":::userModulePath:::/*/*.mm"
-)
-
-set_source_files_properties(${CAST_MODULE_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
-
 set(CAST_COMPILE_DEFINITIONS
-    CAST_COMMIT="${CAST_COMMIT_HASH}"
 :::[list]:::
 )
 
@@ -172,33 +138,20 @@ set(CAST_INCLUDE_DIRECTORIES
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${CAST_INCLUDE_DIRECTORIES})
 
+:::app-header:::
+
 set(CAST_HELP_MODULES
-:::[list]:::
 :::[list]:::
 :::[list]:::
 )
 
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
-        "$<$<CONFIG:Debug>:${CAST_CORE_FRAMEWORKS}>"
 :::[list]:::
 :::[list]:::
-    PUBLIC
-        juce::juce_recommended_config_flags
 )
 
-if(MSVC)
-    set_source_files_properties(
-        "${CAST_USER_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.cpp"
-        PROPERTIES COMPILE_FLAGS "/wd4005 /wd4804"
-    )
-else()
-    set_source_files_properties(
-        "${CAST_USER_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.cpp"
-        "${CAST_USER_MODULE_PATH}/jam_graphics/jam_graphics_FreeType.mm"
-        PROPERTIES COMPILE_FLAGS "-Wno-macro-redefined"
-    )
-endif()
+:::[list]:::
 
 target_compile_options(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:${CAST_RELEASE_COMPILE_FLAGS}>
@@ -213,78 +166,32 @@ file(GLOB CAST_HELP_FILES CONFIGURE_DEPENDS
 :::[list]:::
 )
 
-juce_add_binary_data(${PROJECT_NAME}_HelpDocuments
-    NAMESPACE ":::binaryDataNamespace:::"
-    SOURCES
-        ${CAST_HELP_FILES}
-)
+:::help-binary:::
 
-:::juceTargetFunction:::(${PROJECT_NAME}_HelpFrames
-    PRODUCT_NAME "${PROJECT_NAME}_HelpFrames"
-    COMPANY_NAME :::companyName:::
-    NEEDS_CURL :::needsCurl:::
-    NEEDS_WEB_BROWSER :::needsWebBrowser:::
-    NEEDS_WEBVIEW2 :::needsWebview2:::
-    NEEDS_STORE_KIT :::needsStoreKit:::
-)
+:::help-frames:::
 
-juce_generate_juce_header(${PROJECT_NAME}_HelpFrames)
-
-target_sources(${PROJECT_NAME}_HelpFrames PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/help/HelpFrames.cpp"
-)
-
-target_compile_definitions(${PROJECT_NAME}_HelpFrames PRIVATE ${CAST_COMPILE_DEFINITIONS})
-target_include_directories(${PROJECT_NAME}_HelpFrames PRIVATE ${CAST_INCLUDE_DIRECTORIES})
-
-target_link_libraries(${PROJECT_NAME}_HelpFrames
-    PRIVATE
-        ${CAST_HELP_MODULES}
-        ${CAST_CORE_FRAMEWORKS}
-        ${PROJECT_NAME}_HelpDocuments
-        juce::juce_recommended_config_flags
-)
-
-set(CAST_FRAME_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/frames")
-file(MAKE_DIRECTORY "${CAST_FRAME_DIRECTORY}")
-set(CAST_ERASE_FRAME "erase.frame")
-set(CAST_FRAME_FILES "${CAST_FRAME_DIRECTORY}/${CAST_ERASE_FRAME}")
-
-foreach(CAST_HELP_FILE ${CAST_HELP_FILES})
-    get_filename_component(CAST_DOCUMENT_EXTENSION "${CAST_HELP_FILE}" LAST_EXT)
-
-    if(CAST_DOCUMENT_EXTENSION STREQUAL ".md")
-        get_filename_component(CAST_DOCUMENT_NAME "${CAST_HELP_FILE}" NAME)
-        get_filename_component(CAST_DOCUMENT_STEM "${CAST_HELP_FILE}" NAME_WLE)
-        list(APPEND CAST_DOCUMENT_NAMES "${CAST_DOCUMENT_NAME}")
-        list(APPEND CAST_FRAME_FILES "${CAST_FRAME_DIRECTORY}/${CAST_DOCUMENT_STEM}.frame")
-    endif()
-endforeach()
-
-add_custom_command(
-    OUTPUT ${CAST_FRAME_FILES}
-    COMMAND ${PROJECT_NAME}_HelpFrames "${CAST_FRAME_DIRECTORY}" "${CAST_ERASE_FRAME}" ${CAST_DOCUMENT_NAMES}
-    DEPENDS ${PROJECT_NAME}_HelpFrames ${CAST_HELP_FILES}
-    COMMENT "CAST: help frames"
-    VERBATIM
-)
+:::help-header:::
 
 file(GLOB CAST_BINARY_FILES CONFIGURE_DEPENDS
 :::[list]:::
 )
 
-juce_add_binary_data(${PROJECT_NAME}_BinaryData
-    NAMESPACE ":::binaryDataNamespace:::"
-    SOURCES
-        ${CAST_FRAME_FILES}
-        ${CAST_BINARY_FILES}
-)
+if(APPLE)
+    file(GLOB CAST_SIDECAR_FILES CONFIGURE_DEPENDS
+:::[list]:::
+    )
+elseif(WIN32)
+    file(GLOB CAST_SIDECAR_FILES CONFIGURE_DEPENDS
+:::[list]:::
+    )
+endif()
+
+:::app-binary:::
 
 target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_BinaryData)
 
 include(CheckIPOSupported)
 
-set(CAST_POST_BUILD_STAMP_FILE "${CMAKE_BINARY_DIR}/post-build.stamp")
 set(CAST_POST_BUILD_DEPENDS $<TARGET_FILE:${PROJECT_NAME}>)
 
 :::[list]:::
@@ -307,13 +214,9 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
     endif()
 
     if(CAST_SIGN AND APPLE)
-        string(TIMESTAMP CAST_BUILD_DATE "%Y-%m-%d" UTC)
-        set(CAST_QA_PATH :::qaDirectory:::)
-        set(CAST_QA_DIRECTORY "${CAST_QA_PATH}/${CAST_BUILD_DATE} ${PROJECT_NAME} v${PROJECT_VERSION} ${CAST_PACK_platform}")
         set(CAST_INSTALL_ROOT /opt)
 :::postinstall:::
         set(CAST_SIGN_STAMP_FILE "${CMAKE_BINARY_DIR}/sign.stamp")
-        string(REPLACE ";" "," CAST_HOST_ARCHITECTURES "${CMAKE_OSX_ARCHITECTURES}")
         configure_file("${CMAKE_SOURCE_DIR}/cast/installer/mac/distribution.xml" "${CMAKE_BINARY_DIR}/installer/distribution.xml" @ONLY)
         add_custom_command(OUTPUT "${CAST_SIGN_STAMP_FILE}"
             DEPENDS $<TARGET_FILE:${PROJECT_NAME}>
@@ -327,8 +230,6 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
 :::productsign:::
 :::notarize:::
 :::staple:::
-:::qa-directory:::
-:::qa-copy:::
 COMMAND ${CMAKE_COMMAND} -E touch "${CAST_SIGN_STAMP_FILE}"
             COMMENT "CAST: sign"
         )
@@ -351,15 +252,13 @@ COMMAND ${CMAKE_COMMAND} -E touch "${CAST_SIGN_STAMP_FILE}"
     endif()
 endif()
 
-add_custom_command(OUTPUT "${CAST_POST_BUILD_STAMP_FILE}"
-    DEPENDS ${CAST_POST_BUILD_DEPENDS}
-:::install-directory:::
-:::install-copy:::
-:::install-rename:::
-COMMAND ${CMAKE_COMMAND} -E touch "${CAST_POST_BUILD_STAMP_FILE}"
-    COMMENT "CAST: post-build"
-)
-add_custom_target(post-build ALL DEPENDS "${CAST_POST_BUILD_STAMP_FILE}")
+if(WIN32)
+    file(TO_CMAKE_PATH "$ENV{USERPROFILE}/.local/bin" CAST_INSTALL_DIRECTORY)
+else()
+    set(CAST_INSTALL_DIRECTORY "$ENV{HOME}/.local/bin")
+endif()
+
+:::install:::
 
 message(STATUS "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 message(STATUS "CAST: ${PROJECT_NAME} configured")
@@ -382,10 +281,6 @@ message(STATUS "━━━━━━━━━━━━━━━━━━━━━�
 
 ```link
 :::name:::
-```
-
-```module
-juce_add_module(":::root:::/:::name:::"):::[description]:::
 ```
 
 ```glob-pattern
@@ -413,8 +308,8 @@ COMMAND codesign --verify --verbose $<TARGET_FILE:${PROJECT_NAME}>
 "#!/bin/bash
 REAL_USER=$(stat -f \"%Su\" /dev/console)
 REAL_HOME=$(eval echo ~$REAL_USER)
-mkdir -p \"$REAL_HOME/.local/bin\"
-ln -sf \"${CAST_INSTALL_ROOT}/${PROJECT_NAME}/${PROJECT_NAME}\" \"$REAL_HOME/.local/bin/${PROJECT_NAME}\"
+sudo -u \"$REAL_USER\" mkdir -p \"$REAL_HOME/.local/bin\"
+sudo -u \"$REAL_USER\" ln -sf \"${CAST_INSTALL_ROOT}/${PROJECT_NAME}/${PROJECT_NAME}\" \"$REAL_HOME/.local/bin/${PROJECT_NAME}\"
 ")
         file(CHMOD "${CMAKE_BINARY_DIR}/${PROJECT_NAME}_pkg_scripts/postinstall" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 ```
@@ -438,29 +333,6 @@ COMMAND xcrun notarytool submit "${CAST_PACK_ARCHIVE}" --keychain-profile ":::no
 
 ```staple
 COMMAND xcrun stapler staple "${CAST_PACK_ARCHIVE}"
-```
-
-```qa-directory
-COMMAND ${CMAKE_COMMAND} -E make_directory "${CAST_QA_DIRECTORY}"
-```
-
-```qa-copy
-COMMAND ${CMAKE_COMMAND} -E copy "${CAST_PACK_ARCHIVE}" "${CAST_QA_DIRECTORY}/"
-```
-
-```install-directory
-COMMAND ${CMAKE_COMMAND} -E make_directory ":::installDirectory:::"
-```
-
-```install-copy
-COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${PROJECT_NAME}> ":::installDirectory:::/${PROJECT_NAME}.tmp"
-```
-
-```install-rename
-COMMAND ${CMAKE_COMMAND} -E rm -f ":::installDirectory:::/${PROJECT_NAME}.old"
-COMMAND ${CMAKE_COMMAND} -E touch ":::installDirectory:::/${PROJECT_NAME}${CMAKE_EXECUTABLE_SUFFIX}"
-COMMAND ${CMAKE_COMMAND} -E rename ":::installDirectory:::/${PROJECT_NAME}${CMAKE_EXECUTABLE_SUFFIX}" ":::installDirectory:::/${PROJECT_NAME}.old"
-COMMAND ${CMAKE_COMMAND} -E rename ":::installDirectory:::/${PROJECT_NAME}.tmp" ":::installDirectory:::/${PROJECT_NAME}${CMAKE_EXECUTABLE_SUFFIX}"
 ```
 
 ```pack-value

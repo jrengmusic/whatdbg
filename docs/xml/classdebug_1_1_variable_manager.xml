@@ -5,7 +5,7 @@
     <includes refid="_variable_manager_8h" local="no">VariableManager.h</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" prot="private" static="no" mutable="no">
-        <type><ref refid="classdebug_1_1_session" kindref="compound">Session</ref> &amp;</type>
+        <type><ref refid="class_session" kindref="compound">Session</ref> &amp;</type>
         <definition>Session&amp; debug::VariableManager::session</definition>
         <argsstring></argsstring>
         <name>session</name>
@@ -17,9 +17,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="75" column="13" bodyfile="debug/VariableManager.h" bodystart="75" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_variable_manager_1a39c321a2a70e965d5f89bed3cf80974a" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</referencedby>
-        <referencedby refid="classdebug_1_1_variable_manager_1a29ae314c6fd001ecf45635d9e6dc2810" compoundref="_variable_manager_8cpp" startline="28" endline="38">onStackTrace</referencedby>
-        <referencedby refid="classdebug_1_1_variable_manager_1a7106ef722eac53731b410153ec46d41c" compoundref="_variable_manager_8cpp" startline="78" endline="86">onVariables</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" compoundref="_variable_manager_8cpp" startline="28" endline="38">onStackTrace</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" compoundref="_variable_manager_8cpp" startline="78" endline="86">onVariables</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">resetVariablesState</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" compoundref="_variable_manager_8cpp" startline="40" endline="61">selectFrameFromId</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" compoundref="_variable_manager_8cpp" startline="13" endline="16">VariableManager</referencedby>
@@ -38,7 +38,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="77" column="9" bodyfile="debug/VariableManager.h" bodystart="77" bodyend="77"/>
-        <referencedby refid="classdebug_1_1_variable_manager_1a82ca67d49aaa5603e2863eda36efed73" compoundref="_variable_manager_8cpp" startline="109" endline="131">appendVariable</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" compoundref="_variable_manager_8cpp" startline="109" endline="131">appendVariable</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" compoundref="_variable_manager_8cpp" startline="63" endline="76">onScopes</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">resetVariablesState</referencedby>
       </memberdef>
@@ -55,8 +55,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="79" column="24" bodyfile="debug/VariableManager.h" bodystart="79" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_variable_manager_1a82ca67d49aaa5603e2863eda36efed73" compoundref="_variable_manager_8cpp" startline="109" endline="131">appendVariable</referencedby>
-        <referencedby refid="classdebug_1_1_variable_manager_1a39c321a2a70e965d5f89bed3cf80974a" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" compoundref="_variable_manager_8cpp" startline="109" endline="131">appendVariable</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" compoundref="_variable_manager_8cpp" startline="63" endline="76">onScopes</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">resetVariablesState</referencedby>
       </memberdef>
@@ -74,7 +74,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="81" column="9" bodyfile="debug/VariableManager.h" bodystart="81" bodyend="81"/>
-        <referencedby refid="classdebug_1_1_variable_manager_1a29ae314c6fd001ecf45635d9e6dc2810" compoundref="_variable_manager_8cpp" startline="28" endline="38">onStackTrace</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" compoundref="_variable_manager_8cpp" startline="28" endline="38">onStackTrace</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">resetVariablesState</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" prot="private" static="no" mutable="no">
@@ -90,7 +90,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="83" column="24" bodyfile="debug/VariableManager.h" bodystart="83" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_variable_manager_1a29ae314c6fd001ecf45635d9e6dc2810" compoundref="_variable_manager_8cpp" startline="28" endline="38">onStackTrace</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" compoundref="_variable_manager_8cpp" startline="28" endline="38">onStackTrace</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">resetVariablesState</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" compoundref="_variable_manager_8cpp" startline="40" endline="61">selectFrameFromId</referencedby>
       </memberdef>
@@ -109,7 +109,7 @@
         </inbodydescription>
         <location file="debug/VariableManager.h" line="85" column="19" bodyfile="debug/VariableManager.h" bodystart="85" bodyend="85"/>
         <referencedby refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" compoundref="_variable_manager_8cpp" startline="63" endline="76">onScopes</referencedby>
-        <referencedby refid="classdebug_1_1_variable_manager_1a7106ef722eac53731b410153ec46d41c" compoundref="_variable_manager_8cpp" startline="78" endline="86">onVariables</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" compoundref="_variable_manager_8cpp" startline="78" endline="86">onVariables</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">resetVariablesState</referencedby>
       </memberdef>
     </sectiondef>
@@ -121,7 +121,7 @@
         <name>VariableManager</name>
         <qualifiedname>debug::VariableManager::VariableManager</qualifiedname>
         <param>
-          <type><ref refid="classdebug_1_1_session" kindref="compound">Session</ref> &amp;</type>
+          <type><ref refid="class_session" kindref="compound">Session</ref> &amp;</type>
           <declname>newSession</declname>
         </param>
         <briefdescription>
@@ -163,7 +163,7 @@
         <references refid="classdebug_1_1_variable_manager_1adf8000c5c942649ff1c38f120f699212" compoundref="_variable_manager_8h" startline="85" endline="85">lastScopesThreadId</references>
         <references refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" compoundref="_variable_manager_8h" startline="81" endline="81">nextFrameId</references>
         <references refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" compoundref="_variable_manager_8h" startline="77" endline="77">nextVariablesRef</references>
-        <references refid="classdebug_1_1_session_1a5c5046d5ee487d0d93ac0d8227b35613" compoundref="_session__mac_8cpp" startline="668" endline="672">debug::Session::resetSymbolGroupCache</references>
+        <references refid="classdebug_1_1_session_1a01eb6eb888c65d4dd30461363bafaf43" compoundref="_session__mac_8cpp" startline="667" endline="671">debug::Session::resetSymbolGroupCache</references>
         <references refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" compoundref="_variable_manager_8h" startline="75">session</references>
         <references refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" compoundref="_variable_manager_8h" startline="79">variablesRefMap</references>
         <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">debug::StopManager::drainBreakpointHit</referencedby>
@@ -171,14 +171,14 @@
         <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="139" endline="152">debug::StopManager::drainPauseCompleted</referencedby>
         <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">debug::StopManager::drainStepCompleted</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_variable_manager_1a29ae314c6fd001ecf45635d9e6dc2810" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
         <definition>int debug::VariableManager::onStackTrace</definition>
-        <argsstring>(std::string &amp;json, std::uint32_t threadId)</argsstring>
+        <argsstring>(jam::String &amp;json, std::uint32_t threadId)</argsstring>
         <name>onStackTrace</name>
         <qualifiedname>debug::VariableManager::onStackTrace</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -214,12 +214,12 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="38" column="9" bodyfile="debug/VariableManager.cpp" bodystart="28" bodyend="38"/>
-        <references refid="classdebug_1_1_session_1aa25453f6ff0703dd42e955e72d68e5e3" compoundref="_session__mac_8cpp" startline="795" endline="807">debug::Session::appendStackFrames</references>
+        <references refid="classdebug_1_1_session_1a6523ae85d1b3e82d5e8dee19841208b9" compoundref="_session__mac_8cpp" startline="795" endline="807">debug::Session::appendStackFrames</references>
         <references refid="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" compoundref="_variable_manager_8h" startline="83">frameIdMap</references>
         <references refid="namespacedebug_1a5b5f90069d08b7599b5af986d92889d6" compoundref="_variable_manager_8cpp" startline="11" endline="11">debug::maxStackFrames</references>
         <references refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" compoundref="_variable_manager_8h" startline="81" endline="81">nextFrameId</references>
         <references refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" compoundref="_variable_manager_8h" startline="75">session</references>
-        <referencedby refid="class_processor_1a9f93dcec39f8e95b96c839e4f7123c27" compoundref="_processor_8cpp" startline="644" endline="670">Processor::onStackTrace</referencedby>
+        <referencedby refid="class_processor_1a9f93dcec39f8e95b96c839e4f7123c27" compoundref="_processor_8cpp" startline="647" endline="673">Processor::onStackTrace</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -256,16 +256,16 @@
         <references refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" compoundref="_variable_manager_8h" startline="77" endline="77">nextVariablesRef</references>
         <references refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" compoundref="_variable_manager_8cpp" startline="40" endline="61">selectFrameFromId</references>
         <references refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" compoundref="_variable_manager_8h" startline="79">variablesRefMap</references>
-        <referencedby refid="class_processor_1a2a6dfdbd60ed2e7984ff6695811de6f9" compoundref="_processor_8cpp" startline="672" endline="689">Processor::onScopes</referencedby>
+        <referencedby refid="class_processor_1a2a6dfdbd60ed2e7984ff6695811de6f9" compoundref="_processor_8cpp" startline="675" endline="692">Processor::onScopes</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_variable_manager_1a7106ef722eac53731b410153ec46d41c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void debug::VariableManager::onVariables</definition>
-        <argsstring>(std::string &amp;json, int ref)</argsstring>
+        <argsstring>(jam::String &amp;json, int ref)</argsstring>
         <name>onVariables</name>
         <qualifiedname>debug::VariableManager::onVariables</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -299,11 +299,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="57" column="10" bodyfile="debug/VariableManager.cpp" bodystart="78" bodyend="86"/>
-        <references refid="classdebug_1_1_variable_manager_1a39c321a2a70e965d5f89bed3cf80974a" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</references>
+        <references refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</references>
         <references refid="classdebug_1_1_variable_manager_1adf8000c5c942649ff1c38f120f699212" compoundref="_variable_manager_8h" startline="85" endline="85">lastScopesThreadId</references>
         <references refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" compoundref="_variable_manager_8h" startline="75">session</references>
-        <references refid="classdebug_1_1_session_1a646480ac23e228ae454fc527e67a064d" compoundref="_session__mac_8cpp" startline="663" endline="666">debug::Session::setCurrentThreadBySystemId</references>
-        <referencedby refid="class_processor_1af27cd0ccd0080ce67fc335b824205832" compoundref="_processor_8cpp" startline="691" endline="706">Processor::onVariables</referencedby>
+        <references refid="classdebug_1_1_session_1a0c83c136c18062136abaddc191383bc5" compoundref="_session__mac_8cpp" startline="662" endline="665">debug::Session::setCurrentThreadBySystemId</references>
+        <referencedby refid="class_processor_1af27cd0ccd0080ce67fc335b824205832" compoundref="_processor_8cpp" startline="694" endline="709">Processor::onVariables</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; std::uint32_t, int &gt;</type>
@@ -319,7 +319,7 @@
 <para>Maps a frame id to its thread and frame index. </para>
         </briefdescription>
         <detaileddescription>
-<para>A registered id gives its OS thread id and frame index, and a nonzero thread id is made current through <ref refid="classdebug_1_1_session_1a646480ac23e228ae454fc527e67a064d" kindref="member">Session::setCurrentThreadBySystemId</ref>. An unknown id gives thread 0, and the id itself is the frame index.</para>
+<para>A registered id gives its OS thread id and frame index, and a nonzero thread id is made current through <ref refid="classdebug_1_1_session_1a0c83c136c18062136abaddc191383bc5" kindref="member">Session::setCurrentThreadBySystemId</ref>. An unknown id gives thread 0, and the id itself is the frame index.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>frameId</parametername>
@@ -338,20 +338,20 @@
         <location file="debug/VariableManager.h" line="68" column="15" bodyfile="debug/VariableManager.cpp" bodystart="40" bodyend="61"/>
         <references refid="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" compoundref="_variable_manager_8h" startline="83">frameIdMap</references>
         <references refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" compoundref="_variable_manager_8h" startline="75">session</references>
-        <references refid="classdebug_1_1_session_1a646480ac23e228ae454fc527e67a064d" compoundref="_session__mac_8cpp" startline="663" endline="666">debug::Session::setCurrentThreadBySystemId</references>
-        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="813" endline="844">Processor::onEvaluate</referencedby>
+        <references refid="classdebug_1_1_session_1a0c83c136c18062136abaddc191383bc5" compoundref="_session__mac_8cpp" startline="662" endline="665">debug::Session::setCurrentThreadBySystemId</references>
+        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="816" endline="847">Processor::onEvaluate</referencedby>
         <referencedby refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" compoundref="_variable_manager_8cpp" startline="63" endline="76">onScopes</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classdebug_1_1_variable_manager_1a39c321a2a70e965d5f89bed3cf80974a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void debug::VariableManager::appendVariables</definition>
-        <argsstring>(std::string &amp;json, int ref)</argsstring>
+        <argsstring>(jam::String &amp;json, int ref)</argsstring>
         <name>appendVariables</name>
         <qualifiedname>debug::VariableManager::appendVariables</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -365,33 +365,33 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="71" column="10" bodyfile="debug/VariableManager.cpp" bodystart="88" bodyend="107"/>
-        <references refid="classdebug_1_1_variable_manager_1a82ca67d49aaa5603e2863eda36efed73" compoundref="_variable_manager_8cpp" startline="109" endline="131">appendVariable</references>
-        <references refid="classdebug_1_1_session_1a0955ac0713de975ade91eca75bcdffc7" compoundref="_session__mac_8cpp" startline="809" endline="824">debug::Session::applyToLocals</references>
-        <references refid="classdebug_1_1_session_1a44d91c600d53774ef810614e1f663f15" compoundref="_session__mac_8cpp" startline="826" endline="848">debug::Session::applyToVariableChildren</references>
+        <references refid="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" compoundref="_variable_manager_8cpp" startline="109" endline="131">appendVariable</references>
+        <references refid="classdebug_1_1_session_1a6f9a959a858c82c5e7eb9521cbd5bf03" compoundref="_session__mac_8cpp" startline="809" endline="824">debug::Session::applyToLocals</references>
+        <references refid="classdebug_1_1_session_1ac8a1055b08658beca0476b1a99eeae16" compoundref="_session__mac_8cpp" startline="826" endline="848">debug::Session::applyToVariableChildren</references>
         <references refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" compoundref="_variable_manager_8h" startline="75">session</references>
         <references refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" compoundref="_variable_manager_8h" startline="79">variablesRefMap</references>
-        <referencedby refid="classdebug_1_1_variable_manager_1a7106ef722eac53731b410153ec46d41c" compoundref="_variable_manager_8cpp" startline="78" endline="86">onVariables</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" compoundref="_variable_manager_8cpp" startline="78" endline="86">onVariables</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_variable_manager_1a82ca67d49aaa5603e2863eda36efed73" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void debug::VariableManager::appendVariable</definition>
-        <argsstring>(std::string &amp;json, const juce::String &amp;name, const juce::String &amp;value, const juce::String &amp;type, bool hasChildren, int symbolIndex, int frameIndex)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view name, std::string_view value, std::string_view type, bool hasChildren, int symbolIndex, int frameIndex)</argsstring>
         <name>appendVariable</name>
         <qualifiedname>debug::VariableManager::appendVariable</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>name</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>value</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>type</declname>
         </param>
         <param>
@@ -413,26 +413,25 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/VariableManager.h" line="73" column="10" bodyfile="debug/VariableManager.cpp" bodystart="109" bodyend="131"/>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
         <references refid="structjam_1_1JsonWriter_1a938044cd32b406999b22e51819ee102d">jam::JsonWriter::appendSeparator</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1ab17c6c7afce10ee78699a1e23ac7acdf">Id::name</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1ae5be10447e0402a21b9a86f41fabb6d6">Id::name</references>
         <references refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" compoundref="_variable_manager_8h" startline="77" endline="77">nextVariablesRef</references>
-        <references refid="namespaceId_1ab4956db6d5e735af8b4e202830ac73f7">Id::type</references>
-        <references refid="namespaceId_1aa31dd51a36cc1b369f63f498441108e8">Id::value</references>
-        <references refid="namespaceId_1a8a41d6fdac2a7bef4aa8f00d16c2c307" compoundref="_generated_8cpp" startline="165" endline="165">Id::variablesReference</references>
+        <references refid="namespaceId_1a6934a22493dbd45657547036cb0bd0a9">Id::type</references>
+        <references refid="namespaceId_1a09bc1f12824822c3cb3289088e11af70">Id::value</references>
+        <references refid="namespaceId_1ac462aeadc37d8c4505fb3a267b4a018c" compoundref="_generated_8cpp" startline="169" endline="169">Id::variablesReference</references>
         <references refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" compoundref="_variable_manager_8h" startline="79">variablesRefMap</references>
-        <referencedby refid="classdebug_1_1_variable_manager_1a39c321a2a70e965d5f89bed3cf80974a" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</referencedby>
+        <referencedby refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" compoundref="_variable_manager_8cpp" startline="88" endline="107">appendVariables</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Registry of the DAP ids for one stop: stack frame ids and variables references. </para>
     </briefdescription>
     <detaileddescription>
-<para><ref refid="classdebug_1_1_variable_manager" kindref="compound">VariableManager</ref> is the only assigner of frame ids. <ref refid="classdebug_1_1_session_1aa25453f6ff0703dd42e955e72d68e5e3" kindref="member">Session::appendStackFrames</ref> calls addFrame for each frame and writes the returned id into the frame object. The registry is cleared at each stop, so an id from an earlier stop is not valid. </para>
+<para><ref refid="classdebug_1_1_variable_manager" kindref="compound">VariableManager</ref> is the only assigner of frame ids. <ref refid="classdebug_1_1_session_1a6523ae85d1b3e82d5e8dee19841208b9" kindref="member">Session::appendStackFrames</ref> calls addFrame for each frame and writes the returned id into the frame object. The registry is cleared at each stop, so an id from an earlier stop is not valid. </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="2">
@@ -441,15 +440,11 @@
         <childnode refid="3" relation="usage">
           <edgelabel>events</edgelabel>
         </childnode>
-        <childnode refid="5" relation="usage">
-          <edgelabel>launcherOutput</edgelabel>
-          <edgelabel>standardError</edgelabel>
-        </childnode>
         <childnode refid="7" relation="usage">
           <edgelabel>launcherBytes</edgelabel>
           <edgelabel>standardErrorBytes</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>commFile</edgelabel>
           <edgelabel>standardErrorFile</edgelabel>
         </childnode>
@@ -460,97 +455,107 @@
         <childnode refid="2" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>variablesRefMap</edgelabel>
         </childnode>
-        <childnode refid="15" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>frameIdMap</edgelabel>
         </childnode>
       </node>
       <node id="5">
-        <label>jam::AsyncOutputStream</label>
-        <link refid="classjam_1_1AsyncOutputStream" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="6" relation="usage">
-          <edgelabel>native</edgelabel>
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="3">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const juce::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="7">
-        <label>jam::TerminalFIFO</label>
-        <link refid="classjam_1_1TerminalFIFO" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::ByteFIFO</label>
+        <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
         <childnode refid="9" relation="usage">
           <edgelabel>fifo</edgelabel>
         </childnode>
-        <childnode refid="10" relation="usage">
+        <childnode refid="11" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="11">
-        <label>jam::TerminalFIFO::Native</label>
-        <link refid="structjam_1_1TerminalFIFO_1_1Native" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="9">
-        <label>juce::AbstractFifo</label>
-        <link refid="classjuce_1_1AbstractFifo" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
       <node id="12">
-        <label>juce::File</label>
-        <link refid="classjuce_1_1File" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="8">
-        <label>juce::OutputStream</label>
-        <link refid="classjuce_1_1OutputStream" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="14">
-        <label>std::pair&lt; int, int &gt;</label>
-      </node>
-      <node id="16">
-        <label>std::pair&lt; std::uint32_t, int &gt;</label>
+        <label>jam::ByteFIFO::Native</label>
+        <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="6">
-        <label>std::unique_ptr&lt; Native &gt;</label>
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="9">
+        <label>jam::FIFO</label>
+        <link refid="classjam_1_1FIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>readIndex</edgelabel>
+          <edgelabel>writeIndex</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>jam::OutputStream</label>
+        <link refid="classjam_1_1OutputStream" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="13">
+        <label>juce::File</label>
+        <link refid="classjuce_1_1File" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
       <node id="10">
-        <label>std::unique_ptr&lt; jam::TerminalFIFO::Native &gt;</label>
-        <childnode refid="11" relation="usage">
+        <label>std::atomic&lt; int &gt;</label>
+      </node>
+      <node id="15">
+        <label>std::pair&lt; int, int &gt;</label>
+      </node>
+      <node id="17">
+        <label>std::pair&lt; std::uint32_t, int &gt;</label>
+      </node>
+      <node id="11">
+        <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
+        <childnode refid="12" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>std::unordered_map&lt; int, std::pair&lt; int, int &gt; &gt;</label>
-        <childnode refid="14" relation="usage">
+        <childnode refid="15" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="15">
+      <node id="16">
         <label>std::unordered_map&lt; int, std::pair&lt; std::uint32_t, int &gt; &gt;</label>
-        <childnode refid="16" relation="usage">
+        <childnode refid="17" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
     <location file="debug/VariableManager.h" line="14" column="1" bodyfile="debug/VariableManager.h" bodystart="15" bodyend="88"/>
     <listofallmembers>
-      <member refid="classdebug_1_1_variable_manager_1a82ca67d49aaa5603e2863eda36efed73" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>appendVariable</name></member>
-      <member refid="classdebug_1_1_variable_manager_1a39c321a2a70e965d5f89bed3cf80974a" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>appendVariables</name></member>
+      <member refid="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>appendVariable</name></member>
+      <member refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>appendVariables</name></member>
       <member refid="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>frameIdMap</name></member>
       <member refid="classdebug_1_1_variable_manager_1adf8000c5c942649ff1c38f120f699212" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>lastScopesThreadId</name></member>
       <member refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>nextFrameId</name></member>
       <member refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>nextVariablesRef</name></member>
       <member refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>onScopes</name></member>
-      <member refid="classdebug_1_1_variable_manager_1a29ae314c6fd001ecf45635d9e6dc2810" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>onStackTrace</name></member>
-      <member refid="classdebug_1_1_variable_manager_1a7106ef722eac53731b410153ec46d41c" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>onVariables</name></member>
+      <member refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>onStackTrace</name></member>
+      <member refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>onVariables</name></member>
       <member refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>resetVariablesState</name></member>
       <member refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" prot="public" virt="non-virtual"><scope>debug::VariableManager</scope><name>selectFrameFromId</name></member>
       <member refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" prot="private" virt="non-virtual"><scope>debug::VariableManager</scope><name>session</name></member>

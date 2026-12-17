@@ -1,70 +1,54 @@
 /** @file Main.cpp
- *  @brief Entry point of whatdbg: the help page, the launcher mode, the macOS re-exec, and the JUCE startup.
+ *  @brief Entry point of whatdbg: the help page, the launcher mode, the MCP server, the macOS re-exec, and the adapter startup.
  *
  *  Startup sequence:
  *  1. [Windows] Set _NO_DEBUG_HEAP to 1. Each target that whatdbg creates inherits the variable.
  *     A target that starts with a debugger attached gets the Windows debug heap.
  *     That heap checks each allocation and free, so the target runs and exits slowly.
- *  2. --help: render the help page to stdout and return.
+ *  2. --help: write the rendered help page to stdout and return.
  *  3. --comm-file and --launch-target: run the Launcher and return its exit code. The
  *     adapter does not start. The client runs this command in a terminal (Processor::launchInTerminal).
- *  4. [macOS] Without the re-exec marker, extract liblldb.dylib and re-exec the
+ *  4. --mcp: run the ToolServer and return its exit code.
+ *  5. [macOS] Without the re-exec marker, extract liblldb.dylib and re-exec the
  *     process with DYLD_LIBRARY_PATH set to the sidecar folder, so that dyld
  *     resolves the liblldb SB API symbols on the second invocation.
- *  5. [Debug builds] Open whatdbg.log in the config folder and install the crash
+ *  6. [Windows] Extract the sidecar binaries into the sidecar folder.
+ *  7. [Debug builds] Open whatdbg.log in the config folder and install the crash
  *     and terminate handlers.
- *  6. Extract the sidecar binaries into the sidecar folder.
- *  7. Call JUCEApplicationBase::main with the program path and the sidecar path.
- *     JUCE then calls Whatdbg::initialise.
+ *  8. Call jam::ApplicationBase::main with the program path and the sidecar path.
+ *     It then calls Whatdbg::initialise.
  *
- *  Sidecar folders, under userApplicationDataDirectory/whatdbg:
+ *  Sidecar folders, under files::configDirectory in the home directory:
  *  - Windows: dbgeng DLLs in dbgeng/. Loader loads dbgeng.dll from that folder.
  *  - macOS:   liblldb.dylib in liblldb/.
  */
-#include <JuceHeader.h>
-#include <BinaryData.h>
+#include <jam.h>
 #include "Whatdbg.h"
 #include "Launcher.h"
 #include "ToolServer.h"
 #include "generated/Generated.h"
 
-#if JUCE_MAC
+#if JAM_MAC
 #include <unistd.h>
-#include <cstdio>
-#include <cstring>
 #include <cerrno>
 #endif
 
-static constexpr const char* sidecarDirName { "whatdbg" };
-static constexpr const char* dbgengSubdir   { "dbgeng" };
-static constexpr const char* liblldbSubdir  { "liblldb" };
-static constexpr const char* logFileName    { "whatdbg.log" };
-static constexpr const char* enabledValue   { "1" };
-
-#if JUCE_MAC
-static constexpr const char* reexecMarker { "WHATDBG_REEXEC" };
-#endif
-
-#if JUCE_WINDOWS
-static constexpr const char* noDebugHeapVariable { "_NO_DEBUG_HEAP" };
-#endif
-
-static juce::File getConfigDirectory () noexcept
+static jam::File getConfigDirectory() noexcept
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-               .getChildFile (sidecarDirName);
+    return jam::File::getUserHomeDirectory().getChildFile (files::configDirectory);
 }
 
-#if JUCE_DEBUG
+#if JAM_DEBUG
 static void onApplicationCrash (void* context) noexcept
 {
-    juce::ignoreUnused (context);
-    jam::Logger::write (jam::String { "WHATDBG: CRASH\n" } + jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
+    jam::ignoreUnused (context);
+    jam::Logger::write (text::Diagnostics::crashed);
+    jam::Logger::write (jam::SystemStats::getStackBacktrace());
 }
 
-static void onApplicationTerminate () noexcept
+static void onApplicationTerminate() noexcept
 {
-    const auto activeException { std::current_exception () };
+    const auto activeException { std::current_exception() };
 
     if (activeException != nullptr)
     {
@@ -72,194 +56,201 @@ static void onApplicationTerminate () noexcept
         {
             std::rethrow_exception (activeException);
         }
-        catch (const std::exception& e)
+        catch (const std::exception& exception)
         {
-            jam::Logger::write (jam::String { "WHATDBG: TERMINATE std::exception: " } + e.what ());
+            jam::Logger::write (text::Diagnostics::terminatedByException, exception.what());
         }
         catch (...)
         {
-            jam::Logger::write ("WHATDBG: TERMINATE unknown exception");
+            jam::Logger::write (text::Diagnostics::terminatedByUnknown);
         }
     }
     else
     {
-        jam::Logger::write ("WHATDBG: TERMINATE (no active exception)");
+        jam::Logger::write (text::Diagnostics::terminated);
     }
 
-    jam::Logger::write (jam::Strings::getView (juce::SystemStats::getStackBacktrace ()));
+    jam::Logger::write (jam::SystemStats::getStackBacktrace());
 
-    std::abort ();
+    std::abort();
 }
 #endif
 
-static bool hasSidecarBinary (const juce::File& sidecarFile, const char* data, int size) noexcept
+static bool hasSidecarBinary (const jam::File& sidecarFile, const BinaryData::Raw& binary) noexcept
 {
-    const juce::MemoryMappedFile mappedFile { sidecarFile, juce::MemoryMappedFile::readOnly };
+    const jam::MemoryMappedFile mappedFile { sidecarFile, jam::MemoryMappedFile::AccessMode::readOnly };
 
-    return mappedFile.getData () != nullptr
-           and mappedFile.getSize () == static_cast<size_t> (size)
-           and std::memcmp (mappedFile.getData (), data, static_cast<size_t> (size)) == 0;
+    return mappedFile.isValid()
+           and mappedFile.getSize() == static_cast<size_t> (binary.size)
+           and std::memcmp (mappedFile.getData(), binary.data, static_cast<size_t> (binary.size)) == 0;
 }
 
-static bool setSidecarBinary (const juce::File& sidecarDir, const char* name,
-                              const char* data, int size) noexcept
+static bool setSidecarBinary (const jam::File& sidecarDirectory, const jam::Identifier& name) noexcept
 {
-    const juce::File sidecarFile { sidecarDir.getChildFile (name) };
+    const BinaryData::Raw binary { name };
+    EXPECT (binary.exists());
 
-    return hasSidecarBinary (sidecarFile, data, size)
-           or sidecarFile.replaceWithData (data, static_cast<size_t> (size));
+    const jam::File sidecarFile { sidecarDirectory.getChildFile (name) };
+
+    return hasSidecarBinary (sidecarFile, binary)
+           or sidecarFile.replaceWithData (jam::Span<const uint8_t> { reinterpret_cast<const uint8_t*> (binary.data), static_cast<size_t> (binary.size) }).wasOk();
 }
 
-#if JUCE_WINDOWS
-static juce::File getOrCreateSidecar () noexcept
+#if JAM_WINDOWS
+static jam::File getOrCreateSidecar() noexcept
 {
-    const juce::File sidecarDir { jam::File::getOrCreateDirectory (getConfigDirectory (), dbgengSubdir) };
+    const jam::File sidecarDirectory { jam::File::getOrCreateDirectory (getConfigDirectory(), files::dbgengDirectory) };
 
-    const bool isAllOk { setSidecarBinary (sidecarDir, "dbgeng.dll",
-                                           BinaryData::dbgeng_dll, BinaryData::dbgeng_dllSize)
-                         and setSidecarBinary (sidecarDir, "dbghelp.dll",
-                                               BinaryData::dbghelp_dll, BinaryData::dbghelp_dllSize)
-                         and setSidecarBinary (sidecarDir, "dbgcore.dll",
-                                               BinaryData::dbgcore_dll, BinaryData::dbgcore_dllSize)
-                         and setSidecarBinary (sidecarDir, "symsrv.dll",
-                                               BinaryData::symsrv_dll, BinaryData::symsrv_dllSize) };
+    const bool isWritten { setSidecarBinary (sidecarDirectory, files::dbgengBinary)
+                           and setSidecarBinary (sidecarDirectory, files::dbghelpBinary)
+                           and setSidecarBinary (sidecarDirectory, files::dbgcoreBinary)
+                           and setSidecarBinary (sidecarDirectory, files::symsrvBinary) };
 
-    return isAllOk ? sidecarDir : juce::File {};
+    return isWritten ? sidecarDirectory : jam::File {};
 }
 #endif
 
-#if JUCE_MAC
-static juce::File getOrCreateSidecar () noexcept
+#if JAM_MAC
+static jam::File getOrCreateSidecar() noexcept
 {
-    const juce::File sidecarDir { jam::File::getOrCreateDirectory (getConfigDirectory (), liblldbSubdir) };
+    const jam::File sidecarDirectory { jam::File::getOrCreateDirectory (getConfigDirectory(), files::liblldbDirectory) };
 
-    const bool isAllOk { setSidecarBinary (sidecarDir, "liblldb.dylib",
-                                           BinaryData::liblldb_dylib, BinaryData::liblldb_dylibSize) };
-
-    return isAllOk ? sidecarDir : juce::File {};
+    return setSidecarBinary (sidecarDirectory, files::liblldbBinary) ? sidecarDirectory : jam::File {};
 }
 
 static int execWithSidecar (char* argv[])
 {
-    const juce::File sidecarDir { getOrCreateSidecar () };
+    const jam::File sidecarDirectory { getOrCreateSidecar() };
 
-    if (sidecarDir != juce::File {})
+    if (sidecarDirectory != jam::File {})
     {
-        setenv ("DYLD_LIBRARY_PATH", sidecarDir.getFullPathName ().toRawUTF8 (), 1);
-        setenv (reexecMarker, enabledValue, 1);
-        execv (argv[0], argv);
+        setenv (Id::dyldLibraryPath.toString().c_str(), sidecarDirectory.getFullPathName().c_str(), 1);
+        setenv (Id::reexecMarker.toString().c_str(), Id::enabledValue.toString().c_str(), 1);
+        execv (jam::File::getCurrentExecutableFile().getFullPathName().c_str(), argv);
 
-        fprintf (stderr, "whatdbg: re-exec failed: %s\n", strerror (errno));
+        fprintf (stderr, text::Tokens::formatStringPairLine.data(), text::Diagnostics::failReexec, std::strerror (errno));
     }
     else
     {
-        fprintf (stderr, "whatdbg: sidecar extraction failed\n");
+        fprintf (stderr, text::Tokens::formatStringLine.data(), text::Diagnostics::failSidecar);
     }
 
-    return 1;
+    return EXIT_FAILURE;
 }
 #endif
 
-JUCE_CREATE_APPLICATION_DEFINE (Whatdbg)
+template <typename ApplicationType>
+static std::unique_ptr<jam::ApplicationBase> createApplication()
+{
+    return std::make_unique<ApplicationType>();
+}
 
 static int runAdapter (const char* programPath)
 {
-    int exitCode { 0 };
+    int exitCode { EXIT_FAILURE };
 
-#if JUCE_DEBUG
-    const juce::File logPath { getConfigDirectory ().getChildFile (logFileName) };
-    jam::Logger logger { jam::File { jam::String { logPath.getFullPathName() } } };
-    juce::SystemStats::setApplicationCrashHandler (&onApplicationCrash);
+#if JAM_MAC
+    const jam::File sidecarDirectory { jam::File::getOrCreateDirectory (getConfigDirectory(), files::liblldbDirectory) };
+#else
+    const jam::File sidecarDirectory { getOrCreateSidecar() };
+#endif
+
+#if JAM_DEBUG
+    jam::Logger logger { getConfigDirectory().getChildFile (files::logFile) };
+    jam::SystemStats::setApplicationCrashHandler (&onApplicationCrash);
     std::set_terminate (&onApplicationTerminate);
 
-    jam::Logger::write ("WHATDBG: started");
+    jam::Logger::write (text::Diagnostics::started);
 #endif
 
-#if JUCE_MAC
-    const juce::File sidecarDir { jam::File::getOrCreateDirectory (getConfigDirectory (), liblldbSubdir) };
-#else
-    const juce::File sidecarDir { getOrCreateSidecar () };
-#endif
-
-    if (sidecarDir != juce::File {})
+    if (sidecarDirectory != jam::File {})
     {
-#if JUCE_DEBUG
-        jam::Logger::write (jam::String { "WHATDBG: sidecar at " } + jam::Strings::getView (sidecarDir.getFullPathName ()));
+#if JAM_DEBUG
+        jam::Logger::write (text::Diagnostics::sidecarDirectory, sidecarDirectory.getFullPathName());
 #endif
 
-        const jam::String sidecarPath { sidecarDir.getFullPathName () };
-        const char* adapterArguments[] { programPath, sidecarPath.c_str () };
+        const char* adapterArguments[] { programPath, sidecarDirectory.getFullPathName().c_str() };
 
-        juce::JUCEApplicationBase::createInstance = &juce_CreateApplication;
-        exitCode = juce::JUCEApplicationBase::main (static_cast<int> (std::size (adapterArguments)), adapterArguments);
+        jam::ApplicationBase::createInstance = &createApplication<Whatdbg>;
+        exitCode = jam::ApplicationBase::main (static_cast<int> (std::size (adapterArguments)), adapterArguments);
     }
     else
     {
-#if JUCE_DEBUG
-        jam::Logger::write ("WHATDBG: sidecar extraction failed");
+        fprintf (stderr, text::Tokens::formatStringLine.data(), text::Diagnostics::failSidecar);
+#if JAM_DEBUG
+        jam::Logger::write (text::Diagnostics::failSidecar);
 #endif
-        exitCode = 1;
     }
 
-#if JUCE_DEBUG
-    jam::Logger::write ("WHATDBG: exit code", exitCode);
+#if JAM_DEBUG
+    jam::Logger::write (text::Diagnostics::exitCode, exitCode);
 #endif
 
     return exitCode;
 }
 
-static int runLauncher (const juce::ArgumentList& arguments)
+#if JAM_WINDOWS
+static jam::Strings getCommandLineArguments (int, char*[])
+{
+    return jam::ChildProcess::getArguments (jam::Codec::Utf16::fromWideString (GetCommandLineW()));
+}
+#endif
+
+#if JAM_MAC
+static jam::Strings getCommandLineArguments (int argc, char* argv[])
+{
+    return jam::Strings (argv, argc);
+}
+#endif
+
+static int runLauncher (const jam::Strings& arguments)
 {
     jam::Strings launchTarget;
 
-    for (int i { arguments.indexOfOption (Id::launchTargetOption.toString ().toJuceString ()) + 1 }; i < arguments.size (); ++i)
-        launchTarget.add (jam::Strings::getView (arguments[i].text));
+    for (int index { arguments.indexOf (Id::launchTargetOption) + 1 }; index < arguments.size(); ++index)
+        launchTarget.add (arguments.getView (index));
 
-    return Launcher { jam::Strings::getView (arguments[arguments.indexOfOption (Id::commFileOption.toString ().toJuceString ()) + 1].text), launchTarget }.run ();
-}
-
-static juce::JUCEApplicationBase* createToolServer ()
-{
-    return new ToolServer ();
+    return Launcher { arguments.getView (arguments.indexOf (Id::commFileOption) + 1), std::move (launchTarget) }.run();
 }
 
 static int runToolServer (const char* programPath)
 {
     const char* toolArguments[] { programPath };
-    juce::JUCEApplicationBase::createInstance = &createToolServer;
-    return juce::JUCEApplicationBase::main (static_cast<int> (std::size (toolArguments)), toolArguments);
+
+    jam::ApplicationBase::createInstance = &createApplication<ToolServer>;
+    return jam::ApplicationBase::main (static_cast<int> (std::size (toolArguments)), toolArguments);
 }
 
 int main (int argc, char* argv[])
 {
-#if JUCE_WINDOWS
-    const BOOL isSet { SetEnvironmentVariableA (noDebugHeapVariable, enabledValue) };
-    jassert (isSet);
-    juce::ignoreUnused (isSet);
+#if JAM_WINDOWS
+    const BOOL isSet { SetEnvironmentVariableA (Id::noDebugHeap.toString().c_str(), Id::enabledValue.toString().c_str()) };
+    EXPECT (isSet);
+    jam::ignoreUnused (isSet);
 #endif
 
-    const juce::ArgumentList arguments (argc, argv);
+    const jam::Strings arguments (getCommandLineArguments (argc, argv));
 
-    if (arguments.containsOption ("--help"))
+    if (arguments.contains (Id::helpOption))
     {
-#if JUCE_WINDOWS
+#if JAM_WINDOWS
         SetConsoleOutputCP (CP_UTF8);
 #endif
 
-        const auto [data, size] { BinaryData::fetcher (files::whatdbgHelp.toString ().c_str ()) };
-        assert (data != nullptr);
-        fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
-        return 0;
+        const BinaryData::Raw help { files::whatdbgHelp };
+        EXPECT (help.exists());
+        fwrite (help.data, sizeof (char), static_cast<size_t> (help.size), stdout);
+        return EXIT_SUCCESS;
     }
 
-    if (arguments.containsOption (Id::commFileOption.toString ().toJuceString ()) and arguments.containsOption (Id::launchTargetOption.toString ().toJuceString ()))
+    if (arguments.contains (Id::commFileOption) and arguments.contains (Id::launchTargetOption))
         return runLauncher (arguments);
 
-    if (arguments.containsOption (Id::mcpOption.toString ().toJuceString ()))
+    if (arguments.contains (Id::mcpOption))
         return runToolServer (argv[0]);
 
-#if JUCE_MAC
-    if (getenv (reexecMarker) == nullptr)
+#if JAM_MAC
+    if (jam::SystemStats::getEnvironmentVariable (Id::reexecMarker).isEmpty())
         return execWithSidecar (argv);
 #endif
 

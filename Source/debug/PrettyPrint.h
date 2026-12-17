@@ -1,83 +1,49 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
+#include "../generated/Generated.h"
 
-#if JUCE_WINDOWS
+#if JAM_WINDOWS
 #include <dbgeng.h>
-#endif // JUCE_WINDOWS
+#endif // JAM_WINDOWS
 
-#if JUCE_MAC
+#if JAM_MAC
 #include <lldb/API/LLDB.h>
-#endif // JUCE_MAC
+#endif // JAM_MAC
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
 /** Return true if a symbol/variable name should be hidden from the DAP variable panel.
  *
- *  Hides the names that start with "<", "__vfptr", or "leakDetector", and the name
- *  juce::compileUnitMismatchSentinel. These are compiler-injected or JUCE-injected
+ *  Hides the names that start with "<", "__vfptr", or "leakDetector", and the link check
+ *  objects of the JUCE and JAM modules. These are compiler-injected or framework-injected
  *  symbols with no user-visible meaning.
  *
  *  @param name  Symbol or variable name as reported by the debug engine.
  *  @return true if the symbol should be skipped.
  */
-inline bool shouldSkipSymbol (const jam::String& name) noexcept
-{
-    return name.startsWith ('<')
-        or name.startsWith ("leakDetector")
-        or name.startsWith ("__vfptr")
-        or name.compare ("juce::compileUnitMismatchSentinel") == 0;
-}
+bool shouldSkipSymbol (const jam::String& name) noexcept;
 
-/** Extract a hexadecimal address from a debug engine value text string.
+/** Tells whether a type is the named type or one of its template instances.
  *
- *  Removes backtick digit-group padding (dbgeng's 64-bit address formatting), trims the
- *  text, and, when the text starts with "0x", parses the token up to the first space as
- *  a 64-bit unsigned integer. Used to extract pointer values from formatted symbol text
- *  such as "0x0000000010db01b0 \"hello\"".
+ *  A name that occurs only inside the template arguments does not match, so a
+ *  std::vector of jam::String is not a jam::String.
  *
- *  @param valueText  Symbol value text that may start with a hex address.
- *  @return Parsed address, or 0 if the text does not start with "0x".
+ *  @param typeName  Type name as reported by the debug engine.
+ *  @param name      Name, or start of the name, of the type to find.
+ *  @return true when the name occurs before the first template argument list.
  */
-inline std::uint64_t parseHexAddress (std::string_view valueText) noexcept
-{
-    static constexpr int hexBase { 16 };
-    const jam::String cleaned { jam::String { valueText }.replace ("`", "").trim () };
-    std::uint64_t address { 0 };
+bool isTypeNamed (const jam::String& typeName, std::string_view name) noexcept;
 
-    if (cleaned.startsWith ("0x"))
-    {
-        const jam::String hexPart { cleaned.substring (2).upTo (" ") };
-        const auto [end, error] { std::from_chars (hexPart.data (), hexPart.data () + hexPart.size (), address, hexBase) };
-        juce::ignoreUnused (end, error);
-    }
-
-    return address;
-}
-
-#if JUCE_WINDOWS
-
-/** Strip the dbgeng "0n" decimal prefix from a numeric value string.
- *
- *  dbgeng formats decimal integers with a "0n" prefix (e.g. "0n877"). This
- *  function removes those prefixes to produce clean decimal output suitable
- *  for display in a DAP variable panel.
- *
- *  Examples:
- *  - "0n877"      -> "877"
- *  - "mid (0n2)"  -> "mid (2)"
- *  - "0x1A"       -> "0x1A"  (hex unchanged)
- *
- *  @param input  Raw value string from dbgeng.
- *  @return String with all "0n" decimal prefixes removed.
- */
-jam::String stripDecimalPrefix (std::string_view input) noexcept;
+#if JAM_WINDOWS
 
 /** Format a raw symbol value string for display in the DAP variable panel.
  *
  *  Applies a sequence of transformations to produce a clean, readable value:
- *  - Removes backtick padding inserted by dbgeng address formatting.
- *  - Strips "0n" decimal prefixes via stripDecimalPrefix.
+ *  - Removes the backticks that dbgeng puts between the digits of an address.
+ *  - Removes the "0n" decimal prefixes.
+ *  - Leaves the text from the first quote unchanged, because it is a string or a character of the target.
  *  - When the value starts with "0x", drops everything after the first space.
  *  - Suppresses composite-type echoes where dbgeng repeats the type name as
  *    the value (e.g. "class Foo", "struct Bar") — replaced with an empty string
@@ -88,49 +54,9 @@ jam::String stripDecimalPrefix (std::string_view input) noexcept;
  */
 jam::String formatSymbolValue (std::string_view rawValue) noexcept;
 
-/** Read a null-terminated narrow string from the target process's virtual memory.
- *
- *  Reads up to 256 bytes from the target address space at address, via
- *  IDebugDataSpaces4::ReadMultiByteStringVirtual. The read stops at the null terminator.
- *
- *  @param dataSpaces  dbgeng data spaces interface for reading target memory.
- *  @param address     Virtual address of the first character in the target process.
- *  @return String containing the target's null-terminated string, or empty on failure.
- *
- *  @note Reads only narrow (char) strings. Wide string support is not implemented.
- *  @note Returns an empty string if address is null or the read fails.
- */
-jam::String readTargetString (IDebugDataSpaces4* dataSpaces, ULONG64 address) noexcept;
-
-/** Find a child symbol by name within an expanded symbol group.
- *
- *  Searches the symbol group between parentIndex+1 and totalCount for a direct child
- *  of parentIndex whose name matches childName. Intended for navigating into known struct fields
- *  (e.g. finding "m_data" inside a std::string expansion).
- *
- *  @param group        The symbol group containing the expanded parent.
- *  @param parentIndex  Index of the parent symbol in the group.
- *  @param totalCount   Total number of symbols currently in the group.
- *  @param childName    Null-terminated name of the child symbol to find.
- *  @return Zero-based index of the matching child symbol, or -1 if not found.
- */
-int findChildByName (IDebugSymbolGroup2* group, ULONG parentIndex,
-                     ULONG totalCount, const char* childName) noexcept;
-
-/** Get the formatted value text of a symbol at the given group index.
- *
- *  Calls IDebugSymbolGroup2::GetSymbolValueText for the symbol at index and
- *  returns the result as a juce::String.
- *
- *  @param group  The symbol group containing the symbol.
- *  @param index  Zero-based index of the symbol in the group.
- *  @return Value text string, or empty on failure.
- */
-jam::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept;
-
 /** Attempt to pretty-print a symbol using its known type name.
  *
- *  Dispatches on the type name to one formatter: juce::String, std::basic_string of char,
+ *  Dispatches on the type name to one formatter: jam::String, std::basic_string of char,
  *  std::unique_ptr, or std::vector. Expands the symbol group as needed (via
  *  IDebugSymbolGroup2::ExpandSymbol) to access struct internals.
  *  All ExpandSymbol calls modify the provided group object persistently.
@@ -148,21 +74,22 @@ jam::String getChildValueText (IDebugSymbolGroup2* group, int index) noexcept;
 jam::String prettyPrint (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
                          IDebugSymbols3* symbols, int symbolIndex,
                          const jam::String& typeName) noexcept;
-#endif // JUCE_WINDOWS
+#endif // JAM_WINDOWS
 
-#if JUCE_MAC
+#if JAM_MAC
 
 /** Attempt to pretty-print an SBValue using its known type name.
  *
- *  Dispatches to one formatter: juce::String or std::unique_ptr. Returns empty if the
- *  type is not recognized. Callers then fall back to SBValue::GetValue or
- *  SBValue::GetSummary.
+ *  Formats jam::String. Returns empty for every other type. Callers then fall back to
+ *  SBValue::GetValue or SBValue::GetSummary, where liblldb formats the types of the
+ *  standard library.
  *
  *  @param value     The SBValue to format.
- *  @param typeName  Type name string from LLDB (e.g. "juce::String").
+ *  @param typeName  Type name string from LLDB (e.g. "jam::String").
  *  @return Formatted display string, or empty if the type is not recognized.
  */
 jam::String prettyPrint (lldb::SBValue& value, const jam::String& typeName) noexcept;
-#endif // JUCE_MAC
+#endif // JAM_MAC
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug

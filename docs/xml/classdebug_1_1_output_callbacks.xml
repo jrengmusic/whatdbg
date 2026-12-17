@@ -215,8 +215,8 @@
 <para>Receives output in every format. </para>
         </briefdescription>
         <detaileddescription>
-<para>Fires <ref refid="namespaceId_1adea1a2ab6acf45850b174d29a4f50ed2" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">Id::console</ref> for debuggee text.</para>
-<para>When which is DEBUG_OUTCB_TEXT and the mask in arg has DEBUG_OUTPUT_DEBUGGEE, the text is fired as <ref refid="namespaceId_1adea1a2ab6acf45850b174d29a4f50ed2" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">Id::console</ref> on <ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref>. Other output is ignored.</para>
+<para>Fires <ref refid="namespaceId_1a6081fda3d69778fb7aa6f34ac6ae4e79" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::console</ref> for debuggee text.</para>
+<para>When which is DEBUG_OUTCB_TEXT and the mask in arg has DEBUG_OUTPUT_DEBUGGEE, the text is fired as <ref refid="namespaceId_1a6081fda3d69778fb7aa6f34ac6ae4e79" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::console</ref> on <ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref>. Other output is ignored.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>which</parametername>
@@ -280,7 +280,7 @@
         <location file="debug/Callbacks.h" line="99" column="11" bodyfile="debug/Callbacks.h" bodystart="99" bodyend="99"/>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_output_callbacks_1a8efe487a35c6a568fdbdecfb72a17301" prot="private" static="no" mutable="no">
-        <type><ref refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" kindref="member">Events</ref> &amp;</type>
+        <type><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> &amp;</type>
         <definition>Events&amp; debug::OutputCallbacks::events</definition>
         <argsstring></argsstring>
         <name>events</name>
@@ -302,7 +302,7 @@
         <name>OutputCallbacks</name>
         <qualifiedname>debug::OutputCallbacks::OutputCallbacks</qualifiedname>
         <param>
-          <type><ref refid="namespacedebug_1a9de5674d30937ca1c5c07c56d85f34e0" kindref="member">Events</ref> &amp;</type>
+          <type><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> &amp;</type>
           <declname>newEvents</declname>
         </param>
         <briefdescription>
@@ -318,7 +318,7 @@
 <para>Receives debug output from dbgeng: the target&apos;s console text and the engine&apos;s own text. </para>
     </briefdescription>
     <detaileddescription>
-<para>Registered with IDebugClient5::SetOutputCallbacks. Implements IDebugOutputCallbacks2, and its GetInterestMask requests DEBUG_OUTCBI_ANY_FORMAT, so dbgeng calls Output2. Output2 fires <ref refid="namespaceId_1adea1a2ab6acf45850b174d29a4f50ed2" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">Id::console</ref> on <ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref> for text that carries the DEBUG_OUTPUT_DEBUGGEE mask bit.</para>
+<para>Registered with IDebugClient5::SetOutputCallbacks. Implements IDebugOutputCallbacks2, and its GetInterestMask requests DEBUG_OUTCBI_ANY_FORMAT, so dbgeng calls Output2. Output2 fires <ref refid="namespaceId_1a6081fda3d69778fb7aa6f34ac6ae4e79" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::console</ref> on <ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref> for text that carries the DEBUG_OUTPUT_DEBUGGEE mask bit.</para>
 <para><simplesect kind="note"><para>Owned by <ref refid="classdebug_1_1_session" kindref="compound">Session</ref> as a member. setDebugInterfaces registers it, and shutdown unregisters it. </para>
 </simplesect>
 </para>
@@ -357,15 +357,28 @@
           <edgelabel>events</edgelabel>
         </childnode>
       </node>
+      <node id="6">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
       <node id="4">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const juce::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
       <node id="5">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
     </collaborationgraph>
     <location file="debug/Callbacks.h" line="19" column="1" bodyfile="debug/Callbacks.h" bodystart="21" bodyend="104"/>

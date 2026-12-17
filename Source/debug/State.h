@@ -1,15 +1,15 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
 #include "../generated/Generated.h"
-#include "../WHATDBGModel.h"
 
 namespace debug
 {
+/*____________________________________________________________________________*/
 
 /** Coarse execution state of the debug target, stored in the executionState parameter.
  *
- *  The engine context writes the state. Processor::process reads it to decide whether to
- *  poll the engine.
+ *  The engine context writes the state. Processor reads it to decide whether to
+ *  poll the engine and whether a command can run.
  */
 enum class ExecutionState : int
 {
@@ -33,13 +33,14 @@ enum class ExecutionState : int
  *                  Session_mac onProcessStateStopped while launching; Processor::setAttachedState on macOS.
  *  - moduleLoad:   StopManager moduleLoad handler. Callbacks.cpp LoadModule, when no step is pending.
  *  - breakpoint:   StopManager breakpoint handler. Callbacks.cpp Breakpoint; Session_mac onBreakpointStop.
- *  - step:         Session::pollEvents on Windows, and Session_mac onStepStop. StopManager
- *                  stores it only when stopReason is none.
+ *  - step:         StopManager step handler, only when stopReason is none. Session::pollEvents on Windows;
+ *                  Session_mac onStepStop. Also the breakIn handler, when a step is pending.
  *  - pause:        StopManager pause handler. Callbacks.cpp onBreakpoint while isPausePending;
  *                  Session_mac onInterruptStop.
  *  - exception:    StopManager exception handler. Callbacks.cpp onBreakpoint and onUnknownException
  *                  (second chance); Session_mac onSignalStop and onExceptionStop.
- *  - breakIn:      StopManager breakIn handler.
+ *  - breakIn:      StopManager breakIn handler, when no step is pending. Callbacks.cpp onBreakpoint while
+ *                  isBreakInPending.
  */
 enum class StopReason
 {
@@ -58,25 +59,7 @@ enum class StopReason
  *  Session fires an event with Session::events.get. Processor and StopManager register
  *  handlers with add. The payload of an event is one of the argument lists in the type.
  */
-using Events = jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (), void (int), void (int, int), void (juce::int64, juce::int64, int), void (const jam::String&), void (std::string_view)>;
+using Events = jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (), void (int), void (int, int), void (int64_t), void (int64_t, int64_t, int), void (const jam::String&), void (std::string_view)>;
 
-/** Translate a platform-native exception or signal code to a name.
- *
- *  Windows: code is an NTSTATUS or SEH exception code, for example 0xC0000005 gives
- *           ACCESS_VIOLATION. isMachException is ignored.
- *  macOS:   code is a POSIX signal number when isMachException is false, or a Mach
- *           exception type when it is true. Signal 11 gives EXC_BAD_ACCESS when
- *           isMachException is false. Mach exception type 1 gives EXC_BAD_ACCESS when
- *           it is true.
- *
- *  Implementations live in platform-specific files: Callbacks.cpp on Windows,
- *  Session_mac.cpp on macOS. Called by StopManager::drainExceptionStopped and
- *  Processor::onExceptionInfo to build the DAP exceptionId field.
- *
- *  @param code             Platform-native exception or signal code, from Id::exceptionCode.
- *  @param isMachException  Value of Id::isMachException. Selects the Mach table on macOS.
- *  @return The name, or a fallback of the form 0x\<hex\> when the code is not in the table.
- */
-jam::String getExceptionName (std::uint32_t code, bool isMachException) noexcept;
-
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace debug

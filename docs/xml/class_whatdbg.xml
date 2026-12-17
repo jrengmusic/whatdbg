@@ -21,7 +21,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Whatdbg.h" line="71" column="18" bodyfile="Whatdbg.h" bodystart="71" bodyend="-1"/>
-        <referencedby refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" compoundref="_whatdbg_8cpp" startline="72" endline="82">registerEvents</referencedby>
+        <referencedby refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" compoundref="_whatdbg_8cpp" startline="73" endline="83">registerEvents</referencedby>
         <referencedby refid="class_whatdbg_1a3437440814122d96c40b764cab8f528a" compoundref="_whatdbg_8cpp" startline="3" endline="13">Whatdbg</referencedby>
         <referencedby refid="class_whatdbg_1a68628d77ef7d84412d44801d9628d792" compoundref="_whatdbg_8cpp" startline="15" endline="18">~Whatdbg</referencedby>
       </memberdef>
@@ -40,9 +40,9 @@
         <location file="Whatdbg.h" line="73" column="15" bodyfile="Whatdbg.h" bodystart="73" bodyend="-1"/>
         <referencedby refid="class_whatdbg_1a33d312004e22a30ebecf90f442d9263c" compoundref="_whatdbg_8cpp" startline="35" endline="38">initialise</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="class_whatdbg_1a29031ba4eb223a6dfa564e9f940c669c" prot="private" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="classjuce_1_1Identifier" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;)&gt;</type>
-        <definition>jam::Function::Map&lt;juce::Identifier, jam::Function::pointerCapacity, void (const juce::ValueTree&amp;)&gt; Whatdbg::events</definition>
+      <memberdef kind="variable" id="class_whatdbg_1a9c9595681276ce278548953093c28694" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, void(const <ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;)&gt;</type>
+        <definition>jam::Function::Map&lt;jam::Identifier, jam::Function::pointerCapacity, void (const juce::ValueTree&amp;)&gt; Whatdbg::events</definition>
         <argsstring></argsstring>
         <name>events</name>
         <qualifiedname>Whatdbg::events</qualifiedname>
@@ -54,11 +54,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Whatdbg.h" line="76" column="24" bodyfile="Whatdbg.h" bodystart="76" bodyend="-1"/>
-        <referencedby refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" compoundref="_whatdbg_8cpp" startline="72" endline="82">registerEvents</referencedby>
-        <referencedby refid="class_whatdbg_1a8a13695fc4232cd076089383a4d2ca5c" compoundref="_whatdbg_8cpp" startline="66" endline="70">valueTreePropertyChanged</referencedby>
+        <referencedby refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" compoundref="_whatdbg_8cpp" startline="73" endline="83">registerEvents</referencedby>
+        <referencedby refid="class_whatdbg_1a8a13695fc4232cd076089383a4d2ca5c" compoundref="_whatdbg_8cpp" startline="66" endline="71">valueTreePropertyChanged</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_whatdbg_1a539d7d54e4422db6892e131a5c72075b" prot="private" static="no" mutable="no">
-        <type>std::unique_ptr&lt; <ref refid="classjam_1_1Model_1_1ParameterAttachment" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Model::ParameterAttachment</ref> &gt;</type>
+        <type>std::unique_ptr&lt; jam::Model::ParameterAttachment &gt;</type>
         <definition>std::unique_ptr&lt;jam::Model::ParameterAttachment&gt; Whatdbg::isRunningAttachment</definition>
         <argsstring></argsstring>
         <name>isRunningAttachment</name>
@@ -88,13 +88,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Whatdbg.h" line="10" column="5" bodyfile="Whatdbg.cpp" bodystart="3" bodyend="13"/>
-        <references refid="classjam_1_1Model_1ae5d4d70e706dcc558cf21923125a9176">jam::Model::addListener</references>
-        <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
-        <references refid="namespaceId_1ad5a972b9551c4ba5c5c15a733ec48d69" compoundref="_generated_8cpp" startline="78" endline="78">Id::isRunning</references>
+        <references refid="namespaceId_1a6c63c0b86de79925f95827929e7dd122" compoundref="_generated_8cpp" startline="79" endline="79">Id::isRunning</references>
         <references refid="class_whatdbg_1a539d7d54e4422db6892e131a5c72075b" compoundref="_whatdbg_8h" startline="79">isRunningAttachment</references>
         <references refid="class_whatdbg_1ab36938a78f24cd1f670d70bd76f18273" compoundref="_whatdbg_8h" startline="71">model</references>
-        <references refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" compoundref="_whatdbg_8cpp" startline="72" endline="82">registerEvents</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a25941ed2ef3df8e031b8a9a048cbfd4a" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
+        <references refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" compoundref="_whatdbg_8cpp" startline="73" endline="83">registerEvents</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
       </memberdef>
       <memberdef kind="function" id="class_whatdbg_1a68628d77ef7d84412d44801d9628d792" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -110,10 +108,9 @@
         </inbodydescription>
         <location file="Whatdbg.h" line="12" column="5" bodyfile="Whatdbg.cpp" bodystart="15" bodyend="18"/>
         <references refid="class_whatdbg_1ab36938a78f24cd1f670d70bd76f18273" compoundref="_whatdbg_8h" startline="71">model</references>
-        <references refid="classjam_1_1Model_1a688b7625ae8b2a4d4d1f1643a6b3aa41">jam::Model::removeListener</references>
       </memberdef>
       <memberdef kind="function" id="class_whatdbg_1a6e397a1e3cf8f439fcace6f60215afb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
         <definition>const juce::String Whatdbg::getApplicationName</definition>
         <argsstring>() override</argsstring>
         <name>getApplicationName</name>
@@ -132,7 +129,7 @@
         <location file="Whatdbg.h" line="18" column="24" bodyfile="Whatdbg.cpp" bodystart="20" bodyend="23"/>
       </memberdef>
       <memberdef kind="function" id="class_whatdbg_1a52beab0e95094c8973145809c53213b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
         <definition>const juce::String Whatdbg::getApplicationVersion</definition>
         <argsstring>() override</argsstring>
         <name>getApplicationVersion</name>
@@ -178,7 +175,7 @@
         <qualifiedname>Whatdbg::initialise</qualifiedname>
         <reimplements refid="classjuce_1_1JUCEApplicationBase_1a2fb0e7fd4ab86c32c8e0ff663428ae1f">initialise</reimplements>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>commandLine</declname>
         </param>
         <briefdescription>
@@ -189,7 +186,7 @@
         </inbodydescription>
         <location file="Whatdbg.h" line="32" column="10" bodyfile="Whatdbg.cpp" bodystart="35" bodyend="38"/>
         <references refid="classjuce_1_1JUCEApplicationBase_1a8a2607a3fbc79cc10e9d0feda93c4856">juce::JUCEApplicationBase::getCommandLineParameterArray</references>
-        <references refid="class_processor_1a8edea0d4e8ecf8a4ae02c9794ff654a8" compoundref="_processor_8cpp" startline="37" endline="53">Processor::prepare</references>
+        <references refid="class_processor_1a8edea0d4e8ecf8a4ae02c9794ff654a8" compoundref="_processor_8cpp" startline="38" endline="54">Processor::prepare</references>
         <references refid="class_whatdbg_1aa4bc72ff3073566ee8559b68935c9649" compoundref="_whatdbg_8h" startline="73">processor</references>
       </memberdef>
       <memberdef kind="function" id="class_whatdbg_1a26962dadafd58a936a9529799cdfb501" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
@@ -217,7 +214,7 @@
         <qualifiedname>Whatdbg::anotherInstanceStarted</qualifiedname>
         <reimplements refid="classjuce_1_1JUCEApplicationBase_1aa7ec7405480684eb465c68e93d5ba0db">anotherInstanceStarted</reimplements>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>commandLine</declname>
         </param>
         <briefdescription>
@@ -300,7 +297,7 @@
           <declname>exception</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
           <declname>sourceFilename</declname>
         </param>
         <param>
@@ -353,11 +350,11 @@
         <qualifiedname>Whatdbg::valueTreePropertyChanged</qualifiedname>
         <reimplements refid="classjuce_1_1ValueTree_1_1Listener_1a1a5481aafc0faa40aa3404a10c7b3785">valueTreePropertyChanged</reimplements>
         <param>
-          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
           <declname>tree</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
           <declname>property</declname>
         </param>
         <briefdescription>
@@ -385,9 +382,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Whatdbg.h" line="66" column="10" bodyfile="Whatdbg.cpp" bodystart="66" bodyend="70"/>
-        <references refid="classjam_1_1HashMap_1a62292e586b9c399c8013b9a18a5b11c8">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename AllocatorOrContainer, typename Bucket, typename BucketContainer, bool IsSegmented &gt;::contains</references>
-        <references refid="class_whatdbg_1a29031ba4eb223a6dfa564e9f940c669c" compoundref="_whatdbg_8h" startline="76">events</references>
+        <location file="Whatdbg.h" line="66" column="10" bodyfile="Whatdbg.cpp" bodystart="66" bodyend="71"/>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="class_whatdbg_1a9c9595681276ce278548953093c28694" compoundref="_whatdbg_8h" startline="76">events</references>
         <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
       </memberdef>
       <memberdef kind="function" id="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -402,17 +399,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Whatdbg.h" line="68" column="10" bodyfile="Whatdbg.cpp" bodystart="72" bodyend="82"/>
-        <references refid="namespaceId_1ae1bef48aa181015cc6694a397c942583" compoundref="_generated_8cpp" startline="26" endline="26">Id::adapterExitCode</references>
-        <references refid="structjam_1_1Function_1_1Map_1ad53732bb862659c66b8112c75f437248">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
-        <references refid="class_whatdbg_1a29031ba4eb223a6dfa564e9f940c669c" compoundref="_whatdbg_8h" startline="76">events</references>
-        <references refid="classjam_1_1Model_1a7ec2529e24ab07f42c0bd51be30a8529">jam::Model::getParameter</references>
+        <location file="Whatdbg.h" line="68" column="10" bodyfile="Whatdbg.cpp" bodystart="73" bodyend="83"/>
+        <references refid="namespaceId_1a86a6c89727b304c177399943e7cdb79e" compoundref="_generated_8cpp" startline="26" endline="26">Id::adapterExitCode</references>
+        <references refid="structjam_1_1Function_1_1Map_1a00db11c115633978d6894657b19aa50a">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
+        <references refid="class_whatdbg_1a9c9595681276ce278548953093c28694" compoundref="_whatdbg_8h" startline="76">events</references>
         <references refid="classjuce_1_1ValueTree_1ab584e972c5f8e597f545e6321a895d06">juce::ValueTree::getProperty</references>
-        <references refid="structjam_1_1Parameter_1acfdf7277d3f4499990e9624b2753f11a">jam::Parameter&lt; typename T &gt;::getValue</references>
-        <references refid="namespaceId_1ad5a972b9551c4ba5c5c15a733ec48d69" compoundref="_generated_8cpp" startline="78" endline="78">Id::isRunning</references>
+        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
+        <references refid="namespaceId_1a6c63c0b86de79925f95827929e7dd122" compoundref="_generated_8cpp" startline="79" endline="79">Id::isRunning</references>
         <references refid="class_whatdbg_1ab36938a78f24cd1f670d70bd76f18273" compoundref="_whatdbg_8h" startline="71">model</references>
         <references refid="classjuce_1_1JUCEApplicationBase_1ae2ba9b90c02361717d997aa26861f2c4">juce::JUCEApplicationBase::quit</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a25941ed2ef3df8e031b8a9a048cbfd4a" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
         <references refid="classjuce_1_1JUCEApplicationBase_1aa718d56bbc1c7d7271aedbc378eeaffe">juce::JUCEApplicationBase::setApplicationReturnValue</references>
         <referencedby refid="class_whatdbg_1a3437440814122d96c40b764cab8f528a" compoundref="_whatdbg_8cpp" startline="3" endline="13">Whatdbg</referencedby>
       </memberdef>
@@ -432,51 +428,48 @@
       </node>
       <node id="2">
         <label>juce::JUCEApplicationBase</label>
-        <link refid="classjuce_1_1JUCEApplicationBase" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+        <link refid="classjuce_1_1JUCEApplicationBase" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
       <node id="3">
         <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="16">
+      <node id="33">
         <label>Processor</label>
         <link refid="class_processor"/>
-        <childnode refid="17" relation="private-inheritance">
+        <childnode refid="34" relation="private-inheritance">
         </childnode>
         <childnode refid="4" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="30" relation="usage">
+        <childnode refid="45" relation="usage">
           <edgelabel>breakpointManager</edgelabel>
         </childnode>
-        <childnode refid="34" relation="usage">
+        <childnode refid="48" relation="usage">
           <edgelabel>variableManager</edgelabel>
         </childnode>
-        <childnode refid="39" relation="usage">
+        <childnode refid="53" relation="usage">
           <edgelabel>stopManager</edgelabel>
         </childnode>
-        <childnode refid="41" relation="usage">
+        <childnode refid="55" relation="usage">
           <edgelabel>deferrals</edgelabel>
         </childnode>
-        <childnode refid="42" relation="usage">
+        <childnode refid="61" relation="usage">
           <edgelabel>requests</edgelabel>
         </childnode>
-        <childnode refid="44" relation="usage">
+        <childnode refid="81" relation="usage">
           <edgelabel>commands</edgelabel>
         </childnode>
-        <childnode refid="45" relation="usage">
+        <childnode refid="82" relation="usage">
           <edgelabel>cancellations</edgelabel>
         </childnode>
-        <childnode refid="33" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>targetProgram</edgelabel>
-        </childnode>
-        <childnode refid="46" relation="usage">
-          <edgelabel>stdio</edgelabel>
         </childnode>
       </node>
       <node id="4">
@@ -484,7 +477,7 @@
         <link refid="class_w_h_a_t_d_b_g_model"/>
         <childnode refid="5" relation="public-inheritance">
         </childnode>
-        <childnode refid="14" relation="public-inheritance">
+        <childnode refid="32" relation="public-inheritance">
         </childnode>
         <childnode refid="15" relation="usage">
           <edgelabel>exceptionTag</edgelabel>
@@ -501,365 +494,605 @@
         <childnode refid="4" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
-        <childnode refid="16" relation="usage">
+        <childnode refid="33" relation="usage">
           <edgelabel>processor</edgelabel>
         </childnode>
-        <childnode refid="47" relation="usage">
+        <childnode refid="83" relation="usage">
           <edgelabel>events</edgelabel>
         </childnode>
-        <childnode refid="48" relation="usage">
+        <childnode refid="84" relation="usage">
           <edgelabel>isRunningAttachment</edgelabel>
         </childnode>
       </node>
-      <node id="32">
+      <node id="47">
         <label>debug::BreakpointInfo</label>
         <link refid="structdebug_1_1_breakpoint_info"/>
-        <childnode refid="33" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>sourcePath</edgelabel>
         </childnode>
       </node>
-      <node id="30">
+      <node id="45">
         <label>debug::BreakpointManager</label>
         <link refid="classdebug_1_1_breakpoint_manager"/>
-        <childnode refid="20" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="31" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>breakpoints</edgelabel>
         </childnode>
       </node>
-      <node id="20">
+      <node id="35">
         <label>debug::Session</label>
         <link refid="classdebug_1_1_session"/>
-        <childnode refid="21" relation="usage">
+        <childnode refid="36" relation="usage">
           <edgelabel>events</edgelabel>
         </childnode>
-        <childnode refid="23" relation="usage">
-          <edgelabel>launcherOutput</edgelabel>
-          <edgelabel>standardError</edgelabel>
-        </childnode>
-        <childnode refid="24" relation="usage">
+        <childnode refid="38" relation="usage">
           <edgelabel>launcherBytes</edgelabel>
           <edgelabel>standardErrorBytes</edgelabel>
         </childnode>
-        <childnode refid="29" relation="usage">
+        <childnode refid="44" relation="usage">
           <edgelabel>commFile</edgelabel>
           <edgelabel>standardErrorFile</edgelabel>
         </childnode>
       </node>
-      <node id="39">
+      <node id="53">
         <label>debug::StopManager</label>
         <link refid="classdebug_1_1_stop_manager"/>
-        <childnode refid="40" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>stops</edgelabel>
         </childnode>
-        <childnode refid="33" relation="usage">
+        <childnode refid="16" relation="usage">
           <edgelabel>lastLoadedImageName</edgelabel>
         </childnode>
-        <childnode refid="20" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="30" relation="usage">
+        <childnode refid="45" relation="usage">
           <edgelabel>breakpointManager</edgelabel>
         </childnode>
-        <childnode refid="34" relation="usage">
+        <childnode refid="48" relation="usage">
           <edgelabel>variableManager</edgelabel>
         </childnode>
         <childnode refid="4" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
       </node>
-      <node id="34">
+      <node id="48">
         <label>debug::VariableManager</label>
         <link refid="classdebug_1_1_variable_manager"/>
-        <childnode refid="20" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="35" relation="usage">
+        <childnode refid="49" relation="usage">
           <edgelabel>variablesRefMap</edgelabel>
         </childnode>
-        <childnode refid="37" relation="usage">
+        <childnode refid="51" relation="usage">
           <edgelabel>frameIdMap</edgelabel>
         </childnode>
       </node>
-      <node id="7">
-        <label>jam::AnyMap&lt; typename TypeOfCriticalSectionToUse &gt;</label>
-        <link refid="classjam_1_1AnyMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="8" relation="public-inheritance">
-        </childnode>
-        <childnode refid="9" relation="usage">
-          <edgelabel>entries</edgelabel>
-        </childnode>
-        <childnode refid="10" relation="usage">
-          <edgelabel>types</edgelabel>
+      <node id="30">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="23">
-        <label>jam::AsyncOutputStream</label>
-        <link refid="classjam_1_1AsyncOutputStream" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="19" relation="usage">
-          <edgelabel>native</edgelabel>
+      <node id="57">
+        <label>jam::Array&lt; char &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="17">
+      <node id="65">
+        <label>jam::Array&lt; jam::Document::Element * &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>jam::Array&lt; jam::Document::Token &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>jam::Array&lt; jam::Union&lt; int32_t, int32_t &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>jam::Array&lt; size_t &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>jam::Array&lt; std::pair&lt; jam::Document::Element *, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>jam::Array&lt; std::tuple&lt; size_t, int, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>jam::Array&lt; std::unique_ptr&lt; jam::Arena &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>jam::Array&lt; std::variant&lt; int, jam::String &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="25">
         <label>jam::AsyncUpdater</label>
-        <link refid="classjam_1_1AsyncUpdater" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="18" relation="usage">
-          <edgelabel>shouldDeliver</edgelabel>
+        <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="26" relation="usage">
+          <edgelabel>pending</edgelabel>
         </childnode>
-        <childnode refid="19" relation="usage">
+      </node>
+      <node id="38">
+        <label>jam::ByteFIFO</label>
+        <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="39" relation="public-inheritance">
+        </childnode>
+        <childnode refid="40" relation="usage">
+          <edgelabel>fifo</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
+      </node>
+      <node id="43">
+        <label>jam::ByteFIFO::Native</label>
+        <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="63">
+        <label>jam::Document</label>
+        <link refid="structjam_1_1Document" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="64" relation="usage">
+          <edgelabel>elementArenas</edgelabel>
+        </childnode>
+        <childnode refid="65" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+        <childnode refid="66" relation="usage">
+          <edgelabel>elementIndex</edgelabel>
+        </childnode>
+        <childnode refid="67" relation="usage">
+          <edgelabel>arena</edgelabel>
+        </childnode>
+        <childnode refid="68" relation="usage">
+          <edgelabel>source</edgelabel>
+        </childnode>
+        <childnode refid="70" relation="usage">
+          <edgelabel>lineOffsets</edgelabel>
+        </childnode>
+        <childnode refid="71" relation="usage">
+          <edgelabel>root</edgelabel>
+        </childnode>
+        <childnode refid="74" relation="usage">
+          <edgelabel>nameTokens</edgelabel>
+        </childnode>
+      </node>
+      <node id="72">
+        <label>jam::Document::Attributes&lt; Value &gt;</label>
+        <link refid="classjam_1_1Document_1_1Attributes" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="73" relation="usage">
+          <edgelabel>values</edgelabel>
+        </childnode>
+      </node>
+      <node id="71">
+        <label>jam::Document::Element</label>
+        <link refid="structjam_1_1Document_1_1Element" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>id</edgelabel>
+        </childnode>
+        <childnode refid="71" relation="usage">
+          <edgelabel>firstChild</edgelabel>
+          <edgelabel>lastChild</edgelabel>
+          <edgelabel>nextSibling</edgelabel>
+          <edgelabel>parent</edgelabel>
+          <edgelabel>previousSibling</edgelabel>
+        </childnode>
+        <childnode refid="72" relation="usage">
+          <edgelabel>properties</edgelabel>
+        </childnode>
+      </node>
+      <node id="31">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="40">
-        <label>jam::Function::Map&lt; StopReason, jam::Function::pointerCapacity, jam::Strings(const juce::String &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="22" relation="public-inheritance">
+        <label>jam::FIFO</label>
+        <link refid="classjam_1_1FIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="usage">
+          <edgelabel>readIndex</edgelabel>
+          <edgelabel>writeIndex</edgelabel>
         </childnode>
       </node>
-      <node id="21">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const juce::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="22" relation="public-inheritance">
+      <node id="27">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *4, void(const PropertyValue &amp;)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="54">
+        <label>jam::Function::Map&lt; StopReason, jam::Function::pointerCapacity, jam::Strings(const jam::String &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="47">
-        <label>jam::Function::Map&lt; juce::Identifier, jam::Function::pointerCapacity, void(const juce::ValueTree &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="22" relation="public-inheritance">
+      <node id="36">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="45">
-        <label>jam::Function::Map&lt; juce::String, jam::Function::pointerCapacity, void()&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="22" relation="public-inheritance">
+      <node id="83">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(const juce::ValueTree &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="44">
-        <label>jam::Function::Map&lt; juce::String, jam::Function::pointerCapacity, void(const jam::JsonDocument &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="22" relation="public-inheritance">
+      <node id="82">
+        <label>jam::Function::Map&lt; jam::String, jam::Function::pointerCapacity, void()&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="22">
+      <node id="81">
+        <label>jam::Function::Map&lt; jam::String, jam::Function::pointerCapacity, void(const jam::JsonDocument &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="37" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="37">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="10">
-        <label>jam::HashMap&lt; juce::Identifier, jam::AnyMap::Trait &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="66">
+        <label>jam::HashMap&lt; jam::Document::ElementKey, jam::Document::Element *, jam::Document::ElementKey::Hash &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="13">
-        <label>jam::HashMap&lt; juce::Identifier, jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; ParameterAdapter &gt; &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="73">
+        <label>jam::HashMap&lt; jam::Identifier, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="9">
-        <label>jam::HashMap&lt; juce::Identifier, std::unique_ptr&lt; void, Deleter &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="29">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="14">
+      <node id="60">
+        <label>jam::HashMap&lt; jam::Union&lt; int32_t, int32_t &gt;, int, jam::Strings::CaseFoldHash, jam::Strings::CaseFoldEqual &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
+        <label>jam::HashMap&lt; jam::Union&lt; int32_t, int32_t &gt;, int, jam::Strings::TransparentHash, jam::Strings::TransparentEqual &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="32">
         <label>jam::Instance&lt; WHATDBGModel &gt;</label>
-        <link refid="structjam_1_1Instance" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="structjam_1_1Instance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="42">
-        <label>jam::Mailbox&lt; jam::JsonDocument &gt;</label>
-        <link refid="classjam_1_1Mailbox" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="43" relation="usage">
-          <edgelabel>slot</edgelabel>
+      <node id="62">
+        <label>jam::JsonDocument</label>
+        <link refid="structjam_1_1JsonDocument" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="63" relation="public-inheritance">
+        </childnode>
+        <childnode refid="75" relation="usage">
+          <edgelabel>byteClasses</edgelabel>
+          <edgelabel>escapes</edgelabel>
+          <edgelabel>laxNumberBytes</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>failedRule</edgelabel>
+        </childnode>
+        <childnode refid="78" relation="usage">
+          <edgelabel>containers</edgelabel>
+        </childnode>
+        <childnode refid="79" relation="usage">
+          <edgelabel>pending</edgelabel>
+        </childnode>
+        <childnode refid="80" relation="usage">
+          <edgelabel>failurePath</edgelabel>
+        </childnode>
+        <childnode refid="71" relation="usage">
+          <edgelabel>committedChild</edgelabel>
+        </childnode>
+      </node>
+      <node id="75">
+        <label>jam::LookupTable&lt; int, int, 256 &gt;</label>
+        <link refid="structjam_1_1LookupTable" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="76" relation="usage">
+          <edgelabel>defaultValue</edgelabel>
+        </childnode>
+        <childnode refid="77" relation="usage">
+          <edgelabel>slots</edgelabel>
         </childnode>
       </node>
       <node id="5">
         <label>jam::Model</label>
-        <link refid="classjam_1_1Model" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="6" relation="public-inheritance">
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="private-inheritance">
         </childnode>
-        <childnode refid="3" relation="public-inheritance">
+        <childnode refid="7" relation="private-inheritance">
         </childnode>
-        <childnode refid="7" relation="usage">
-          <edgelabel>params</edgelabel>
-        </childnode>
-        <childnode refid="11" relation="usage">
-          <edgelabel>state</edgelabel>
+        <childnode refid="10" relation="usage">
+          <edgelabel>properties</edgelabel>
         </childnode>
         <childnode refid="12" relation="usage">
-          <edgelabel>valueTreeChanging</edgelabel>
+          <edgelabel>parameters</edgelabel>
         </childnode>
+      </node>
+      <node id="39">
+        <label>jam::OutputStream</label>
+        <link refid="classjam_1_1OutputStream" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="12">
+        <label>jam::Parameters</label>
+        <link refid="classjam_1_1Parameters" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="13" relation="usage">
-          <edgelabel>adapters</edgelabel>
+          <edgelabel>slots</edgelabel>
         </childnode>
-      </node>
-      <node id="49">
-        <label>jam::Model::ParameterAttachment</label>
-        <link refid="classjam_1_1Model_1_1ParameterAttachment" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="50" relation="private-inheritance">
+        <childnode refid="28" relation="usage">
+          <edgelabel>processorDirty</edgelabel>
+          <edgelabel>treeDirty</edgelabel>
         </childnode>
-        <childnode refid="51" relation="private-inheritance">
-        </childnode>
-        <childnode refid="52" relation="usage">
-          <edgelabel>parameter</edgelabel>
-        </childnode>
-        <childnode refid="55" relation="usage">
-          <edgelabel>lastValue</edgelabel>
-        </childnode>
-      </node>
-      <node id="52">
-        <label>jam::ParameterBase</label>
-        <link refid="structjam_1_1ParameterBase" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="15" relation="usage">
-          <edgelabel>id</edgelabel>
-          <edgelabel>propertyId</edgelabel>
-        </childnode>
-        <childnode refid="53" relation="usage">
-          <edgelabel>needsUpdate</edgelabel>
-        </childnode>
-        <childnode refid="12" relation="usage">
-          <edgelabel>listenerLock</edgelabel>
-        </childnode>
-        <childnode refid="54" relation="usage">
-          <edgelabel>listeners</edgelabel>
-        </childnode>
-      </node>
-      <node id="50">
-        <label>jam::ParameterBase::Listener</label>
-        <link refid="structjam_1_1ParameterBase_1_1Listener" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="46">
-        <label>jam::StdioServer</label>
-        <link refid="classjam_1_1StdioServer" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="25" relation="public-inheritance">
-        </childnode>
-        <childnode refid="24" relation="usage">
-          <edgelabel>input</edgelabel>
-          <edgelabel>output</edgelabel>
-        </childnode>
-        <childnode refid="23" relation="usage">
-          <edgelabel>reader</edgelabel>
+        <childnode refid="29" relation="usage">
+          <edgelabel>slotIndexMap</edgelabel>
         </childnode>
       </node>
       <node id="24">
-        <label>jam::TerminalFIFO</label>
-        <link refid="classjam_1_1TerminalFIFO" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="25" relation="public-inheritance">
+        <label>jam::Parameters::Attachment</label>
+        <link refid="classjam_1_1Parameters_1_1Attachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="25" relation="private-inheritance">
         </childnode>
-        <childnode refid="26" relation="usage">
-          <edgelabel>fifo</edgelabel>
+        <childnode refid="12" relation="usage">
+          <edgelabel>parameters</edgelabel>
         </childnode>
         <childnode refid="27" relation="usage">
-          <edgelabel>native</edgelabel>
+          <edgelabel>onChange</edgelabel>
         </childnode>
       </node>
-      <node id="28">
-        <label>jam::TerminalFIFO::Native</label>
-        <link refid="structjam_1_1TerminalFIFO_1_1Native" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="26">
-        <label>juce::AbstractFifo</label>
-        <link refid="classjuce_1_1AbstractFifo" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="54">
-        <label>juce::Array&lt; jam::ParameterBase::Listener * &gt;</label>
-        <link refid="classjuce_1_1Array" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="41">
-        <label>juce::Array&lt; juce::Identifier &gt;</label>
-        <link refid="classjuce_1_1Array" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="51">
-        <label>juce::AsyncUpdater</label>
-        <link refid="classjuce_1_1AsyncUpdater" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="12">
-        <label>juce::CriticalSection</label>
-        <link refid="classjuce_1_1CriticalSection" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="8">
-        <label>juce::DummyCriticalSection</label>
-        <link refid="classjuce_1_1DummyCriticalSection" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="29">
-        <label>juce::File</label>
-        <link refid="classjuce_1_1File" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="15">
-        <label>juce::Identifier</label>
-        <link refid="classjuce_1_1Identifier" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+      <node id="14">
+        <label>jam::Parameters::Slot</label>
+        <link refid="structjam_1_1Parameters_1_1Slot" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="15" relation="usage">
-          <edgelabel>null</edgelabel>
+          <edgelabel>group</edgelabel>
+          <edgelabel>id</edgelabel>
         </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>rawValue</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>textRing</edgelabel>
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>writeCursor</edgelabel>
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>attachments</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>jam::Properties</label>
+        <link refid="classjam_1_1Properties" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::Properties::Listener</label>
+        <link refid="classjam_1_1Properties_1_1Listener" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="34">
+        <label>jam::SerialContext</label>
+      </node>
+      <node id="11">
+        <label>jam::SharedObject&lt; Data &gt;</label>
+        <link refid="classjam_1_1SharedObject" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="16">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="55">
+        <label>jam::Strings</label>
+        <link refid="classjam_1_1Strings" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="56" relation="usage">
+          <edgelabel>arena</edgelabel>
+        </childnode>
+        <childnode refid="58" relation="usage">
+          <edgelabel>spans</edgelabel>
+        </childnode>
+        <childnode refid="59" relation="usage">
+          <edgelabel>exactPositions</edgelabel>
+        </childnode>
+        <childnode refid="60" relation="usage">
+          <edgelabel>foldedPositions</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::Timer</label>
+        <link refid="classjam_1_1Timer" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>nextTimerKey</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>timerThreadInstancePointer</edgelabel>
+        </childnode>
+      </node>
+      <node id="76">
+        <label>jam::Value</label>
+        <link refid="classjam_1_1Value" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="44">
+        <label>juce::File</label>
+        <link refid="classjuce_1_1File" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
       <node id="2">
         <label>juce::JUCEApplicationBase</label>
-        <link refid="classjuce_1_1JUCEApplicationBase" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="25">
-        <label>juce::OutputStream</label>
-        <link refid="classjuce_1_1OutputStream" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="33">
-        <label>juce::String</label>
-        <link refid="classjuce_1_1String" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="6">
-        <label>juce::Timer</label>
-        <link refid="classjuce_1_1Timer" external="D:/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="11">
-        <label>juce::ValueTree</label>
-        <link refid="classjuce_1_1ValueTree" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+        <link refid="classjuce_1_1JUCEApplicationBase" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
       <node id="3">
         <label>juce::ValueTree::Listener</label>
-        <link refid="classjuce_1_1ValueTree_1_1Listener" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
       </node>
-      <node id="55">
-        <label>juce::var</label>
-        <link refid="classjuce_1_1var" external="D:/Poems/JUCE/docs/tagfile.xml"/>
+      <node id="13">
+        <label>std::array&lt; jam::Parameters::Slot, maxParameters &gt;</label>
+        <childnode refid="14" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
       </node>
-      <node id="43">
-        <label>std::atomic&lt; SnapshotType * &gt;</label>
+      <node id="77">
+        <label>std::array&lt; jam::Value, static_cast&lt; size_t &gt;(Capacity)&gt;</label>
+        <childnode refid="76" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
       </node>
-      <node id="53">
+      <node id="22">
+        <label>std::array&lt; std::atomic&lt; jam::Parameters::Attachment * &gt;, maxAttachmentsPerSlot &gt;</label>
+        <childnode refid="23" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="28">
+        <label>std::array&lt; std::atomic&lt; uint64_t &gt;, 2 &gt;</label>
+        <childnode refid="8" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>std::atomic&lt; TimerThread * &gt;</label>
+      </node>
+      <node id="26">
         <label>std::atomic&lt; bool &gt;</label>
       </node>
-      <node id="18">
+      <node id="41">
         <label>std::atomic&lt; int &gt;</label>
       </node>
-      <node id="36">
+      <node id="19">
+        <label>std::atomic&lt; int64_t &gt;</label>
+      </node>
+      <node id="61">
+        <label>std::atomic&lt; jam::JsonDocument * &gt;</label>
+        <childnode refid="62" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="23">
+        <label>std::atomic&lt; jam::Parameters::Attachment * &gt;</label>
+        <childnode refid="24" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="21">
+        <label>std::atomic&lt; uint32_t &gt;</label>
+      </node>
+      <node id="8">
+        <label>std::atomic&lt; uint64_t &gt;</label>
+      </node>
+      <node id="18">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="69">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="50">
         <label>std::pair&lt; int, int &gt;</label>
       </node>
-      <node id="38">
+      <node id="52">
         <label>std::pair&lt; std::uint32_t, int &gt;</label>
       </node>
-      <node id="19">
-        <label>std::unique_ptr&lt; Native &gt;</label>
+      <node id="17">
+        <label>std::string</label>
+        <childnode refid="18" relation="public-inheritance">
+        </childnode>
       </node>
-      <node id="48">
+      <node id="68">
+        <label>std::string_view</label>
+        <childnode refid="69" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>std::unique_ptr&lt; char[]&gt;</label>
+      </node>
+      <node id="56">
+        <label>std::unique_ptr&lt; jam::Array&lt; char &gt; &gt;</label>
+        <childnode refid="57" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="42">
+        <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
+        <childnode refid="43" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="84">
         <label>std::unique_ptr&lt; jam::Model::ParameterAttachment &gt;</label>
-        <childnode refid="49" relation="usage">
+      </node>
+      <node id="67">
+        <label>std::unique_ptr&lt; jam::String &gt;</label>
+        <childnode refid="16" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="27">
-        <label>std::unique_ptr&lt; jam::TerminalFIFO::Native &gt;</label>
-        <childnode refid="28" relation="usage">
-          <edgelabel>ptr</edgelabel>
-        </childnode>
-      </node>
-      <node id="35">
+      <node id="49">
         <label>std::unordered_map&lt; int, std::pair&lt; int, int &gt; &gt;</label>
-        <childnode refid="36" relation="usage">
+        <childnode refid="50" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="37">
+      <node id="51">
         <label>std::unordered_map&lt; int, std::pair&lt; std::uint32_t, int &gt; &gt;</label>
-        <childnode refid="38" relation="usage">
+        <childnode refid="52" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="31">
+      <node id="46">
         <label>std::unordered_map&lt; std::uint16_t, debug::BreakpointInfo &gt;</label>
-        <childnode refid="32" relation="usage">
+        <childnode refid="47" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
@@ -868,7 +1101,7 @@
     <listofallmembers>
       <member refid="class_whatdbg_1abfbf0e8be70b1d12e853465a0d577f8f" prot="public" virt="virtual"><scope>Whatdbg</scope><name>anotherInstanceStarted</name></member>
       <member refid="classjuce_1_1JUCEApplicationBase_1ac535f3e5c5a6c783efed6e8e86b341f8" prot="public" virt="virtual"><scope>Whatdbg</scope><name>backButtonPressed</name></member>
-      <member refid="class_whatdbg_1a29031ba4eb223a6dfa564e9f940c669c" prot="private" virt="non-virtual"><scope>Whatdbg</scope><name>events</name></member>
+      <member refid="class_whatdbg_1a9c9595681276ce278548953093c28694" prot="private" virt="non-virtual"><scope>Whatdbg</scope><name>events</name></member>
       <member refid="class_whatdbg_1a6e397a1e3cf8f439fcace6f60215afb3" prot="public" virt="virtual"><scope>Whatdbg</scope><name>getApplicationName</name></member>
       <member refid="classjuce_1_1JUCEApplicationBase_1af331db63560821279c1e44baebe9a5e6" prot="public" virt="non-virtual"><scope>Whatdbg</scope><name>getApplicationReturnValue</name></member>
       <member refid="class_whatdbg_1a52beab0e95094c8973145809c53213b8" prot="public" virt="virtual"><scope>Whatdbg</scope><name>getApplicationVersion</name></member>

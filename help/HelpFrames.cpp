@@ -1,52 +1,68 @@
-#include <JuceHeader.h>
+#include <jam.h>
 
-static bool writeFrame (const juce::File& frameFile, const juce::MemoryOutputStream& frame)
-{
-    frameFile.deleteFile();
-    juce::FileOutputStream stream { frameFile };
-
-    if (stream.openedOk() and stream.write (frame.getData(), frame.getDataSize()))
-    {
-        stream.flush();
-        return stream.getStatus().wasOk();
-    }
-
-    return false;
-}
-
-static bool writeHelpFrame (const juce::File& frameFile, const jam::String& documentName)
+static bool writeHelpFrame (const jam::File& frameFile, const jam::String& documentName)
 {
     jam::TerminalPage page { { BinaryData::fetcher }, jam::Strings { files::styleSheet } };
     auto document { jam::MarkdownDocument::parse (BinaryData::getString (documentName), documentName) };
-    assert (document != nullptr);
+    EXPECT (document != nullptr);
     page.setDocument (std::move (*document));
-    juce::MemoryOutputStream frame;
+    jam::MemoryOutputStream frame {};
     page.writeToStream (frame);
-    return writeFrame (frameFile, frame);
+    return frameFile.replaceWithText (frame.getView()).wasOk();
 }
 
-static bool writeEraseFrame (const juce::File& frameFile)
+static bool writeEraseFrame (const jam::File& frameFile)
 {
-    juce::MemoryOutputStream frame;
+    jam::MemoryOutputStream frame {};
     jam::TerminalEncoder::writeEraseScreen (frame);
-    return writeFrame (frameFile, frame);
+    return frameFile.replaceWithText (frame.getView()).wasOk();
 }
 
-int main (int argc, char* argv[])
+class Application : public jam::ApplicationBase
 {
-    assert (argc > 3);
+public:
+    Application() = default;
 
-    const juce::ScopedJuceInitialiser_GUI juceInitialiser;
-    const juce::File folder { juce::String::fromUTF8 (argv[1]) };
-    const juce::File eraseFile { folder.getChildFile (juce::String::fromUTF8 (argv[2])) };
-    bool isWritten { writeEraseFrame (eraseFile) };
-
-    for (int index { 3 }; index < argc; ++index)
+    const jam::String getApplicationName() override
     {
-        const jam::String documentName { argv[index] };
-        const auto frameFile { folder.getChildFile (documentName.toJuceString()).withFileExtension (".frame") };
-        isWritten = writeHelpFrame (frameFile, documentName) and isWritten;
+        return jam::String { ProjectInfo::projectName };
     }
 
-    return isWritten ? EXIT_SUCCESS : EXIT_FAILURE;
-}
+    const jam::String getApplicationVersion() override
+    {
+        return jam::String { ProjectInfo::versionString };
+    }
+
+    void initialise (const jam::String&) override
+    {
+        static constexpr int folderIndex { 0 };
+        static constexpr int eraseFileIndex { 1 };
+        static constexpr int firstDocumentIndex { 2 };
+
+        const auto arguments (getCommandLineParameterArray());
+        EXPECT (arguments.size() > firstDocumentIndex);
+
+        const jam::File folder { arguments.at (folderIndex) };
+        const jam::File eraseFile { folder.getChildFile (arguments.at (eraseFileIndex)) };
+        bool isWritten { writeEraseFrame (eraseFile) };
+
+        for (int index { firstDocumentIndex }; index < arguments.size(); ++index)
+        {
+            const auto& documentName { arguments.at (index) };
+            const auto frameFile { folder.getChildFile (documentName).withFileExtension (eraseFile.getFileExtension()) };
+            isWritten = writeHelpFrame (frameFile, documentName) and isWritten;
+        }
+
+        setApplicationReturnValue (isWritten ? EXIT_SUCCESS : EXIT_FAILURE);
+        quit();
+    }
+
+    void shutdown() override
+    {
+    }
+
+private:
+    JAM_DECLARE_NON_COPYABLE (Application)
+};
+
+START_JAM_APPLICATION (Application)

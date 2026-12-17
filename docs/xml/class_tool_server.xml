@@ -1,0 +1,1326 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_tool_server" kind="class" language="C++" prot="public">
+    <compoundname>ToolServer</compoundname>
+    <basecompoundref refid="classjuce_1_1JUCEApplicationBase" prot="public" virt="non-virtual">juce::JUCEApplicationBase</basecompoundref>
+    <basecompoundref refid="classjuce_1_1ValueTree_1_1Listener" prot="private" virt="non-virtual">juce::ValueTree::Listener</basecompoundref>
+    <includes refid="_tool_server_8h" local="no">ToolServer.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1Model" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Model</ref></type>
+        <definition>jam::Model ToolServer::model</definition>
+        <argsstring></argsstring>
+        <name>model</name>
+        <qualifiedname>ToolServer::model</qualifiedname>
+        <initializer>{ <ref refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::session</ref> }</initializer>
+        <briefdescription>
+<para>Shared Model owning child session ValueTree rows for message-thread dispatch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="147" column="16" bodyfile="ToolServer.h" bodystart="147" bodyend="147"/>
+        <referencedby refid="class_tool_server_1ac1496ae526514db2cc76913841ca880e" compoundref="_tool_server_8cpp" startline="122" endline="161">startSession</referencedby>
+        <referencedby refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" compoundref="_tool_server_8cpp" startline="3" endline="48">ToolServer</referencedby>
+        <referencedby refid="class_tool_server_1a3cfbb1835d9962d3b70963a4104ed339" compoundref="_tool_server_8cpp" startline="50" endline="53">~ToolServer</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1ModelContextServer" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ModelContextServer</ref></type>
+        <definition>jam::ModelContextServer ToolServer::server</definition>
+        <argsstring></argsstring>
+        <name>server</name>
+        <qualifiedname>ToolServer::server</qualifiedname>
+        <initializer>{ BinaryData::getString (<ref refid="namespacefiles_1a52e780a7b73a149de0955ff4aee7e8b2" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">files::whatdbgTools</ref>),
+                                     ProjectInfo::projectName,
+                                     ProjectInfo::versionString }</initializer>
+        <briefdescription>
+<para>JSON-RPC stdio server exposing tools from embedded whatdbgTools metadata. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="150" column="29" bodyfile="ToolServer.h" bodystart="150" bodyend="152"/>
+        <referencedby refid="class_tool_server_1a4af67ca9c5072cdc5be506aa92c03c6c" compoundref="_tool_server_8cpp" startline="70" endline="73">initialise</referencedby>
+        <referencedby refid="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" compoundref="_tool_server_8cpp" startline="189" endline="198">sendUnknownSessionError</referencedby>
+        <referencedby refid="class_tool_server_1ac1496ae526514db2cc76913841ca880e" compoundref="_tool_server_8cpp" startline="122" endline="161">startSession</referencedby>
+        <referencedby refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" compoundref="_tool_server_8cpp" startline="3" endline="48">ToolServer</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>, std::unique_ptr&lt; <ref refid="class_session" kindref="compound">Session</ref> &gt; &gt;</type>
+        <definition>jam::HashMap&lt;jam::String, std::unique_ptr&lt;Session&gt; &gt; ToolServer::sessions</definition>
+        <argsstring></argsstring>
+        <name>sessions</name>
+        <qualifiedname>ToolServer::sessions</qualifiedname>
+        <briefdescription>
+<para>Active child debug sessions keyed by UUID session handle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="155" column="18" bodyfile="ToolServer.h" bodystart="155" bodyend="-1"/>
+        <referencedby refid="class_tool_server_1ae044f7206416c56aeb73f1fa821265dd" compoundref="_tool_server_8cpp" startline="176" endline="187">requestSessionEvents</referencedby>
+        <referencedby refid="class_tool_server_1abbab94dfb29cb3b99390918baf7b7655" compoundref="_tool_server_8cpp" startline="163" endline="174">sendToSession</referencedby>
+        <referencedby refid="class_tool_server_1ac1496ae526514db2cc76913841ca880e" compoundref="_tool_server_8cpp" startline="122" endline="161">startSession</referencedby>
+        <referencedby refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" compoundref="_tool_server_8cpp" startline="3" endline="48">ToolServer</referencedby>
+        <referencedby refid="class_tool_server_1ad3c7f1c07437d5bcb8c9dba5c37e8fcf" compoundref="_tool_server_8cpp" startline="100" endline="120">valueTreePropertyChanged</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ToolServer::ToolServer</definition>
+        <argsstring>()</argsstring>
+        <name>ToolServer</name>
+        <qualifiedname>ToolServer::ToolServer</qualifiedname>
+        <briefdescription>
+<para>Registers all whatdbg MCP tools, binds server callbacks, and listens to model state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="25" column="5" bodyfile="ToolServer.cpp" bodystart="3" bodyend="48"/>
+        <references refid="classjam_1_1ModelContextServer_1a6b4e0780a7e9daf249128cf7fd5d9288">jam::ModelContextServer::addTool</references>
+        <references refid="namespaceId_1a14abbca852e5662a0dfc0f84014f119f" compoundref="_generated_8cpp" startline="31" endline="31">Id::attach</references>
+        <references refid="classjam_1_1HashMap_1ac4be6f2c75aeecb4cee62e6db87215d9">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::clear</references>
+        <references refid="namespaceId_1a5b6f73fb437d5fa0d3f603d409b998a5" compoundref="_generated_8cpp" startline="42" endline="42">Id::configurationDone</references>
+        <references refid="namespaceId_1a478d34cd6b83dd0318d827e1e581434e" compoundref="_generated_8cpp" startline="45" endline="45">Id::continueCommand</references>
+        <references refid="namespaceId_1ae8835a4e6aca5f14a71397fc68c696fa" compoundref="_generated_8cpp" startline="47" endline="47">Id::disconnect</references>
+        <references refid="namespaceId_1a7e40088b1a3971fdca346eab6feca6f5" compoundref="_generated_8cpp" startline="49" endline="49">Id::evaluate</references>
+        <references refid="namespaceId_1af4a31c05fee3a177c9c78ba1edf21dad" compoundref="_generated_8cpp" startline="50" endline="50">Id::events</references>
+        <references refid="namespaceId_1a95dd3511c1577fb957c6be474d659be5" compoundref="_generated_8cpp" startline="55" endline="55">Id::exceptionInfo</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
+        <references refid="namespaceId_1a357959d85aeb7fb81c2645835ab74735" compoundref="_generated_8cpp" startline="82" endline="82">Id::launch</references>
+        <references refid="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" compoundref="_tool_server_8h" startline="147" endline="147">model</references>
+        <references refid="namespaceId_1a067e6c28fa6a8627da41db5edba87803" compoundref="_generated_8cpp" startline="87" endline="87">Id::next</references>
+        <references refid="classjam_1_1ModelContextServer_1a39383b74f09580fe6c9ff400816b661f">jam::ModelContextServer::onCancelled</references>
+        <references refid="classjam_1_1ModelContextServer_1a08a05921de93a1e2554999d3af9bc301">jam::ModelContextServer::onInputClosed</references>
+        <references refid="namespaceId_1a2912151755b2bc8441c31d0041a34f15" compoundref="_generated_8cpp" startline="91" endline="91">Id::pause</references>
+        <references refid="classjuce_1_1JUCEApplicationBase_1ae2ba9b90c02361717d997aa26861f2c4">juce::JUCEApplicationBase::quit</references>
+        <references refid="class_tool_server_1ae044f7206416c56aeb73f1fa821265dd" compoundref="_tool_server_8cpp" startline="176" endline="187">requestSessionEvents</references>
+        <references refid="namespaceId_1a73ba20e36279b744e2ea2d960ace9762" compoundref="_generated_8cpp" startline="107" endline="107">Id::scopes</references>
+        <references refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" compoundref="_tool_server_8h" startline="150" endline="152">server</references>
+        <references refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" compoundref="_tool_server_8h" startline="155">sessions</references>
+        <references refid="namespaceId_1a6b1dbbe3cd69a6987427e034acacce38" compoundref="_generated_8cpp" startline="110" endline="110">Id::setBreakpoints</references>
+        <references refid="namespaceId_1a2db9dadcc3577e0b5ad2854bf7e84bd1" compoundref="_generated_8cpp" startline="113" endline="113">Id::stackTrace</references>
+        <references refid="namespaceId_1a01f4eb145ffcafb378495393454dd61a" compoundref="_generated_8cpp" startline="119" endline="119">Id::stepIn</references>
+        <references refid="namespaceId_1ac0c7d128ec21d20c055b1ee080290ec7" compoundref="_generated_8cpp" startline="120" endline="120">Id::stepOut</references>
+        <references refid="namespaceId_1ae74ade2e008a10e257c492b71b66a53b" compoundref="_generated_8cpp" startline="158" endline="158">Id::terminate</references>
+        <references refid="namespaceId_1a14b1edc4e907b714f85f8baf1cfe8e96" compoundref="_generated_8cpp" startline="164" endline="164">Id::threads</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="namespaceId_1aaa47a56c303ba795414fea9d4d6c9631" compoundref="_generated_8cpp" startline="168" endline="168">Id::variables</references>
+        <referencedby refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" compoundref="_main_8cpp" startline="221" endline="224">createToolServer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a3cfbb1835d9962d3b70963a4104ed339" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ToolServer::~ToolServer</definition>
+        <argsstring>() override</argsstring>
+        <name>~ToolServer</name>
+        <qualifiedname>ToolServer::~ToolServer</qualifiedname>
+        <briefdescription>
+<para>Detaches this listener from model.state before destroying sessions and server. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="30" column="5" bodyfile="ToolServer.cpp" bodystart="50" bodyend="53"/>
+        <references refid="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" compoundref="_tool_server_8h" startline="147" endline="147">model</references>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a31af82354bf12fa6d3a41782429fa064" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>const juce::String ToolServer::getApplicationName</definition>
+        <argsstring>() override</argsstring>
+        <name>getApplicationName</name>
+        <qualifiedname>ToolServer::getApplicationName</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1a528b678bed5bb42b91bced35d19c4665">getApplicationName</reimplements>
+        <briefdescription>
+<para>Returns the application name from <ref refid="namespace_project_info" kindref="compound">ProjectInfo</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The project name string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="37" column="24" bodyfile="ToolServer.cpp" bodystart="55" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a1b55a008966cef238db44bc598a9d265" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
+        <definition>const juce::String ToolServer::getApplicationVersion</definition>
+        <argsstring>() override</argsstring>
+        <name>getApplicationVersion</name>
+        <qualifiedname>ToolServer::getApplicationVersion</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1ad7269020c06fd6772e64059ad6402522">getApplicationVersion</reimplements>
+        <briefdescription>
+<para>Returns the application version from <ref refid="namespace_project_info" kindref="compound">ProjectInfo</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The project version string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="44" column="24" bodyfile="ToolServer.cpp" bodystart="60" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1af43b0e57a737a5674afa04d5d9360e5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool ToolServer::moreThanOneInstanceAllowed</definition>
+        <argsstring>() override</argsstring>
+        <name>moreThanOneInstanceAllowed</name>
+        <qualifiedname>ToolServer::moreThanOneInstanceAllowed</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1ae0c6c491b621bd548cebb36047dd1828">moreThanOneInstanceAllowed</reimplements>
+        <briefdescription>
+<para>Permits concurrent MCP server processes for separate clients. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Always returns true. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="51" column="10" bodyfile="ToolServer.cpp" bodystart="65" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a4af67ca9c5072cdc5be506aa92c03c6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::initialise</definition>
+        <argsstring>(const juce::String &amp;commandLine) override</argsstring>
+        <name>initialise</name>
+        <qualifiedname>ToolServer::initialise</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1a2fb0e7fd4ab86c32c8e0ff663428ae1f">initialise</reimplements>
+        <param>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <declname>commandLine</declname>
+        </param>
+        <briefdescription>
+<para>Starts the stdio MCP server loop on application startup. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>commandLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused startup command line text from JUCE. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="58" column="10" bodyfile="ToolServer.cpp" bodystart="70" bodyend="73"/>
+        <references refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" compoundref="_tool_server_8h" startline="150" endline="152">server</references>
+        <references refid="classjam_1_1ModelContextServer_1aa0eb82852771dedf50908123617f27e5">jam::ModelContextServer::start</references>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a67dfc9edb1a9f5281909593b081771fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::shutdown</definition>
+        <argsstring>() override</argsstring>
+        <name>shutdown</name>
+        <qualifiedname>ToolServer::shutdown</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1a506cf94ff70285f6c6f76e5e45eaafed">shutdown</reimplements>
+        <briefdescription>
+<para>Performs no extra shutdown work; input closure and destructors release state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="63" column="10" bodyfile="ToolServer.cpp" bodystart="75" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1aa299599f820fa8446a1436f1fe3b19cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::anotherInstanceStarted</definition>
+        <argsstring>(const juce::String &amp;commandLine) override</argsstring>
+        <name>anotherInstanceStarted</name>
+        <qualifiedname>ToolServer::anotherInstanceStarted</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1aa7ec7405480684eb465c68e93d5ba0db">anotherInstanceStarted</reimplements>
+        <param>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <declname>commandLine</declname>
+        </param>
+        <briefdescription>
+<para>Ignores secondary launch notices because each stdio process serves one client. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>commandLine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unused command line text from a secondary launch. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="70" column="10" bodyfile="ToolServer.cpp" bodystart="79" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a8b5d6f747e68809ff4f242232e5294d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::systemRequestedQuit</definition>
+        <argsstring>() override</argsstring>
+        <name>systemRequestedQuit</name>
+        <qualifiedname>ToolServer::systemRequestedQuit</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1a07fe1f21a6f6226a85da12b979a8d53a">systemRequestedQuit</reimplements>
+        <briefdescription>
+<para>Quits the JUCE message loop when the host OS requests termination. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="75" column="10" bodyfile="ToolServer.cpp" bodystart="83" bodyend="86"/>
+        <references refid="classjuce_1_1JUCEApplicationBase_1ae2ba9b90c02361717d997aa26861f2c4">juce::JUCEApplicationBase::quit</references>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a1d4d56a6a9d996a22275de87f8d2ad16" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::suspended</definition>
+        <argsstring>() override</argsstring>
+        <name>suspended</name>
+        <qualifiedname>ToolServer::suspended</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1a637b1117ebc82518f510384c56671288">suspended</reimplements>
+        <briefdescription>
+<para>Ignores application suspend events in headless stdio mode. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="80" column="10" bodyfile="ToolServer.cpp" bodystart="88" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1adf52b030d2835bd4b593fcad5f4b8389" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::resumed</definition>
+        <argsstring>() override</argsstring>
+        <name>resumed</name>
+        <qualifiedname>ToolServer::resumed</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1a81adcd47029b431f40718cb1204f3d41">resumed</reimplements>
+        <briefdescription>
+<para>Ignores application resume events in headless stdio mode. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="85" column="10" bodyfile="ToolServer.cpp" bodystart="92" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1a1ed4198ef4a64aa94d268aceb7353406" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::unhandledException</definition>
+        <argsstring>(const std::exception *, const juce::String &amp;, int) override</argsstring>
+        <name>unhandledException</name>
+        <qualifiedname>ToolServer::unhandledException</qualifiedname>
+        <reimplements refid="classjuce_1_1JUCEApplicationBase_1adda8cfe8a8023ac4019d1728c7526169">unhandledException</reimplements>
+        <param>
+          <type>const std::exception *</type>
+        </param>
+        <param>
+          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+        </param>
+        <param>
+          <type>int</type>
+        </param>
+        <briefdescription>
+<para>Leaves unhandled exceptions unintercepted; required JUCEApplicationBase override. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="90" column="10" bodyfile="ToolServer.cpp" bodystart="96" bodyend="98"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_tool_server_1ad3c7f1c07437d5bcb8c9dba5c37e8fcf" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void ToolServer::valueTreePropertyChanged</definition>
+        <argsstring>(juce::ValueTree &amp;tree, const juce::Identifier &amp;property) override</argsstring>
+        <name>valueTreePropertyChanged</name>
+        <qualifiedname>ToolServer::valueTreePropertyChanged</qualifiedname>
+        <reimplements refid="classjuce_1_1ValueTree_1_1Listener_1a1a5481aafc0faa40aa3404a10c7b3785">valueTreePropertyChanged</reimplements>
+        <param>
+          <type><ref refid="classjuce_1_1ValueTree" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ValueTree</ref> &amp;</type>
+          <declname>tree</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <declname>property</declname>
+        </param>
+        <briefdescription>
+<para>Handles message-thread notifications when a session row updates numMessages or closes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tree</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Modified ValueTree node inside model.state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>property</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier of the changed property on tree. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="99" column="10" bodyfile="ToolServer.cpp" bodystart="100" bodyend="120"/>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="classjam_1_1HashMap_1a67f8591d82654c7bc233981b36915d76">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::erase</references>
+        <references refid="classjuce_1_1ValueTree_1a21ae8143e7abb766a9a3b4961d74be2b">juce::ValueTree::hasType</references>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="namespaceId_1a5bfdfaca67314910e317393fe07fb0bf">Id::isOpen</references>
+        <references refid="namespaceId_1abd562df0e96ea80221519bf770002f7a">Id::numMessages</references>
+        <references refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" compoundref="_generated_8cpp" startline="109" endline="109">Id::session</references>
+        <references refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" compoundref="_tool_server_8h" startline="155">sessions</references>
+        <references refid="classjam_1_1Identifier_1aae98a4cfdd0205c3ebb349608f03b9c2">jam::Identifier::toType</references>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1ac1496ae526514db2cc76913841ca880e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ToolServer::startSession</definition>
+        <argsstring>(const jam::String &amp;requestId, std::string_view command, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</argsstring>
+        <name>startSession</name>
+        <qualifiedname>ToolServer::startSession</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>arguments</declname>
+        </param>
+        <briefdescription>
+<para>Spawns a child whatdbg session and begins its DAP initialize handshake. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the start tool call. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>command</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Follow-up DAP command name, either launch or attach. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document holding the tool call arguments. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object element containing target options and optional cwd. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="109" column="10" bodyfile="ToolServer.cpp" bodystart="122" bodyend="161"/>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="structjam_1_1JsonDocument_1ae74fbd4b7b71ef17ce0ffb9cf8306a61">jam::JsonDocument::contains</references>
+        <references refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317ade952da9c18e615b2ca5e9d63464f7b3">juce::File::currentExecutableFile</references>
+        <references refid="namespaceId_1a2826d48838ce978166ddd59e958bb005">Id::cwd</references>
+        <references refid="classjam_1_1HashMap_1a3bf6cfdba17eb32491a0d7a803a50b91">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::emplace</references>
+        <references refid="classjam_1_1HashMap_1a67f8591d82654c7bc233981b36915d76">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::erase</references>
+        <references refid="structjam_1_1JsonDocument_1a0dd2a6e56f40f9f1a2e8378ae1aa9f53">jam::JsonDocument::get</references>
+        <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
+        <references refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067">juce::File::getSpecialLocation</references>
+        <references refid="structjam_1_1JsonDocument_1a5eb8a33f1c8c115198cc926e1c03c90f">jam::JsonDocument::getString</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" compoundref="_tool_server_8h" startline="147" endline="147">model</references>
+        <references refid="classjam_1_1ModelContextServer_1ad23758ef9309c22156c377eaf96fbe4c">jam::ModelContextServer::sendResponse</references>
+        <references refid="classjam_1_1ModelContextServer_1a5bb35663307563cc10548cc2ad66f775">jam::ModelContextServer::sendToolError</references>
+        <references refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" compoundref="_tool_server_8h" startline="150" endline="152">server</references>
+        <references refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" compoundref="_tool_server_8h" startline="155">sessions</references>
+        <references refid="classjuce_1_1Uuid_1ac8ea74b5f8a3130c3b20aa4fb632cdf1">juce::Uuid::toDashedString</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1abbab94dfb29cb3b99390918baf7b7655" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ToolServer::sendToSession</definition>
+        <argsstring>(const jam::String &amp;requestId, std::string_view command, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</argsstring>
+        <name>sendToSession</name>
+        <qualifiedname>ToolServer::sendToSession</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>arguments</declname>
+        </param>
+        <briefdescription>
+<para>Looks up the target session by handle and forwards a DAP command. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the tool call. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>command</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DAP command name to send to the child session. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document holding the tool call arguments. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object element containing the session handle and command fields. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="122" column="10" bodyfile="ToolServer.cpp" bodystart="163" bodyend="174"/>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="structjam_1_1JsonDocument_1a0dd2a6e56f40f9f1a2e8378ae1aa9f53">jam::JsonDocument::get</references>
+        <references refid="structjam_1_1JsonDocument_1a5eb8a33f1c8c115198cc926e1c03c90f">jam::JsonDocument::getString</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" compoundref="_tool_server_8cpp" startline="189" endline="198">sendUnknownSessionError</references>
+        <references refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" compoundref="_generated_8cpp" startline="109" endline="109">Id::session</references>
+        <references refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" compoundref="_tool_server_8h" startline="155">sessions</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1ae044f7206416c56aeb73f1fa821265dd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ToolServer::requestSessionEvents</definition>
+        <argsstring>(const jam::String &amp;requestId, const jam::JsonDocument &amp;document, const jam::Document::Element &amp;arguments)</argsstring>
+        <name>requestSessionEvents</name>
+        <qualifiedname>ToolServer::requestSessionEvents</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <declname>document</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> &amp;</type>
+          <declname>arguments</declname>
+        </param>
+        <briefdescription>
+<para>Looks up the target session by handle and forwards an events wait request. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the events call. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parsed JSON document holding the tool call arguments. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arguments</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JSON object element containing session and timeoutMs. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="134" column="10" bodyfile="ToolServer.cpp" bodystart="176" bodyend="187"/>
+        <references refid="classjam_1_1HashMap_1a851bf0dc13dc3f6564df46ead1eac829">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::at</references>
+        <references refid="classjam_1_1HashMap_1a6c08063e0f8c4e80854ec2342e804a3e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::contains</references>
+        <references refid="structjam_1_1JsonDocument_1a0dd2a6e56f40f9f1a2e8378ae1aa9f53">jam::JsonDocument::get</references>
+        <references refid="classjam_1_1String_1a62c48eed91d9267e185d4aafe5d00352">jam::String::getNumber</references>
+        <references refid="structjam_1_1JsonDocument_1a5eb8a33f1c8c115198cc926e1c03c90f">jam::JsonDocument::getString</references>
+        <references refid="structjam_1_1Document_1a87bb9275594c8b0da70139d14782597d">jam::Document::getView</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" compoundref="_tool_server_8cpp" startline="189" endline="198">sendUnknownSessionError</references>
+        <references refid="namespaceId_1aba4b2ab6b88628051945faccccc92252" compoundref="_generated_8cpp" startline="109" endline="109">Id::session</references>
+        <references refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" compoundref="_tool_server_8h" startline="155">sessions</references>
+        <references refid="namespaceId_1ad75ac8bedc7ba9d6e46463e7102d641a" compoundref="_generated_8cpp" startline="165" endline="165">Id::timeoutMs</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <referencedby refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" compoundref="_tool_server_8cpp" startline="3" endline="48">ToolServer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ToolServer::sendUnknownSessionError</definition>
+        <argsstring>(const jam::String &amp;requestId, std::string_view handle)</argsstring>
+        <name>sendUnknownSessionError</name>
+        <qualifiedname>ToolServer::sendUnknownSessionError</qualifiedname>
+        <param>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>requestId</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>Sends a tool error reporting that handle matches no active session. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>requestId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>MCP JSON-RPC request identifier for the failing tool call. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unknown session handle string from the tool arguments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="ToolServer.h" line="144" column="10" bodyfile="ToolServer.cpp" bodystart="189" bodyend="198"/>
+        <references refid="classjam_1_1String_1a5de66541ad4cb697726b23f7ebf8047e">jam::String::appendBytes</references>
+        <references refid="classjam_1_1ModelContextServer_1a5bb35663307563cc10548cc2ad66f775">jam::ModelContextServer::sendToolError</references>
+        <references refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" compoundref="_tool_server_8h" startline="150" endline="152">server</references>
+        <referencedby refid="class_tool_server_1ae044f7206416c56aeb73f1fa821265dd" compoundref="_tool_server_8cpp" startline="176" endline="187">requestSessionEvents</referencedby>
+        <referencedby refid="class_tool_server_1abbab94dfb29cb3b99390918baf7b7655" compoundref="_tool_server_8cpp" startline="163" endline="174">sendToSession</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Runs the JUCE application loop for the whatdbg MCP stdio server. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Registers MCP tool callbacks and dispatches child session events on the message thread. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ToolServer</label>
+        <link refid="class_tool_server"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>juce::JUCEApplicationBase</label>
+        <link refid="classjuce_1_1JUCEApplicationBase" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="3">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ToolServer</label>
+        <link refid="class_tool_server"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>model</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>server</edgelabel>
+        </childnode>
+        <childnode refid="71" relation="usage">
+          <edgelabel>sessions</edgelabel>
+        </childnode>
+      </node>
+      <node id="29">
+        <label>jam::Array&lt; Bucket &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>jam::Array&lt; char &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>jam::Array&lt; jam::Document::Element * &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>jam::Array&lt; jam::Document::Token &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>jam::Array&lt; jam::Union&lt; int32_t, int32_t &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>jam::Array&lt; size_t &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>jam::Array&lt; std::pair&lt; jam::Document::Element *, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>jam::Array&lt; std::tuple&lt; size_t, int, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>jam::Array&lt; std::unique_ptr&lt; jam::Arena &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>jam::Array&lt; std::unique_ptr&lt; jam::JsonDocument &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>jam::Array&lt; std::variant&lt; int, jam::String &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>jam::AsyncUpdater</label>
+        <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="25" relation="usage">
+          <edgelabel>pending</edgelabel>
+        </childnode>
+      </node>
+      <node id="52">
+        <label>jam::Document</label>
+        <link refid="structjam_1_1Document" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="53" relation="usage">
+          <edgelabel>elementArenas</edgelabel>
+        </childnode>
+        <childnode refid="54" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+        <childnode refid="55" relation="usage">
+          <edgelabel>elementIndex</edgelabel>
+        </childnode>
+        <childnode refid="56" relation="usage">
+          <edgelabel>arena</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>source</edgelabel>
+        </childnode>
+        <childnode refid="57" relation="usage">
+          <edgelabel>lineOffsets</edgelabel>
+        </childnode>
+        <childnode refid="58" relation="usage">
+          <edgelabel>root</edgelabel>
+        </childnode>
+        <childnode refid="61" relation="usage">
+          <edgelabel>nameTokens</edgelabel>
+        </childnode>
+      </node>
+      <node id="59">
+        <label>jam::Document::Attributes&lt; Value &gt;</label>
+        <link refid="classjam_1_1Document_1_1Attributes" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="60" relation="usage">
+          <edgelabel>values</edgelabel>
+        </childnode>
+      </node>
+      <node id="58">
+        <label>jam::Document::Element</label>
+        <link refid="structjam_1_1Document_1_1Element" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>id</edgelabel>
+        </childnode>
+        <childnode refid="58" relation="usage">
+          <edgelabel>firstChild</edgelabel>
+          <edgelabel>lastChild</edgelabel>
+          <edgelabel>nextSibling</edgelabel>
+          <edgelabel>parent</edgelabel>
+          <edgelabel>previousSibling</edgelabel>
+        </childnode>
+        <childnode refid="59" relation="usage">
+          <edgelabel>properties</edgelabel>
+        </childnode>
+      </node>
+      <node id="30">
+        <label>jam::DummyCriticalSection</label>
+        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="26">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *4, void(const PropertyValue &amp;)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="69">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(const jam::JsonDocument &amp;, const jam::Document::Element &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(const jam::JsonDocument &amp;, const jam::Document::Element &amp;, const jam::Document::Token &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(const jam::String &amp;, const jam::JsonDocument &amp;, const jam::Document::Element &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>jam::Function::Map&lt; std::string_view, jam::Function::pointerCapacity, Result(int, const Document::Element &amp;, const Document::Token &amp;, std::string_view, const JsonDocument &amp;, const Document::Element &amp;, const Document::Token &amp;, std::string_view, jam::Strings &amp;, EvaluationPath &amp;, Annotations &amp;)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>jam::Function::Map&lt; std::string_view, jam::Function::pointerCapacity, void(int, const Document::Element &amp;, const Document::Token &amp;, const Document::Element &amp;, const Document::Token &amp;, std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="46" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="37">
+        <label>jam::HashMap&lt; const jam::Document::Token *, jam::RegExp &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="34">
+        <label>jam::HashMap&lt; const jam::Document::Token *, jam::String &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="55">
+        <label>jam::HashMap&lt; jam::Document::ElementKey, jam::Document::Element *, jam::Document::ElementKey::Hash &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="60">
+        <label>jam::HashMap&lt; jam::Identifier, ValueType &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="28">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="36">
+        <label>jam::HashMap&lt; jam::String, const jam::Document::Token * &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="38">
+        <label>jam::HashMap&lt; jam::String, jam::Strings &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="35">
+        <label>jam::HashMap&lt; jam::String, std::tuple&lt; int, const jam::Document::Element *, const jam::Document::Token * &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="71">
+        <label>jam::HashMap&lt; jam::String, std::unique_ptr&lt; Session &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="44">
+        <label>jam::HashMap&lt; jam::Union&lt; int32_t, int32_t &gt;, int, jam::Strings::CaseFoldHash, jam::Strings::CaseFoldEqual &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="43">
+        <label>jam::HashMap&lt; jam::Union&lt; int32_t, int32_t &gt;, int, jam::Strings::TransparentHash, jam::Strings::TransparentEqual &gt;</label>
+        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="29" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>jam::Identifier</label>
+        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>null</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>entry</edgelabel>
+        </childnode>
+      </node>
+      <node id="51">
+        <label>jam::JsonDocument</label>
+        <link refid="structjam_1_1JsonDocument" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="52" relation="public-inheritance">
+        </childnode>
+        <childnode refid="62" relation="usage">
+          <edgelabel>byteClasses</edgelabel>
+          <edgelabel>escapes</edgelabel>
+          <edgelabel>laxNumberBytes</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>failedRule</edgelabel>
+        </childnode>
+        <childnode refid="65" relation="usage">
+          <edgelabel>containers</edgelabel>
+        </childnode>
+        <childnode refid="66" relation="usage">
+          <edgelabel>pending</edgelabel>
+        </childnode>
+        <childnode refid="67" relation="usage">
+          <edgelabel>failurePath</edgelabel>
+        </childnode>
+        <childnode refid="58" relation="usage">
+          <edgelabel>committedChild</edgelabel>
+        </childnode>
+      </node>
+      <node id="32">
+        <label>jam::JsonSchema</label>
+        <link refid="classjam_1_1JsonSchema" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="33" relation="usage">
+          <edgelabel>documents</edgelabel>
+        </childnode>
+        <childnode refid="34" relation="usage">
+          <edgelabel>baseUris</edgelabel>
+        </childnode>
+        <childnode refid="35" relation="usage">
+          <edgelabel>locations</edgelabel>
+        </childnode>
+        <childnode refid="36" relation="usage">
+          <edgelabel>dynamicAnchors</edgelabel>
+        </childnode>
+        <childnode refid="37" relation="usage">
+          <edgelabel>patterns</edgelabel>
+        </childnode>
+        <childnode refid="38" relation="usage">
+          <edgelabel>vocabularies</edgelabel>
+        </childnode>
+        <childnode refid="39" relation="usage">
+          <edgelabel>unsupportedDialects</edgelabel>
+        </childnode>
+        <childnode refid="45" relation="usage">
+          <edgelabel>keywordIndexing</edgelabel>
+        </childnode>
+        <childnode refid="47" relation="usage">
+          <edgelabel>applicatorEvaluation</edgelabel>
+          <edgelabel>coreEvaluation</edgelabel>
+          <edgelabel>unevaluatedEvaluation</edgelabel>
+          <edgelabel>validationEvaluation</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>failureSeparator</edgelabel>
+        </childnode>
+      </node>
+      <node id="62">
+        <label>jam::LookupTable&lt; int, int, 256 &gt;</label>
+        <link refid="structjam_1_1LookupTable" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="63" relation="usage">
+          <edgelabel>defaultValue</edgelabel>
+        </childnode>
+        <childnode refid="64" relation="usage">
+          <edgelabel>slots</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>jam::Model</label>
+        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="6" relation="private-inheritance">
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>properties</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>parameters</edgelabel>
+        </childnode>
+      </node>
+      <node id="31">
+        <label>jam::ModelContextServer</label>
+        <link refid="classjam_1_1ModelContextServer" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="private-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>model</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>messages</edgelabel>
+          <edgelabel>requests</edgelabel>
+        </childnode>
+        <childnode refid="32" relation="usage">
+          <edgelabel>schemas</edgelabel>
+        </childnode>
+        <childnode refid="50" relation="usage">
+          <edgelabel>emptyArguments</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>serverName</edgelabel>
+          <edgelabel>serverVersion</edgelabel>
+        </childnode>
+        <childnode refid="68" relation="usage">
+          <edgelabel>requestMethods</edgelabel>
+        </childnode>
+        <childnode refid="69" relation="usage">
+          <edgelabel>notificationMethods</edgelabel>
+        </childnode>
+        <childnode refid="70" relation="usage">
+          <edgelabel>calls</edgelabel>
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>isOpenAttachment</edgelabel>
+          <edgelabel>numMessagesAttachment</edgelabel>
+        </childnode>
+        <childnode refid="48" relation="usage">
+          <edgelabel>toolUriPrefix</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>jam::Parameters</label>
+        <link refid="classjam_1_1Parameters" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="usage">
+          <edgelabel>slots</edgelabel>
+        </childnode>
+        <childnode refid="27" relation="usage">
+          <edgelabel>processorDirty</edgelabel>
+          <edgelabel>treeDirty</edgelabel>
+        </childnode>
+        <childnode refid="28" relation="usage">
+          <edgelabel>slotIndexMap</edgelabel>
+        </childnode>
+      </node>
+      <node id="23">
+        <label>jam::Parameters::Attachment</label>
+        <link refid="classjam_1_1Parameters_1_1Attachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="24" relation="private-inheritance">
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>parameters</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>onChange</edgelabel>
+        </childnode>
+      </node>
+      <node id="13">
+        <label>jam::Parameters::Slot</label>
+        <link refid="structjam_1_1Parameters_1_1Slot" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>group</edgelabel>
+          <edgelabel>id</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>rawValue</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>textRing</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>writeCursor</edgelabel>
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>attachments</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::Properties</label>
+        <link refid="classjam_1_1Properties" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>jam::Properties::Listener</label>
+        <link refid="classjam_1_1Properties_1_1Listener" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="10">
+        <label>jam::SharedObject&lt; Data &gt;</label>
+        <link refid="classjam_1_1SharedObject" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="15">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="16" relation="usage">
+          <edgelabel>storage</edgelabel>
+        </childnode>
+      </node>
+      <node id="39">
+        <label>jam::Strings</label>
+        <link refid="classjam_1_1Strings" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="40" relation="usage">
+          <edgelabel>arena</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>spans</edgelabel>
+        </childnode>
+        <childnode refid="43" relation="usage">
+          <edgelabel>exactPositions</edgelabel>
+        </childnode>
+        <childnode refid="44" relation="usage">
+          <edgelabel>foldedPositions</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>jam::Timer</label>
+        <link refid="classjam_1_1Timer" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>nextTimerKey</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>timerThreadInstancePointer</edgelabel>
+        </childnode>
+      </node>
+      <node id="63">
+        <label>jam::Value</label>
+        <link refid="classjam_1_1Value" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>object</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>juce::JUCEApplicationBase</label>
+        <link refid="classjuce_1_1JUCEApplicationBase" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="3">
+        <label>juce::ValueTree::Listener</label>
+        <link refid="classjuce_1_1ValueTree_1_1Listener" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
+      </node>
+      <node id="12">
+        <label>std::array&lt; jam::Parameters::Slot, maxParameters &gt;</label>
+        <childnode refid="13" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="64">
+        <label>std::array&lt; jam::Value, static_cast&lt; size_t &gt;(Capacity)&gt;</label>
+        <childnode refid="63" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="21">
+        <label>std::array&lt; std::atomic&lt; jam::Parameters::Attachment * &gt;, maxAttachmentsPerSlot &gt;</label>
+        <childnode refid="22" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="27">
+        <label>std::array&lt; std::atomic&lt; uint64_t &gt;, 2 &gt;</label>
+        <childnode refid="7" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>std::atomic&lt; TimerThread * &gt;</label>
+      </node>
+      <node id="25">
+        <label>std::atomic&lt; bool &gt;</label>
+      </node>
+      <node id="18">
+        <label>std::atomic&lt; int64_t &gt;</label>
+      </node>
+      <node id="22">
+        <label>std::atomic&lt; jam::Parameters::Attachment * &gt;</label>
+        <childnode refid="23" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
+        <label>std::atomic&lt; uint32_t &gt;</label>
+      </node>
+      <node id="7">
+        <label>std::atomic&lt; uint64_t &gt;</label>
+      </node>
+      <node id="17">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="49">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="16">
+        <label>std::string</label>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>std::string_view</label>
+        <childnode refid="49" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>std::unique_ptr&lt; char[]&gt;</label>
+      </node>
+      <node id="40">
+        <label>std::unique_ptr&lt; jam::Array&lt; char &gt; &gt;</label>
+        <childnode refid="41" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="50">
+        <label>std::unique_ptr&lt; jam::JsonDocument &gt;</label>
+        <childnode refid="51" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="56">
+        <label>std::unique_ptr&lt; jam::String &gt;</label>
+        <childnode refid="15" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="ToolServer.h" line="18" column="1" bodyfile="ToolServer.h" bodystart="20" bodyend="158"/>
+    <listofallmembers>
+      <member refid="class_tool_server_1aa299599f820fa8446a1436f1fe3b19cf" prot="public" virt="virtual"><scope>ToolServer</scope><name>anotherInstanceStarted</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1ac535f3e5c5a6c783efed6e8e86b341f8" prot="public" virt="virtual"><scope>ToolServer</scope><name>backButtonPressed</name></member>
+      <member refid="class_tool_server_1a31af82354bf12fa6d3a41782429fa064" prot="public" virt="virtual"><scope>ToolServer</scope><name>getApplicationName</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1af331db63560821279c1e44baebe9a5e6" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>getApplicationReturnValue</name></member>
+      <member refid="class_tool_server_1a1b55a008966cef238db44bc598a9d265" prot="public" virt="virtual"><scope>ToolServer</scope><name>getApplicationVersion</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1a8a2607a3fbc79cc10e9d0feda93c4856" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>getCommandLineParameterArray</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1ad41006a0138c86f51f10e0391494dfbf" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>getCommandLineParameters</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1ad202ba9fc825300b11c0d768da48b52a" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>getInstance</name></member>
+      <member refid="class_tool_server_1a4af67ca9c5072cdc5be506aa92c03c6c" prot="public" virt="virtual"><scope>ToolServer</scope><name>initialise</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1a025180bd29ffeee88c2acf03bd48b4d8" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>isInitialising</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1ad75e84c848382d012ecc7ba0c5192960" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>isStandaloneApp</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1aa042f23227e80c180013501a027ab941" prot="protected" virt="non-virtual"><scope>ToolServer</scope><name>JUCEApplicationBase</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1a605565242eccd51d45d6bc3e6097dc9c" prot="public" virt="virtual"><scope>ToolServer</scope><name>memoryWarningReceived</name></member>
+      <member refid="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>model</name></member>
+      <member refid="class_tool_server_1af43b0e57a737a5674afa04d5d9360e5f" prot="public" virt="virtual"><scope>ToolServer</scope><name>moreThanOneInstanceAllowed</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1ae2ba9b90c02361717d997aa26861f2c4" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>quit</name></member>
+      <member refid="class_tool_server_1ae044f7206416c56aeb73f1fa821265dd" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>requestSessionEvents</name></member>
+      <member refid="class_tool_server_1adf52b030d2835bd4b593fcad5f4b8389" prot="public" virt="virtual"><scope>ToolServer</scope><name>resumed</name></member>
+      <member refid="class_tool_server_1abbab94dfb29cb3b99390918baf7b7655" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>sendToSession</name></member>
+      <member refid="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>sendUnknownSessionError</name></member>
+      <member refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>server</name></member>
+      <member refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>sessions</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1aa718d56bbc1c7d7271aedbc378eeaffe" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>setApplicationReturnValue</name></member>
+      <member refid="class_tool_server_1a67dfc9edb1a9f5281909593b081771fe" prot="public" virt="virtual"><scope>ToolServer</scope><name>shutdown</name></member>
+      <member refid="class_tool_server_1ac1496ae526514db2cc76913841ca880e" prot="private" virt="non-virtual"><scope>ToolServer</scope><name>startSession</name></member>
+      <member refid="class_tool_server_1a1d4d56a6a9d996a22275de87f8d2ad16" prot="public" virt="virtual"><scope>ToolServer</scope><name>suspended</name></member>
+      <member refid="class_tool_server_1a8b5d6f747e68809ff4f242232e5294d3" prot="public" virt="virtual"><scope>ToolServer</scope><name>systemRequestedQuit</name></member>
+      <member refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>ToolServer</name></member>
+      <member refid="class_tool_server_1a1ed4198ef4a64aa94d268aceb7353406" prot="public" virt="virtual"><scope>ToolServer</scope><name>unhandledException</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ac26fa68e6f4625f71b52ab6fe776e0dc" prot="private" virt="virtual"><scope>ToolServer</scope><name>valueTreeChildAdded</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a5fb2f9f798c9ebb48235ba15759fd48b" prot="private" virt="virtual"><scope>ToolServer</scope><name>valueTreeChildOrderChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a09dc85f9c71389f2801c9a7bc582ae1b" prot="private" virt="virtual"><scope>ToolServer</scope><name>valueTreeChildRemoved</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1a2e39febd013de0ff7da23a5b574055db" prot="private" virt="virtual"><scope>ToolServer</scope><name>valueTreeParentChanged</name></member>
+      <member refid="class_tool_server_1ad3c7f1c07437d5bcb8c9dba5c37e8fcf" prot="private" virt="virtual"><scope>ToolServer</scope><name>valueTreePropertyChanged</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1aa46de90c3746a395792a632219e404f2" prot="private" virt="virtual"><scope>ToolServer</scope><name>valueTreeRedirected</name></member>
+      <member refid="classjuce_1_1JUCEApplicationBase_1a37106bc3cb38f2385f0c2dc0bffcd674" prot="public" virt="virtual"><scope>ToolServer</scope><name>~JUCEApplicationBase</name></member>
+      <member refid="classjuce_1_1ValueTree_1_1Listener_1ab78745617b47f3b12726c0de220e8d9b" prot="private" virt="virtual"><scope>ToolServer</scope><name>~Listener</name></member>
+      <member refid="class_tool_server_1a3cfbb1835d9962d3b70963a4104ed339" prot="public" virt="non-virtual"><scope>ToolServer</scope><name>~ToolServer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

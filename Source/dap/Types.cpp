@@ -7,29 +7,29 @@
 
 namespace dap
 {
+/*____________________________________________________________________________*/
 
-int nextSeq () noexcept
+int nextSeq() noexcept
 {
-    auto& model { *WHATDBGModel::getInstance () };
-    auto* sequenceNumber { model.getParameter<jam::Parameter<int>> (model.sessionTag, Id::nextSequenceNumber) };
-    const int value { sequenceNumber->getValue () };
+    auto& model { *WHATDBGModel::getInstance() };
+    const int value { model.getParameters().load<int> (model.sessionTag, Id::nextSequenceNumber) };
 
     model.storeValue (model.sessionTag, Id::nextSequenceNumber, value + 1);
 
     return value;
 }
 
-void appendMessageMembers (jam::String& json, std::string_view type)
+static void appendMessageMembers (jam::String& json, int seq, std::string_view type)
 {
     jam::JsonWriter::appendKey (json, Id::seq);
-    jam::String::appendDecimal (json, nextSeq ());
+    jam::String::appendDecimal (json, seq);
     jam::JsonWriter::appendKey (json, Id::type);
     jam::JsonWriter::appendString (json, type);
 }
 
 void appendResponseMembers (jam::String& json, int requestSeq, std::string_view command, bool isSuccess)
 {
-    appendMessageMembers (json, jam::Strings::getView (Id::response.toString ()));
+    appendMessageMembers (json, nextSeq(), Id::response);
     jam::JsonWriter::appendKey (json, Id::requestSeq);
     jam::String::appendDecimal (json, requestSeq);
     jam::JsonWriter::appendKey (json, Id::command);
@@ -40,14 +40,14 @@ void appendResponseMembers (jam::String& json, int requestSeq, std::string_view 
 
 void appendEventMembers (jam::String& json, std::string_view event)
 {
-    appendMessageMembers (json, jam::Strings::getView (Id::event.toString ()));
+    appendMessageMembers (json, nextSeq(), Id::event);
     jam::JsonWriter::appendKey (json, Id::event);
     jam::JsonWriter::appendString (json, event);
 }
 
-void appendRequestMembers (jam::String& json, std::string_view command)
+void appendRequestMembers (jam::String& json, int seq, std::string_view command)
 {
-    appendMessageMembers (json, jam::Strings::getView (Id::request.toString ()));
+    appendMessageMembers (json, seq, Id::request);
     jam::JsonWriter::appendKey (json, Id::command);
     jam::JsonWriter::appendString (json, command);
 }
@@ -84,7 +84,7 @@ jam::JsonDocument getRequest (std::string_view command)
 
     jam::JsonWriter::appendObject (json, [command] (jam::String& members)
     {
-        appendRequestMembers (members, command);
+        appendRequestMembers (members, internalSeq, command);
     });
 
     return std::move (*jam::JsonDocument::parse (std::move (json)));
@@ -92,10 +92,10 @@ jam::JsonDocument getRequest (std::string_view command)
 
 void appendBreakpointChangedEvent (jam::String& json, int dapId, int line)
 {
-    appendEvent (json, jam::Strings::getView (Id::breakpoint.toString ()), [dapId, line] (jam::String& body)
+    appendEvent (json, Id::breakpoint, [dapId, line] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::reason);
-        jam::JsonWriter::appendString (body, jam::Strings::getView (Id::changed.toString ()));
+        jam::JsonWriter::appendString (body, Id::changed);
         jam::JsonWriter::appendKey (body, Id::breakpoint);
         jam::JsonWriter::appendObject (body, [dapId, line] (jam::String& breakpoint)
         {
@@ -122,63 +122,28 @@ void appendSource (jam::String& json, std::string_view name, std::string_view pa
 
 void appendCapabilities (jam::String& json)
 {
-    static const std::vector<std::pair<jam::Identifier, bool>> capabilityFlags
-    {
-        { Id::supportsConfigurationDoneRequest,   true },
-        { Id::supportsFunctionBreakpoints,        false },
-        { Id::supportsConditionalBreakpoints,     false },
-        { Id::supportsHitConditionalBreakpoints,  false },
-        { Id::supportsEvaluateForHovers,          true },
-        { Id::supportsSetVariable,                false },
-        { Id::supportsStepBack,                   false },
-        { Id::supportsRestartFrame,               false },
-        { Id::supportsGotoTargetsRequest,         false },
-        { Id::supportsStepInTargetsRequest,       false },
-        { Id::supportsCompletionsRequest,         false },
-        { Id::supportsModulesRequest,             false },
-        { Id::supportsExceptionOptions,           false },
-        { Id::supportsValueFormattingOptions,     false },
-        { Id::supportsExceptionInfoRequest,       true },
-        { Id::supportTerminateDebuggee,           true },
-        { Id::supportsDelayedStackTraceLoading,   false },
-        { Id::supportsLoadedSourcesRequest,       false },
-        { Id::supportsLogPoints,                  false },
-        { Id::supportsTerminateThreadsRequest,    false },
-        { Id::supportsSetExpression,              false },
-        { Id::supportsTerminateRequest,           true },
-        { Id::supportsDataBreakpoints,            false },
-        { Id::supportsReadMemoryRequest,          false },
-        { Id::supportsDisassembleRequest,         false },
-        { Id::supportsCancelRequest,              false },
-        { Id::supportsBreakpointLocationsRequest, false },
-        { Id::supportsClipboardContext,           false },
-        { Id::supportsSteppingGranularity,        false },
-        { Id::supportsInstructionBreakpoints,     false },
-        { Id::supportsExceptionFilterOptions,     false }
-    };
-
-    for (const auto& [capabilityName, isSupported] : capabilityFlags)
+    for (const auto& capabilityName : { Id::supportsConfigurationDoneRequest,
+                                        Id::supportsEvaluateForHovers,
+                                        Id::supportsExceptionInfoRequest,
+                                        Id::supportTerminateDebuggee,
+                                        Id::supportsTerminateRequest })
     {
         jam::JsonWriter::appendKey (json, capabilityName);
-        jam::JsonWriter::appendBoolean (json, isSupported);
+        jam::JsonWriter::appendBoolean (json, true);
     }
 }
 
-void appendRunInTerminalArguments (jam::String& json, const jam::Identifier& type, std::string_view cwd, const jam::Strings& args)
+void appendRunInTerminalArguments (jam::String& json, jam::Identifier type, std::string_view cwd, const jam::Strings& args)
 {
     jam::JsonWriter::appendKey (json, Id::kind);
-    jam::JsonWriter::appendString (json, jam::Strings::getView (type.toString ()));
-
-    if (not cwd.empty ())
-    {
-        jam::JsonWriter::appendKey (json, Id::cwd);
-        jam::JsonWriter::appendString (json, cwd);
-    }
+    jam::JsonWriter::appendString (json, type);
+    jam::JsonWriter::appendKey (json, Id::cwd);
+    jam::JsonWriter::appendString (json, cwd);
 
     jam::JsonWriter::appendKey (json, Id::args);
     jam::JsonWriter::appendArray (json, [&args] (jam::String& elements)
     {
-        for (int i { 0 }; i < args.size (); ++i)
+        for (int i { 0 }; i < args.size(); ++i)
         {
             jam::JsonWriter::appendSeparator (elements);
             jam::JsonWriter::appendString (elements, args.getView (i));
@@ -186,16 +151,16 @@ void appendRunInTerminalArguments (jam::String& json, const jam::Identifier& typ
     });
 }
 
-jam::String getStoppedEvent (std::string_view reason, int threadId)
+jam::String getStoppedEvent (std::string_view reason, std::uint32_t threadId)
 {
     jam::String json;
 
-    appendEvent (json, jam::Strings::getView (Id::stopped.toString ()), [reason, threadId] (jam::String& body)
+    appendEvent (json, Id::stopped, [reason, threadId] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::reason);
         jam::JsonWriter::appendString (body, reason);
         jam::JsonWriter::appendKey (body, Id::threadId);
-        jam::String::appendDecimal (body, threadId);
+        jam::String::appendDecimal (body, static_cast<int64_t> (threadId));
         jam::JsonWriter::appendKey (body, Id::allThreadsStopped);
         jam::JsonWriter::appendBoolean (body, true);
     });
@@ -203,30 +168,29 @@ jam::String getStoppedEvent (std::string_view reason, int threadId)
     return json;
 }
 
-jam::String getExceptionDescription (juce::int64 exceptionCode, juce::int64 exceptionAddress)
+jam::String getExceptionDescription (int64_t exceptionCode, int64_t exceptionAddress)
 {
-    jam::String description { "0x" };
-    jam::Codec::Hex::appendEncoded (description, static_cast<std::uint64_t> (exceptionCode));
-    jam::String::appendBytes (description, " at 0x");
+    jam::String description { jam::Codec::Hex::getPrefixed (static_cast<std::uint64_t> (exceptionCode)) };
+    jam::String::appendBytes (description, text::Tokens::addressPrefix);
     jam::Codec::Hex::appendEncoded (description, static_cast<std::uint64_t> (exceptionAddress));
 
     return description;
 }
 
-jam::String getExceptionStoppedEvent (std::string_view exceptionName, std::string_view description, int threadId)
+jam::String getExceptionStoppedEvent (std::string_view exceptionName, std::string_view description, std::uint32_t threadId)
 {
     jam::String json;
 
-    appendEvent (json, jam::Strings::getView (Id::stopped.toString ()), [exceptionName, description, threadId] (jam::String& body)
+    appendEvent (json, Id::stopped, [exceptionName, description, threadId] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::reason);
-        jam::JsonWriter::appendString (body, jam::Strings::getView (Id::exception.toString ()));
+        jam::JsonWriter::appendString (body, Id::exception);
         jam::JsonWriter::appendKey (body, Id::text);
         jam::JsonWriter::appendString (body, exceptionName);
         jam::JsonWriter::appendKey (body, Id::description);
         jam::JsonWriter::appendString (body, description);
         jam::JsonWriter::appendKey (body, Id::threadId);
-        jam::String::appendDecimal (body, threadId);
+        jam::String::appendDecimal (body, static_cast<int64_t> (threadId));
         jam::JsonWriter::appendKey (body, Id::allThreadsStopped);
         jam::JsonWriter::appendBoolean (body, true);
     });
@@ -236,14 +200,20 @@ jam::String getExceptionStoppedEvent (std::string_view exceptionName, std::strin
 
 jam::String getExceptionOutputEvent (std::string_view exceptionName, std::string_view description)
 {
+    jam::String message { text::Diagnostics::unhandledException };
+    message.append (exceptionName);
+    message.pushBack (static_cast<char> (Chars::space));
+    message.append (description);
+    message.pushBack (static_cast<char> (Chars::newline));
+
     jam::String json;
 
-    appendEvent (json, jam::Strings::getView (Id::output.toString ()), [exceptionName, description] (jam::String& body)
+    appendEvent (json, Id::output, [&message] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::category);
-        jam::JsonWriter::appendString (body, jam::Strings::getView (Id::standardError.toString ()));
+        jam::JsonWriter::appendString (body, Id::standardError);
         jam::JsonWriter::appendKey (body, Id::output);
-        jam::JsonWriter::appendString (body, jam::String { "Unhandled exception: " } + exceptionName + " " + description + "\n");
+        jam::JsonWriter::appendString (body, message);
     });
 
     return json;
@@ -253,12 +223,12 @@ jam::String getProcessEvent (std::string_view name, std::uint32_t processId, std
 {
     jam::String json;
 
-    appendEvent (json, jam::Strings::getView (Id::process.toString ()), [name, processId, startMethod] (jam::String& body)
+    appendEvent (json, Id::process, [name, processId, startMethod] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::name);
         jam::JsonWriter::appendString (body, name);
         jam::JsonWriter::appendKey (body, Id::systemProcessId);
-        jam::String::appendDecimal (body, static_cast<int> (processId));
+        jam::String::appendDecimal (body, static_cast<int64_t> (processId));
         jam::JsonWriter::appendKey (body, Id::isLocalProcess);
         jam::JsonWriter::appendBoolean (body, true);
         jam::JsonWriter::appendKey (body, Id::startMethod);
@@ -272,7 +242,7 @@ jam::String getOutputEvent (std::string_view category, std::string_view output)
 {
     jam::String json;
 
-    appendEvent (json, jam::Strings::getView (Id::output.toString ()), [category, output] (jam::String& body)
+    appendEvent (json, Id::output, [category, output] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::category);
         jam::JsonWriter::appendString (body, category);
@@ -283,4 +253,5 @@ jam::String getOutputEvent (std::string_view category, std::string_view output)
     return json;
 }
 
+/**______________________________END OF NAMESPACE______________________________*/
 } // namespace dap

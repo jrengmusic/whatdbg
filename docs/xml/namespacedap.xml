@@ -23,18 +23,18 @@
         <location file="dap/Types.cpp" line="11" column="5" bodyfile="dap/Types.cpp" bodystart="11" bodyend="20" declfile="dap/Types.h" declline="14" declcolumn="5"/>
         <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; WHATDBGModel &gt;::getInstance</references>
         <references refid="namespacedap_1af10c2d4840bf9d2bd4bf68a1cf61b623" compoundref="_types_8cpp" startline="11" endline="20">nextSeq</references>
-        <references refid="namespaceId_1a9f27da94bef79dc7fdd99088951c5d07" compoundref="_generated_8cpp" startline="86" endline="86">Id::nextSequenceNumber</references>
-        <referencedby refid="namespacedap_1a302bfbcf89b497410095e68de509a548" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</referencedby>
+        <references refid="namespaceId_1a4783505cdd6d47c664d3f15a2ffb0376" compoundref="_generated_8cpp" startline="89" endline="89">Id::nextSequenceNumber</references>
+        <referencedby refid="namespacedap_1a935541c90556035b38e6970ee88844f2" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</referencedby>
         <referencedby refid="namespacedap_1af10c2d4840bf9d2bd4bf68a1cf61b623" compoundref="_types_8cpp" startline="11" endline="20">nextSeq</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a302bfbcf89b497410095e68de509a548" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a935541c90556035b38e6970ee88844f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendMessageMembers</definition>
-        <argsstring>(std::string &amp;json, std::string_view type)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view type)</argsstring>
         <name>appendMessageMembers</name>
         <qualifiedname>dap::appendMessageMembers</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -68,26 +68,26 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="22" column="6" bodyfile="dap/Types.cpp" bodystart="22" bodyend="28" declfile="dap/Types.h" declline="52" declcolumn="6"/>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="namespacedap_1a302bfbcf89b497410095e68de509a548" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1a935541c90556035b38e6970ee88844f2" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
         <references refid="namespacedap_1af10c2d4840bf9d2bd4bf68a1cf61b623" compoundref="_types_8cpp" startline="11" endline="20">nextSeq</references>
-        <references refid="namespaceId_1abdf0cd1b922dc9e184b37465a4c92e9c" compoundref="_generated_8cpp" startline="104" endline="104">Id::seq</references>
-        <references refid="namespaceId_1ab4956db6d5e735af8b4e202830ac73f7">Id::type</references>
-        <referencedby refid="namespacedap_1abef24a43f953f76738d1403d3abb17eb" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</referencedby>
-        <referencedby refid="namespacedap_1a302bfbcf89b497410095e68de509a548" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</referencedby>
-        <referencedby refid="namespacedap_1a9017bb074f243c44e03c5884a4704e9a" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</referencedby>
-        <referencedby refid="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</referencedby>
+        <references refid="namespaceId_1a295de9605ed8ea2915f96495d83a030e" compoundref="_generated_8cpp" startline="108" endline="108">Id::seq</references>
+        <references refid="namespaceId_1a6934a22493dbd45657547036cb0bd0a9">Id::type</references>
+        <referencedby refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</referencedby>
+        <referencedby refid="namespacedap_1a935541c90556035b38e6970ee88844f2" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</referencedby>
+        <referencedby refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</referencedby>
+        <referencedby refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a5ef979efacc9bb29757af30291daf539" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendResponseMembers</definition>
-        <argsstring>(std::string &amp;json, int requestSeq, std::string_view command, bool isSuccess)</argsstring>
+        <argsstring>(jam::String &amp;json, int requestSeq, std::string_view command, bool isSuccess)</argsstring>
         <name>appendResponseMembers</name>
         <qualifiedname>dap::appendResponseMembers</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -146,29 +146,29 @@
         </inbodydescription>
         <location file="dap/Types.cpp" line="30" column="6" bodyfile="dap/Types.cpp" bodystart="30" bodyend="39" declfile="dap/Types.h" declline="25" declcolumn="6"/>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="namespacedap_1a302bfbcf89b497410095e68de509a548" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
-        <references refid="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1a1538a142ed265f60c8fcf1703a106a7d">Id::command</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1a935541c90556035b38e6970ee88844f2" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
+        <references refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1aa5246cfd17290f2510af006ee790b76e">Id::command</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a5c863dd1e25e392e3170e8ef2468688c" compoundref="_generated_8cpp" startline="98" endline="98">Id::requestSeq</references>
-        <references refid="namespaceId_1a027a3e8fffcb394673c7894068573660" compoundref="_generated_8cpp" startline="99" endline="99">Id::response</references>
-        <references refid="namespaceId_1afd9551a6c98ce5a1f9179ec52657af6b" compoundref="_generated_8cpp" startline="120" endline="120">Id::success</references>
-        <referencedby refid="namespacedap_1ab92cf7854c6b2dbc40d249b04d8e276e" compoundref="_types_8cpp" startline="63" endline="71">appendErrorResponse</referencedby>
-        <referencedby refid="namespacedap_1a7b8aaaf08897d1545f485905b818c572" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</referencedby>
-        <referencedby refid="namespacedap_1a091a5bef8652985ca095c5d8873da6f5" compoundref="_types_8h" startline="64" endline="72">appendResponse</referencedby>
-        <referencedby refid="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</referencedby>
+        <references refid="namespaceId_1a8cf8ad9b711cb12a5f7d4cb0044aeb8a" compoundref="_generated_8cpp" startline="102" endline="102">Id::requestSeq</references>
+        <references refid="namespaceId_1af36e144d0674d304f11c1c40f1e3e5fc" compoundref="_generated_8cpp" startline="103" endline="103">Id::response</references>
+        <references refid="namespaceId_1add2e56934de2e6927d7b7bdeabe5e808" compoundref="_generated_8cpp" startline="123" endline="123">Id::success</references>
+        <referencedby refid="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" compoundref="_types_8cpp" startline="63" endline="71">appendErrorResponse</referencedby>
+        <referencedby refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</referencedby>
+        <referencedby refid="namespacedap_1a5d87a0f56b0772c2956eb9914909e7f1" compoundref="_types_8h" startline="64" endline="72">appendResponse</referencedby>
+        <referencedby refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1abef24a43f953f76738d1403d3abb17eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendEventMembers</definition>
-        <argsstring>(std::string &amp;json, std::string_view event)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view event)</argsstring>
         <name>appendEventMembers</name>
         <qualifiedname>dap::appendEventMembers</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -202,24 +202,24 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="41" column="6" bodyfile="dap/Types.cpp" bodystart="41" bodyend="46" declfile="dap/Types.h" declline="34" declcolumn="6"/>
-        <references refid="namespacedap_1abef24a43f953f76738d1403d3abb17eb" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="namespacedap_1a302bfbcf89b497410095e68de509a548" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1a284906d9fb5561baff5ca41b4c5f91c2">Id::event</references>
+        <references refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1a935541c90556035b38e6970ee88844f2" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1acb500ee77eba82474b7ffd87cbc3628f">Id::event</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <referencedby refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</referencedby>
-        <referencedby refid="namespacedap_1ad6158862d04add2ed2457780c3218ff7" compoundref="_types_8h" startline="100" endline="108">appendEvent</referencedby>
-        <referencedby refid="namespacedap_1abef24a43f953f76738d1403d3abb17eb" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</referencedby>
+        <referencedby refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</referencedby>
+        <referencedby refid="namespacedap_1a0a78c68c92c57e5612403fdf5d04e54c" compoundref="_types_8h" startline="100" endline="108">appendEvent</referencedby>
+        <referencedby refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a9017bb074f243c44e03c5884a4704e9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendRequestMembers</definition>
-        <argsstring>(std::string &amp;json, std::string_view command)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view command)</argsstring>
         <name>appendRequestMembers</name>
         <qualifiedname>dap::appendRequestMembers</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -253,25 +253,25 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="48" column="6" bodyfile="dap/Types.cpp" bodystart="48" bodyend="53" declfile="dap/Types.h" declline="43" declcolumn="6"/>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="namespacedap_1a302bfbcf89b497410095e68de509a548" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
-        <references refid="namespacedap_1a9017bb074f243c44e03c5884a4704e9a" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1a1538a142ed265f60c8fcf1703a106a7d">Id::command</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1a935541c90556035b38e6970ee88844f2" compoundref="_types_8cpp" startline="22" endline="28">appendMessageMembers</references>
+        <references refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1aa5246cfd17290f2510af006ee790b76e">Id::command</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1af4e71980bee2a5365b2626999eb5bf71" compoundref="_generated_8cpp" startline="97" endline="97">Id::request</references>
-        <referencedby refid="namespacedap_1a1a49a406f7bc8ed527a5d1e9999994f6" compoundref="_types_8h" startline="125" endline="133">appendRequest</referencedby>
-        <referencedby refid="namespacedap_1a9017bb074f243c44e03c5884a4704e9a" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</referencedby>
+        <references refid="namespaceId_1a073a8d017d6039f04ec4eb9fb639c1b1" compoundref="_generated_8cpp" startline="101" endline="101">Id::request</references>
+        <referencedby refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" compoundref="_types_8h" startline="125" endline="133">appendRequest</referencedby>
+        <referencedby refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</referencedby>
         <referencedby refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" compoundref="_types_8cpp" startline="81" endline="91">getRequest</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a7b8aaaf08897d1545f485905b818c572" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendResponse</definition>
-        <argsstring>(std::string &amp;json, int requestSeq, std::string_view command, bool isSuccess)</argsstring>
+        <argsstring>(jam::String &amp;json, int requestSeq, std::string_view command, bool isSuccess)</argsstring>
         <name>appendResponse</name>
         <qualifiedname>dap::appendResponse</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -329,37 +329,37 @@
         </inbodydescription>
         <location file="dap/Types.cpp" line="55" column="6" bodyfile="dap/Types.cpp" bodystart="55" bodyend="61" declfile="dap/Types.h" declline="81" declcolumn="6"/>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespacedap_1a7b8aaaf08897d1545f485905b818c572" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</references>
-        <references refid="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
-        <referencedby refid="namespacedap_1a7b8aaaf08897d1545f485905b818c572" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</referencedby>
-        <referencedby refid="namespacedap_1a091a5bef8652985ca095c5d8873da6f5" compoundref="_types_8h" startline="64" endline="72">appendResponse</referencedby>
-        <referencedby refid="class_processor_1a1c7c3524b82bf7df9f07ff1717970da2" compoundref="_processor_8cpp" startline="457" endline="476">Processor::launchInConsole</referencedby>
-        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="523" endline="551">Processor::onAttach</referencedby>
-        <referencedby refid="class_processor_1a5ef207789c74afa70eb20f95ca575828" compoundref="_processor_8cpp" startline="553" endline="562">Processor::onConfigurationDone</referencedby>
-        <referencedby refid="class_processor_1ae1ecb162fa0f9c4cc71d53778f67883d" compoundref="_processor_8cpp" startline="708" endline="726">Processor::onContinue</referencedby>
-        <referencedby refid="class_processor_1a42ea23066099c2f427fe5727a86999b2" compoundref="_processor_8cpp" startline="564" endline="598">Processor::onDisconnect</referencedby>
-        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="813" endline="844">Processor::onEvaluate</referencedby>
-        <referencedby refid="class_processor_1aa69c050d1c22366ef2e99cf1e03e65b9" compoundref="_processor_8cpp" startline="793" endline="811">Processor::onExceptionInfo</referencedby>
-        <referencedby refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" compoundref="_processor_8cpp" startline="425" endline="438">Processor::onInitialize</referencedby>
-        <referencedby refid="class_processor_1afaefc4bb257610f38607543e26e6bc5a" compoundref="_processor_8cpp" startline="728" endline="743">Processor::onNext</referencedby>
-        <referencedby refid="class_processor_1a60d424392ea9e7f45278c950fba13ad7" compoundref="_processor_8cpp" startline="779" endline="791">Processor::onPause</referencedby>
-        <referencedby refid="class_processor_1a2a6dfdbd60ed2e7984ff6695811de6f9" compoundref="_processor_8cpp" startline="672" endline="689">Processor::onScopes</referencedby>
-        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="600" endline="628">Processor::onSetBreakpoints</referencedby>
-        <referencedby refid="class_processor_1a9f93dcec39f8e95b96c839e4f7123c27" compoundref="_processor_8cpp" startline="644" endline="670">Processor::onStackTrace</referencedby>
-        <referencedby refid="class_processor_1a11e8b89e7970451e3ef3fa039c3c9ddb" compoundref="_processor_8cpp" startline="745" endline="760">Processor::onStepIn</referencedby>
-        <referencedby refid="class_processor_1ac50b3b5146b85ce94ab5207ce3fe9ec8" compoundref="_processor_8cpp" startline="762" endline="777">Processor::onStepOut</referencedby>
-        <referencedby refid="class_processor_1a9c6554bef7c0240709dd33695728e25d" compoundref="_processor_8cpp" startline="630" endline="642">Processor::onThreads</referencedby>
-        <referencedby refid="class_processor_1af27cd0ccd0080ce67fc335b824205832" compoundref="_processor_8cpp" startline="691" endline="706">Processor::onVariables</referencedby>
-        <referencedby refid="class_processor_1a0d99918b0acbc30b8cc7f6fc524a7bd2" compoundref="_processor_8cpp" startline="210" endline="230">Processor::registerLauncherEvents</referencedby>
+        <references refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</references>
+        <references refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
+        <referencedby refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</referencedby>
+        <referencedby refid="namespacedap_1a5d87a0f56b0772c2956eb9914909e7f1" compoundref="_types_8h" startline="64" endline="72">appendResponse</referencedby>
+        <referencedby refid="class_processor_1a19b0308783ff705964b758f71be78307" compoundref="_processor_8cpp" startline="454" endline="473">Processor::launchInConsole</referencedby>
+        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="520" endline="548">Processor::onAttach</referencedby>
+        <referencedby refid="class_processor_1a5ef207789c74afa70eb20f95ca575828" compoundref="_processor_8cpp" startline="550" endline="559">Processor::onConfigurationDone</referencedby>
+        <referencedby refid="class_processor_1ae1ecb162fa0f9c4cc71d53778f67883d" compoundref="_processor_8cpp" startline="711" endline="729">Processor::onContinue</referencedby>
+        <referencedby refid="class_processor_1a42ea23066099c2f427fe5727a86999b2" compoundref="_processor_8cpp" startline="561" endline="602">Processor::onDisconnect</referencedby>
+        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="816" endline="847">Processor::onEvaluate</referencedby>
+        <referencedby refid="class_processor_1aa69c050d1c22366ef2e99cf1e03e65b9" compoundref="_processor_8cpp" startline="796" endline="814">Processor::onExceptionInfo</referencedby>
+        <referencedby refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" compoundref="_processor_8cpp" startline="423" endline="435">Processor::onInitialize</referencedby>
+        <referencedby refid="class_processor_1afaefc4bb257610f38607543e26e6bc5a" compoundref="_processor_8cpp" startline="731" endline="746">Processor::onNext</referencedby>
+        <referencedby refid="class_processor_1a60d424392ea9e7f45278c950fba13ad7" compoundref="_processor_8cpp" startline="782" endline="794">Processor::onPause</referencedby>
+        <referencedby refid="class_processor_1a2a6dfdbd60ed2e7984ff6695811de6f9" compoundref="_processor_8cpp" startline="675" endline="692">Processor::onScopes</referencedby>
+        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="604" endline="631">Processor::onSetBreakpoints</referencedby>
+        <referencedby refid="class_processor_1a9f93dcec39f8e95b96c839e4f7123c27" compoundref="_processor_8cpp" startline="647" endline="673">Processor::onStackTrace</referencedby>
+        <referencedby refid="class_processor_1a11e8b89e7970451e3ef3fa039c3c9ddb" compoundref="_processor_8cpp" startline="748" endline="763">Processor::onStepIn</referencedby>
+        <referencedby refid="class_processor_1ac50b3b5146b85ce94ab5207ce3fe9ec8" compoundref="_processor_8cpp" startline="765" endline="780">Processor::onStepOut</referencedby>
+        <referencedby refid="class_processor_1a9c6554bef7c0240709dd33695728e25d" compoundref="_processor_8cpp" startline="633" endline="645">Processor::onThreads</referencedby>
+        <referencedby refid="class_processor_1af27cd0ccd0080ce67fc335b824205832" compoundref="_processor_8cpp" startline="694" endline="709">Processor::onVariables</referencedby>
+        <referencedby refid="class_processor_1a0d99918b0acbc30b8cc7f6fc524a7bd2" compoundref="_processor_8cpp" startline="211" endline="231">Processor::registerLauncherEvents</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1ab92cf7854c6b2dbc40d249b04d8e276e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendErrorResponse</definition>
-        <argsstring>(std::string &amp;json, int requestSeq, std::string_view command, std::string_view message)</argsstring>
+        <argsstring>(jam::String &amp;json, int requestSeq, std::string_view command, std::string_view message)</argsstring>
         <name>appendErrorResponse</name>
         <qualifiedname>dap::appendErrorResponse</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -416,28 +416,28 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="63" column="6" bodyfile="dap/Types.cpp" bodystart="63" bodyend="71" declfile="dap/Types.h" declline="90" declcolumn="6"/>
-        <references refid="namespacedap_1ab92cf7854c6b2dbc40d249b04d8e276e" compoundref="_types_8cpp" startline="63" endline="71">appendErrorResponse</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" compoundref="_types_8cpp" startline="63" endline="71">appendErrorResponse</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1a0e0b9ef1fb687c4c7c73d2bd7213ac01">Id::message</references>
-        <referencedby refid="class_processor_1a85d762de429f761d1ca7931efb1b4d5c" compoundref="_processor_8cpp" startline="320" endline="326">Processor::addLaunchErrorResponse</referencedby>
-        <referencedby refid="namespacedap_1ab92cf7854c6b2dbc40d249b04d8e276e" compoundref="_types_8cpp" startline="63" endline="71">appendErrorResponse</referencedby>
-        <referencedby refid="class_processor_1a1c7c3524b82bf7df9f07ff1717970da2" compoundref="_processor_8cpp" startline="457" endline="476">Processor::launchInConsole</referencedby>
-        <referencedby refid="class_processor_1a28403704dc0835af3681e56345b85d2e" compoundref="_processor_8cpp" startline="478" endline="500">Processor::launchInTerminal</referencedby>
-        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="523" endline="551">Processor::onAttach</referencedby>
-        <referencedby refid="class_processor_1a9799b1f73561ced0b3e287dc623d10e1" compoundref="_processor_8cpp" startline="278" endline="301">Processor::onCommand</referencedby>
-        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="813" endline="844">Processor::onEvaluate</referencedby>
+        <references refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4">Id::message</references>
+        <referencedby refid="class_processor_1a798ec32796e42610d2b4b8ed5937dc53" compoundref="_processor_8cpp" startline="318" endline="324">Processor::addLaunchErrorResponse</referencedby>
+        <referencedby refid="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" compoundref="_types_8cpp" startline="63" endline="71">appendErrorResponse</referencedby>
+        <referencedby refid="class_processor_1a19b0308783ff705964b758f71be78307" compoundref="_processor_8cpp" startline="454" endline="473">Processor::launchInConsole</referencedby>
+        <referencedby refid="class_processor_1ab36c8ed5d28dae3a0ebecd5c2afaa78c" compoundref="_processor_8cpp" startline="475" endline="497">Processor::launchInTerminal</referencedby>
+        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="520" endline="548">Processor::onAttach</referencedby>
+        <referencedby refid="class_processor_1a9799b1f73561ced0b3e287dc623d10e1" compoundref="_processor_8cpp" startline="277" endline="300">Processor::onCommand</referencedby>
+        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="816" endline="847">Processor::onEvaluate</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendEvent</definition>
-        <argsstring>(std::string &amp;json, std::string_view event)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view event)</argsstring>
         <name>appendEvent</name>
         <qualifiedname>dap::appendEvent</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -470,23 +470,23 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="73" column="6" bodyfile="dap/Types.cpp" bodystart="73" bodyend="79" declfile="dap/Types.h" declline="115" declcolumn="6"/>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="namespacedap_1abef24a43f953f76738d1403d3abb17eb" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</references>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <referencedby refid="namespacedap_1a2252839c7eb64619f5c79f9b0875ab18" compoundref="_types_8cpp" startline="93" endline="110">appendBreakpointChangedEvent</referencedby>
-        <referencedby refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</referencedby>
-        <referencedby refid="namespacedap_1ad6158862d04add2ed2457780c3218ff7" compoundref="_types_8h" startline="100" endline="108">appendEvent</referencedby>
-        <referencedby refid="class_processor_1ac13b3d40eaebb4fcad6b533e49eeec41" compoundref="_processor_8cpp" startline="341" endline="370">Processor::drainProcessExited</referencedby>
-        <referencedby refid="namespacedap_1aa487f84892d5c501840a4dbae03b7800" compoundref="_types_8cpp" startline="237" endline="251">getExceptionOutputEvent</referencedby>
-        <referencedby refid="namespacedap_1a3cc8d3e9a0a173c7d0aafa0471b73731" compoundref="_types_8cpp" startline="214" endline="235">getExceptionStoppedEvent</referencedby>
-        <referencedby refid="namespacedap_1a36ecaf74c4e93e9b1d9f4325dea08262" compoundref="_types_8cpp" startline="274" endline="287">getOutputEvent</referencedby>
-        <referencedby refid="namespacedap_1aff116122c81f4bb50a0e85ec69b7f2b8" compoundref="_types_8cpp" startline="253" endline="272">getProcessEvent</referencedby>
-        <referencedby refid="namespacedap_1a336d8b131f80128060f5206c3c233455" compoundref="_types_8cpp" startline="189" endline="204">getStoppedEvent</referencedby>
-        <referencedby refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" compoundref="_processor_8cpp" startline="425" endline="438">Processor::onInitialize</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a28aafcd2f5fca270a430feca6c263b67" compoundref="_stop_manager_8cpp" startline="197" endline="227">debug::StopManager::resumeAfterInitialBreak</referencedby>
+        <referencedby refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" compoundref="_types_8cpp" startline="93" endline="110">appendBreakpointChangedEvent</referencedby>
+        <referencedby refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</referencedby>
+        <referencedby refid="namespacedap_1a0a78c68c92c57e5612403fdf5d04e54c" compoundref="_types_8h" startline="100" endline="108">appendEvent</referencedby>
+        <referencedby refid="class_processor_1ac13b3d40eaebb4fcad6b533e49eeec41" compoundref="_processor_8cpp" startline="339" endline="368">Processor::drainProcessExited</referencedby>
+        <referencedby refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" compoundref="_types_8cpp" startline="237" endline="250">getExceptionOutputEvent</referencedby>
+        <referencedby refid="namespacedap_1a4e3d8ee08677431e5578a2887297a017" compoundref="_types_8cpp" startline="216" endline="235">getExceptionStoppedEvent</referencedby>
+        <referencedby refid="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" compoundref="_types_8cpp" startline="271" endline="284">getOutputEvent</referencedby>
+        <referencedby refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" compoundref="_types_8cpp" startline="252" endline="269">getProcessEvent</referencedby>
+        <referencedby refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" compoundref="_types_8cpp" startline="189" endline="204">getStoppedEvent</referencedby>
+        <referencedby refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" compoundref="_processor_8cpp" startline="423" endline="435">Processor::onInitialize</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">debug::StopManager::resumeAfterInitialBreak</referencedby>
       </memberdef>
       <memberdef kind="function" id="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structjam_1_1JsonDocument" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref></type>
+        <type><ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref></type>
         <definition>jam::JsonDocument dap::getRequest</definition>
         <argsstring>(std::string_view command)</argsstring>
         <name>getRequest</name>
@@ -516,22 +516,22 @@
         </inbodydescription>
         <location file="dap/Types.cpp" line="81" column="19" bodyfile="dap/Types.cpp" bodystart="81" bodyend="91" declfile="dap/Types.h" declline="157" declcolumn="19"/>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespacedap_1a9017bb074f243c44e03c5884a4704e9a" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</references>
+        <references refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</references>
         <references refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" compoundref="_types_8cpp" startline="81" endline="91">getRequest</references>
-        <references refid="structjam_1_1JsonDocument_1a1343aea261139b22b9cc95844519d8cb">jam::JsonDocument::parse</references>
+        <references refid="structjam_1_1JsonDocument_1a2ed361451b7b8fa0c5cee3844e0c29e7">jam::JsonDocument::parse</references>
         <referencedby refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" compoundref="_types_8cpp" startline="81" endline="91">getRequest</referencedby>
         <referencedby refid="namespacedap_1a026ee303448d3d1778a79fc03e223438" compoundref="_types_8h" startline="143" endline="150">getRequest</referencedby>
-        <referencedby refid="class_processor_1a8edea0d4e8ecf8a4ae02c9794ff654a8" compoundref="_processor_8cpp" startline="37" endline="53">Processor::prepare</referencedby>
-        <referencedby refid="class_processor_1a379381665169c712bb1aea2433b5395f" compoundref="_processor_8cpp" startline="55" endline="62">Processor::releaseResources</referencedby>
+        <referencedby refid="class_processor_1a8edea0d4e8ecf8a4ae02c9794ff654a8" compoundref="_processor_8cpp" startline="38" endline="54">Processor::prepare</referencedby>
+        <referencedby refid="class_processor_1a379381665169c712bb1aea2433b5395f" compoundref="_processor_8cpp" startline="56" endline="63">Processor::releaseResources</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a2252839c7eb64619f5c79f9b0875ab18" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendBreakpointChangedEvent</definition>
-        <argsstring>(std::string &amp;json, int dapId, int line)</argsstring>
+        <argsstring>(jam::String &amp;json, int dapId, int line)</argsstring>
         <name>appendBreakpointChangedEvent</name>
         <qualifiedname>dap::appendBreakpointChangedEvent</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -577,30 +577,30 @@
         </inbodydescription>
         <location file="dap/Types.cpp" line="93" column="6" bodyfile="dap/Types.cpp" bodystart="93" bodyend="110" declfile="dap/Types.h" declline="165" declcolumn="6"/>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="namespacedap_1a2252839c7eb64619f5c79f9b0875ab18" compoundref="_types_8cpp" startline="93" endline="110">appendBreakpointChangedEvent</references>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" compoundref="_types_8cpp" startline="93" endline="110">appendBreakpointChangedEvent</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1af9dbaff7db603045adf88ac0306e8720" compoundref="_generated_8cpp" startline="34" endline="34">Id::breakpoint</references>
-        <references refid="namespaceId_1a1857d223be40f2fc4ee200b4a9fae742" compoundref="_generated_8cpp" startline="39" endline="39">Id::changed</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a7d586aed27e1e27d0b6b8256a8f49b5f" compoundref="_generated_8cpp" startline="34" endline="34">Id::breakpoint</references>
+        <references refid="namespaceId_1a124209a6f41832635ffed25b73d5d6e0" compoundref="_generated_8cpp" startline="39" endline="39">Id::changed</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a3f6204ca8d39b2591e10dc6cf112e0fc">Id::id</references>
-        <references refid="namespaceId_1a9acf3e231e632c1b02ad3a0d4c0fc008">Id::line</references>
-        <references refid="namespaceId_1a9b4ec5e66274c360356c8239b90e81a1" compoundref="_generated_8cpp" startline="95" endline="95">Id::reason</references>
-        <references refid="namespaceId_1a7fa0c881c6a81271d5354c60266306eb" compoundref="_generated_8cpp" startline="166" endline="166">Id::verified</references>
-        <referencedby refid="namespacedap_1a2252839c7eb64619f5c79f9b0875ab18" compoundref="_types_8cpp" startline="93" endline="110">appendBreakpointChangedEvent</referencedby>
+        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
+        <references refid="namespaceId_1a048f1046bc56b714677c637405509c3a">Id::line</references>
+        <references refid="namespaceId_1a8fbc2ecfd99b6cdc476a5c6e4fe31deb" compoundref="_generated_8cpp" startline="99" endline="99">Id::reason</references>
+        <references refid="namespaceId_1a647fbdeb1a0ef910e1efaa4258c11133" compoundref="_generated_8cpp" startline="170" endline="170">Id::verified</references>
+        <referencedby refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" compoundref="_types_8cpp" startline="93" endline="110">appendBreakpointChangedEvent</referencedby>
         <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">debug::BreakpointManager::onSymbolsLoaded</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1aba2a832f89ae6f80a41bc63c1e7c99f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1ab6fb08cb100704b64ac678d09bf4022f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendSource</definition>
-        <argsstring>(std::string &amp;json, std::string_view name, std::string_view path)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view name, std::string_view path)</argsstring>
         <name>appendSource</name>
         <qualifiedname>dap::appendSource</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -645,23 +645,23 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="112" column="6" bodyfile="dap/Types.cpp" bodystart="112" bodyend="121" declfile="dap/Types.h" declline="173" declcolumn="6"/>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespacedap_1aba2a832f89ae6f80a41bc63c1e7c99f8" compoundref="_types_8cpp" startline="112" endline="121">appendSource</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1ab17c6c7afce10ee78699a1e23ac7acdf">Id::name</references>
-        <references refid="namespaceId_1ac0d6bb21fb6eb483624e52f9002294ab">Id::path</references>
-        <referencedby refid="namespacedap_1aba2a832f89ae6f80a41bc63c1e7c99f8" compoundref="_types_8cpp" startline="112" endline="121">appendSource</referencedby>
-        <referencedby refid="classdebug_1_1_session_1a8c839b8c18d56cf2952df599fc1f2e3d" compoundref="_session__mac_8cpp" startline="764" endline="793">debug::Session::appendStackFrame</referencedby>
+        <references refid="namespacedap_1ab6fb08cb100704b64ac678d09bf4022f" compoundref="_types_8cpp" startline="112" endline="121">appendSource</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1ae5be10447e0402a21b9a86f41fabb6d6">Id::name</references>
+        <references refid="namespaceId_1a9addebc8db18c41fe09935005583606e">Id::path</references>
+        <referencedby refid="namespacedap_1ab6fb08cb100704b64ac678d09bf4022f" compoundref="_types_8cpp" startline="112" endline="121">appendSource</referencedby>
+        <referencedby refid="classdebug_1_1_session_1a83f7d1068d6d52de2ca049feeedfbdb5" compoundref="_session__mac_8cpp" startline="764" endline="793">debug::Session::appendStackFrame</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a53abc2258fa27148ee3a3e7e2116d3a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1af23d077efbf0f28c7a63b5d4bc199584" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendCapabilities</definition>
-        <argsstring>(std::string &amp;json)</argsstring>
+        <argsstring>(jam::String &amp;json)</argsstring>
         <name>appendCapabilities</name>
         <qualifiedname>dap::appendCapabilities</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <briefdescription>
@@ -684,62 +684,62 @@
         </inbodydescription>
         <location file="dap/Types.cpp" line="123" column="6" bodyfile="dap/Types.cpp" bodystart="123" bodyend="165" declfile="dap/Types.h" declline="181" declcolumn="6"/>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="namespacedap_1a53abc2258fa27148ee3a3e7e2116d3a6" compoundref="_types_8cpp" startline="123" endline="165">appendCapabilities</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="namespaceId_1aa5dae72a45efd2ae14703e43a219e4e4" compoundref="_generated_8cpp" startline="121" endline="121">Id::supportsBreakpointLocationsRequest</references>
-        <references refid="namespaceId_1a4c0a81356361f2e980db8dd43f9bcded" compoundref="_generated_8cpp" startline="122" endline="122">Id::supportsCancelRequest</references>
-        <references refid="namespaceId_1afa6eda7d3bbb3dcca14ef2c02949d5ef" compoundref="_generated_8cpp" startline="123" endline="123">Id::supportsClipboardContext</references>
-        <references refid="namespaceId_1a14f6bb9bc077d1da0177225710262d27" compoundref="_generated_8cpp" startline="124" endline="124">Id::supportsCompletionsRequest</references>
-        <references refid="namespaceId_1a010446bdf8cedb0863ae1da3ea4e470f" compoundref="_generated_8cpp" startline="125" endline="125">Id::supportsConditionalBreakpoints</references>
-        <references refid="namespaceId_1a7ebbf479c9f42e50c9754b189857ed76" compoundref="_generated_8cpp" startline="126" endline="126">Id::supportsConfigurationDoneRequest</references>
-        <references refid="namespaceId_1a9b1901b34c14f2cba0ff5968ab0c1524" compoundref="_generated_8cpp" startline="127" endline="127">Id::supportsDataBreakpoints</references>
-        <references refid="namespaceId_1a4a98348a9d8f70cd30830f5eec40995a" compoundref="_generated_8cpp" startline="128" endline="128">Id::supportsDelayedStackTraceLoading</references>
-        <references refid="namespaceId_1a6f8025ac20b0a086fe2c5c5d1a1ba2e2" compoundref="_generated_8cpp" startline="129" endline="129">Id::supportsDisassembleRequest</references>
-        <references refid="namespaceId_1a6ea17ec232227e0f9176823839b1d8e0" compoundref="_generated_8cpp" startline="130" endline="130">Id::supportsEvaluateForHovers</references>
-        <references refid="namespaceId_1a4bdcb50de748035a0015096b0f40658c" compoundref="_generated_8cpp" startline="131" endline="131">Id::supportsExceptionFilterOptions</references>
-        <references refid="namespaceId_1aca79713955eb7ff806318783265fdd9e" compoundref="_generated_8cpp" startline="132" endline="132">Id::supportsExceptionInfoRequest</references>
-        <references refid="namespaceId_1a3a3f7e7362a1b9ce2328a6fad2970916" compoundref="_generated_8cpp" startline="133" endline="133">Id::supportsExceptionOptions</references>
-        <references refid="namespaceId_1abea679aad4c96f96cd29086a7fc1e61c" compoundref="_generated_8cpp" startline="134" endline="134">Id::supportsFunctionBreakpoints</references>
-        <references refid="namespaceId_1a24a01dd64c8be21c687be36f1464d23f" compoundref="_generated_8cpp" startline="135" endline="135">Id::supportsGotoTargetsRequest</references>
-        <references refid="namespaceId_1a506e7e6afad1109edfd882b514e6f336" compoundref="_generated_8cpp" startline="136" endline="136">Id::supportsHitConditionalBreakpoints</references>
-        <references refid="namespaceId_1a3f508e2859ebfa4dea1f92b2f6b6eedc" compoundref="_generated_8cpp" startline="137" endline="137">Id::supportsInstructionBreakpoints</references>
-        <references refid="namespaceId_1aedd5f2be168f4b5664e7cb2fa4f05934" compoundref="_generated_8cpp" startline="138" endline="138">Id::supportsLoadedSourcesRequest</references>
-        <references refid="namespaceId_1a9c48b94665d616c340493586500f95e2" compoundref="_generated_8cpp" startline="139" endline="139">Id::supportsLogPoints</references>
-        <references refid="namespaceId_1af88f33a6de8a626f058d3c774072cd39" compoundref="_generated_8cpp" startline="140" endline="140">Id::supportsModulesRequest</references>
-        <references refid="namespaceId_1a380e78313fb38dc27125a8508a6eb4f7" compoundref="_generated_8cpp" startline="141" endline="141">Id::supportsReadMemoryRequest</references>
-        <references refid="namespaceId_1abb5272c966dab7c5d8326db8fb125ed7" compoundref="_generated_8cpp" startline="142" endline="142">Id::supportsRestartFrame</references>
-        <references refid="namespaceId_1a701d0452e7f7c6fea291dd3860fcba5b" compoundref="_generated_8cpp" startline="144" endline="144">Id::supportsSetExpression</references>
-        <references refid="namespaceId_1a51a5d63890fc15d6de2f6ac5d8cd3d60" compoundref="_generated_8cpp" startline="145" endline="145">Id::supportsSetVariable</references>
-        <references refid="namespaceId_1a0bf4ad83e66e63e755d01d93f9ec5254" compoundref="_generated_8cpp" startline="146" endline="146">Id::supportsStepBack</references>
-        <references refid="namespaceId_1ab191f850384ada1cb292828cfe003d52" compoundref="_generated_8cpp" startline="147" endline="147">Id::supportsStepInTargetsRequest</references>
-        <references refid="namespaceId_1a31b91cd8f19a4b1a46ca791f60f5e1da" compoundref="_generated_8cpp" startline="148" endline="148">Id::supportsSteppingGranularity</references>
-        <references refid="namespaceId_1ac0fada849e672289dfd55df1d6a6c25b" compoundref="_generated_8cpp" startline="149" endline="149">Id::supportsTerminateRequest</references>
-        <references refid="namespaceId_1a11fd484a7e9ec74c23e249d9b1a1e339" compoundref="_generated_8cpp" startline="150" endline="150">Id::supportsTerminateThreadsRequest</references>
-        <references refid="namespaceId_1ad7f75d4b07e47e4197cea6f4c69078c6" compoundref="_generated_8cpp" startline="151" endline="151">Id::supportsValueFormattingOptions</references>
-        <references refid="namespaceId_1a69fdba943abf810e2df6c39ddfcdd5a6" compoundref="_generated_8cpp" startline="152" endline="152">Id::supportTerminateDebuggee</references>
-        <referencedby refid="namespacedap_1a53abc2258fa27148ee3a3e7e2116d3a6" compoundref="_types_8cpp" startline="123" endline="165">appendCapabilities</referencedby>
-        <referencedby refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" compoundref="_processor_8cpp" startline="425" endline="438">Processor::onInitialize</referencedby>
+        <references refid="namespacedap_1af23d077efbf0f28c7a63b5d4bc199584" compoundref="_types_8cpp" startline="123" endline="165">appendCapabilities</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="namespaceId_1a5ea1a2c7241d2f9710cc9f2555015c38" compoundref="_generated_8cpp" startline="124" endline="124">Id::supportsBreakpointLocationsRequest</references>
+        <references refid="namespaceId_1a41310c33bb54cd454b3fb1a995b6a7a9" compoundref="_generated_8cpp" startline="125" endline="125">Id::supportsCancelRequest</references>
+        <references refid="namespaceId_1a52a696b6dfc356bcdad1daccf02402a3" compoundref="_generated_8cpp" startline="126" endline="126">Id::supportsClipboardContext</references>
+        <references refid="namespaceId_1a7d52564af15cb0106dcfb4071f9244f6" compoundref="_generated_8cpp" startline="127" endline="127">Id::supportsCompletionsRequest</references>
+        <references refid="namespaceId_1a2a4c0033ee74196756ac0e4ad2f3b6a6" compoundref="_generated_8cpp" startline="128" endline="128">Id::supportsConditionalBreakpoints</references>
+        <references refid="namespaceId_1abf8bd0cc3aa947f9edc1fae679541260" compoundref="_generated_8cpp" startline="129" endline="129">Id::supportsConfigurationDoneRequest</references>
+        <references refid="namespaceId_1addf2ab1e3fac2f4ea6e23a7aeb44412b" compoundref="_generated_8cpp" startline="130" endline="130">Id::supportsDataBreakpoints</references>
+        <references refid="namespaceId_1aba2370727a009abd6e8bba3dc7e427f4" compoundref="_generated_8cpp" startline="131" endline="131">Id::supportsDelayedStackTraceLoading</references>
+        <references refid="namespaceId_1a8fde6b4aa872f4245b0f6d80d9c02b8a" compoundref="_generated_8cpp" startline="132" endline="132">Id::supportsDisassembleRequest</references>
+        <references refid="namespaceId_1abf582534b943d8666aeb2da56b746bcd" compoundref="_generated_8cpp" startline="133" endline="133">Id::supportsEvaluateForHovers</references>
+        <references refid="namespaceId_1a55084ab98bd67f4f873065701cc94195" compoundref="_generated_8cpp" startline="134" endline="134">Id::supportsExceptionFilterOptions</references>
+        <references refid="namespaceId_1aa5ece68e3d93422ffe858d8ad1f27a94" compoundref="_generated_8cpp" startline="135" endline="135">Id::supportsExceptionInfoRequest</references>
+        <references refid="namespaceId_1acb3df7a2d18826188640f612204bb906" compoundref="_generated_8cpp" startline="136" endline="136">Id::supportsExceptionOptions</references>
+        <references refid="namespaceId_1adcfa9144d3e3e627f8b0388b7c9003ae" compoundref="_generated_8cpp" startline="137" endline="137">Id::supportsFunctionBreakpoints</references>
+        <references refid="namespaceId_1a87fc0e2393feb090d71a97efef9cffaf" compoundref="_generated_8cpp" startline="138" endline="138">Id::supportsGotoTargetsRequest</references>
+        <references refid="namespaceId_1ac1db4a5480e2262816cf6f62462cbeac" compoundref="_generated_8cpp" startline="139" endline="139">Id::supportsHitConditionalBreakpoints</references>
+        <references refid="namespaceId_1a96e9d924f82c3c3516af95472bde7ce6" compoundref="_generated_8cpp" startline="140" endline="140">Id::supportsInstructionBreakpoints</references>
+        <references refid="namespaceId_1ae1b0edc4445dc89b95632d1ba6965302" compoundref="_generated_8cpp" startline="141" endline="141">Id::supportsLoadedSourcesRequest</references>
+        <references refid="namespaceId_1a10af0e9d734b21af41a21f9714c4ce69" compoundref="_generated_8cpp" startline="142" endline="142">Id::supportsLogPoints</references>
+        <references refid="namespaceId_1aab2e63b3462ab95582a8b295e7ec0f83" compoundref="_generated_8cpp" startline="143" endline="143">Id::supportsModulesRequest</references>
+        <references refid="namespaceId_1adc783dc84911007a2c9a3f7ba7927250" compoundref="_generated_8cpp" startline="144" endline="144">Id::supportsReadMemoryRequest</references>
+        <references refid="namespaceId_1a9f09beea48fd44e9f92ff62e8bda3d22" compoundref="_generated_8cpp" startline="145" endline="145">Id::supportsRestartFrame</references>
+        <references refid="namespaceId_1a9d5e9d47bb18dea8a024ebdfa3af9174" compoundref="_generated_8cpp" startline="147" endline="147">Id::supportsSetExpression</references>
+        <references refid="namespaceId_1a41b73fc71ae7eb1998948a935a70a125" compoundref="_generated_8cpp" startline="148" endline="148">Id::supportsSetVariable</references>
+        <references refid="namespaceId_1a8a234650d59cd9cea236210e270885e2" compoundref="_generated_8cpp" startline="149" endline="149">Id::supportsStepBack</references>
+        <references refid="namespaceId_1ae0eae6e9ba4283b770dd36f38a5f5816" compoundref="_generated_8cpp" startline="150" endline="150">Id::supportsStepInTargetsRequest</references>
+        <references refid="namespaceId_1aaccde36cdd21311b77ba0aee9d4a2764" compoundref="_generated_8cpp" startline="151" endline="151">Id::supportsSteppingGranularity</references>
+        <references refid="namespaceId_1a26cee99a44119a089e1b6c66dea03f01" compoundref="_generated_8cpp" startline="152" endline="152">Id::supportsTerminateRequest</references>
+        <references refid="namespaceId_1abb2824ec37c1ad534c85c8ed67ffdada" compoundref="_generated_8cpp" startline="153" endline="153">Id::supportsTerminateThreadsRequest</references>
+        <references refid="namespaceId_1a55dfac5d847845ea23a738ffce237059" compoundref="_generated_8cpp" startline="154" endline="154">Id::supportsValueFormattingOptions</references>
+        <references refid="namespaceId_1ae0b5d1448c1744c6b133f4aea92f5a4f" compoundref="_generated_8cpp" startline="155" endline="155">Id::supportTerminateDebuggee</references>
+        <referencedby refid="namespacedap_1af23d077efbf0f28c7a63b5d4bc199584" compoundref="_types_8cpp" startline="123" endline="165">appendCapabilities</referencedby>
+        <referencedby refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" compoundref="_processor_8cpp" startline="423" endline="435">Processor::onInitialize</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a84f7acdd9b2452c53428cd5360edbd1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1ae3a46b12fc0dd3ff0dd2c07c6f898fa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void dap::appendRunInTerminalArguments</definition>
-        <argsstring>(std::string &amp;json, const juce::Identifier &amp;type, const juce::String &amp;cwd, const juce::StringArray &amp;args)</argsstring>
+        <argsstring>(jam::String &amp;json, const jam::Identifier &amp;type, std::string_view cwd, const jam::Strings &amp;args)</argsstring>
         <name>appendRunInTerminalArguments</name>
         <qualifiedname>dap::appendRunInTerminalArguments</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1Identifier" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>type</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>cwd</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1StringArray" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::StringArray</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref> &amp;</type>
           <declname>args</declname>
         </param>
         <briefdescription>
@@ -786,21 +786,21 @@
         </inbodydescription>
         <location file="dap/Types.cpp" line="167" column="6" bodyfile="dap/Types.cpp" bodystart="167" bodyend="187" declfile="dap/Types.h" declline="192" declcolumn="6"/>
         <references refid="structjam_1_1JsonWriter_1a51d9dcb8a172acbdce89afcf7b754235">jam::JsonWriter::appendArray</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="namespacedap_1a84f7acdd9b2452c53428cd5360edbd1f" compoundref="_types_8cpp" startline="167" endline="187">appendRunInTerminalArguments</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1ae3a46b12fc0dd3ff0dd2c07c6f898fa0" compoundref="_types_8cpp" startline="167" endline="187">appendRunInTerminalArguments</references>
         <references refid="structjam_1_1JsonWriter_1a938044cd32b406999b22e51819ee102d">jam::JsonWriter::appendSeparator</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1ae69c5ff7f8f1211fbe16112f66411786" compoundref="_generated_8cpp" startline="29" endline="29">Id::args</references>
-        <references refid="namespaceId_1aaa176511f935b3f59bdf9fd186beb8a3">Id::cwd</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1adddbed024251fafe809901e2651c0304" compoundref="_generated_8cpp" startline="29" endline="29">Id::args</references>
+        <references refid="namespaceId_1a2826d48838ce978166ddd59e958bb005">Id::cwd</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a0b34f9abc212e24db3f8ab42517a3c6b" compoundref="_generated_8cpp" startline="80" endline="80">Id::kind</references>
-        <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <referencedby refid="namespacedap_1a84f7acdd9b2452c53428cd5360edbd1f" compoundref="_types_8cpp" startline="167" endline="187">appendRunInTerminalArguments</referencedby>
-        <referencedby refid="class_processor_1a28403704dc0835af3681e56345b85d2e" compoundref="_processor_8cpp" startline="478" endline="500">Processor::launchInTerminal</referencedby>
+        <references refid="namespaceId_1ae2559e80e4375169470d13901f481780" compoundref="_generated_8cpp" startline="81" endline="81">Id::kind</references>
+        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <referencedby refid="namespacedap_1ae3a46b12fc0dd3ff0dd2c07c6f898fa0" compoundref="_types_8cpp" startline="167" endline="187">appendRunInTerminalArguments</referencedby>
+        <referencedby refid="class_processor_1ab36c8ed5d28dae3a0ebecd5c2afaa78c" compoundref="_processor_8cpp" startline="475" endline="497">Processor::launchInTerminal</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a336d8b131f80128060f5206c3c233455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string dap::getStoppedEvent</definition>
+      <memberdef kind="function" id="namespacedap_1a00fc18f39953047c6254042e3eba02b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String dap::getStoppedEvent</definition>
         <argsstring>(std::string_view reason, int threadId)</argsstring>
         <name>getStoppedEvent</name>
         <qualifiedname>dap::getStoppedEvent</qualifiedname>
@@ -840,33 +840,33 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.cpp" line="189" column="13" bodyfile="dap/Types.cpp" bodystart="189" bodyend="204" declfile="dap/Types.h" declline="200" declcolumn="13"/>
-        <references refid="namespaceId_1a97fc0e281a26b7bd0b33f00ba7f88286" compoundref="_generated_8cpp" startline="28" endline="28">Id::allThreadsStopped</references>
+        <references refid="namespaceId_1a2f76c039414a5c3c23a75e1f0c3c8f78" compoundref="_generated_8cpp" startline="28" endline="28">Id::allThreadsStopped</references>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespacedap_1a336d8b131f80128060f5206c3c233455" compoundref="_types_8cpp" startline="189" endline="204">getStoppedEvent</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" compoundref="_types_8cpp" startline="189" endline="204">getStoppedEvent</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a9b4ec5e66274c360356c8239b90e81a1" compoundref="_generated_8cpp" startline="95" endline="95">Id::reason</references>
-        <references refid="namespaceId_1a424c0eeb2bdbe8f028b0daaa017604f0" compoundref="_generated_8cpp" startline="118" endline="118">Id::stopped</references>
-        <references refid="namespaceId_1a340842661a4b1de835c5c21978bdb2c7" compoundref="_generated_8cpp" startline="160" endline="160">Id::threadId</references>
+        <references refid="namespaceId_1a8fbc2ecfd99b6cdc476a5c6e4fe31deb" compoundref="_generated_8cpp" startline="99" endline="99">Id::reason</references>
+        <references refid="namespaceId_1a315baef69f0f77eaf2d1b1fffdfe2903" compoundref="_generated_8cpp" startline="121" endline="121">Id::stopped</references>
+        <references refid="namespaceId_1a68c03d01c04a5feae4fa2f4172395b98" compoundref="_generated_8cpp" startline="163" endline="163">Id::threadId</references>
         <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="139" endline="152">debug::StopManager::drainPauseCompleted</referencedby>
         <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">debug::StopManager::drainStepCompleted</referencedby>
-        <referencedby refid="namespacedap_1a336d8b131f80128060f5206c3c233455" compoundref="_types_8cpp" startline="189" endline="204">getStoppedEvent</referencedby>
+        <referencedby refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" compoundref="_types_8cpp" startline="189" endline="204">getStoppedEvent</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a0323f66302b491c9ca350484ec955f68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
-        <definition>juce::String dap::getExceptionDescription</definition>
+      <memberdef kind="function" id="namespacedap_1a5da53c8fb40e090a02e0748d8afccf11" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String dap::getExceptionDescription</definition>
         <argsstring>(juce::int64 exceptionCode, juce::int64 exceptionAddress)</argsstring>
         <name>getExceptionDescription</name>
         <qualifiedname>dap::getExceptionDescription</qualifiedname>
         <param>
-          <type><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="D:/Poems/JUCE/docs/tagfile.xml">juce::int64</ref></type>
+          <type><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref></type>
           <declname>exceptionCode</declname>
         </param>
         <param>
-          <type><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="D:/Poems/JUCE/docs/tagfile.xml">juce::int64</ref></type>
+          <type><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref></type>
           <declname>exceptionAddress</declname>
         </param>
         <briefdescription>
@@ -896,25 +896,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="dap/Types.cpp" line="206" column="14" bodyfile="dap/Types.cpp" bodystart="206" bodyend="212" declfile="dap/Types.h" declline="208" declcolumn="14"/>
-        <references refid="namespacedap_1a0323f66302b491c9ca350484ec955f68" compoundref="_types_8cpp" startline="206" endline="212">getExceptionDescription</references>
-        <references refid="classjuce_1_1String_1a949625c3152cfe177035772a5ff08559">juce::String::toHexString</references>
+        <location file="dap/Types.cpp" line="206" column="13" bodyfile="dap/Types.cpp" bodystart="206" bodyend="214" declfile="dap/Types.h" declline="208" declcolumn="13"/>
+        <references refid="classjam_1_1String_1a5de66541ad4cb697726b23f7ebf8047e">jam::String::appendBytes</references>
+        <references refid="structjam_1_1Codec_1_1Hex_1afc83cad0e9f68cc697f2b91850516e75">jam::Codec::Hex::appendEncoded</references>
+        <references refid="namespacedap_1a5da53c8fb40e090a02e0748d8afccf11" compoundref="_types_8cpp" startline="206" endline="214">getExceptionDescription</references>
         <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">debug::StopManager::drainExceptionStopped</referencedby>
-        <referencedby refid="namespacedap_1a0323f66302b491c9ca350484ec955f68" compoundref="_types_8cpp" startline="206" endline="212">getExceptionDescription</referencedby>
-        <referencedby refid="class_processor_1aa69c050d1c22366ef2e99cf1e03e65b9" compoundref="_processor_8cpp" startline="793" endline="811">Processor::onExceptionInfo</referencedby>
+        <referencedby refid="namespacedap_1a5da53c8fb40e090a02e0748d8afccf11" compoundref="_types_8cpp" startline="206" endline="214">getExceptionDescription</referencedby>
+        <referencedby refid="class_processor_1aa69c050d1c22366ef2e99cf1e03e65b9" compoundref="_processor_8cpp" startline="796" endline="814">Processor::onExceptionInfo</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a3cc8d3e9a0a173c7d0aafa0471b73731" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string dap::getExceptionStoppedEvent</definition>
-        <argsstring>(const juce::String &amp;exceptionName, const juce::String &amp;description, int threadId)</argsstring>
+      <memberdef kind="function" id="namespacedap_1a4e3d8ee08677431e5578a2887297a017" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String dap::getExceptionStoppedEvent</definition>
+        <argsstring>(std::string_view exceptionName, std::string_view description, int threadId)</argsstring>
         <name>getExceptionStoppedEvent</name>
         <qualifiedname>dap::getExceptionStoppedEvent</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>exceptionName</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>description</declname>
         </param>
         <param>
@@ -930,7 +931,7 @@
 <parametername>exceptionName</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Name from <ref refid="namespacedebug_1a2b622860668f5e41e30cda00fe8ff764" kindref="member">debug::getExceptionName</ref>. </para>
+<para>Name from <ref refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" kindref="member">debug::getExceptionName</ref>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -956,36 +957,36 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="dap/Types.cpp" line="214" column="13" bodyfile="dap/Types.cpp" bodystart="214" bodyend="235" declfile="dap/Types.h" declline="217" declcolumn="13"/>
-        <references refid="namespaceId_1a97fc0e281a26b7bd0b33f00ba7f88286" compoundref="_generated_8cpp" startline="28" endline="28">Id::allThreadsStopped</references>
+        <location file="dap/Types.cpp" line="216" column="13" bodyfile="dap/Types.cpp" bodystart="216" bodyend="235" declfile="dap/Types.h" declline="217" declcolumn="13"/>
+        <references refid="namespaceId_1a2f76c039414a5c3c23a75e1f0c3c8f78" compoundref="_generated_8cpp" startline="28" endline="28">Id::allThreadsStopped</references>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1a05b934be148d8892c4fde1315f44c8f4">Id::description</references>
-        <references refid="namespaceId_1a7d17b52a35c76be4fb253d49def99a67" compoundref="_generated_8cpp" startline="50" endline="50">Id::exception</references>
-        <references refid="namespacedap_1a3cc8d3e9a0a173c7d0aafa0471b73731" compoundref="_types_8cpp" startline="214" endline="235">getExceptionStoppedEvent</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a4e5ad837101ba980975849349f14bc08">Id::description</references>
+        <references refid="namespaceId_1affab26b8757dbcf1536079a5e2d40fb8" compoundref="_generated_8cpp" startline="51" endline="51">Id::exception</references>
+        <references refid="namespacedap_1a4e3d8ee08677431e5578a2887297a017" compoundref="_types_8cpp" startline="216" endline="235">getExceptionStoppedEvent</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a9b4ec5e66274c360356c8239b90e81a1" compoundref="_generated_8cpp" startline="95" endline="95">Id::reason</references>
-        <references refid="namespaceId_1a424c0eeb2bdbe8f028b0daaa017604f0" compoundref="_generated_8cpp" startline="118" endline="118">Id::stopped</references>
-        <references refid="namespaceId_1a287c150cdfda5a8e2deb30b6d987d638">Id::text</references>
-        <references refid="namespaceId_1a340842661a4b1de835c5c21978bdb2c7" compoundref="_generated_8cpp" startline="160" endline="160">Id::threadId</references>
+        <references refid="namespaceId_1a8fbc2ecfd99b6cdc476a5c6e4fe31deb" compoundref="_generated_8cpp" startline="99" endline="99">Id::reason</references>
+        <references refid="namespaceId_1a315baef69f0f77eaf2d1b1fffdfe2903" compoundref="_generated_8cpp" startline="121" endline="121">Id::stopped</references>
+        <references refid="namespaceId_1abfd2ca51157cc2206332942af190fecf">Id::text</references>
+        <references refid="namespaceId_1a68c03d01c04a5feae4fa2f4172395b98" compoundref="_generated_8cpp" startline="163" endline="163">Id::threadId</references>
         <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">debug::StopManager::drainExceptionStopped</referencedby>
-        <referencedby refid="namespacedap_1a3cc8d3e9a0a173c7d0aafa0471b73731" compoundref="_types_8cpp" startline="214" endline="235">getExceptionStoppedEvent</referencedby>
+        <referencedby refid="namespacedap_1a4e3d8ee08677431e5578a2887297a017" compoundref="_types_8cpp" startline="216" endline="235">getExceptionStoppedEvent</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1aa487f84892d5c501840a4dbae03b7800" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string dap::getExceptionOutputEvent</definition>
-        <argsstring>(const juce::String &amp;exceptionName, const juce::String &amp;description)</argsstring>
+      <memberdef kind="function" id="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String dap::getExceptionOutputEvent</definition>
+        <argsstring>(std::string_view exceptionName, std::string_view description)</argsstring>
         <name>getExceptionOutputEvent</name>
         <qualifiedname>dap::getExceptionOutputEvent</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>exceptionName</declname>
         </param>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>description</declname>
         </param>
         <briefdescription>
@@ -997,7 +998,7 @@
 <parametername>exceptionName</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Name from <ref refid="namespacedebug_1a2b622860668f5e41e30cda00fe8ff764" kindref="member">debug::getExceptionName</ref>. </para>
+<para>Name from <ref refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" kindref="member">debug::getExceptionName</ref>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1015,26 +1016,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="dap/Types.cpp" line="237" column="13" bodyfile="dap/Types.cpp" bodystart="237" bodyend="251" declfile="dap/Types.h" declline="225" declcolumn="13"/>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1ad19f6a6a53952f2bacc843fbe7fa6252" compoundref="_generated_8cpp" startline="38" endline="38">Id::category</references>
-        <references refid="namespacedap_1aa487f84892d5c501840a4dbae03b7800" compoundref="_types_8cpp" startline="237" endline="251">getExceptionOutputEvent</references>
+        <location file="dap/Types.cpp" line="237" column="13" bodyfile="dap/Types.cpp" bodystart="237" bodyend="250" declfile="dap/Types.h" declline="225" declcolumn="13"/>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a59dd2b6a521da0f3492a6c3d82f38188" compoundref="_generated_8cpp" startline="38" endline="38">Id::category</references>
+        <references refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" compoundref="_types_8cpp" startline="237" endline="250">getExceptionOutputEvent</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a3c8da0c68c021ababf62dc69bef9488a" compoundref="_identifiers_8h" startline="91">Id::output</references>
-        <references refid="namespaceId_1a7c7348e9f7d639ded9f3bf11241d4bd9" compoundref="_generated_8cpp" startline="111" endline="111">Id::standardError</references>
+        <references refid="namespaceId_1a5b287d40a6a804d4820bf11914ae771d" compoundref="_identifiers_8h" startline="94">Id::output</references>
+        <references refid="namespaceId_1a9bbdc97ba2cc06f1a36f6e46ddb6b749" compoundref="_generated_8cpp" startline="114" endline="114">Id::standardError</references>
         <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">debug::StopManager::drainExceptionStopped</referencedby>
-        <referencedby refid="namespacedap_1aa487f84892d5c501840a4dbae03b7800" compoundref="_types_8cpp" startline="237" endline="251">getExceptionOutputEvent</referencedby>
+        <referencedby refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" compoundref="_types_8cpp" startline="237" endline="250">getExceptionOutputEvent</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1aff116122c81f4bb50a0e85ec69b7f2b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string dap::getProcessEvent</definition>
-        <argsstring>(const juce::String &amp;name, std::uint32_t processId, std::string_view startMethod)</argsstring>
+      <memberdef kind="function" id="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String dap::getProcessEvent</definition>
+        <argsstring>(std::string_view name, std::uint32_t processId, std::string_view startMethod)</argsstring>
         <name>getProcessEvent</name>
         <qualifiedname>dap::getProcessEvent</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1String" kindref="compound" external="D:/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
+          <type>std::string_view</type>
           <declname>name</declname>
         </param>
         <param>
@@ -1080,26 +1081,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="dap/Types.cpp" line="253" column="13" bodyfile="dap/Types.cpp" bodystart="253" bodyend="272" declfile="dap/Types.h" declline="234" declcolumn="13"/>
+        <location file="dap/Types.cpp" line="252" column="13" bodyfile="dap/Types.cpp" bodystart="252" bodyend="269" declfile="dap/Types.h" declline="234" declcolumn="13"/>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="structjam_1_1Format_1a6588bb82effb3fb3138073257057463f">jam::Format::appendDecimal</references>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespacedap_1aff116122c81f4bb50a0e85ec69b7f2b8" compoundref="_types_8cpp" startline="253" endline="272">getProcessEvent</references>
+        <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" compoundref="_types_8cpp" startline="252" endline="269">getProcessEvent</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a7829a3d7043d046e95be43aa739fcb75" compoundref="_generated_8cpp" startline="74" endline="74">Id::isLocalProcess</references>
-        <references refid="namespaceId_1ab17c6c7afce10ee78699a1e23ac7acdf">Id::name</references>
-        <references refid="namespaceId_1af70caa33d97ae32bb25fbe40b32f44b8" compoundref="_generated_8cpp" startline="91" endline="91">Id::process</references>
-        <references refid="namespaceId_1a311af3bbc4a090e4559c3ae6bd0e9325" compoundref="_generated_8cpp" startline="114" endline="114">Id::startMethod</references>
-        <references refid="namespaceId_1ad2c88d15d874c946c2ae101f40a16c85" compoundref="_generated_8cpp" startline="153" endline="153">Id::systemProcessId</references>
-        <referencedby refid="namespacedap_1aff116122c81f4bb50a0e85ec69b7f2b8" compoundref="_types_8cpp" startline="253" endline="272">getProcessEvent</referencedby>
-        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="523" endline="551">Processor::onAttach</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a28aafcd2f5fca270a430feca6c263b67" compoundref="_stop_manager_8cpp" startline="197" endline="227">debug::StopManager::resumeAfterInitialBreak</referencedby>
+        <references refid="namespaceId_1af58553df166bf2506ce043359ba1376c" compoundref="_generated_8cpp" startline="75" endline="75">Id::isLocalProcess</references>
+        <references refid="namespaceId_1ae5be10447e0402a21b9a86f41fabb6d6">Id::name</references>
+        <references refid="namespaceId_1a33173bd9e39b9d1595fbde1f8ae970bc" compoundref="_generated_8cpp" startline="95" endline="95">Id::process</references>
+        <references refid="namespaceId_1a0960f387442a87586def0eac13110c2c" compoundref="_generated_8cpp" startline="117" endline="117">Id::startMethod</references>
+        <references refid="namespaceId_1abb64ab3a7ce6781b8f308f8295d3a002" compoundref="_generated_8cpp" startline="156" endline="156">Id::systemProcessId</references>
+        <referencedby refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" compoundref="_types_8cpp" startline="252" endline="269">getProcessEvent</referencedby>
+        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="520" endline="548">Processor::onAttach</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">debug::StopManager::resumeAfterInitialBreak</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a36ecaf74c4e93e9b1d9f4325dea08262" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string dap::getOutputEvent</definition>
+      <memberdef kind="function" id="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <definition>jam::String dap::getOutputEvent</definition>
         <argsstring>(std::string_view category, std::string_view output)</argsstring>
         <name>getOutputEvent</name>
         <qualifiedname>dap::getOutputEvent</qualifiedname>
@@ -1120,7 +1121,7 @@
 <parametername>category</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>DAP output category. <ref refid="class_processor" kindref="compound">Processor</ref> passes the name of the <ref refid="namespaceId" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">Id</ref> that fired the stream event. </para>
+<para>DAP output category. <ref refid="class_processor" kindref="compound">Processor</ref> passes the name of the <ref refid="namespaceId" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id</ref> that fired the stream event. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1138,18 +1139,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="dap/Types.cpp" line="274" column="13" bodyfile="dap/Types.cpp" bodystart="274" bodyend="287" declfile="dap/Types.h" declline="242" declcolumn="13"/>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
-        <references refid="structjam_1_1JsonWriter_1ae7b63750554be1dd1d7bdec0545d14ec">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1ad19f6a6a53952f2bacc843fbe7fa6252" compoundref="_generated_8cpp" startline="38" endline="38">Id::category</references>
-        <references refid="namespacedap_1a36ecaf74c4e93e9b1d9f4325dea08262" compoundref="_types_8cpp" startline="274" endline="287">getOutputEvent</references>
+        <location file="dap/Types.cpp" line="271" column="13" bodyfile="dap/Types.cpp" bodystart="271" bodyend="284" declfile="dap/Types.h" declline="242" declcolumn="13"/>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
+        <references refid="namespaceId_1a59dd2b6a521da0f3492a6c3d82f38188" compoundref="_generated_8cpp" startline="38" endline="38">Id::category</references>
+        <references refid="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" compoundref="_types_8cpp" startline="271" endline="284">getOutputEvent</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a3c8da0c68c021ababf62dc69bef9488a" compoundref="_identifiers_8h" startline="91">Id::output</references>
-        <referencedby refid="namespacedap_1a36ecaf74c4e93e9b1d9f4325dea08262" compoundref="_types_8cpp" startline="274" endline="287">getOutputEvent</referencedby>
-        <referencedby refid="class_processor_1a964f0cfae95557ad5237e30fafe0e404" compoundref="_processor_8cpp" startline="232" endline="244">Processor::registerOutputEvents</referencedby>
+        <references refid="namespaceId_1a5b287d40a6a804d4820bf11914ae771d" compoundref="_identifiers_8h" startline="94">Id::output</references>
+        <referencedby refid="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" compoundref="_types_8cpp" startline="271" endline="284">getOutputEvent</referencedby>
+        <referencedby refid="class_processor_1a964f0cfae95557ad5237e30fafe0e404" compoundref="_processor_8cpp" startline="233" endline="245">Processor::registerOutputEvents</referencedby>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a091a5bef8652985ca095c5d8873da6f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a5d87a0f56b0772c2956eb9914909e7f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Function</type>
@@ -1157,11 +1158,11 @@
         </templateparamlist>
         <type>void</type>
         <definition>void dap::appendResponse</definition>
-        <argsstring>(std::string &amp;json, int requestSeq, std::string_view command, bool isSuccess, const Function &amp;appendBody)</argsstring>
+        <argsstring>(jam::String &amp;json, int requestSeq, std::string_view command, bool isSuccess, const Function &amp;appendBody)</argsstring>
         <name>appendResponse</name>
         <qualifiedname>dap::appendResponse</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -1239,13 +1240,13 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.h" line="64" column="6" bodyfile="dap/Types.h" bodystart="64" bodyend="72"/>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespacedap_1a7b8aaaf08897d1545f485905b818c572" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</references>
-        <references refid="namespacedap_1acf6d5af6f8b52ae276176784f8255ee7" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
-        <references refid="namespaceId_1ac27768ba6b5854a0ceb8c78bbde739b7">Id::body</references>
+        <references refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" compoundref="_types_8cpp" startline="55" endline="61">appendResponse</references>
+        <references refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" compoundref="_types_8cpp" startline="30" endline="39">appendResponseMembers</references>
+        <references refid="namespaceId_1a56b49473debc0dadf7469180ae20e4c9">Id::body</references>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1ad6158862d04add2ed2457780c3218ff7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a0a78c68c92c57e5612403fdf5d04e54c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Function</type>
@@ -1253,11 +1254,11 @@
         </templateparamlist>
         <type>void</type>
         <definition>void dap::appendEvent</definition>
-        <argsstring>(std::string &amp;json, std::string_view event, const Function &amp;appendBody)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view event, const Function &amp;appendBody)</argsstring>
         <name>appendEvent</name>
         <qualifiedname>dap::appendEvent</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -1311,13 +1312,13 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.h" line="100" column="6" bodyfile="dap/Types.h" bodystart="100" bodyend="108"/>
-        <references refid="namespacedap_1a746c587ede8916be9ae4b54c83bbfdbf" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
-        <references refid="namespacedap_1abef24a43f953f76738d1403d3abb17eb" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</references>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">appendEvent</references>
+        <references refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" compoundref="_types_8cpp" startline="41" endline="46">appendEventMembers</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespaceId_1ac27768ba6b5854a0ceb8c78bbde739b7">Id::body</references>
+        <references refid="namespaceId_1a56b49473debc0dadf7469180ae20e4c9">Id::body</references>
       </memberdef>
-      <memberdef kind="function" id="namespacedap_1a1a49a406f7bc8ed527a5d1e9999994f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Function</type>
@@ -1325,11 +1326,11 @@
         </templateparamlist>
         <type>void</type>
         <definition>void dap::appendRequest</definition>
-        <argsstring>(std::string &amp;json, std::string_view command, const Function &amp;appendArguments)</argsstring>
+        <argsstring>(jam::String &amp;json, std::string_view command, const Function &amp;appendArguments)</argsstring>
         <name>appendRequest</name>
         <qualifiedname>dap::appendRequest</qualifiedname>
         <param>
-          <type>std::string &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -1383,14 +1384,14 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.h" line="125" column="6" bodyfile="dap/Types.h" bodystart="125" bodyend="133"/>
-        <references refid="structjam_1_1JsonWriter_1a3dd6115b3b48e6a722a2c5bcae0cd70e">jam::JsonWriter::appendKey</references>
+        <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="namespacedap_1a1a49a406f7bc8ed527a5d1e9999994f6" compoundref="_types_8h" startline="125" endline="133">appendRequest</references>
-        <references refid="namespacedap_1a9017bb074f243c44e03c5884a4704e9a" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</references>
-        <references refid="namespaceId_1a2333fa49126557436eb1441faf72fd4f" compoundref="_generated_8cpp" startline="30" endline="30">Id::arguments</references>
-        <referencedby refid="namespacedap_1a1a49a406f7bc8ed527a5d1e9999994f6" compoundref="_types_8h" startline="125" endline="133">appendRequest</referencedby>
+        <references refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" compoundref="_types_8h" startline="125" endline="133">appendRequest</references>
+        <references refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" compoundref="_types_8cpp" startline="48" endline="53">appendRequestMembers</references>
+        <references refid="namespaceId_1a79c28cb5510f5c83ee6fef5c8e99e8be" compoundref="_generated_8cpp" startline="30" endline="30">Id::arguments</references>
+        <referencedby refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" compoundref="_types_8h" startline="125" endline="133">appendRequest</referencedby>
         <referencedby refid="namespacedap_1a026ee303448d3d1778a79fc03e223438" compoundref="_types_8h" startline="143" endline="150">getRequest</referencedby>
-        <referencedby refid="class_processor_1a28403704dc0835af3681e56345b85d2e" compoundref="_processor_8cpp" startline="478" endline="500">Processor::launchInTerminal</referencedby>
+        <referencedby refid="class_processor_1ab36c8ed5d28dae3a0ebecd5c2afaa78c" compoundref="_processor_8cpp" startline="475" endline="497">Processor::launchInTerminal</referencedby>
       </memberdef>
       <memberdef kind="function" id="namespacedap_1a026ee303448d3d1778a79fc03e223438" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1398,7 +1399,7 @@
             <type>typename Function</type>
           </param>
         </templateparamlist>
-        <type><ref refid="structjam_1_1JsonDocument" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref></type>
+        <type><ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref></type>
         <definition>jam::JsonDocument dap::getRequest</definition>
         <argsstring>(std::string_view command, const Function &amp;appendArguments)</argsstring>
         <name>getRequest</name>
@@ -1448,9 +1449,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="dap/Types.h" line="143" column="19" bodyfile="dap/Types.h" bodystart="143" bodyend="150"/>
-        <references refid="namespacedap_1a1a49a406f7bc8ed527a5d1e9999994f6" compoundref="_types_8h" startline="125" endline="133">appendRequest</references>
+        <references refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" compoundref="_types_8h" startline="125" endline="133">appendRequest</references>
         <references refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" compoundref="_types_8cpp" startline="81" endline="91">getRequest</references>
-        <references refid="structjam_1_1JsonDocument_1a1343aea261139b22b9cc95844519d8cb">jam::JsonDocument::parse</references>
+        <references refid="structjam_1_1JsonDocument_1a2ed361451b7b8fa0c5cee3844e0c29e7">jam::JsonDocument::parse</references>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -1,24 +1,28 @@
 #pragma once
-#include <JuceHeader.h>
+#include <jam.h>
+#include "WHATDBGModel.h"
 #include "debug/Session.h"
 #include "debug/BreakpointManager.h"
 #include "debug/VariableManager.h"
 #include "debug/StopManager.h"
-#include "dap/Types.h"
 
-class Processor : private jam::AsyncUpdater
+/** Engine context of the adapter. It reads the DAP requests, drives the debug session, and writes the DAP messages.
+ *
+ *  jam::SerialContext gives the serial context, so the session is used on one thread only.
+ */
+class Processor : private jam::SerialContext
 {
 public:
-    /** Registers the command, cancellation, engine event, launch channel, and output event handlers.
+    /** Registers the command, engine event, launch channel, and output event handlers.
      *
      *  On Windows it adds setBreakpoints to the deferrals. It sets the stdin callback, which triggers
      *  the engine context and wakes the session. At the end of stdin, the callback stores Id::isInputClosed
      *  with release order, then notifies the engine context and the session.
      */
-    Processor ();
+    Processor();
 
     /** Calls releaseResources, which shuts the session down on the engine context. */
-    ~Processor () override;
+    ~Processor() override;
 
     /** Starts the adapter with the sidecar directory of the debug engine.
      *
@@ -27,53 +31,119 @@ public:
      *
      *  @param sidecarDirectory  Directory that Session::initialize receives. The request carries it as its path argument.
      */
-    void prepare (const juce::File& sidecarDirectory);
+    void prepare (const jam::File& sidecarDirectory);
 
 private:
     /** Closes stdio, drops a queued update, and waits until the engine context runs the releaseResources request.
      *
      *  The destructor calls it. onReleaseResources shuts the session down.
      */
-    void releaseResources ();
+    void releaseResources();
 
-    /** Runs process on the engine context. jam::AsyncUpdater calls it on its serial context.
+    /** Runs process on the engine context. jam::SerialContext calls it on its serial context.
      *  Triggers that arrive before the call give one call.
      */
-    void handleAsyncUpdate () override;
+    void handleAsyncUpdate() override;
 
     /** Runs one pass of the adapter loop on the engine context.
      *
      *  A pass applies the pending input, calls drainInputClosed, then runs the lifecycle request in requests, if one waits.
-     *  It polls the engine when isPolling is true. Otherwise it drains the launch channel.
-     *  It applies the pending input again when a stop reason is set.
-     *  It emits the stop messages, then checks the terminate deadline.
-     *  It schedules the next pass when isRunning is set and isPolling is true.
+     *  When isPolling is true, it polls the engine and then calls drainOutput. Otherwise it drains the launch channel.
+     *  Then it sends the stop messages. It applies the pending input again for a stop: before the stop drain
+     *  when that drain resumes the target (initial break, break-in), and after it for each other stop.
+     *  Last, it sends the exit events and checks the terminate deadline.
+     *  It schedules the next pass when isRunning is set, and isPolling is true or stdin has closed.
      */
-    void process ();
+    void process();
 
     /** Tells whether the engine polls for events.
      *
-     *  @return true while the target runs or launches, or while a terminate deadline is pending.
+     *  @return true while isRunning is set, and the target runs or launches or a terminate deadline is pending.
      */
-    bool isPolling () const;
+    bool isPolling() const;
 
+    /** Tells whether the target executes or starts.
+     *
+     *  @return true when the execution state is running or launching.
+     */
+    bool isTargetRunning() const;
+
+    /** Returns the execution state that the model holds. */
+    debug::ExecutionState getExecutionState() const;
+
+    /** Sends the output that the target wrote.
+     *
+     *  While the target runs, it reads each stream once, so continuous output cannot hold the pass.
+     *  When that read gave bytes, it wakes the next poll. When the target does not run, it reads until
+     *  no stream has bytes, so the output leaves before the stopped or exited event.
+     */
+    void drainOutput();
+
+    /** Makes the thread of the request current. A request with no threadId changes nothing.
+     *
+     *  @param document  Request document of a stackTrace or step command.
+     */
+    void setCurrentThread (const jam::JsonDocument& document);
+
+    /** Returns the sequence number of a request. The response repeats it as request_seq.
+     *
+     *  @param request  Request document.
+     *  @return Value of the seq member.
+     */
     static int getRequestSeq (const jam::JsonDocument& request);
 
+    /** Returns a number member of an object, or zero when the object does not have it.
+     *
+     *  @tparam NumberType  Type of the returned number.
+     *  @param request      Document that holds the object.
+     *  @param object       Object that can hold the member.
+     *  @param key          Name of the member.
+     *  @return The number, or zero when the member is absent.
+     */
     template <typename NumberType>
     static NumberType getNumber (const jam::JsonDocument& request, const jam::Document::Element& object, const jam::Identifier& key)
     {
-        return request.contains (object, jam::Strings::getView (key.toString ())) ? jam::String::getNumber<NumberType> (request.getView (request.get (object, jam::Strings::getView (key.toString ())))) : NumberType {};
+        return request.contains (object, key) ? jam::String::getNumber<NumberType> (request.getView (request.get (object, key))) : NumberType {};
     }
 
-    static jam::String getText (const jam::JsonDocument& request, const jam::Document::Element& object, const jam::Identifier& key);
+    /** Returns a text member of an object as a view into the document, or an empty view when the object does not have it.
+     *
+     *  @param request  Document that holds the object and owns the text.
+     *  @param object   Object that can hold the member.
+     *  @param key      Name of the member.
+     *  @return The text, valid while request lives.
+     */
+    static std::string_view getText (const jam::JsonDocument& request, const jam::Document::Element& object, const jam::Identifier& key);
 
+    /** Appends the Locals scope object of a scopes response.
+     *
+     *  @param json       Output text that receives the object.
+     *  @param localsRef  Variables reference of the locals.
+     */
     static void appendLocalsScope (jam::String& json, int localsRef);
 
+    /** Stores the process ID of the attached target, and the execution state that follows an attach.
+     *
+     *  Windows sets launching, because dbgeng reports the initial break later. The other platforms
+     *  set stopped with the initialBreak stop reason, because the attach stops the target.
+     *
+     *  @param pid  OS process ID of the target.
+     */
     void setAttachedState (std::uint32_t pid);
 
+    /** Returns the arguments object of a request, or an empty object when the request has none.
+     *
+     *  @param request  Request document.
+     *  @return The arguments object. It is never absent, so a handler reads each member without a check.
+     */
     static const jam::Document::Element& getArguments (const jam::JsonDocument& request);
 
-    void onCommand (const jam::JsonDocument& document);
+    /** Runs the handler that commands holds for a command. An unknown command gets an error response.
+     *
+     *  @param command   Name of the command.
+     *  @param document  Request document.
+     */
+    void onCommand (const jam::Identifier& command, const jam::JsonDocument& document);
 
     /** Handles the client reply to the runInTerminal request.
      *
@@ -89,19 +159,21 @@ private:
      *  On Windows, a request whose command is in deferrals does not run while the target runs or launches.
      *  When the target runs and no break-in is pending, the call sets the break-in flag.
      *  It then interrupts the target.
-     *  The caller, applyPendingRequests, leaves the frame of a deferred request in the input ring.
+     *  The caller, drainPendingRequests, leaves the frame of a deferred request in the input ring.
      *  Every other request runs at once through onCommand.
      *
+     *  @param command  Name of the command.
      *  @param request  Request document.
+     *  @return false when the request is deferred. The frame then stays in the input ring. true when it ran.
      */
-    void onRequest (const jam::JsonDocument& request);
+    bool onRequest (const jam::Identifier& command, const jam::JsonDocument& request);
 
     /** Tells whether a request must wait.
      *
-     *  @param request  Request document.
-     *  @return true when its command is in deferrals and the execution state is running or launching.
+     *  @param command  Name of the command.
+     *  @return true when the command is in deferrals and the execution state is running or launching.
      */
-    bool isDeferred (const jam::JsonDocument& request) const;
+    bool isDeferred (const jam::Identifier& command) const;
 
     /** Applies the requests that wait in the input ring, in arrival order.
      *
@@ -111,20 +183,24 @@ private:
      *  when a stop reason is set. drainProcessExited calls it when the process exits. drainInputClosed
      *  calls it at the end of stdin.
      */
-    void applyPendingRequests ();
+    void drainPendingRequests();
 
+    /** Initializes the session with the sidecar directory of the request. A failure sets the exit code to 1 and clears isRunning. */
     void onPrepare (const jam::JsonDocument& document);
 
+    /** Shuts the session down with the mode of getEndModeForExit, and sets the idle state. */
     void onReleaseResources (const jam::JsonDocument& document);
 
+    /** Stores whether the client supports runInTerminal, then sends the capabilities and the initialized event. */
     void onInitialize (const jam::JsonDocument& document);
 
+    /** Starts the target. The internalConsole setting selects launchInConsole. Any other value selects launchInTerminal. */
     void onLaunch (const jam::JsonDocument& document);
 
     /** Starts the target with Session::launch, for the internalConsole setting.
      *
-     *  On success it adds the search paths, sets the launching state, and records the target
-     *  program. It sends a successful launch response. On failure it sends a failed launch response.
+     *  On success it adds the search paths, sets the launching state, and stores the program path in the
+     *  model. It sends a successful launch response. On failure it sends a failed launch response.
      *
      *  @param seq      Sequence number of the launch request.
      *  @param program  Program path from the launch arguments.
@@ -138,53 +214,91 @@ private:
      *  When the client does not support runInTerminal, it sends a failed launch response.
      *
      *  @param seq      Sequence number of the launch request.
-     *  @param program  Program path from the launch arguments.
+     *  @param program  Program path from the launch arguments. An empty path gives a failed launch response.
      *  @param console  Console setting. externalTerminal selects an external terminal. Any other
      *                  value selects the integrated terminal.
-     *  @param cwd      Working directory. Adds the search paths and sends it to the client when not empty.
+     *  @param cwd      Working directory. It goes to the client. Adds the search paths when not empty.
      */
-    void launchInTerminal (int seq, const jam::String& program, const jam::String& console, const jam::String& cwd);
+    void launchInTerminal (int seq, const jam::String& program, std::string_view console, const jam::String& cwd);
 
+    /** Attaches to the process ID of the request, then sends the response and the process event. */
     void onAttach (const jam::JsonDocument& document);
 
+    /** Adds the working directory to the search paths of the session. An empty directory adds nothing.
+     *
+     *  @param cwd  Working directory from the launch or attach arguments.
+     */
     void addSearchPaths (const jam::String& cwd);
 
+    /** Stores that the client finished its configuration, which lets the initial break resume. */
     void onConfigurationDone (const jam::JsonDocument& document);
 
+    /** Ends the debug session for the disconnect and terminate commands.
+     *
+     *  A live target that must end is terminated, and the terminate deadline starts. In every other
+     *  case isRunning is cleared at once, and getEndModeForExit selects how the session ends.
+     *  While a terminate deadline is pending, the call sends the response only.
+     *
+     *  @param document     Request document. Its terminateDebuggee argument can ask for the end of the target.
+     *  @param isTerminate  true for the terminate command, which always ends the target.
+     */
     void onDisconnect (const jam::JsonDocument& document, bool isTerminate);
 
+    /** Replaces the breakpoints of one source file, then sends the breakpoint events that a reload gives. */
     void onSetBreakpoints (const jam::JsonDocument& document);
 
+    /** Sends the threads of the target. */
     void onThreads (const jam::JsonDocument& document);
 
+    /** Makes the thread of the request current, and sends its stack frames. */
     void onStackTrace (const jam::JsonDocument& document);
 
+    /** Sends the Locals scope of the frame in the request. */
     void onScopes (const jam::JsonDocument& document);
 
+    /** Sends the variables that the variables reference of the request names. */
     void onVariables (const jam::JsonDocument& document);
 
+    /** Resumes a stopped target, and clears a pending step.
+     *
+     *  When the target is not stopped, it sends an error response.
+     */
     void onContinue (const jam::JsonDocument& document);
 
-    void onNext (const jam::JsonDocument& document);
+    /** Runs one step of a stopped target, for the next, stepIn, and stepOut commands.
+     *
+     *  It makes the thread of the request current and resets the variable references first.
+     *  When the target is not stopped, it sends an error response.
+     *
+     *  @param command   Name of the command. The response repeats it.
+     *  @param document  Request document.
+     *  @param step      Session member that starts the step.
+     */
+    void onStep (const jam::Identifier& command, const jam::JsonDocument& document, void (debug::Session::*step)() noexcept);
 
-    void onStepIn (const jam::JsonDocument& document);
-
-    void onStepOut (const jam::JsonDocument& document);
-
+    /** Interrupts a running target. The stopped event follows when the engine reports the stop.
+     *
+     *  A stop that the adapter resumes by itself (initial break, break-in) counts as running. The pause then
+     *  stays pending until the target stops. The response reports the result of Session::interrupt.
+     *  A target that is stopped already, or a pause that is pending already, gets a successful response only.
+     *  Any other state gets a failed response.
+     */
     void onPause (const jam::JsonDocument& document);
 
+    /** Evaluates an expression in the frame of the request. An empty result gives an error response. */
     void onEvaluate (const jam::JsonDocument& document);
 
+    /** Sends the name and the description of the last exception that the model holds. */
     void onExceptionInfo (const jam::JsonDocument& document);
 
     /** Adds the handler of each DAP command to commands. The constructor calls it. */
-    void registerCommands ();
+    void registerCommands();
 
     /** Adds the handlers of the engine events: targetProcessId, exited, terminated, running, and breakpointLocationFound.
      *
-     *  The exited handler calls session.drainOutput before it stores the exit code.
+     *  The running handler interrupts the target again while a pause is pending.
      */
-    void registerEvents ();
+    void registerEvents();
 
     /** Registers the handlers for the launch channel: runInTerminal, didAttach, and error.
      *
@@ -192,35 +306,35 @@ private:
      *  not poll. didAttach sets the attached state and sends the successful launch response.
      *  error sends a failed launch response that carries its text.
      */
-    void registerLauncherEvents ();
+    void registerLauncherEvents();
 
     /** Registers the handlers that send the console, standardOutput, and standardError events as DAP output events. */
-    void registerOutputEvents ();
+    void registerOutputEvents();
 
-    /** Emits the exited and terminated events once. It marks the execution state exited.
+    /** Emits the exited and terminated events once, when the execution state is exited.
      *
-     *  It also clears isRunning and the terminate deadline. applyPendingRequests runs first,
-     *  before the exit events are added. Nothing happens once the state is exited.
+     *  It also clears isRunning and the terminate deadline. drainPendingRequests runs first,
+     *  before the exit events are added. Nothing happens once isRunning is 0.
      */
-    void drainProcessExited ();
+    void drainProcessExited();
 
-    /** Forces the exited state when the terminate deadline passes before the exit event.
+    /** Ends the run when the terminate deadline passes before the exit event. It clears the deadline and isRunning.
      *
      *  process calls it on each pass. onDisconnect sets the deadline when it terminates the debuggee.
      */
-    void drainTerminateTimeout ();
+    void drainTerminateTimeout();
 
-    /** Clears isRunning when stdin has closed, unless a terminate or a break-in is pending.
+    /** Clears isRunning when stdin has closed, unless a terminate is pending, the target launches, or a break-in of a running target is pending.
      *
      *  process calls it on each pass. When isInputClosed is not 0, it applies the pending input first.
      *  The acquire load pairs with the release store in the stdin callback.
      *  Frames the readiness context wrote before the end of stdin are in the input ring when the pass applies them.
      *  A pending terminate keeps the passes running, so drainProcessExited or drainTerminateTimeout can run.
      *  The frames behind a deferred request stay in the input ring until the target stops.
-     *  A pending break-in keeps the passes running, so a later pass applies them.
+     *  A launch or a pending break-in keeps the passes running, so a later pass applies them.
      *  It runs before the lifecycle request, so a releaseResources pass applies the pending input before session.shutdown.
      */
-    void drainInputClosed ();
+    void drainInputClosed();
 
     /** Writes one DAP message to the stdio output.
      *
@@ -249,7 +363,7 @@ private:
      *
      *  @return The end mode.
      */
-    debug::EndMode getEndModeForExit () const noexcept;
+    debug::EndMode getEndModeForExit() const noexcept;
 
     WHATDBGModel& model { *WHATDBGModel::getInstance() };
 
@@ -264,12 +378,12 @@ private:
     /** Command names that onRequest defers while the target runs or launches. Windows adds
      *  setBreakpoints. macOS adds none.
      */
-    jam::Strings deferrals;
+    jam::Array<jam::Identifier> deferrals;
 
-    /** Single-slot mailbox of the prepare and releaseResources requests.
+    /** One slot for the prepare and releaseResources requests.
      *
      *  A write replaces an unread request, and the replaced request is deleted. process reads one request on each pass.
-     *  The stdio requests do not use this mailbox.
+     *  The stdio requests do not use this slot.
      */
     std::atomic<jam::JsonDocument*> requests { nullptr };
 
@@ -280,17 +394,11 @@ private:
      *
      *  registerCommands fills it. onCommand looks up each request here. An unknown command gets an error response.
      */
-    jam::Function::Map<jam::String, jam::Function::pointerCapacity, void (const jam::JsonDocument&)> commands;
-
-    /** Maps the disconnect and terminate command names to Session::cancel.
-     *
-     *  applyPendingRequests calls the entry for a command before it routes the request.
-     */
-    jam::Function::Map<jam::String, jam::Function::pointerCapacity, void ()> cancellations;
+    jam::Function::Map<jam::Identifier, jam::Function::pointerCapacity, void (const jam::JsonDocument&)> commands;
 
     /** Time, in milliseconds, that the adapter waits for the target to exit after a terminate request.
      *
-     *  onDisconnect sets the deadline from this value. drainTerminateTimeout forces the exit state at the deadline.
+     *  onDisconnect sets the deadline from this value. drainTerminateTimeout ends the run at the deadline.
      */
     static constexpr std::uint32_t terminateTimeoutMs { 5000 };
 
@@ -301,20 +409,14 @@ private:
      */
     static constexpr std::uint32_t pollTimeoutMs { 50 };
 
-    /** Program path of the launch request. launchInConsole and launchInTerminal store it.
-     *
-     *  process passes it to stopManager.onStop on each pass.
-     */
-    jam::String targetProgram;
-
     /** Adapter channel: stdin for the input, stdout for the output.
      *
-     *  prepare opens it, and releaseResources closes it. applyPendingRequests reads its input ring.
+     *  prepare opens it, and releaseResources closes it. drainPendingRequests reads its input ring.
      *  addMessage writes its output. Its stdin callback triggers the engine context and wakes the session.
      *  The end of stdin ends the run through drainInputClosed, unless a terminate or a break-in is pending.
      *  It is the last member, so it is destroyed first.
      */
     jam::StdioServer stdio;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)
+    JAM_DECLARE_NON_COPYABLE (Processor)
 };

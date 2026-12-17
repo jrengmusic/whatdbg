@@ -1,0 +1,420 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="debug_2_session_8h" kind="file" language="C++">
+    <compoundname>Session.h</compoundname>
+    <includes local="no">JuceHeader.h</includes>
+    <includes refid="_state_8h" local="yes">State.h</includes>
+    <includes local="no">lldb/API/LLDB.h</includes>
+    <includedby refid="_processor_8h" local="yes">Processor.h</includedby>
+    <includedby refid="_breakpoint_manager_8h" local="yes">debug/BreakpointManager.h</includedby>
+    <includedby refid="debug_2_session_8cpp" local="yes">debug/Session.cpp</includedby>
+    <includedby refid="_session_pretty_print_8cpp" local="yes">debug/SessionPrettyPrint.cpp</includedby>
+    <includedby refid="_session_pretty_print__mac_8cpp" local="yes">debug/SessionPrettyPrint_mac.cpp</includedby>
+    <includedby refid="_session__mac_8cpp" local="yes">debug/Session_mac.cpp</includedby>
+    <includedby refid="_stop_manager_8h" local="yes">debug/StopManager.h</includedby>
+    <includedby refid="_variable_manager_8h" local="yes">debug/VariableManager.h</includedby>
+    <incdepgraph>
+      <node id="8">
+        <label>../WHATDBGModel.h</label>
+        <link refid="_w_h_a_t_d_b_g_model_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>debug/Session.h</label>
+        <link refid="debug_2_session_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>State.h</label>
+        <link refid="_state_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="4">
+        <label>../generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="5">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="2">
+        <label>JuceHeader.h</label>
+      </node>
+      <node id="9">
+        <label>lldb/API/LLDB.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="5">
+        <label>Main.cpp</label>
+        <link refid="_main_8cpp"/>
+      </node>
+      <node id="3">
+        <label>Processor.cpp</label>
+        <link refid="_processor_8cpp"/>
+      </node>
+      <node id="2">
+        <label>Processor.h</label>
+        <link refid="_processor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Whatdbg.cpp</label>
+        <link refid="_whatdbg_8cpp"/>
+      </node>
+      <node id="4">
+        <label>Whatdbg.h</label>
+        <link refid="_whatdbg_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>debug/BreakpointManager.cpp</label>
+        <link refid="_breakpoint_manager_8cpp"/>
+      </node>
+      <node id="7">
+        <label>debug/BreakpointManager.h</label>
+        <link refid="_breakpoint_manager_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>debug/Session.cpp</label>
+        <link refid="debug_2_session_8cpp"/>
+      </node>
+      <node id="1">
+        <label>debug/Session.h</label>
+        <link refid="debug_2_session_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>debug/SessionPrettyPrint.cpp</label>
+        <link refid="_session_pretty_print_8cpp"/>
+      </node>
+      <node id="13">
+        <label>debug/SessionPrettyPrint_mac.cpp</label>
+        <link refid="_session_pretty_print__mac_8cpp"/>
+      </node>
+      <node id="14">
+        <label>debug/Session_mac.cpp</label>
+        <link refid="_session__mac_8cpp"/>
+      </node>
+      <node id="10">
+        <label>debug/StopManager.cpp</label>
+        <link refid="_stop_manager_8cpp"/>
+      </node>
+      <node id="9">
+        <label>debug/StopManager.h</label>
+        <link refid="_stop_manager_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>debug/VariableManager.cpp</label>
+        <link refid="_variable_manager_8cpp"/>
+      </node>
+      <node id="15">
+        <label>debug/VariableManager.h</label>
+        <link refid="_variable_manager_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classdebug_1_1_session" prot="public">debug::Session</innerclass>
+    <innernamespace refid="namespacedebug">debug</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_state_8h" kindref="compound">State.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;dbgeng.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_loader_8h" kindref="compound">Loader.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_callbacks_8h" kindref="compound">Callbacks.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;lldb/API/LLDB.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacedebug" kindref="compound">debug</ref></highlight></codeline>
+<codeline lineno="16"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90a" kindref="member">EndMode</ref></highlight></codeline>
+<codeline lineno="29"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30" refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90aa1459e53d3fbaa95cebaf90860dd7a259" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>terminate,<sp/><sp/></highlight></codeline>
+<codeline lineno="31" refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90aab6bc015ea9587c510c9017988e94e60d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90aab6bc015ea9587c510c9017988e94e60d" kindref="member">detach</ref>,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="32" refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90aa831996cebc6c9bf7687e922c3437be69" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90aa831996cebc6c9bf7687e922c3437be69" kindref="member">passive</ref><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="33"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="namespacedebug_1aee0526408c2ffc82c78a9e7ed793c19e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacedebug_1aee0526408c2ffc82c78a9e7ed793c19e" kindref="member">BreakpointLocation</ref><sp/>=<sp/><ref refid="structjam_1_1Union" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Union</ref>&lt;std::int32_t,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>engineId</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::uint16_t&gt;;<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>resolvedLine</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="classdebug_1_1_session" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdebug_1_1_session_1ad92ef09b872c9227e38a6efdd4d8a837" kindref="member">Session</ref></highlight></codeline>
+<codeline lineno="69"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classdebug_1_1_session_1ad92ef09b872c9227e38a6efdd4d8a837" kindref="member">Session</ref><sp/>();</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classdebug_1_1_session_1ad92ef09b872c9227e38a6efdd4d8a837" kindref="member">~Session</ref><sp/>();</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81" refid="classdebug_1_1_session_1ad35eb7e29f550d63f5003087e9ef305c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1ad35eb7e29f550d63f5003087e9ef305c" kindref="member">maximumPeriodMilliseconds</ref><sp/>{<sp/>1.0<sp/>};</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a6ffa2e4ee0e8de2ff6282ce0b9407642" kindref="member">initialize</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>sidecarDir)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a09add0ed7eafe397ff1812dd3fb68601" kindref="member">launch</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>program)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="classdebug_1_1_session_1a982bdc7006835b27fef89682538155ac" kindref="member">createCommFile</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a0256ab4b53b6d1b4056adf934833d156" kindref="member">attach</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>processId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a9f7c2e504324a2f1f505ce8797878835" kindref="member">resume</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a4f8f6c065eb08299a27bd7e7aebbea63" kindref="member">pollEvents</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>timeoutMs)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a46fe0c92fd2edc5251d39acf04b8ea34" kindref="member">shutdown</ref><sp/>(<ref refid="namespacedebug_1aab09b241f8fb72619277ebf5bf0ec90a" kindref="member">EndMode</ref><sp/>mode)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1af8ec527c933d6a3b512337ee80efc530" kindref="member">wake</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a4498e4230a34dd3723f57a92801517c2" kindref="member">cancel</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a3c9645d4da23d16897a45b18f0b30dc0" kindref="member">resetCancel</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1aa980c166c6c34e835ef5100e37ae901e" kindref="member">drainOutput</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1aea85a71c179cb2babbeffb17a34d50df" kindref="member">drainLauncherOutput</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight></codeline>
+<codeline lineno="262" refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref><sp/><ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">events</ref>;</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>──<sp/>Breakpoint<sp/>API<sp/>(used<sp/>by<sp/>BreakpointManager)<sp/>─────────────────────</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacestd" kindref="compound">std</ref>::optional&lt;<ref refid="namespacestd" kindref="compound">std</ref>::int32_t&gt;<sp/><ref refid="classdebug_1_1_session_1a00245f416fba22c5bd673c0df8b85ecb" kindref="member">addBreakpoint</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint64_t<sp/>offset)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacestd" kindref="compound">std</ref>::optional&lt;<ref refid="namespacedebug_1aee0526408c2ffc82c78a9e7ed793c19e" kindref="member">BreakpointLocation</ref>&gt;<sp/><ref refid="classdebug_1_1_session_1a6b574ad43691eedbe966a9722427e7b4" kindref="member">addBreakpointByLocation</ref><sp/>(const<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>filePath,</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacestd" kindref="compound">std</ref>::uint16_t<sp/><sp/><sp/><sp/><sp/><sp/>line)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"></highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::Result<sp/><ref refid="classdebug_1_1_session_1a066eb66ab2b227b7e8ce6b1062e4d105" kindref="member">removeBreakpoint</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::int32_t<sp/>engineId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::Result<sp/><ref refid="classdebug_1_1_session_1a400fe52da5f07f0aea8294b1e7999da7" kindref="member">loadModuleSymbols</ref><sp/>(const<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>imageName)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::Result<sp/><ref refid="classdebug_1_1_session_1a2504936da63d0f76c0d9b77ba6948c57" kindref="member">forceReloadAllSymbols</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"></highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a401d91f0d5879904f6c5bffeaee9b924" kindref="member">stepOver</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"></highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a756fef2e7094d63e493078142b41da6b" kindref="member">stepInto</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"></highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a25ed0420e8b12129a89856f4782dcc7d" kindref="member">stepOut</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"></highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a40802e21c63e63c2bdfaa8b2857a78c4" kindref="member">interrupt</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>processId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"></highlight></codeline>
+<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1af2bdc5593be87d27425d76257a785fc1" kindref="member">terminateDebuggee</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>processId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="394"><highlight class="normal"></highlight></codeline>
+<codeline lineno="404"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a6444fd6ea12fe3773ac54485a0a5b4bf" kindref="member">appendSymbolPath</ref><sp/>(const<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>path)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="405"><highlight class="normal"></highlight></codeline>
+<codeline lineno="415"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a3df23340473026e37a3ff08560e313b4" kindref="member">appendSourcePath</ref><sp/>(const<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>path)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="416"><highlight class="normal"></highlight></codeline>
+<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a6523ae85d1b3e82d5e8dee19841208b9" kindref="member">appendStackFrames</ref><sp/>(<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>maxFrames,<sp/>const<sp/><ref refid="namespacestd" kindref="compound">std</ref>::function&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex)&gt;&amp;<sp/>addFrame)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="446"><highlight class="normal"></highlight></codeline>
+<codeline lineno="463"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a6f9a959a858c82c5e7eb9521cbd5bf03" kindref="member">applyToLocals</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex,<sp/>const<sp/><ref refid="namespacestd" kindref="compound">std</ref>::function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/><ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>,<sp/><ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/>value,<sp/><ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/>type,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasChildren,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>symbolIndex)&gt;&amp;<sp/>function)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="464"><highlight class="normal"></highlight></codeline>
+<codeline lineno="480"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1ac8a1055b08658beca0476b1a99eeae16" kindref="member">applyToVariableChildren</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>symbolIndex,<sp/>const<sp/><ref refid="namespacestd" kindref="compound">std</ref>::function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/><ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>,<sp/><ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/>value,<sp/><ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/>type,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasChildren,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>symbolIndex)&gt;&amp;<sp/>function)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="481"><highlight class="normal"></highlight></codeline>
+<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String<sp/><ref refid="classdebug_1_1_session_1ac61df82a03a9392487c396b49da22de5" kindref="member">evaluateExpression</ref><sp/>(const<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>expression,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isHover)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"></highlight></codeline>
+<codeline lineno="521"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a81e5c300dc2ecfc700b990c126fe6b62" kindref="member">appendThreads</ref><sp/>(<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>json)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="522"><highlight class="normal"></highlight></codeline>
+<codeline lineno="533"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/><ref refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" kindref="member">getEventThreadSystemId</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="534"><highlight class="normal"></highlight></codeline>
+<codeline lineno="548"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a0c83c136c18062136abaddc191383bc5" kindref="member">setCurrentThreadBySystemId</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>systemId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="549"><highlight class="normal"></highlight></codeline>
+<codeline lineno="556"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a01eb6eb888c65d4dd30461363bafaf43" kindref="member">resetSymbolGroupCache</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="557"><highlight class="normal"></highlight></codeline>
+<codeline lineno="558"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="564"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1ac566224c9cc9a902fdc6389820b5d07f" kindref="member">sendDidAttach</ref><sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="565"><highlight class="normal"></highlight></codeline>
+<codeline lineno="575"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a49143bfa071e7f4a6bd0f80e2c7dd541" kindref="member">attachLaunchTarget</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>processId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="576"><highlight class="normal"></highlight></codeline>
+<codeline lineno="585" refid="classdebug_1_1_session_1a8ded1b57303165500c8e11796467b703" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::AsyncOutputStream<sp/><ref refid="classdebug_1_1_session_1a8ded1b57303165500c8e11796467b703" kindref="member">launcherOutput</ref>;</highlight></codeline>
+<codeline lineno="586"><highlight class="normal"></highlight></codeline>
+<codeline lineno="591" refid="classdebug_1_1_session_1a9c1c598bb9eda56fe8f0e0e5f6cb1813" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::ByteFIFO<sp/><ref refid="classdebug_1_1_session_1a9c1c598bb9eda56fe8f0e0e5f6cb1813" kindref="member">launcherBytes</ref>;</highlight></codeline>
+<codeline lineno="592"><highlight class="normal"></highlight></codeline>
+<codeline lineno="598" refid="classdebug_1_1_session_1a4fd2c459e912284958dcc5fb0ff5bebf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::AsyncOutputStream<sp/><ref refid="classdebug_1_1_session_1a4fd2c459e912284958dcc5fb0ff5bebf" kindref="member">standardError</ref>;</highlight></codeline>
+<codeline lineno="599"><highlight class="normal"></highlight></codeline>
+<codeline lineno="601" refid="classdebug_1_1_session_1a41501f4c1c2dbb8213a6acd40ae024b2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::ByteFIFO<sp/><ref refid="classdebug_1_1_session_1a41501f4c1c2dbb8213a6acd40ae024b2" kindref="member">standardErrorBytes</ref>;</highlight></codeline>
+<codeline lineno="602"><highlight class="normal"></highlight></codeline>
+<codeline lineno="603"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="605" refid="classdebug_1_1_session_1ab48af2cffc19ef5de40c1bbc4cf0388c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;int&gt;<sp/><ref refid="classdebug_1_1_session_1ab48af2cffc19ef5de40c1bbc4cf0388c" kindref="member">launcherHandle</ref>;</highlight></codeline>
+<codeline lineno="606"><highlight class="normal"></highlight></codeline>
+<codeline lineno="608" refid="classdebug_1_1_session_1a5d25e42d0618126c9076797acf22fbd8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;int&gt;<sp/><ref refid="classdebug_1_1_session_1a5d25e42d0618126c9076797acf22fbd8" kindref="member">standardErrorHandle</ref>;</highlight></codeline>
+<codeline lineno="609"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="610"><highlight class="normal"></highlight></codeline>
+<codeline lineno="611"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="621"><highlight class="normal"><sp/><sp/><sp/><sp/>IDebugSymbolGroup2*<sp/>getOrCreateSymbolGroup<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="622"><highlight class="normal"></highlight></codeline>
+<codeline lineno="631"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setScope<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="632"><highlight class="normal"></highlight></codeline>
+<codeline lineno="640"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;std::int32_t&gt;<sp/>getBreakpointAtInstruction<sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="641"><highlight class="normal"></highlight></codeline>
+<codeline lineno="648"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>disableBreakpointAtInstruction<sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="649"><highlight class="normal"></highlight></codeline>
+<codeline lineno="656"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>applySteppedBreakpoint<sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="657"><highlight class="normal"></highlight></codeline>
+<codeline lineno="665"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>appendUnreportedThreads<sp/>(<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>json)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="666"><highlight class="normal"></highlight></codeline>
+<codeline lineno="667"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a83f7d1068d6d52de2ca049feeedfbdb5" kindref="member">appendStackFrame</ref><sp/>(<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>json,<sp/>const<sp/>DEBUG_STACK_FRAME&amp;<sp/>stackFrame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="668"><highlight class="normal"></highlight></codeline>
+<codeline lineno="669"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String<sp/>getThreadName<sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>systemId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="670"><highlight class="normal"></highlight></codeline>
+<codeline lineno="671"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String<sp/>getFrameName<sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint64_t<sp/>instructionOffset)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="672"><highlight class="normal"></highlight></codeline>
+<codeline lineno="680"><highlight class="normal"><sp/><sp/><sp/><sp/>IDebugClient5*<sp/>getOrCreateDebugClient<sp/>(const<sp/><ref refid="namespacejuce" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce</ref>::File&amp;<sp/>sidecarDir)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="681"><highlight class="normal"></highlight></codeline>
+<codeline lineno="688"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>getOrCreateDebugInterfaces<sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="689"><highlight class="normal"></highlight></codeline>
+<codeline lineno="696"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setDebugInterfaces<sp/>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="697"><highlight class="normal"></highlight></codeline>
+<codeline lineno="709"><highlight class="normal"><sp/><sp/><sp/><sp/>HRESULT<sp/>launchCaptured<sp/>(const<sp/><ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>commandLine)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="710"><highlight class="normal"></highlight></codeline>
+<codeline lineno="716"><highlight class="normal"><sp/><sp/><sp/><sp/>HRESULT<sp/>attachSuspended<sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::uint32_t<sp/>processId)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="717"><highlight class="normal"></highlight></codeline>
+<codeline lineno="719"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacestd" kindref="compound">std</ref>::optional&lt;<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::ScopedComInitialiser&gt;<sp/>comInitialiser;</highlight></codeline>
+<codeline lineno="720"><highlight class="normal"></highlight></codeline>
+<codeline lineno="722"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacestd" kindref="compound">std</ref>::atomic&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">&gt;<sp/>isWaiting<sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="723"><highlight class="normal"></highlight></codeline>
+<codeline lineno="725"><highlight class="normal"><sp/><sp/><sp/><sp/>std::atomic&lt;bool&gt;<sp/>isWakePending<sp/>{<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="726"><highlight class="normal"></highlight></codeline>
+<codeline lineno="731"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::AsyncOutputStream<sp/>standardOutput;</highlight></codeline>
+<codeline lineno="732"><highlight class="normal"></highlight></codeline>
+<codeline lineno="734"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1ByteFIFO" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ByteFIFO</ref><sp/>standardOutputBytes;</highlight></codeline>
+<codeline lineno="735"><highlight class="normal"></highlight></codeline>
+<codeline lineno="736"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>standardOutputPipe<sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="737"><highlight class="normal"></highlight></codeline>
+<codeline lineno="738"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>standardErrorPipe<sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="739"><highlight class="normal"></highlight></codeline>
+<codeline lineno="740"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>launcherPipe<sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="741"><highlight class="normal"></highlight></codeline>
+<codeline lineno="745"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>launcherInput<sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="746"><highlight class="normal"></highlight></codeline>
+<codeline lineno="752"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>connectEvent<sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="753"><highlight class="normal"></highlight></codeline>
+<codeline lineno="759"><highlight class="normal"><sp/><sp/><sp/><sp/>OVERLAPPED<sp/>connectOverlapped<sp/>{};</highlight></codeline>
+<codeline lineno="760"><highlight class="normal"></highlight></codeline>
+<codeline lineno="767"><highlight class="normal"><sp/><sp/><sp/><sp/>jam::SerialContext::Source<sp/>connectSource;</highlight></codeline>
+<codeline lineno="768"><highlight class="normal"></highlight></codeline>
+<codeline lineno="770"><highlight class="normal"><sp/><sp/><sp/><sp/>Loader<sp/>loader;</highlight></codeline>
+<codeline lineno="771"><highlight class="normal"></highlight></codeline>
+<codeline lineno="773"><highlight class="normal"><sp/><sp/><sp/><sp/>OutputCallbacks<sp/>outputCallbacks<sp/>{<sp/><ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">events</ref><sp/>};</highlight></codeline>
+<codeline lineno="774"><highlight class="normal"></highlight></codeline>
+<codeline lineno="778"><highlight class="normal"><sp/><sp/><sp/><sp/>EventCallbacks<sp/>eventCallbacks<sp/>{<sp/><ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">events</ref><sp/>};</highlight></codeline>
+<codeline lineno="779"><highlight class="normal"></highlight></codeline>
+<codeline lineno="781"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ComSmartPtr&lt;IDebugClient5&gt;<sp/>client;</highlight></codeline>
+<codeline lineno="782"><highlight class="normal"></highlight></codeline>
+<codeline lineno="784"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ComSmartPtr&lt;IDebugControl4&gt;<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a5d8add8effb2a9964dbebfd27c9ddd31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">control</ref>;</highlight></codeline>
+<codeline lineno="785"><highlight class="normal"></highlight></codeline>
+<codeline lineno="787"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ComSmartPtr&lt;IDebugSymbols3&gt;<sp/>symbols;</highlight></codeline>
+<codeline lineno="788"><highlight class="normal"></highlight></codeline>
+<codeline lineno="790"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ComSmartPtr&lt;IDebugDataSpaces4&gt;<sp/>dataSpaces;</highlight></codeline>
+<codeline lineno="791"><highlight class="normal"></highlight></codeline>
+<codeline lineno="793"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ComSmartPtr&lt;IDebugSystemObjects&gt;<sp/>systemObjects;</highlight></codeline>
+<codeline lineno="794"><highlight class="normal"></highlight></codeline>
+<codeline lineno="798"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::ComSmartPtr&lt;IDebugSymbolGroup2&gt;<sp/>cachedSymbolGroup;</highlight></codeline>
+<codeline lineno="799"><highlight class="normal"></highlight></codeline>
+<codeline lineno="801"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a0bd79a8d99f82d892b7e4b5792cbee04" kindref="member">cachedFrameIndex</ref><sp/>{<sp/>-1<sp/>};</highlight></codeline>
+<codeline lineno="802"><highlight class="normal"></highlight></codeline>
+<codeline lineno="806"><highlight class="normal"><sp/><sp/><sp/><sp/>std::uint32_t<sp/>unreportedThreadId<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="807"><highlight class="normal"></highlight></codeline>
+<codeline lineno="811"><highlight class="normal"><sp/><sp/><sp/><sp/>std::optional&lt;std::int32_t&gt;<sp/>steppedBreakpointEngineId;</highlight></codeline>
+<codeline lineno="812"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="813"><highlight class="normal"></highlight></codeline>
+<codeline lineno="814"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="823"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1aa6a84e59f8214e493cafedac1bc4a428" kindref="member">cacheFrameVariables</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="824"><highlight class="normal"></highlight></codeline>
+<codeline lineno="825"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a83f7d1068d6d52de2ca049feeedfbdb5" kindref="member">appendStackFrame</ref><sp/>(jam::String&amp;<sp/>json,<sp/>lldb::SBFrame<sp/>frame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameId)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="826"><highlight class="normal"></highlight></codeline>
+<codeline lineno="828" refid="classdebug_1_1_session_1a922702df9f8dcd9fa5309289ed094198" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>lldb::SBDebugger<sp/><ref refid="classdebug_1_1_session_1a922702df9f8dcd9fa5309289ed094198" kindref="member">debugger</ref>;</highlight></codeline>
+<codeline lineno="829"><highlight class="normal"></highlight></codeline>
+<codeline lineno="831" refid="classdebug_1_1_session_1a220e1b58a305fb7356bc036a985939d9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>lldb::SBListener<sp/><ref refid="classdebug_1_1_session_1a220e1b58a305fb7356bc036a985939d9" kindref="member">listener</ref>;</highlight></codeline>
+<codeline lineno="832"><highlight class="normal"></highlight></codeline>
+<codeline lineno="834" refid="classdebug_1_1_session_1a0f54d0f1673664de2ec62a342b93e35b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>lldb::SBBroadcaster<sp/><ref refid="classdebug_1_1_session_1a0f54d0f1673664de2ec62a342b93e35b" kindref="member">broadcaster</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;whatdbg&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="835"><highlight class="normal"></highlight></codeline>
+<codeline lineno="837" refid="classdebug_1_1_session_1a38a1f0d34033a042845854f216b3a994" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>lldb::SBTarget<sp/><ref refid="classdebug_1_1_session_1a38a1f0d34033a042845854f216b3a994" kindref="member">target</ref>;</highlight></codeline>
+<codeline lineno="838"><highlight class="normal"></highlight></codeline>
+<codeline lineno="840" refid="classdebug_1_1_session_1ae99dd46f3d5506b59110dfcf4c1ebb36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>lldb::SBProcess<sp/><ref refid="classdebug_1_1_session_1ae99dd46f3d5506b59110dfcf4c1ebb36" kindref="member">process</ref>;</highlight></codeline>
+<codeline lineno="841"><highlight class="normal"></highlight></codeline>
+<codeline lineno="845" refid="classdebug_1_1_session_1abd8c2f389b2c71687b37402ed0a1ccfe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>lldb::SBValueList<sp/><ref refid="classdebug_1_1_session_1abd8c2f389b2c71687b37402ed0a1ccfe" kindref="member">cachedFrameVariables</ref>;</highlight></codeline>
+<codeline lineno="846"><highlight class="normal"></highlight></codeline>
+<codeline lineno="848" refid="classdebug_1_1_session_1a0bd79a8d99f82d892b7e4b5792cbee04" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_session_1a0bd79a8d99f82d892b7e4b5792cbee04" kindref="member">cachedFrameIndex</ref><sp/>{<sp/>-1<sp/>};</highlight></codeline>
+<codeline lineno="849"><highlight class="normal"></highlight></codeline>
+<codeline lineno="854" refid="classdebug_1_1_session_1a7e5ddceec0223930cf152a9e67f91fd6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/><ref refid="classdebug_1_1_session_1a7e5ddceec0223930cf152a9e67f91fd6" kindref="member">commFile</ref>;</highlight></codeline>
+<codeline lineno="855"><highlight class="normal"></highlight></codeline>
+<codeline lineno="857" refid="classdebug_1_1_session_1aca52e06e99143ed35e0ef40b5d01c5d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/><ref refid="classdebug_1_1_session_1aca52e06e99143ed35e0ef40b5d01c5d1" kindref="member">standardErrorFile</ref>;</highlight></codeline>
+<codeline lineno="858"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="859"><highlight class="normal"></highlight></codeline>
+<codeline lineno="860"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="classdebug_1_1_session_1ad92ef09b872c9227e38a6efdd4d8a837" kindref="member">Session</ref>)</highlight></codeline>
+<codeline lineno="861"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="862"><highlight class="normal"></highlight></codeline>
+<codeline lineno="863"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="debug/Session.h"/>
+  </compounddef>
+</doxygen>
