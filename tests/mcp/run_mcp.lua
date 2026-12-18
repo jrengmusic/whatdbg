@@ -265,15 +265,29 @@ assert (launchShutdownResult.isError ~= true, "launch for shutdown returned erro
 local session3 = launchShutdownResult.structuredContent ~= nil and launchShutdownResult.structuredContent.session or nil
 assert (type (session3) == "string" and #session3 > 0, "launch for shutdown did not return session handle")
 
+local childPids = {}
+
+if vim.fn.has ("win32") == 0 then
+    local pgrepChildren = vim.system ({ "pgrep", "-P", tostring (serverPid) }, { text = true }):wait (2000)
+
+    for childPid in pgrepChildren.stdout:gmatch ("%d+") do
+        childPids[#childPids + 1] = tonumber (childPid)
+    end
+
+    assert (#childPids > 0, "expected a whatdbg child process before server exit")
+end
+
 handle:write (nil)
 local exited = handle:wait (10000)
 assert (exited.code == 0, "server exited with non-zero code: " .. tostring (exited.code))
 
 if vim.fn.has ("win32") == 0 then
     local noChildrenRemain = vim.wait (2000, function ()
-        local pgrepChild = vim.system ({ "pgrep", "-P", tostring (serverPid) }, { text = true }):wait (2000)
-        local pgrepWhatdbg = vim.system ({ "pgrep", "-x", "whatdbg" }, { text = true }):wait (2000)
-        return pgrepChild.code ~= 0 and pgrepWhatdbg.code ~= 0
+        for _, childPid in ipairs (childPids) do
+            if vim.uv.kill (childPid, 0) == 0 then return false end
+        end
+
+        return true
     end, 50)
 
     assert (noChildrenRemain, "whatdbg child process remained after server exit")

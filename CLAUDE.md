@@ -24,11 +24,11 @@
 
 ## Current State
 
-**Last Sprint:** Sprint 41, whatdbg without JUCE: every type of the program is a JAM type, each
-source file includes the one framework header `<jam.h>`, and `cast` generates the module list from
-`## modules`  
+**Last Sprint:** Sprint 42, Stage 2 part B: `jam::ModelContextServer` sends the server `instructions`,
+`tools.json` declares the MCP guidance of whatdbg, and the 46 findings of the adversary audit are
+closed  
 **Date Completed:** 2026-12-18  
-**Status:** The signed macOS arm64 Release build (2026-12-18) is installed in `~/.local/bin` and on GitHub release `v0.0.1`. It builds with no warning and passes the 22 DAP scenarios and the MCP scenario. Not run: the unsigned Release lane, and each Windows build. The last Windows results are from before Sprint 41: 22/22 scenarios (2026-11-17), and scout `benchmark/exit-windows.md` (EVE close and exit under nvim-dap) epoch 6.05 s against 24.94 s.
+**Status:** The unsigned macOS arm64 Release build (2026-12-18) builds with no warning. Lua suites with it: smoke 22/22, MCP `PASS`. The signed Release build of Sprint 41 is installed in `~/.local/bin` and on GitHub release `v0.0.1`. Not run: each Windows build. The last Windows results are from before Sprint 41: 22/22 scenarios (2026-11-17), and scout `benchmark/exit-windows.md` (EVE close and exit under nvim-dap) epoch 6.05 s against 24.94 s.
 
 **Active ODE:** None  
 **Active Debt:** None.
@@ -118,7 +118,6 @@ Doxygen lives in headers; the header is the canonical doc. The `doxygen-writer` 
 - `Source/debug/VariableManager.h` — frameId and variablesReference registry
 - `Source/debug/StopManager.h` — stops table and stop drains
 - `Source/debug/Callbacks.h`, `Source/debug/Loader.h` — [Windows] COM callbacks, sidecar loader
-- `Source/debug/PrettyPrint.h` — shared helpers (`shouldSkipSymbol`, `isTypeNamed`) and the type formatters
 - `Source/dap/Types.h` — DAP message builders
 
 The headers carry doxygen. Header prose is a dedicated pass, run after the audit. The XML index is `docs/xml`.

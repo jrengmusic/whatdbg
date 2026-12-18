@@ -511,6 +511,7 @@ void Processor::launchInTerminal (int seq, const jam::String& program, std::stri
     if (isSupported and program.isNotEmpty())
     {
         addSearchPaths (cwd);
+        const jam::String terminalCwd { cwd.isNotEmpty() ? cwd : jam::File::getCurrentWorkingDirectory().getFullPathName() };
         model.storeValue (model.sessionTag, Id::program, program.c_str(), static_cast<int> (program.size()));
         model.storeValue (model.sessionTag, Id::launchSequenceNumber, seq);
 
@@ -518,7 +519,7 @@ void Processor::launchInTerminal (int seq, const jam::String& program, std::stri
         const jam::Strings args { jam::File::getCurrentExecutableFile().getFullPathName(),
                                   Id::commFileOption, session.createCommFile(), Id::launchTargetOption, program };
 
-        dap::appendRequest (json, dap::nextSeq(), Id::runInTerminal, [&cwd, &args, &type] (jam::String& arguments) { dap::appendRunInTerminalArguments (arguments, type, cwd, args); });
+        dap::appendRequest (json, dap::nextSeq(), Id::runInTerminal, [&terminalCwd, &args, &type] (jam::String& arguments) { dap::appendRunInTerminalArguments (arguments, type, terminalCwd, args); });
     }
     else
     {

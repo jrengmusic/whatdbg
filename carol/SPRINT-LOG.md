@@ -112,6 +112,101 @@
 
 ## SPRINT HISTORY
 
+## Sprint 42: Stage 2 part B of `whatdbg`, the orders of the session, and the adversary audit ✅
+
+**Date:** 2026-12-18
+**Duration:** Not measured. Two sessions and one context compaction.
+**Scope:** `jam/PLAN-jam-clean-room-juce.md` Stage 2 part B (Steps 13.1 and 17.1), the orders of ARCHITECT during the first session, then the 46 findings of `ADVERSARY-whatdbg-juce-free.md`. ARCHITECT, second session: *"FOCUS ON whatdbg and jam grand scheme only"*, *"fix audit findings in adherence to /contract"*, *"whatdbg conformance test, ensure no regression"*, *"comprehensive doxygen pass"*, *"/log commit and push"*, *"build permission granted"*, *"just run conformance test with lua"*.
+
+### Agents Participated
+- CONDUCTOR (first session): Steps 13.1 and 17.1, the orders, the adversary brief.
+- ORACLE (adversary session): the audit, findings F1 to F46.
+- CONDUCTOR (second session): the validation of each finding by read, the delegation, the validation of each return by read, the document fixes, the doxygen corrections, the conformance analysis, this log.
+- Engineer (Claude Code agent, haiku): the fix batches E1 to E6, and the Lua suite runs.
+- Housekeeper (`caroline --mcp`): the doxygen pass, git evidence, the table reads of `jam/index.md`.
+- Instrumentalist (`caroline --mcp`): the `cast` builds of `whatdbg` and `caroline`, the scout run of `benchmark/smoke.md`.
+
+### Key Decisions
+- Ruling 28 (`PLAN-jam-clean-room-juce.md:746`), ARCHITECT: *"start now by wrapping up whatdbg (+mcp), caroline (restart), cast, tit, and so on"*
+- ARCHITECT: *"fold into this sprint @../RFC-mcp-usage-guidance.md"*
+- Ruling 27, ARCHITECT: *"what's aligned with contract? declarative tools.json no 4th args?"*
+- Ruling 23, ARCHITECT: *"agents must need not read --help just to understand what, how, when to use it"*
+- Ruling 30 (`TODO-jam-clean-room-juce.md:62`), ARCHITECT: *"WE HAVE ABANDON LUA FOR TESTING, FORBIDDEN"*. For this sprint only, ARCHITECT: *"just run conformance test with lua"*
+- ARCHITECT: *"remove cast banner for config. cast is now part of jam. jam can only build with cast. no individual banner for each project, remove all"*
+- ARCHITECT, for the build blockers: *"fix it"*
+- ARCHITECT: *"change the banner format like this"*, with ` v0.0.1` after the last row of the art.
+- ARCHITECT, the nvim report: *"libc++abi: terminating due to uncaught exception of type std::out_of_range: Attributes::get: absent key marker"*
+- ARCHITECT: *"this whole sprint havent yet audited, i want adversary"*
+- ARCHITECT, first session: *"NO FUCKING CAST, NO COMMIT"*. Second session: *"/log commit and push"*
+
+### Files Modified
+- `whatdbg/Source/tools.json` — member `instructions`; the tool descriptions; the parameter descriptions. F9 to F12: descriptions of `path` and `line`, `launch` without "stopped at entry", the replace and clear behaviour of `setBreakpoints`, optional `threadId` on `next`, `stepIn` and `stepOut`. 18 tools, no property without a description.
+- `whatdbg/project-info.md` — configure banner row deleted; `installDirectory` (`:50`) is the platform path, no backticks; `clangCl` column in `## release` and `## debug`; `## cmake` column 2 is wider.
+- `whatdbg/cast/cmake.cast` — configure banner deleted; the `list (REMOVE_ITEM …)` and `list (APPEND …)` lines and the `if(WIN32)` install block deleted; `clangCl` fence; `:::install:::` only.
+- `whatdbg/cast/spell.md:79,81` — `@cmake:clangCl`.
+- `whatdbg/CLAUDE.md` — duplicate `PrettyPrint.h` bullet deleted; Current State.
+- `whatdbg/Source/Processor.cpp:514,522` — `runInTerminal` sends the working directory of the adapter when the launch has no `cwd`; `whatdbg/Source/dap/Types.h:187` — the `cwd` parameter line.
+- `whatdbg/tests/mcp/run_mcp.lua:268-294` — the exit check covers only the child PIDs of the server.
+- `whatdbg/.project` — written by the nvim state file writer (`~/.config/nvim/lua/core/project.lua:16`) from the new `Builds/Release` flags.
+- `whatdbg/benchmark/smoke-report.md` — written by the scout run of `benchmark/smoke.md`.
+- Deleted at the log: `ADVERSARY-whatdbg-juce-free.md` (Adversary Report read, Status `Reported`; adversary-writer `SKILL.md:52`) and `RFC-mcp-usage-guidance.md` (consumed by Step 17.1; `PLAN-jam-clean-room-juce.md:4`).
+- `jam/cast/model_context_protocol.md` — row `instructions`; `toolUriPrefix` value `urn:jam:tool:`.
+- `jam/jam_model_context_protocol/server/jam_ModelContextServer.{h,cpp}` — `discover` writes `instructions`; the constructor reads with `getChildByToken`; `listTools` writes straight to the stream; `applyValidMeta` with no bail-out; `FixedSizeFunction` callbacks; `Chars::slash` pointers; `mcp::Message::emptyObject`; doxygen of `addTools`.
+- `jam/jam_model_context_protocol/client/jam_ModelContextClient.cpp` — `Chars::slash` pointer.
+- `jam/cast/code.cast`, `jam/jam_core/system/jam_SystemStats.cpp` — banner format; F18 to F20.
+- `jam/jam_markdown/document/jam_MarkdownWriter.{h,cpp}` — indented code block written as a fenced block; F22 to F28; doxygen.
+- `jam/jam_markdown/document/jam_MarkdownDocument.h` — `minFenceLength` and `minThematicBreakLength`, with doxygen.
+- `jam/jam_gui_basics/commands/jam_CommandManager.{h,cpp}`, `jam/jam_graphics/fonts/jam_Typeface.{h,cpp}`, `jam/jam_graphics/fonts/jam_Font.{h,cpp}`, `jam/cast/graphics.md` — build blockers; F29 to F41.
+- `jam/jam_core/containers/jam_ByteFIFO.{h,cpp}` — a `jam::OutputStream` only; F21 part 2, the bound assert of `write (Callback&&)`; doxygen of `writePendingData`.
+- `jam/jam_audio_devices/audio_io/jam_VirtualDevice.{h,cpp}`, `jam/jam_audio_devices/jam_audio_devices.{h,cpp}`, `jam/cast/audio_devices.md` (new), `jam/cast/spell.md` — `jam::AudioIODevice*`; F42 to F44; generated `Id::virtualDevice`.
+- `jam/jam_tui/processor/jam_RunProcessor.h:260`, `jam/jam_tui/processor/jam_TerminalAppProcessor.h:79`, `caroline/Source/Processor.h:292` — `Id::virtualDevice.toStringView()`.
+- `jam/index.md` — `module_lines` and `submodule_lines` recomputed.
+- `jam/PLAN-jam-clean-room-juce.md`, `jam/TODO-jam-clean-room-juce.md` — grand scheme and tracker.
+- `cast/cmake.cast` and `project-info.md` of `caroline`, `ggwp`, `ling`, `saw`, `scout`, `stamp`, `tit`, `eve/cygwinPTY`, `archetype/cli`, and `archetype/cli/init.cast` — configure banner and `banner` row deleted.
+- Generated by `cast`: `whatdbg/CMakeLists.txt`, `caroline/CMakeLists.txt`, `jam/generated/jam_Banner.cmake`, `jam/generated/jam_ModelContextProtocol.h`, `jam/generated/jam_AudioDevices.{h,cpp}`.
+- `whatdbg/ADVERSARY-cast-juce-free-part-a.md` (wrong subject) is gone.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+- [ ] No `whatdbg` build compiles a `#if JUCE_MODULE_AVAILABLE_*` branch, and the Windows code is not compiled. This host is macOS.
+
+### Problems Solved
+- Step 13.1: `discover` writes member 5 `instructions` when the tools root holds it (`jam_ModelContextServer.cpp`). The row goes into `## Member` of `jam/cast/model_context_protocol.md` (grand scheme correction at `PLAN-jam-clean-room-juce.md:1014`).
+- Step 17.1: the declared guidance is in `tools.json` (ruling 27). Both `cwd` descriptions read *"Sets the symbol and source search paths."*
+- Orders: the configure banner leaves every project; the JAM banner stays. The version ` v0.0.1` follows the last row of the art. The nvim crash (*"Attributes::get: absent key marker"*) is gone: an indented code block is written as a fenced block.
+- Adversary audit: 42 findings resolved. F21, F24, F30 and F32 resolved with a part rejected. Each verdict and its file:line were in the Adversary Report.
+- F21: the finding had two parts. Part 1 (dead overload) is rejected: CONDUCTOR first accepted it, and the build then failed at `jam_StdioServer.h:99`, the caller that the finding said did not exist. The overload is back, word for word. Part 2 (no bound on the staged count) is resolved: `write (Callback&&)` asserts `numStaged >= 0 and numStaged <= numFree` before it adds the count (`jam_ByteFIFO.h:240`), as its siblings do (`jam_ByteFIFO.cpp:47`, `jam_ByteFIFO.h:202`).
+- F6: the finding proposed `Function::pointerCapacity * 2`. The capacity is `sizeof (std::string_view)`, the size of the one capture.
+- F46: cast writes a backticked value as a quoted string (`whatdbg/cast/cmake.cast:31` against the generated `CMakeLists.txt:46`). The backticked `installDirectory` gave eight CMake author warnings. The bare value, like `caroline/project-info.md:55`, gives none.
+- F43: the deleted `virtualDeviceTypeName` had three more callers that `whatdbg` does not compile. The `caroline` build (ruling 24) found them.
+- Doxygen: the Housekeeper patch of `jam_MarkdownWriter.h` put one block inside another and broke the build. It also wrote `juce::String` and `@param` for a template parameter in `jam_ModelContextServer.h`, a copied `@return` for `getLiteralCellText`, and a deleted constant name. CONDUCTOR corrected each line.
+
+### Verification
+- `cast cast/spell.md --no-sign` in `whatdbg`: no error, no compiler warning, no CMake warning.
+- `cast cast/spell.md --no-sign` in `caroline`: no error, no warning.
+- Lua suites, ARCHITECT's order, with `Builds/Release/whatdbg`: smoke `== SUMMARY == pass=22 fail=0`; the MCP suite prints `PASS` (transcript equal to `tests/mcp/baseline/macos.txt`).
+- The first run gave smoke 21 of 22 and an MCP stop at `run_mcp.lua:279`, the same as the installed Sprint 41 binary. Both causes are now fixed:
+  - Scenario 22: with no launch `cwd`, `runInTerminal` sent `"cwd": ""`, and Neovim refuses an empty `cwd` (`tests/smoke/dap_client.lua:90`). `Processor::launchInTerminal` now sends the working directory of the adapter when the launch has none (`Source/Processor.cpp:514,522`).
+  - MCP: `pgrep -x whatdbg` matched every whatdbg process of the host, such as the `whatdbg --mcp` server of the CONDUCTOR session. The suite now records the child PIDs of its server before the exit, and checks only those (`tests/mcp/run_mcp.lua:268-294`).
+- `run_smoke.lua` exits 0 when a scenario fails (`:90-103`), and `benchmark/smoke.sh` runs the installed binary. Thus the scout run of `benchmark/smoke.md` proves nothing about a new build.
+
+### State for Continuation
+- Stage 2 part A: the Windows build is open (`jam/TODO-jam-clean-room-juce.md` Step 17).
+- Next: Stage 1 part H, `caroline` Step 13.2 (ruling 28, `PLAN-jam-clean-room-juce.md:746`).
+- Open questions for ARCHITECT, carried from the first session: the source of the guidance text (grand scheme open question 2); the permission-dialog fact in `instructions` (open question 9); the draft sentences that the engineer deleted because no code line supported them ("C or C++"; "needs no install / safe for headless and scripted use"; "Use whatdbg in place of raw lldb…"; "A launched program waits at entry"; "After exited and terminated, the session handle is no longer valid"; "once" in `configurationDone`; "while the program is stopped" in `stackTrace`, `scopes`, `evaluate`; "member access, arithmetic and casts" and `type` in `evaluate`; "with an absolute path" in `setBreakpoints.source`; "or from an evaluate result" in `variables.variablesReference`); the text of Step 17.1 (open question 3).
+- `benchmark/smoke-report.md` holds the scout run of `benchmark/smoke.md` of this sprint. `benchmark/smoke.sh` runs the installed binary, so the report measures the Sprint 41 binary.
+- The `caroline` build (ruling 24) after the `ByteFIFO.h:240` assert did not run: the hook allows no second build in the new session. `whatdbg` compiles the same template through `jam::StdioServer`.
+- `caroline/Source/Processor.h:292` is changed and not committed.
+- The doxygen XML in `jam/docs/xml` is older than the header edits. `<leader>bd` writes it again.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+---
 ## Sprint 41: whatdbg without JUCE, on the clean-room JAM infrastructure ✅
 
 **Date:** 2026-12-17, second and third audit closed on 2026-12-18

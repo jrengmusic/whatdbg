@@ -184,7 +184,7 @@ void appendCapabilities (jam::String& json);
  *
  *  @param json  Output text that receives the members.
  *  @param type  Terminal type that the client uses, such as external or integrated.
- *  @param cwd   Working directory of the target. Empty when the launch request has none.
+ *  @param cwd   Working directory of the target: the launch cwd, or the working directory of the adapter when the launch has none.
  *  @param args  Command line of the Launcher, one element for each argument.
  */
 void appendRunInTerminalArguments (jam::String& json, jam::Identifier type, std::string_view cwd, const jam::Strings& args);

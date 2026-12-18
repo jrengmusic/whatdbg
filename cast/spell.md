@@ -76,9 +76,9 @@
 | - [list]: @project-info:release:stage=        | - [list]: @semicolon | - [list]: @cmake:win                      |                  |
 | - [list]: @project-info:release:stage=linker  | - [list]: @semicolon | - [list]: @cmake:win                      |                  |
 | - [list]: @project-info:debug:stage=          | - [list]: @semicolon | - [list]: @cmake:win                      |                  |
-| - [list]: @project-info:release:stage=        | - [list]: @semicolon | - [list]: @cmake:mac                      |                  |
+| - [list]: @project-info:release:stage=        | - [list]: @semicolon | - [list]: @cmake:clangCl                  |                  |
 | - [list]: @project-info:release:stage=linker  | - [list]: @semicolon | - [list]: @cmake:win                      |                  |
-| - [list]: @project-info:debug:stage=          | - [list]: @semicolon | - [list]: @cmake:mac                      |                  |
+| - [list]: @project-info:debug:stage=          | - [list]: @semicolon | - [list]: @cmake:clangCl                  |                  |
 | - [list]: @project-info:modules               |                      | - [list]: @jam:module                     |                  |
 | - [list]: @project-info:help modules          |                      | - [list]: @jam:module                     |                  |
 | - [list]: @project-info:modules               |                      | - [list]: @jam:module-link                |                  |

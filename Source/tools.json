@@ -1,16 +1,19 @@
 {
+  "instructions": "whatdbg debugs a native program. It embeds its engine: liblldb on macOS, dbgeng on Windows. It opens no Developer-Tools permission dialog.\nSession order:\n1. launch or attach returns a session handle.\n2. setBreakpoints sets the stops of one source file.\n3. configurationDone runs the program.\n4. events waits for the next events: stopped, output, process, thread, breakpoint, exited, terminated.\nWhile the program is stopped: threads gives the thread ids. stackTrace gives the frames of one thread. scopes gives the scopes of one frame. variables gives the values of one scope. evaluate gives the value of an expression in a frame. exceptionInfo describes a stop with reason exception.\ncontinue, next, stepIn and stepOut move the program. pause stops it. After each one, call events again.\nterminate ends the program. disconnect detaches, or ends the program when terminateDebuggee is true.",
   "tools": [
     {
       "name": "launch",
-      "description": "Starts a whatdbg debug session for a program, stopped at entry, and returns {session}. Set breakpoints, then call configurationDone to run. The session ends when the program exits or on disconnect or terminate.",
+      "description": "Starts a whatdbg debug session for a program and returns {session}. Set breakpoints, then call configurationDone to run. The session ends when the program exits or on disconnect or terminate.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "program": {
-            "type": "string"
+            "type": "string",
+            "description": "Absolute path of the program to debug."
           },
           "cwd": {
-            "type": "string"
+            "type": "string",
+            "description": "Sets the symbol and source search paths."
           }
         },
         "required": ["program"],
@@ -25,10 +28,12 @@
         "properties": {
           "pid": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "Process id of the running program."
           },
           "cwd": {
-            "type": "string"
+            "type": "string",
+            "description": "Sets the symbol and source search paths."
           }
         },
         "required": ["pid"],
@@ -37,7 +42,7 @@
     },
     {
       "name": "setBreakpoints",
-      "description": "Sends the DAP setBreakpoints request to the session and returns the response body.",
+      "description": "Replaces the line breakpoints of one source file. Call it after launch or attach, before or after configurationDone. Omit breakpoints, or pass [], to clear the breakpoints of the file. Returns the DAP setBreakpoints response body: the breakpoints, each with id, verified, line and source, and message when the breakpoint is pending.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -47,9 +52,11 @@
           },
           "source": {
             "type": "object",
+            "description": "The source file, as {path}.",
             "properties": {
               "path": {
-                "type": "string"
+                "type": "string",
+                "description": "Path of the source file."
               }
             },
             "required": ["path"],
@@ -57,12 +64,14 @@
           },
           "breakpoints": {
             "type": "array",
+            "description": "One {line} for each breakpoint. Lines start at 1.",
             "items": {
               "type": "object",
               "properties": {
                 "line": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "description": "Line of the breakpoint. Lines start at 1."
                 }
               },
               "required": ["line"],
@@ -76,7 +85,7 @@
     },
     {
       "name": "configurationDone",
-      "description": "Sends the DAP configurationDone request to the session and returns the response body.",
+      "description": "Runs the program after the breakpoints are set. Call it after launch or attach and setBreakpoints. Then call events.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -91,7 +100,7 @@
     },
     {
       "name": "threads",
-      "description": "Sends the DAP threads request to the session and returns the response body.",
+      "description": "Gives the threads of the stopped program. Returns the DAP threads response body: each thread with id and name. stackTrace takes the id.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -109,7 +118,7 @@
     },
     {
       "name": "stackTrace",
-      "description": "Sends the DAP stackTrace request to the session and returns the response body.",
+      "description": "Gives the call stack of one thread. Returns the DAP stackTrace response body: the frames, top first, each with id, name, source and line. scopes and evaluate take the frame id.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -118,7 +127,8 @@
             "description": "Session handle from launch or attach."
           },
           "threadId": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Thread id from threads or from a stopped event."
           }
         },
         "required": ["session"],
@@ -130,7 +140,7 @@
     },
     {
       "name": "scopes",
-      "description": "Sends the DAP scopes request to the session and returns the response body.",
+      "description": "Gives the scopes of one frame. Returns the DAP scopes response body: each scope with name and variablesReference. variables takes the reference.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -139,7 +149,8 @@
             "description": "Session handle from launch or attach."
           },
           "frameId": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Frame id from stackTrace."
           }
         },
         "required": ["session", "frameId"],
@@ -151,7 +162,7 @@
     },
     {
       "name": "variables",
-      "description": "Sends the DAP variables request to the session and returns the response body.",
+      "description": "Gives the child values of one scope or of one structured value. Returns the DAP variables response body: each variable with name, value, type and variablesReference. A variablesReference above 0 has children.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -161,7 +172,8 @@
           },
           "variablesReference": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "Reference from scopes, or from a variable that has children."
           }
         },
         "required": ["session", "variablesReference"],
@@ -173,7 +185,7 @@
     },
     {
       "name": "continue",
-      "description": "Sends the DAP continue request to the session and returns the response body.",
+      "description": "Runs the stopped program to the next stop or to the end. Then call events.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -188,13 +200,17 @@
     },
     {
       "name": "next",
-      "description": "Sends the DAP next request to the session and returns the response body.",
+      "description": "Steps the stopped thread over one source line. Then call events for the stopped event.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "session": {
             "type": "string",
             "description": "Session handle from launch or attach."
+          },
+          "threadId": {
+            "type": "integer",
+            "description": "Thread id from threads or from a stopped event."
           }
         },
         "required": ["session"],
@@ -203,13 +219,17 @@
     },
     {
       "name": "stepIn",
-      "description": "Sends the DAP stepIn request to the session and returns the response body.",
+      "description": "Steps into the function call of the current line. Then call events for the stopped event.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "session": {
             "type": "string",
             "description": "Session handle from launch or attach."
+          },
+          "threadId": {
+            "type": "integer",
+            "description": "Thread id from threads or from a stopped event."
           }
         },
         "required": ["session"],
@@ -218,13 +238,17 @@
     },
     {
       "name": "stepOut",
-      "description": "Sends the DAP stepOut request to the session and returns the response body.",
+      "description": "Runs until the current function returns. Then call events for the stopped event.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "session": {
             "type": "string",
             "description": "Session handle from launch or attach."
+          },
+          "threadId": {
+            "type": "integer",
+            "description": "Thread id from threads or from a stopped event."
           }
         },
         "required": ["session"],
@@ -233,7 +257,7 @@
     },
     {
       "name": "pause",
-      "description": "Sends the DAP pause request to the session and returns the response body.",
+      "description": "Stops the running program. Then call events for the stopped event with reason pause.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -248,7 +272,7 @@
     },
     {
       "name": "exceptionInfo",
-      "description": "Sends the DAP exceptionInfo request to the session and returns the response body.",
+      "description": "Describes the exception of a stop with reason exception. Returns the DAP exceptionInfo response body: exceptionId, description and breakMode.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -266,7 +290,7 @@
     },
     {
       "name": "evaluate",
-      "description": "Sends the DAP evaluate request to the session and returns the response body.",
+      "description": "Gives the value of an expression in a frame. Returns the DAP evaluate response body: result and variablesReference.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -275,14 +299,17 @@
             "description": "Session handle from launch or attach."
           },
           "expression": {
-            "type": "string"
+            "type": "string",
+            "description": "Expression in the language of the program."
           },
           "frameId": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Frame id from stackTrace. The expression runs in that frame."
           },
           "context": {
             "type": "string",
-            "enum": ["repl", "hover", "watch"]
+            "enum": ["repl", "hover", "watch"],
+            "description": "DAP evaluate context: repl, hover or watch."
           }
         },
         "required": ["session", "expression"],
@@ -291,7 +318,7 @@
     },
     {
       "name": "disconnect",
-      "description": "Sends the DAP disconnect request to the session and returns the response body.",
+      "description": "Ends the session. The program keeps running, unless terminateDebuggee is true.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -300,7 +327,8 @@
             "description": "Session handle from launch or attach."
           },
           "terminateDebuggee": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "true ends the program. false, or no value, leaves it running."
           }
         },
         "required": ["session"],
@@ -309,7 +337,7 @@
     },
     {
       "name": "terminate",
-      "description": "Sends the DAP terminate request to the session and returns the response body.",
+      "description": "Ends the program and the session.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -338,7 +366,8 @@
           "timeoutMs": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 60000
+            "maximum": 60000,
+            "description": "Milliseconds to wait for the first event when none is queued, 0 to 60000."
           }
         },
         "required": ["session", "timeoutMs"],

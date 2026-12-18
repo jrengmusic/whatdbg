@@ -48,8 +48,6 @@ foreach(CAST_LANGUAGE ${CAST_LANGUAGES})
     set(CMAKE_${CAST_LANGUAGE}_COMPILER_LAUNCHER "${CAST_CCACHE}")
 endforeach()
 
-message(STATUS "\n:::banner:::")
-
 message(STATUS "CAST: configuring ${PROJECT_NAME} ${PROJECT_VERSION}")
 
 set(CMAKE_C_FLAGS_RELEASE "")
@@ -89,16 +87,12 @@ elseif(WIN32)
         set(CAST_RELEASE_COMPILE_FLAGS
 :::[list]:::
         )
-        list(REMOVE_ITEM CAST_RELEASE_COMPILE_FLAGS "-O3")
-        list(APPEND CAST_RELEASE_COMPILE_FLAGS "/clang:-O3")
         set(CAST_RELEASE_LINK_FLAGS
 :::[list]:::
         )
         set(CAST_DEBUG_COMPILE_FLAGS
 :::[list]:::
         )
-        list(REMOVE_ITEM CAST_DEBUG_COMPILE_FLAGS "-O0" "-g")
-        list(APPEND CAST_DEBUG_COMPILE_FLAGS "/Z7")
     endif()
 endif()
 
@@ -252,12 +246,6 @@ COMMAND ${CMAKE_COMMAND} -E touch "${CAST_SIGN_STAMP_FILE}"
     endif()
 endif()
 
-if(WIN32)
-    file(TO_CMAKE_PATH "$ENV{USERPROFILE}/.local/bin" CAST_INSTALL_DIRECTORY)
-else()
-    set(CAST_INSTALL_DIRECTORY "$ENV{HOME}/.local/bin")
-endif()
-
 :::install:::
 
 message(STATUS "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
@@ -277,6 +265,10 @@ message(STATUS "━━━━━━━━━━━━━━━━━━━━━�
 
 ```win
 :::win:::
+```
+
+```clangCl
+:::clangCl:::
 ```
 
 ```link
