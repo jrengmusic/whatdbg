@@ -518,14 +518,14 @@ whatdbg/
             fixture_module.cpp          Module that loads late (pending breakpoint)
             fixture_load.cpp            Loads fixture_module
             baseline/macos/, baseline/windows/   Transcript baselines
-            *.lua                       Runner of the scenarios for benchmark/smoke.sh and smoke.cmd
-        mcp/                            Runner of the MCP scenario for benchmark/mcp.sh
+            *.ts                        Bun test runner (bun test) of the scenarios for benchmark/smoke.sh and smoke.cmd
+        mcp/                            Bun test runner (bun test) of the MCP scenario for benchmark/mcp.sh
     benchmark/
         smoke.md, smoke.sh              scout manifest and launcher, macOS
         smoke-windows.md, smoke.cmd     scout manifest and launcher, Windows
         smoke-sample.md                 scout manifest with stack samples, macOS
         mcp.md, mcp.sh                  scout manifest and launcher of the MCP scenario
-        exit-windows*.md, .cmd, .lua    scout manifests and launchers: close and exit under nvim-dap, Windows
+        exit-windows*.md, .cmd, .ts     scout manifests and launchers: close and exit under DAP, Windows
         smoke-report-baseline.md        Baseline timing, 2026-11-17
         smoke-report.md                 Timing, 2026-11-22
         *-report*.md, *-samples.md      The other reports

@@ -43,7 +43,6 @@ ToolServer::ToolServer()
         quit();
     };
 
-    model.stopAutoFlush();
     model.getProperties().addListener (this);
 }
 

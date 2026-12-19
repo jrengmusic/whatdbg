@@ -258,7 +258,7 @@ bool Session::setMessage (std::string_view body)
             {
                 jam::Properties entry { jam::Identifier::toType (Id::row) };
 
-                entry.setProperty (Id::output, jam::PropertyValue { jam::MemoryBlock { body.data(), body.size() } });
+                entry.setProperty (Id::output, jam::PropertyValue { std::make_shared<const jam::MemoryBlock> (body.data(), body.size()) });
                 eventsTree.appendChild (entry);
 
                 const jam::String waitingId { jam::PropertyConvert::toString (row.getProperty (Id::events)) };
@@ -359,10 +359,10 @@ jam::String Session::getQueuedEventsJson() const
         {
             const auto value { eventsTree.getChild (index).getProperty (Id::output) };
 
-            if (const auto* block { std::get_if<jam::MemoryBlock> (&value) }; block != nullptr)
+            if (const auto* block { std::get_if<std::shared_ptr<const jam::MemoryBlock>> (&value) }; block != nullptr and *block != nullptr)
             {
                 jam::JsonWriter::appendSeparator (entries);
-                jam::String::appendBytes (entries, block->getView());
+                jam::String::appendBytes (entries, (*block)->getView());
             }
         }
     });

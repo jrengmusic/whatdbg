@@ -30,6 +30,4 @@ WHATDBGModel::WHATDBGModel()
     addInt64 (exceptionTag, Id::exceptionCode, 0);
     addInt64 (exceptionTag, Id::exceptionAddress, 0);
     addInt (exceptionTag, Id::isMachException, 0);
-
-    stopAutoFlush();
 }

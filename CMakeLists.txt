@@ -706,6 +706,7 @@ set_target_properties(${PROJECT_NAME}_HelpFrames PROPERTIES
 target_compile_definitions(${PROJECT_NAME}_HelpFrames PRIVATE
     $<$<PLATFORM_ID:Windows>:_CONSOLE=1>
     ${CAST_COMPILE_DEFINITIONS}
+    JAM_DISABLE_VERSION_PRINTING=1
 )
 
 target_include_directories(${PROJECT_NAME}_HelpFrames PRIVATE ${CAST_INCLUDE_DIRECTORIES})

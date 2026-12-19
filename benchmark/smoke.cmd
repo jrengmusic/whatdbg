@@ -2,9 +2,9 @@
 setlocal
 
 set "root=%~dp0.."
-set "build=%root%\tests\smoke\build"
+if not defined WHATDBG_BIN set "WHATDBG_BIN=%root%\Builds\Release\whatdbg.exe"
 
-nvim --headless -l "%root%\tests\smoke\run_smoke.lua" whatdbg "%build%\fixture.exe" "%build%\fixture_wait.exe" "%root%\tests\smoke\fixture.cpp" "%build%\fixture_crash.exe"
+bun test "%root%\tests\smoke\smoke.test.ts"
 set exitCode=%errorlevel%
 
 type nul > "%~dp1smoke-samples.md"
