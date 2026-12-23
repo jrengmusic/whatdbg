@@ -79,7 +79,7 @@ void StopManager::registerEvents()
 
     session.events.add<const jam::String&> (Id::moduleLoad, [this] (const jam::Identifier&, const jam::String& imageName)
     {
-        model.storeValue (model.sessionTag, Id::moduleLoad, imageName.c_str(), static_cast<int> (imageName.size()));
+        model.storeValue (model.sessionTag, Id::moduleLoad, imageName.view());
         model.storeValue (model.sessionTag, Id::stopReason, static_cast<int> (StopReason::moduleLoad));
     });
 }

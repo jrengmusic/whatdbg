@@ -491,7 +491,7 @@ void Processor::launchInConsole (int seq, const jam::String& program, const jam:
         addSearchPaths (cwd);
 
         model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::launching));
-        model.storeValue (model.sessionTag, Id::program, program.c_str(), static_cast<int> (program.size()));
+        model.storeValue (model.sessionTag, Id::program, program.view());
         dap::appendResponse (json, seq, Id::launch, true);
     }
     else
@@ -512,7 +512,7 @@ void Processor::launchInTerminal (int seq, const jam::String& program, std::stri
     {
         addSearchPaths (cwd);
         const jam::String terminalCwd { cwd.isNotEmpty() ? cwd : jam::File::getCurrentWorkingDirectory().getFullPathName() };
-        model.storeValue (model.sessionTag, Id::program, program.c_str(), static_cast<int> (program.size()));
+        model.storeValue (model.sessionTag, Id::program, program.view());
         model.storeValue (model.sessionTag, Id::launchSequenceNumber, seq);
 
         const jam::Identifier& type { console.compare (Id::externalTerminal) == 0 ? Id::external : Id::integrated };
