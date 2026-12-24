@@ -50,7 +50,7 @@ whatdbg is a cross-platform DAP (Debug Adapter Protocol) debug adapter for C/C++
 |---|---|---|
 | Message thread (the main thread, the `jam::MessageManager` loop) | `Whatdbg`, `WHATDBGModel`, `Processor::prepare` and `Processor::releaseResources` (each writes one request into the `requests` slot and calls `handleUpdateNow`), the `isRunning` attachment | an engine call; a write to stdout |
 | Engine context (`Processor`, a `jam::SerialContext`) | `debug::Session`, `debug::BreakpointManager`, `debug::VariableManager`, `debug::StopManager`, the `commands` table, `drainPendingRequests`, `addMessage` | a touch of the `jam::Properties` tree |
-| Stdin readiness context. Windows: the default context, `nullptr`, of the `jam::AsyncOutputStream` in `jam::StdioServer`. macOS: the message loop, because the program links no GUI module (`JAM_USE_APPKIT` is 0) | the read of stdin into the input ring; at the end of stdin, the release store of `Id::isInputClosed` | anything else |
+| Stdin readiness context. Windows: the default context, `nullptr`, of the `jam::AsyncOutputStream` in `jam::StdioServer`. macOS: the message loop, because the program links no GUI module (`jam_gui_basics` is not linked) | the read of stdin into the input ring; at the end of stdin, the release store of `Id::isInputClosed` | anything else |
 
 The engine context is a `jam::SerialContext`: a serial GCD queue on macOS, a thread pool with one thread on Windows. Each engine call, `Session::initialize` and `Session::shutdown` included, runs on it. DbgEng: "Clients are specific to the thread that created them. Calls from other threads fail immediately."
 
