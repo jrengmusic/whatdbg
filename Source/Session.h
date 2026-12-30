@@ -9,10 +9,22 @@
 
 /**
  * @class Session
- * @brief Bridges one MCP debug session to a child whatdbg DAP process over stdio.
+ * @brief Message-thread MCP-to-DAP session multiplexer supervising one isolated child `whatdbg` adapter subprocess.
  *
- * Stores session, pending-request, and queued-event state in a properties row of the Model so
- * reader-thread callbacks marshal safely to the message thread.
+ * Running each debug session inside its own child `whatdbg` process isolates native debugger state (`dbgeng` COM
+ * globals and `liblldb` target memory) per session. `Session` frames outbound MCP tool arguments as Content-Length
+ * DAP requests over `jam::StdioClient`, marshals reader-thread byte-readiness and process-exit signals onto the
+ * `ToolServer` message thread through `jam::Parameters::Attachment` slots, and buffers asynchronous DAP events for
+ * bounded-timeout polling via `requestEvents()`.
+ *
+ * @code{.cpp}
+ * auto session { std::make_unique<Session> (model, sessionHandle) };
+ * session->onResponse = [&] (const jam::String& id, std::string_view json) { reply (id, json); };
+ * session->onToolError = [&] (const jam::String& id, std::string_view err) { fail (id, err); };
+ * session->open (whatdbgExecutable, workingDir);
+ * @endcode
+ *
+ * @see ToolServer, Processor
  */
 class Session : private jam::Timer
 {
@@ -72,15 +84,15 @@ public:
                const jam::Document::Element& arguments);
 
     /**
-     * @brief Delivers queued DAP events immediately or arms a wait timer up to timeoutMs.
+     * @brief Delivers queued DAP events immediately or arms a wait timer up to timeoutMilliseconds.
      *
      * Gives an error when another events request already waits on this session.
      *
-     * @param requestId  MCP JSON-RPC request identifier for the events response.
-     * @param timeoutMs  Maximum milliseconds to wait for an event; zero returns immediately.
+     * @param requestId            MCP JSON-RPC request identifier for the events response.
+     * @param timeoutMilliseconds  Maximum milliseconds to wait for an event; zero returns immediately.
      * @return True while the child process is open. False lets the caller close the session.
      */
-    bool requestEvents (const jam::String& requestId, int timeoutMs);
+    bool requestEvents (const jam::String& requestId, int timeoutMilliseconds);
 
     /**
      * @brief Cancels the events wait or the pending request of requestId.
@@ -112,6 +124,9 @@ public:
 
     /** @brief Runs on the message thread with the request id and error text on failure. */
     jam::FixedSizeFunction<jam::Function::pointerCapacity * 4, void (const jam::String&, std::string_view)> onToolError;
+
+    /** @brief Invoked on the message thread once a closed session's post-exit event retention window expires with no queued events. */
+    jam::FixedSizeFunction<jam::Function::pointerCapacity * 8, void()> onExpired;
 
 private:
     /**
@@ -192,6 +207,8 @@ private:
 
     /** @brief Byte capacity of the stdio rings of the child process. A DAP frame must fit in it. */
     static constexpr int bufferSize { 1 << 20 };
+    /** @brief Grace period in milliseconds (`5000`) keeping a closed session's unread DAP exit events available before `onExpired` fires. */
+    static constexpr int closedDrainTimeoutMs { 5000 };
 
     /** @brief Properties row storing session handle, sequence counter, waiting events id, and status. */
     jam::Properties row { jam::Identifier::toType (Id::session) };

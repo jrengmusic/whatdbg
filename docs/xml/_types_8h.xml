@@ -2,14 +2,14 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="_types_8h" kind="file" language="C++">
     <compoundname>Types.h</compoundname>
-    <includes local="no">JuceHeader.h</includes>
+    <includes local="no">jam.h</includes>
     <includes refid="_generated_8h" local="yes">../generated/Generated.h</includes>
-    <includedby refid="_processor_8h" local="yes">Processor.h</includedby>
+    <includedby refid="_processor_8cpp" local="yes">Processor.cpp</includedby>
     <includedby refid="_types_8cpp" local="yes">dap/Types.cpp</includedby>
-    <includedby refid="_breakpoint_manager_8h" local="yes">debug/BreakpointManager.h</includedby>
+    <includedby refid="_breakpoint_manager_8cpp" local="yes">debug/BreakpointManager.cpp</includedby>
     <includedby refid="debug_2_session_8cpp" local="yes">debug/Session.cpp</includedby>
     <includedby refid="_session__mac_8cpp" local="yes">debug/Session_mac.cpp</includedby>
-    <includedby refid="_stop_manager_8h" local="yes">debug/StopManager.h</includedby>
+    <includedby refid="_stop_manager_8cpp" local="yes">debug/StopManager.cpp</includedby>
     <incdepgraph>
       <node id="1">
         <label>dap/Types.h</label>
@@ -19,7 +19,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="6">
+      <node id="7">
         <label>Files.h</label>
         <link refid="_files_8h"/>
       </node>
@@ -32,6 +32,8 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
       <node id="5">
         <label>Identifiers.h</label>
@@ -41,40 +43,20 @@
         <label>ProjectInfo.h</label>
         <link refid="_project_info_8h"/>
       </node>
+      <node id="6">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
       <node id="2">
-        <label>JuceHeader.h</label>
+        <label>jam.h</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="5">
-        <label>Main.cpp</label>
-        <link refid="_main_8cpp"/>
-      </node>
-      <node id="3">
+      <node id="2">
         <label>Processor.cpp</label>
         <link refid="_processor_8cpp"/>
       </node>
-      <node id="2">
-        <label>Processor.h</label>
-        <link refid="_processor_8h"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>Whatdbg.cpp</label>
-        <link refid="_whatdbg_8cpp"/>
-      </node>
-      <node id="4">
-        <label>Whatdbg.h</label>
-        <link refid="_whatdbg_8h"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
+      <node id="3">
         <label>dap/Types.cpp</label>
         <link refid="_types_8cpp"/>
       </node>
@@ -83,50 +65,32 @@
         <link refid="_types_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
       </node>
-      <node id="9">
+      <node id="4">
         <label>debug/BreakpointManager.cpp</label>
         <link refid="_breakpoint_manager_8cpp"/>
       </node>
-      <node id="8">
-        <label>debug/BreakpointManager.h</label>
-        <link refid="_breakpoint_manager_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
+      <node id="5">
         <label>debug/Session.cpp</label>
         <link refid="debug_2_session_8cpp"/>
       </node>
-      <node id="13">
+      <node id="6">
         <label>debug/Session_mac.cpp</label>
         <link refid="_session__mac_8cpp"/>
       </node>
-      <node id="11">
+      <node id="7">
         <label>debug/StopManager.cpp</label>
         <link refid="_stop_manager_8cpp"/>
-      </node>
-      <node id="10">
-        <label>debug/StopManager.h</label>
-        <link refid="_stop_manager_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
       </node>
     </invincdepgraph>
     <innernamespace refid="namespacedap">dap</innernamespace>
@@ -136,94 +100,95 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;jam.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">../generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacedap" kindref="compound">dap</ref></highlight></codeline>
 <codeline lineno="6"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight></codeline>
-<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1af10c2d4840bf9d2bd4bf68a1cf61b623" kindref="member">nextSeq</ref><sp/>()<sp/>noexcept;</highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" kindref="member">appendResponseMembers</ref><sp/>(jam::String&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/>command,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isSuccess);</highlight></codeline>
-<codeline lineno="26"><highlight class="normal"></highlight></codeline>
-<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" kindref="member">appendEventMembers</ref><sp/>(jam::String&amp;<sp/>json,<sp/>std::string_view<sp/>event);</highlight></codeline>
-<codeline lineno="35"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" kindref="member">appendRequestMembers</ref><sp/>(jam::String&amp;<sp/>json,<sp/>std::string_view<sp/>command);</highlight></codeline>
-<codeline lineno="44"><highlight class="normal"></highlight></codeline>
-<codeline lineno="52"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a935541c90556035b38e6970ee88844f2" kindref="member">appendMessageMembers</ref><sp/>(jam::String&amp;<sp/>json,<sp/>std::string_view<sp/>type);</highlight></codeline>
-<codeline lineno="53"><highlight class="normal"></highlight></codeline>
-<codeline lineno="63"><highlight class="normal">template<sp/>&lt;typename<sp/>Function&gt;</highlight></codeline>
-<codeline lineno="64" refid="namespacedap_1a5d87a0f56b0772c2956eb9914909e7f1" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" kindref="member">appendResponse</ref><sp/>(<ref refid="namespacejam" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam</ref>::String&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/><ref refid="namespacestd" kindref="compound">std</ref>::string_view<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isSuccess,<sp/>const<sp/>Function&amp;<sp/>appendBody)</highlight></codeline>
-<codeline lineno="65"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[requestSeq,<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/>isSuccess,<sp/>&amp;appendBody]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" kindref="member">appendResponseMembers</ref><sp/>(members,<sp/>requestSeq,<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/>isSuccess);</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1a56b49473debc0dadf7469180ae20e4c9" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::body</ref>);</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(members,<sp/>appendBody);</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
-<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" kindref="member">appendResponse</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isSuccess);</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"></highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" kindref="member">appendErrorResponse</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/>std::string_view<sp/>message);</highlight></codeline>
-<codeline lineno="91"><highlight class="normal"></highlight></codeline>
-<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
-<codeline lineno="100" refid="namespacedap_1a0a78c68c92c57e5612403fdf5d04e54c" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" kindref="member">appendEvent</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>event,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendBody)</highlight></codeline>
-<codeline lineno="101"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[event,<sp/>&amp;appendBody]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" kindref="member">appendEventMembers</ref><sp/>(members,<sp/>event);</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1a56b49473debc0dadf7469180ae20e4c9" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::body</ref>);</highlight></codeline>
-<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(members,<sp/>appendBody);</highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
-<codeline lineno="108"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="109"><highlight class="normal"></highlight></codeline>
-<codeline lineno="115"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" kindref="member">appendEvent</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>event);</highlight></codeline>
-<codeline lineno="116"><highlight class="normal"></highlight></codeline>
-<codeline lineno="124"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
-<codeline lineno="125" refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" kindref="member">appendRequest</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendArguments)</highlight></codeline>
-<codeline lineno="126"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[<ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/>&amp;appendArguments]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
-<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" kindref="member">appendRequestMembers</ref><sp/>(members,<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>);</highlight></codeline>
-<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1a79c28cb5510f5c83ee6fef5c8e99e8be" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::arguments</ref>);</highlight></codeline>
-<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(members,<sp/>appendArguments);</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
-<codeline lineno="133"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="134"><highlight class="normal"></highlight></codeline>
-<codeline lineno="142"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
-<codeline lineno="143" refid="namespacedap_1a026ee303448d3d1778a79fc03e223438" refkind="member"><highlight class="normal"><ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref><sp/><ref refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" kindref="member">getRequest</ref><sp/>(std::string_view<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendArguments)</highlight></codeline>
-<codeline lineno="144"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>json;</highlight></codeline>
-<codeline lineno="146"><highlight class="normal"></highlight></codeline>
-<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" kindref="member">appendRequest</ref><sp/>(json,<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>,<sp/>appendArguments);</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">/*____________________________________________________________________________*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1af10c2d4840bf9d2bd4bf68a1cf61b623" kindref="member">nextSeq</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="namespacedap_1a1ec0474d54dbd7b7adb6e2a532618cdc" refkind="member"><highlight class="normal">static<sp/>constexpr<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>internalSeq<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" kindref="member">appendResponseMembers</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/>command,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isSuccess);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" kindref="member">appendEventMembers</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>event);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a662a2e81e0ea23fded3fbad73f1c0996" kindref="member">appendRequestMembers</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>seq,<sp/>std::string_view<sp/>command);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
+<codeline lineno="60" refid="namespacedap_1a5d87a0f56b0772c2956eb9914909e7f1" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" kindref="member">appendResponse</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/>command,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isSuccess,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendBody)</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[requestSeq,<sp/>command,<sp/>isSuccess,<sp/>&amp;appendBody]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" kindref="member">appendResponseMembers</ref><sp/>(members,<sp/>requestSeq,<sp/>command,<sp/>isSuccess);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/>Id::body);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(members,<sp/>appendBody);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="68"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" kindref="member">appendResponse</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/>command,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isSuccess);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" kindref="member">appendErrorResponse</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>requestSeq,<sp/>std::string_view<sp/>command,<sp/>std::string_view<sp/>message);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
+<codeline lineno="96" refid="namespacedap_1a0a78c68c92c57e5612403fdf5d04e54c" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" kindref="member">appendEvent</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>event,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendBody)</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[event,<sp/>&amp;appendBody]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" kindref="member">appendEventMembers</ref><sp/>(members,<sp/>event);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/>Id::body);</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(members,<sp/>appendBody);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" kindref="member">appendEvent</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>event);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
+<codeline lineno="122" refid="namespacedap_1a03bda8a453dd74d4423fb688de2991cc" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1a03bda8a453dd74d4423fb688de2991cc" kindref="member">appendRequest</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>seq,<sp/>std::string_view<sp/>command,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendArguments)</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[seq,<sp/>command,<sp/>&amp;appendArguments]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a662a2e81e0ea23fded3fbad73f1c0996" kindref="member">appendRequestMembers</ref><sp/>(members,<sp/>seq,<sp/>command);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespace_id_1a79c28cb5510f5c83ee6fef5c8e99e8be" kindref="member">Id::arguments</ref>);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(members,<sp/>appendArguments);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
+<codeline lineno="140" refid="namespacedap_1a026ee303448d3d1778a79fc03e223438" refkind="member"><highlight class="normal"><ref refid="structjam_1_1JsonDocument" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref><sp/><ref refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" kindref="member">getRequest</ref><sp/>(std::string_view<sp/>command,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Function&amp;<sp/>appendArguments)</highlight></codeline>
+<codeline lineno="141"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>json;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacedap_1a03bda8a453dd74d4423fb688de2991cc" kindref="member">appendRequest</ref><sp/>(json,<sp/><ref refid="namespacedap_1a1ec0474d54dbd7b7adb6e2a532618cdc" kindref="member">internalSeq</ref>,<sp/>command,<sp/>appendArguments);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::move<sp/>(*<ref refid="structjam_1_1JsonDocument_1a2ed361451b7b8fa0c5cee3844e0c29e7" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument::parse</ref><sp/>(std::move<sp/>(json)));</highlight></codeline>
+<codeline lineno="147"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="148"><highlight class="normal"></highlight></codeline>
-<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::move<sp/>(*<ref refid="structjam_1_1JsonDocument_1a2ed361451b7b8fa0c5cee3844e0c29e7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument::parse</ref><sp/>(std::move<sp/>(json)));</highlight></codeline>
-<codeline lineno="150"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="151"><highlight class="normal"></highlight></codeline>
-<codeline lineno="157"><highlight class="normal"><ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref><sp/><ref refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" kindref="member">getRequest</ref><sp/>(std::string_view<sp/><ref refid="juce__UnityPluginInterface_8h_1a485dc2a0e5ed7da3d9f826367b36ee55a6440030ae8284cee96c1c88b356c45a7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">command</ref>);</highlight></codeline>
-<codeline lineno="158"><highlight class="normal"></highlight></codeline>
-<codeline lineno="165"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" kindref="member">appendBreakpointChangedEvent</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>dapId,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>line);</highlight></codeline>
-<codeline lineno="166"><highlight class="normal"></highlight></codeline>
-<codeline lineno="173"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1ab6fb08cb100704b64ac678d09bf4022f" kindref="member">appendSource</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/><ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>,<sp/>std::string_view<sp/>path);</highlight></codeline>
-<codeline lineno="174"><highlight class="normal"></highlight></codeline>
-<codeline lineno="181"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1af23d077efbf0f28c7a63b5d4bc199584" kindref="member">appendCapabilities</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json);</highlight></codeline>
-<codeline lineno="182"><highlight class="normal"></highlight></codeline>
-<codeline lineno="192"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1ae3a46b12fc0dd3ff0dd2c07c6f898fa0" kindref="member">appendRunInTerminalArguments</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>&amp;<sp/>type,<sp/>std::string_view<sp/>cwd,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref>&amp;<sp/>args);</highlight></codeline>
-<codeline lineno="193"><highlight class="normal"></highlight></codeline>
-<codeline lineno="200"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" kindref="member">getStoppedEvent</ref><sp/>(std::string_view<sp/>reason,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>threadId);</highlight></codeline>
-<codeline lineno="201"><highlight class="normal"></highlight></codeline>
-<codeline lineno="208"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a5da53c8fb40e090a02e0748d8afccf11" kindref="member">getExceptionDescription</ref><sp/>(<ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref><sp/>exceptionCode,<sp/><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref><sp/>exceptionAddress);</highlight></codeline>
-<codeline lineno="209"><highlight class="normal"></highlight></codeline>
-<codeline lineno="217"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a4e3d8ee08677431e5578a2887297a017" kindref="member">getExceptionStoppedEvent</ref><sp/>(std::string_view<sp/>exceptionName,<sp/>std::string_view<sp/>description,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>threadId);</highlight></codeline>
-<codeline lineno="218"><highlight class="normal"></highlight></codeline>
-<codeline lineno="225"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" kindref="member">getExceptionOutputEvent</ref><sp/>(std::string_view<sp/>exceptionName,<sp/>std::string_view<sp/>description);</highlight></codeline>
-<codeline lineno="226"><highlight class="normal"></highlight></codeline>
-<codeline lineno="234"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" kindref="member">getProcessEvent</ref><sp/>(std::string_view<sp/><ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>,<sp/>std::uint32_t<sp/>processId,<sp/>std::string_view<sp/>startMethod);</highlight></codeline>
-<codeline lineno="235"><highlight class="normal"></highlight></codeline>
-<codeline lineno="242"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" kindref="member">getOutputEvent</ref><sp/>(std::string_view<sp/>category,<sp/>std::string_view<sp/>output);</highlight></codeline>
-<codeline lineno="243"><highlight class="normal"></highlight></codeline>
-<codeline lineno="244"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>dap</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><ref refid="structjam_1_1JsonDocument" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref><sp/><ref refid="namespacedap_1a4b62e7b9e343cb73546db4dad1299062" kindref="member">getRequest</ref><sp/>(std::string_view<sp/>command);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" kindref="member">appendBreakpointChangedEvent</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>dapId,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>line);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1ab6fb08cb100704b64ac678d09bf4022f" kindref="member">appendSource</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>name,<sp/>std::string_view<sp/>path);</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1af23d077efbf0f28c7a63b5d4bc199584" kindref="member">appendCapabilities</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json);</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacedap_1ac35cffcad59575daccc3b994ed7c670c" kindref="member">appendRunInTerminalArguments</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/><ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref><sp/>type,<sp/>std::string_view<sp/>cwd,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref>&amp;<sp/>args);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a7e063870dd9be407dbe8a26469f0e27b" kindref="member">getStoppedEvent</ref><sp/>(std::string_view<sp/>reason,<sp/>std::uint32_t<sp/>threadId);</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a337e3aa4c1c0054f2f465251794fa23e" kindref="member">getExceptionDescription</ref><sp/>(int64_t<sp/>exceptionCode,<sp/>int64_t<sp/>exceptionAddress);</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a3c346fd48b14e9a3ee4c32736a905446" kindref="member">getExceptionStoppedEvent</ref><sp/>(std::string_view<sp/>exceptionName,<sp/>std::string_view<sp/>description,<sp/>std::uint32_t<sp/>threadId);</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" kindref="member">getExceptionOutputEvent</ref><sp/>(std::string_view<sp/>exceptionName,<sp/>std::string_view<sp/>description);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" kindref="member">getProcessEvent</ref><sp/>(std::string_view<sp/>name,<sp/>std::uint32_t<sp/>processId,<sp/>std::string_view<sp/>startMethod);</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"></highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" kindref="member">getOutputEvent</ref><sp/>(std::string_view<sp/>category,<sp/>std::string_view<sp/>output);</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>dap</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="dap/Types.h"/>
   </compounddef>

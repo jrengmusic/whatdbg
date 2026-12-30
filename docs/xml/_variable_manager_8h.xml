@@ -2,18 +2,30 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="_variable_manager_8h" kind="file" language="C++">
     <compoundname>VariableManager.h</compoundname>
-    <includes local="no">JuceHeader.h</includes>
+    <includes local="no">jam.h</includes>
     <includes refid="debug_2_session_8h" local="yes">Session.h</includes>
     <includedby refid="_processor_8h" local="yes">Processor.h</includedby>
     <includedby refid="_stop_manager_8h" local="yes">debug/StopManager.h</includedby>
     <includedby refid="_variable_manager_8cpp" local="yes">debug/VariableManager.cpp</includedby>
     <incdepgraph>
-      <node id="9">
-        <label>../WHATDBGModel.h</label>
-        <link refid="_w_h_a_t_d_b_g_model_8h"/>
+      <node id="13">
+        <label>Callbacks.h</label>
+        <link refid="_callbacks_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>Loader.h</label>
+        <link refid="_loader_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
       <node id="3">
@@ -25,6 +37,14 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
       </node>
       <node id="4">
         <label>State.h</label>
@@ -32,8 +52,6 @@
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -44,7 +62,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="8">
+      <node id="9">
         <label>Files.h</label>
         <link refid="_files_8h"/>
       </node>
@@ -57,6 +75,8 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
       </node>
       <node id="7">
         <label>Identifiers.h</label>
@@ -66,11 +86,21 @@
         <label>ProjectInfo.h</label>
         <link refid="_project_info_8h"/>
       </node>
-      <node id="2">
-        <label>JuceHeader.h</label>
+      <node id="8">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
       </node>
       <node id="10">
+        <label>dbgeng.h</label>
+      </node>
+      <node id="2">
+        <label>jam.h</label>
+      </node>
+      <node id="14">
         <label>lldb/API/LLDB.h</label>
+      </node>
+      <node id="11">
+        <label>wrl/client.h</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
@@ -137,48 +167,45 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;jam.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="debug_2_session_8h" kindref="compound">Session.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacedebug" kindref="compound">debug</ref></highlight></codeline>
 <codeline lineno="6"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight></codeline>
-<codeline lineno="14" refid="classdebug_1_1_variable_manager" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" kindref="member">VariableManager</ref></highlight></codeline>
-<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" kindref="member">VariableManager</ref><sp/>(<ref refid="classdebug_1_1_session" kindref="compound">Session</ref>&amp;<sp/>newSession);</highlight></codeline>
-<codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" kindref="member">resetVariablesState</ref><sp/>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" kindref="member">onStackTrace</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::uint32_t<sp/>threadId);</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" kindref="member">onScopes</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameId);</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" kindref="member">onVariables</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ref);</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>std::pair&lt;std::uint32_t,<sp/>int&gt;<sp/><ref refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" kindref="member">selectFrameFromId</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameId);</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"></highlight></codeline>
-<codeline lineno="70"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" kindref="member">appendVariables</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ref);</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"></highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" kindref="member">appendVariable</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/><ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>,<sp/>std::string_view<sp/>value,<sp/>std::string_view<sp/>type,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasChildren,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>symbolIndex,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex);</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"></highlight></codeline>
-<codeline lineno="75" refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classdebug_1_1_session" kindref="compound">Session</ref>&amp;<sp/><ref refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" kindref="member">session</ref>;</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="77" refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" kindref="member">nextVariablesRef</ref><sp/>{<sp/>1<sp/>};</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"></highlight></codeline>
-<codeline lineno="79" refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unordered_map&lt;int,<sp/>std::pair&lt;int,<sp/>int&gt;&gt;<sp/><ref refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" kindref="member">variablesRefMap</ref>;</highlight></codeline>
-<codeline lineno="80"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81" refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" kindref="member">nextFrameId</ref><sp/>{<sp/>1<sp/>};</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"></highlight></codeline>
-<codeline lineno="83" refid="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unordered_map&lt;int,<sp/>std::pair&lt;std::uint32_t,<sp/>int&gt;&gt;<sp/><ref refid="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" kindref="member">frameIdMap</ref>;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">/*____________________________________________________________________________*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="classdebug_1_1_variable_manager" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" kindref="member">VariableManager</ref></highlight></codeline>
+<codeline lineno="16"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" kindref="member">VariableManager</ref><sp/>(<ref refid="classdebug_1_1_session" kindref="compound">Session</ref>&amp;<sp/>newSession);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" kindref="member">resetVariablesState</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" kindref="member">onStackTrace</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::uint32_t<sp/>threadId);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" kindref="member">onScopes</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameId);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" kindref="member">onVariables</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ref);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>std::pair&lt;std::uint32_t,<sp/>int&gt;<sp/><ref refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" kindref="member">selectFrameFromId</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameId);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1aa747690a9e5818bc6d2e779eea53b160" kindref="member">appendVariable</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>json,<sp/>std::string_view<sp/>name,<sp/>std::string_view<sp/>value,<sp/>std::string_view<sp/>type,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hasChildren,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>symbolIndex,<sp/>std::uint32_t<sp/>threadSystemId,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameIndex);</highlight></codeline>
 <codeline lineno="84"><highlight class="normal"></highlight></codeline>
-<codeline lineno="85" refid="classdebug_1_1_variable_manager_1adf8000c5c942649ff1c38f120f699212" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::uint32_t<sp/><ref refid="classdebug_1_1_variable_manager_1adf8000c5c942649ff1c38f120f699212" kindref="member">lastScopesThreadId</ref><sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="85" refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classdebug_1_1_session" kindref="compound">Session</ref>&amp;<sp/><ref refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" kindref="member">session</ref>;</highlight></codeline>
 <codeline lineno="86"><highlight class="normal"></highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="juce__PlatformDefs_8h_1a851b02724a8158a7f746c66b5758b3dd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR</ref><sp/>(<ref refid="classdebug_1_1_variable_manager" kindref="compound">VariableManager</ref>)</highlight></codeline>
-<codeline lineno="88"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"></highlight></codeline>
-<codeline lineno="90"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87" refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" kindref="member">nextVariablesRef</ref><sp/>{<sp/>1<sp/>};</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90" refid="classdebug_1_1_variable_manager_1aea96ebdf5d3f00ef611840f39efaf60b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1HashMap" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::HashMap&lt;int, std::tuple&lt;std::uint32_t, int, int&gt;</ref>&gt;<sp/><ref refid="classdebug_1_1_variable_manager_1aea96ebdf5d3f00ef611840f39efaf60b" kindref="member">variablesRefMap</ref>;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92" refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" kindref="member">nextFrameId</ref><sp/>{<sp/>1<sp/>};</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95" refid="classdebug_1_1_variable_manager_1a22b70fbc9444cd901954d70caaf4011c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1HashMap" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::HashMap&lt;int, std::pair&lt;std::uint32_t, int&gt;</ref>&gt;<sp/><ref refid="classdebug_1_1_variable_manager_1a22b70fbc9444cd901954d70caaf4011c" kindref="member">frameIdMap</ref>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a4b358452f68017b65845847ffd410d3d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">JAM_DECLARE_NON_COPYABLE</ref><sp/>(<ref refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" kindref="member">VariableManager</ref>)</highlight></codeline>
+<codeline lineno="98"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="debug/VariableManager.h"/>
   </compounddef>

@@ -18,13 +18,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="81" column="26" bodyfile="Launcher.h" bodystart="81" bodyend="81"/>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <location file="Launcher.h" line="96" column="26" bodyfile="Launcher.h" bodystart="96" bodyend="96"/>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <type><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
         <definition>jam::String Launcher::commFile</definition>
         <argsstring></argsstring>
         <name>commFile</name>
@@ -37,13 +37,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="86" column="17" bodyfile="Launcher.h" bodystart="86" bodyend="-1"/>
-        <referencedby refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" compoundref="_launcher_8cpp" startline="16" endline="32">Launcher</referencedby>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
-        <referencedby refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="66" endline="87">writeLine</referencedby>
+        <location file="Launcher.h" line="101" column="17" bodyfile="Launcher.h" bodystart="101" bodyend="-1"/>
+        <referencedby refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" compoundref="_launcher_8cpp" startline="16" endline="24">Launcher</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
+        <referencedby refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="58" endline="79">writeLine</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings Launcher::launchTarget</definition>
         <argsstring></argsstring>
         <name>launchTarget</name>
@@ -52,13 +52,33 @@
 <para>Target program and its arguments. </para>
         </briefdescription>
         <detaileddescription>
-<para>Windows joins them with spaces into one command line. macOS passes them to posix_spawnp. </para>
+<para>Windows joins them with <ref refid="classjam_1_1ChildProcess_1a9bd9d5f34aa6b98ac296e42a85f359bf" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ChildProcess::getCommandLine</ref>. macOS passes them to posix_spawnp. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="91" column="18" bodyfile="Launcher.h" bodystart="91" bodyend="-1"/>
-        <referencedby refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" compoundref="_launcher_8cpp" startline="16" endline="32">Launcher</referencedby>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <location file="Launcher.h" line="106" column="18" bodyfile="Launcher.h" bodystart="106" bodyend="-1"/>
+        <referencedby refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" compoundref="_launcher_8cpp" startline="16" endline="24">Launcher</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_launcher_1a6e42592ca5918971513a12cd96154a8a" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt;</type>
+        <definition>std::unique_ptr&lt;void, decltype (&amp;CloseHandle)&gt; Launcher::pipe</definition>
+        <argsstring></argsstring>
+        <name>pipe</name>
+        <qualifiedname>Launcher::pipe</qualifiedname>
+        <initializer>{ nullptr, &amp;CloseHandle }</initializer>
+        <briefdescription>
+<para>Handle of the channel pipe that run opens. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Closed when the member is destroyed. Windows only. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.h" line="110" column="21" bodyfile="Launcher.h" bodystart="110" bodyend="110"/>
+        <referencedby refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" compoundref="_launcher_8cpp" startline="81" endline="106">getLine</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
+        <referencedby refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="58" endline="79">writeLine</referencedby>
       </memberdef>
       <memberdef kind="variable" id="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; FILE, decltype(&amp;fclose)&gt;</type>
@@ -75,9 +95,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="102" column="21" bodyfile="Launcher.h" bodystart="102" bodyend="102"/>
-        <referencedby refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" compoundref="_launcher_8cpp" startline="89" endline="114">getLine</referencedby>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <location file="Launcher.h" line="117" column="21" bodyfile="Launcher.h" bodystart="117" bodyend="117"/>
+        <referencedby refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" compoundref="_launcher_8cpp" startline="81" endline="106">getLine</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -92,14 +111,14 @@
           <declname>newCommFile</declname>
         </param>
         <param>
-          <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+          <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
           <declname>newLaunchTarget</declname>
         </param>
         <briefdescription>
 <para>Stores the channel name and the target command line. </para>
         </briefdescription>
         <detaileddescription>
-<para>On Windows, the first element is resolved to a full path against the working directory. CreateProcessW fails with error 2 for a relative target such as build/fixture.exe. On Windows, an element that contains a space and does not start with a quote is quoted.</para>
+<para>On Windows, the first element is resolved to a full path against the working directory. CreateProcessW fails with error 2 for a relative target such as build/fixture.exe.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>newCommFile</parametername>
@@ -121,18 +140,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="21" column="5" bodyfile="Launcher.cpp" bodystart="16" bodyend="32"/>
-        <references refid="classjam_1_1Strings_1a39cef69c10fe3119b141e623c9c7df37">jam::Strings::at</references>
-        <references refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" compoundref="_launcher_8h" startline="86">commFile</references>
-        <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
-        <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
+        <location file="Launcher.h" line="36" column="5" bodyfile="Launcher.cpp" bodystart="16" bodyend="24"/>
+        <references refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" compoundref="_launcher_8h" startline="101">commFile</references>
+        <references refid="structjam_1_1File_1ae8015ac2c4f0875de1595c7218fa4155">jam::File::getCurrentWorkingDirectory</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
         <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
         <references refid="classjam_1_1Strings_1afe1d60d427a4f9c69030ec5d6eebc803">jam::Strings::isEmpty</references>
-        <references refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" compoundref="_launcher_8h" startline="91">launchTarget</references>
-        <references refid="classjam_1_1String_1a6ebbb03d6b89d4bf72df54dd117c7bef">jam::String::quoted</references>
+        <references refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" compoundref="_launcher_8h" startline="106">launchTarget</references>
         <references refid="classjam_1_1Strings_1ac0883d3e06f478146bed10a693dd1a26">jam::Strings::set</references>
-        <references refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259">jam::Strings::size</references>
       </memberdef>
       <memberdef kind="function" id="class_launcher_1a725a3958001b044eb14d96569b77f115" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -144,30 +159,31 @@
 <para>Starts the target and returns its exit code. </para>
         </briefdescription>
         <detaileddescription>
-<para>Windows creates the target suspended, sends its process ID, and reads the reply. When the reply says didAttach, it waits for the target to exit. Otherwise it terminates the target. When the target cannot be created, it sends an error message. macOS opens the reply FIFO with close-on-exec. It spawns the target with POSIX_SPAWN_START_SUSPENDED. It watches the exit of the target with a kqueue. It sends the process ID of the target. When the reply says didAttach, it waits for the exit event and returns the exit code of the target. A target that a signal killed gives 128 plus the signal number. Otherwise it kills the target with SIGKILL. When the spawn fails, it sends an error message.</para>
+<para>Windows creates the target suspended, sends its process ID, and reads the reply. When the reply says didAttach, it waits for the target to exit. Otherwise it terminates the target. When the target cannot be created, it sends an error message. macOS opens the reply FIFO with close-on-exec. When the open fails, it writes the error text to stderr. It spawns the target with POSIX_SPAWN_START_SUSPENDED. It watches the exit of the target with a kqueue. It sends the process ID of the target. When the reply says didAttach, it waits for the exit event and returns the exit code of the target. A target that a signal killed gives 128 plus the signal number. Otherwise it kills the target with SIGKILL. When the spawn fails, it sends an error message.</para>
 <para><simplesect kind="return"><para>The exit code of the target on both platforms. failedLaunchExitCode when the target does not start or does not attach. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="40" column="9" bodyfile="Launcher.cpp" bodystart="165" bodyend="232"/>
-        <references refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" compoundref="_launcher_8h" startline="86">commFile</references>
-        <references refid="namespaceId_1a430f76fd89fb63ec682d2d9ff9188eab" compoundref="_generated_8cpp" startline="46" endline="46">Id::didAttach</references>
-        <references refid="_launcher_8cpp_1aa006daaf11f1e2e45a6ababaf463212b">environ</references>
-        <references refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" compoundref="_launcher_8h" startline="81" endline="81">failedLaunchExitCode</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" compoundref="_launcher_8cpp" startline="89" endline="114">getLine</references>
-        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
-        <references refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" compoundref="_launcher_8cpp" startline="116" endline="126">isAttached</references>
-        <references refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" compoundref="_launcher_8h" startline="91">launchTarget</references>
-        <references refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" compoundref="_launcher_8h" startline="102" endline="102">readFifo</references>
-        <references refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" compoundref="_launcher_8cpp" startline="50" endline="64">sendError</references>
-        <references refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" compoundref="_launcher_8cpp" startline="34" endline="48">sendPid</references>
-        <references refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259">jam::Strings::size</references>
-        <references refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7">juce::String::toRawUTF8</references>
-        <references refid="classjuce_1_1File_1ac31f041a838c7fdde643ef556aa4e785">juce::File::withFileExtension</references>
-        <referencedby refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" compoundref="_main_8cpp" startline="211" endline="219">runLauncher</referencedby>
+        <location file="Launcher.h" line="55" column="9" bodyfile="Launcher.cpp" bodystart="166" bodyend="202"/>
+        <references refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" compoundref="_launcher_8h" startline="101">commFile</references>
+        <references refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" compoundref="_launcher_8cpp" startline="121" endline="137">createLauncherJob</references>
+        <references refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" compoundref="_launcher_8cpp" startline="139" endline="143">createSuspendedTarget</references>
+        <references refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" compoundref="_launcher_8h" startline="96" endline="96">failedLaunchExitCode</references>
+        <references refid="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" compoundref="_text_8h" startline="54" endline="54">text::Diagnostics::failLaunchTarget</references>
+        <references refid="classjam_1_1ChildProcess_1a9bd9d5f34aa6b98ac296e42a85f359bf">jam::ChildProcess::getCommandLine</references>
+        <references refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" compoundref="_launcher_8cpp" startline="81" endline="106">getLine</references>
+        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
+        <references refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" compoundref="_launcher_8cpp" startline="108" endline="118">isAttached</references>
+        <references refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" compoundref="_launcher_8h" startline="106">launchTarget</references>
+        <references refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" compoundref="_launcher_8h" startline="110" endline="110">pipe</references>
+        <references refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" compoundref="_launcher_8cpp" startline="42" endline="56">sendError</references>
+        <references refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" compoundref="_launcher_8cpp" startline="26" endline="40">sendPid</references>
+        <references refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" compoundref="_launcher_8cpp" startline="159" endline="164">terminateTargetProcess</references>
+        <references refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd">jam::Codec::Utf16::toWideString</references>
+        <references refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" compoundref="_launcher_8cpp" startline="145" endline="157">waitForTargetExit</references>
+        <referencedby refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" compoundref="_main_8cpp" startline="206" endline="214">runLauncher</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -182,7 +198,7 @@
           <declname>processId</declname>
         </param>
         <briefdescription>
-<para>Writes the process ID message: a JSON object with kind pid and the process ID, on one line. </para>
+<para>Writes the process ID message: a JSON object with type pid and the process ID, on one line. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -198,17 +214,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="47" column="10" bodyfile="Launcher.cpp" bodystart="34" bodyend="48"/>
+        <location file="Launcher.h" line="62" column="10" bodyfile="Launcher.cpp" bodystart="26" bodyend="40"/>
         <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
         <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1ae2559e80e4375169470d13901f481780" compoundref="_generated_8cpp" startline="81" endline="81">Id::kind</references>
-        <references refid="namespaceId_1add2ce1b446bc918a82791363cfd1540a" compoundref="_generated_8cpp" startline="93" endline="93">Id::pid</references>
+        <references refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc">jam::JsonWriter::appendString</references>
+        <references refid="namespace_id_1add2ce1b446bc918a82791363cfd1540a" compoundref="_generated_8cpp" startline="134" endline="134">Id::pid</references>
         <references refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd">jam::String::pushBack</references>
-        <references refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="66" endline="87">writeLine</references>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <references refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="58" endline="79">writeLine</references>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -221,7 +235,7 @@
           <declname>text</declname>
         </param>
         <briefdescription>
-<para>Writes the error message: a JSON object with kind error and the text, on one line. </para>
+<para>Writes the error message: a JSON object with type error and the text, on one line. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -237,16 +251,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="53" column="10" bodyfile="Launcher.cpp" bodystart="50" bodyend="64"/>
+        <location file="Launcher.h" line="68" column="10" bodyfile="Launcher.cpp" bodystart="42" bodyend="56"/>
         <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
-        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1a83bac070663d8bd87e7b5d46d135780d" compoundref="_generated_8cpp" startline="48" endline="48">Id::error</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1ae2559e80e4375169470d13901f481780" compoundref="_generated_8cpp" startline="81" endline="81">Id::kind</references>
+        <references refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc">jam::JsonWriter::appendString</references>
+        <references refid="namespace_id_1a83bac070663d8bd87e7b5d46d135780d" compoundref="_generated_8cpp" startline="56" endline="56">Id::error</references>
         <references refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd">jam::String::pushBack</references>
-        <references refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="66" endline="87">writeLine</references>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <references refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" compoundref="_launcher_8cpp" startline="58" endline="79">writeLine</references>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -276,16 +288,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="60" column="10" bodyfile="Launcher.cpp" bodystart="66" bodyend="87"/>
-        <references refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" compoundref="_launcher_8h" startline="86">commFile</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
-        <references refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7">juce::String::toRawUTF8</references>
-        <referencedby refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" compoundref="_launcher_8cpp" startline="50" endline="64">sendError</referencedby>
-        <referencedby refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" compoundref="_launcher_8cpp" startline="34" endline="48">sendPid</referencedby>
+        <location file="Launcher.h" line="75" column="10" bodyfile="Launcher.cpp" bodystart="58" bodyend="79"/>
+        <references refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" compoundref="_launcher_8h" startline="101">commFile</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d">jam::ignoreUnused</references>
+        <references refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" compoundref="_launcher_8h" startline="110" endline="110">pipe</references>
+        <referencedby refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" compoundref="_launcher_8cpp" startline="42" endline="56">sendError</referencedby>
+        <referencedby refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" compoundref="_launcher_8cpp" startline="26" endline="40">sendPid</referencedby>
       </memberdef>
       <memberdef kind="function" id="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <type><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
         <definition>jam::String Launcher::getLine</definition>
         <argsstring>()</argsstring>
         <name>getLine</name>
@@ -301,9 +313,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="70" column="17" bodyfile="Launcher.cpp" bodystart="89" bodyend="114"/>
-        <references refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" compoundref="_launcher_8h" startline="102" endline="102">readFifo</references>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <location file="Launcher.h" line="85" column="17" bodyfile="Launcher.cpp" bodystart="81" bodyend="106"/>
+        <references refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" compoundref="_launcher_8h" startline="110" endline="110">pipe</references>
+        <references refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd">jam::String::pushBack</references>
+        <references refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" compoundref="_launcher_8h" startline="117" endline="117">readFifo</references>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -330,26 +344,29 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>true when the kind member of the JSON object is didAttach. false when the line does not parse as JSON, or when kind has another value. </para>
+<simplesect kind="return"><para>true when the type member of the JSON object is didAttach. false when the line does not parse as JSON, or when type is absent or has another value. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Launcher.h" line="78" column="17" bodyfile="Launcher.cpp" bodystart="116" bodyend="126"/>
-        <references refid="namespaceId_1a430f76fd89fb63ec682d2d9ff9188eab" compoundref="_generated_8cpp" startline="46" endline="46">Id::didAttach</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1ae2559e80e4375169470d13901f481780" compoundref="_generated_8cpp" startline="81" endline="81">Id::kind</references>
+        <location file="Launcher.h" line="93" column="17" bodyfile="Launcher.cpp" bodystart="108" bodyend="118"/>
+        <references refid="namespace_id_1a430f76fd89fb63ec682d2d9ff9188eab" compoundref="_generated_8cpp" startline="52" endline="52">Id::didAttach</references>
         <references refid="structjam_1_1JsonDocument_1a90799dd13771233d118011eb2f2fdf85">jam::JsonDocument::read</references>
-        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">run</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">run</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Runs in the terminal that the client opens for a launch. </para>
+<para>Spawns a debuggee suspended inside a client-owned terminal, exchanges its PID with the adapter, and mirrors its exit status. </para>
     </briefdescription>
     <detaileddescription>
-<para>Both platforms create the target suspended, send the target&apos;s process ID, and read the adapter&apos;s reply. The target runs only after the debugger resumes it. </para>
+<para>Interactive TUI or console targets launched via DAP <computeroutput>runInTerminal</computeroutput> must inherit the client terminal&apos;s TTY handles while still allowing the main <computeroutput>whatdbg</computeroutput> adapter process to attach before <computeroutput><ref refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" kindref="member">main()</ref></computeroutput> executes. <computeroutput><ref refid="class_launcher" kindref="compound">Launcher</ref></computeroutput> starts the target suspended (<computeroutput>CREATE_SUSPENDED</computeroutput> on Windows, <computeroutput>POSIX_SPAWN_START_SUSPENDED</computeroutput> on macOS), writes a JSON <computeroutput>pid</computeroutput> line over the named-pipe or FIFO <computeroutput><ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref></computeroutput>, waits for the adapter&apos;s <computeroutput>didAttach</computeroutput> confirmation (killing the target if attach fails), and blocks until target exit.</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" kindref="member">Launcher</ref><sp/>launcher<sp/>{<sp/>commChannelName,<sp/>targetArgs<sp/>};</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kindref="member">exitCode</ref><sp/>{<sp/>launcher.<ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">run</ref>()<sp/>};</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="see"><para><ref refid="class_processor" kindref="compound">Processor</ref>, <ref refid="classdebug_1_1_session" kindref="compound">debug::Session</ref> </para>
+</simplesect>
+</para>
     </detaileddescription>
     <collaborationgraph>
       <node id="1">
@@ -362,55 +379,58 @@
           <edgelabel>launchTarget</edgelabel>
         </childnode>
         <childnode refid="13" relation="usage">
+          <edgelabel>pipe</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
           <edgelabel>readFifo</edgelabel>
         </childnode>
       </node>
       <node id="11">
         <label>jam::Array&lt; Bucket &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
       <node id="7">
         <label>jam::Array&lt; char &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
       <node id="9">
         <label>jam::Array&lt; jam::Union&lt; int32_t, int32_t &gt; &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
       <node id="8">
         <label>jam::DummyCriticalSection</label>
-        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1DummyCriticalSection" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="12">
         <label>jam::HashMap&lt; jam::Union&lt; int32_t, int32_t &gt;, int, jam::Strings::CaseFoldHash, jam::Strings::CaseFoldEqual &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="11" relation="usage">
           <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
       <node id="10">
         <label>jam::HashMap&lt; jam::Union&lt; int32_t, int32_t &gt;, int, jam::Strings::TransparentHash, jam::Strings::TransparentEqual &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="11" relation="usage">
           <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
       <node id="2">
         <label>jam::String</label>
-        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1String" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="usage">
           <edgelabel>storage</edgelabel>
         </childnode>
       </node>
       <node id="5">
         <label>jam::Strings</label>
-        <link refid="classjam_1_1Strings" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Strings" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="6" relation="usage">
           <edgelabel>arena</edgelabel>
         </childnode>
@@ -432,7 +452,7 @@
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>std::unique_ptr&lt; FILE, decltype(&amp;fclose)&gt;</label>
       </node>
       <node id="6">
@@ -441,8 +461,11 @@
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
+      <node id="13">
+        <label>std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt;</label>
+      </node>
     </collaborationgraph>
-    <location file="Launcher.h" line="9" column="1" bodyfile="Launcher.h" bodystart="10" bodyend="106"/>
+    <location file="Launcher.h" line="25" column="1" bodyfile="Launcher.h" bodystart="26" bodyend="121"/>
     <listofallmembers>
       <member refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" prot="private" virt="non-virtual"><scope>Launcher</scope><name>commFile</name></member>
       <member refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" prot="private" virt="non-virtual"><scope>Launcher</scope><name>failedLaunchExitCode</name></member>
@@ -450,6 +473,7 @@
       <member refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" prot="private" virt="non-virtual"><scope>Launcher</scope><name>isAttached</name></member>
       <member refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" prot="public" virt="non-virtual"><scope>Launcher</scope><name>Launcher</name></member>
       <member refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" prot="private" virt="non-virtual"><scope>Launcher</scope><name>launchTarget</name></member>
+      <member refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" prot="private" virt="non-virtual"><scope>Launcher</scope><name>pipe</name></member>
       <member refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" prot="private" virt="non-virtual"><scope>Launcher</scope><name>readFifo</name></member>
       <member refid="class_launcher_1a725a3958001b044eb14d96569b77f115" prot="public" virt="non-virtual"><scope>Launcher</scope><name>run</name></member>
       <member refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" prot="private" virt="non-virtual"><scope>Launcher</scope><name>sendError</name></member>

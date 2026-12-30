@@ -6,18 +6,12 @@
     <includes refid="_callbacks_8h" local="no">Callbacks.h</includes>
     <sectiondef kind="user-defined">
       <header>IUnknown</header>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a72793df67996cc3da682fb9b2fde4471" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>debug::EventCallbacks::STDMETHOD_</definition>
-        <argsstring>(ULONG, AddRef)() override</argsstring>
-        <name>STDMETHOD_</name>
-        <qualifiedname>debug::EventCallbacks::STDMETHOD_</qualifiedname>
-        <param>
-          <type>ULONG</type>
-        </param>
-        <param>
-          <type>AddRef</type>
-        </param>
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a415bbe28b0344d7eda4a4ad0aeed3e03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ULONG</type>
+        <definition>ULONG debug::EventCallbacks::AddRef</definition>
+        <argsstring>() override</argsstring>
+        <name>AddRef</name>
+        <qualifiedname>debug::EventCallbacks::AddRef</qualifiedname>
         <briefdescription>
 <para>Increment the reference count. </para>
         </briefdescription>
@@ -28,20 +22,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="141" column="5"/>
+        <location file="debug/Callbacks.h" line="158" column="11" bodyfile="debug/Callbacks.cpp" bodystart="163" bodyend="166"/>
+        <references refid="classdebug_1_1_event_callbacks_1a18a737a0ccb8ddb808351d40273fff6f" compoundref="_callbacks_8h" startline="342" endline="342">refCount</references>
+        <referencedby refid="classdebug_1_1_event_callbacks_1aea948dace17853fb50374cd83f6a3216" compoundref="_callbacks_8cpp" startline="173" endline="192">QueryInterface</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a22dafc139ec5e6b0729c08370d50fdfb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>debug::EventCallbacks::STDMETHOD_</definition>
-        <argsstring>(ULONG, Release)() override</argsstring>
-        <name>STDMETHOD_</name>
-        <qualifiedname>debug::EventCallbacks::STDMETHOD_</qualifiedname>
-        <param>
-          <type>ULONG</type>
-        </param>
-        <param>
-          <type>Release</type>
-        </param>
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a67e49350ae2c43d597a692ebf347bc3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ULONG</type>
+        <definition>ULONG debug::EventCallbacks::Release</definition>
+        <argsstring>() override</argsstring>
+        <name>Release</name>
+        <qualifiedname>debug::EventCallbacks::Release</qualifiedname>
         <briefdescription>
 <para>Decrement the reference count. </para>
         </briefdescription>
@@ -52,11 +42,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="147" column="5"/>
+        <location file="debug/Callbacks.h" line="164" column="11" bodyfile="debug/Callbacks.cpp" bodystart="168" bodyend="171"/>
+        <references refid="classdebug_1_1_event_callbacks_1a18a737a0ccb8ddb808351d40273fff6f" compoundref="_callbacks_8h" startline="342" endline="342">refCount</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a9e6fefe242b068cd4317c5005fb2174b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1aea948dace17853fb50374cd83f6a3216" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::QueryInterface</definition>
+        <definition>HRESULT debug::EventCallbacks::QueryInterface</definition>
         <argsstring>(REFIID interfaceId, PVOID *outInterface) override</argsstring>
         <name>QueryInterface</name>
         <qualifiedname>debug::EventCallbacks::QueryInterface</qualifiedname>
@@ -96,16 +87,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="157" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a9e6fefe242b068cd4317c5005fb2174b">QueryInterface</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a9e6fefe242b068cd4317c5005fb2174b">QueryInterface</referencedby>
+        <location file="debug/Callbacks.h" line="174" column="5" bodyfile="debug/Callbacks.cpp" bodystart="173" bodyend="192"/>
+        <references refid="classdebug_1_1_event_callbacks_1a415bbe28b0344d7eda4a4ad0aeed3e03" compoundref="_callbacks_8cpp" startline="163" endline="166">AddRef</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="user-defined">
       <header>IDebugEventCallbacks</header>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1af20e2b9b120f323f4552f55e3902cd4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1aabfc1dc5cc191da52b2e9b30972c6286" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::GetInterestMask</definition>
+        <definition>HRESULT debug::EventCallbacks::GetInterestMask</definition>
         <argsstring>(PULONG mask) override</argsstring>
         <name>GetInterestMask</name>
         <qualifiedname>debug::EventCallbacks::GetInterestMask</qualifiedname>
@@ -133,13 +123,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="174" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1af20e2b9b120f323f4552f55e3902cd4d">GetInterestMask</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1af20e2b9b120f323f4552f55e3902cd4d">GetInterestMask</referencedby>
+        <location file="debug/Callbacks.h" line="191" column="5" bodyfile="debug/Callbacks.cpp" bodystart="194" bodyend="202"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1af733324938bfd61f1199ae4896a719c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ac02c50a34f8500e044560afa92efc6cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::Breakpoint</definition>
+        <definition>HRESULT debug::EventCallbacks::Breakpoint</definition>
         <argsstring>(PDEBUG_BREAKPOINT bp) override</argsstring>
         <name>Breakpoint</name>
         <qualifiedname>debug::EventCallbacks::Breakpoint</qualifiedname>
@@ -168,13 +156,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="183" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1af733324938bfd61f1199ae4896a719c8">Breakpoint</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1af733324938bfd61f1199ae4896a719c8">Breakpoint</referencedby>
+        <location file="debug/Callbacks.h" line="200" column="5" bodyfile="debug/Callbacks.cpp" bodystart="204" bodyend="224"/>
+        <references refid="namespace_id_1a7d586aed27e1e27d0b6b8256a8f49b5f" compoundref="_generated_8cpp" startline="37" endline="37">Id::breakpoint</references>
+        <references refid="structtext_1_1_diagnostics_1a068a369496f6b308aa2717f064afbca5" compoundref="_text_8h" startline="33" endline="33">text::Diagnostics::breakpointHit</references>
+        <references refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" compoundref="_callbacks_8h" startline="345">events</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="classdebug_1_1_event_callbacks_1a7c6fd85cd38ab8194cd294d17dfe5cca" compoundref="_callbacks_8h" startline="348">stepOutBreakpointEngineId</references>
+        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1aef32a24e120836a6cb6da34f39a3fa6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a96ead16320ba94b8f040e68564c5e2f4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::Exception</definition>
+        <definition>HRESULT debug::EventCallbacks::Exception</definition>
         <argsstring>(PEXCEPTION_RECORD64 exception, ULONG firstChance) override</argsstring>
         <name>Exception</name>
         <qualifiedname>debug::EventCallbacks::Exception</qualifiedname>
@@ -214,13 +206,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="199" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1aef32a24e120836a6cb6da34f39a3fa6a">Exception</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1aef32a24e120836a6cb6da34f39a3fa6a">Exception</referencedby>
+        <location file="debug/Callbacks.h" line="216" column="5" bodyfile="debug/Callbacks.cpp" bodystart="226" bodyend="251"/>
+        <references refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" compoundref="_callbacks_8h" startline="345">events</references>
+        <references refid="structtext_1_1_diagnostics_1a0b6b1f550e2664232f97f2e49def6375" compoundref="_text_8h" startline="40" endline="40">text::Diagnostics::exceptionRaised</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; WHATDBGModel &gt;::getInstance</references>
+        <references refid="structjam_1_1Codec_1_1Hex_1a90c8264d5dce2a07bb1f12636c18f18e">jam::Codec::Hex::getPrefixed</references>
+        <references refid="_callbacks_8cpp_1a15a0619136660ce001ac0d366dfca601" compoundref="_callbacks_8cpp" startline="15" endline="49">onBreakpoint</references>
+        <references refid="_callbacks_8cpp_1addab971c6600a72a1776671a7cf62725" compoundref="_callbacks_8cpp" startline="51" endline="54">onThreadName</references>
+        <references refid="_callbacks_8cpp_1a500d423bbe3ad0ea58850eacdbae762e" compoundref="_callbacks_8cpp" startline="56" endline="73">onUnknownException</references>
+        <references refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd">jam::Function::pointerCapacity</references>
+        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1afec3d85563766979717b676ec3c2bbfa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a34a3413c11b429f2177c710dc62808c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::CreateThread</definition>
+        <definition>HRESULT debug::EventCallbacks::CreateThread</definition>
         <argsstring>(ULONG64 handle, ULONG64 dataOffset, ULONG64 startOffset) override</argsstring>
         <name>CreateThread</name>
         <qualifiedname>debug::EventCallbacks::CreateThread</qualifiedname>
@@ -272,13 +271,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="209" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1afec3d85563766979717b676ec3c2bbfa">CreateThread</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1afec3d85563766979717b676ec3c2bbfa">CreateThread</referencedby>
+        <location file="debug/Callbacks.h" line="226" column="5" bodyfile="debug/Callbacks.cpp" bodystart="253" bodyend="256"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ac3d9c55b970d3ac7bb7755fcf69b289a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a17487c8177971e9f4d1e39a345ecbd3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::ExitThread</definition>
+        <definition>HRESULT debug::EventCallbacks::ExitThread</definition>
         <argsstring>(ULONG exitCode) override</argsstring>
         <name>ExitThread</name>
         <qualifiedname>debug::EventCallbacks::ExitThread</qualifiedname>
@@ -306,13 +303,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="217" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1ac3d9c55b970d3ac7bb7755fcf69b289a">ExitThread</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1ac3d9c55b970d3ac7bb7755fcf69b289a">ExitThread</referencedby>
+        <location file="debug/Callbacks.h" line="234" column="5" bodyfile="debug/Callbacks.cpp" bodystart="258" bodyend="261"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a413822966c447b5f87722b3e0aa5be0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a4e81450a433595744f81bbedfbc66b90" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::CreateProcess</definition>
+        <definition>HRESULT debug::EventCallbacks::CreateProcess</definition>
         <argsstring>(ULONG64 imageFileHandle, ULONG64 handle, ULONG64 baseOffset, ULONG moduleSize, PCSTR moduleName, PCSTR imageName, ULONG checkSum, ULONG timeDateStamp, ULONG64 initialThreadHandle, ULONG64 threadDataOffset, ULONG64 startOffset) override</argsstring>
         <name>CreateProcess</name>
         <qualifiedname>debug::EventCallbacks::CreateProcess</qualifiedname>
@@ -460,13 +455,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="234" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a413822966c447b5f87722b3e0aa5be0a">CreateProcess</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a413822966c447b5f87722b3e0aa5be0a">CreateProcess</referencedby>
+        <location file="debug/Callbacks.h" line="251" column="5" bodyfile="debug/Callbacks.cpp" bodystart="263" bodyend="283"/>
+        <references refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" compoundref="_callbacks_8h" startline="345">events</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d">jam::ignoreUnused</references>
+        <references refid="structtext_1_1_tokens_1a7f6c9756247044c058ed8e71d4a6786d" compoundref="_text_8h" startline="112" endline="112">text::Tokens::noName</references>
+        <references refid="structtext_1_1_diagnostics_1acc817e3112aca4ed59839cd517b5a96c" compoundref="_text_8h" startline="74" endline="74">text::Diagnostics::processCreated</references>
+        <references refid="namespace_id_1a65895e1bbf372803d6a85b0a86f6ff6f" compoundref="_generated_8cpp" startline="183" endline="183">Id::targetProcessId</references>
+        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ad35e8d11e029719ffe99c130b2219dd8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ad0b567581d7b33ffebdd402abd788623" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::ExitProcess</definition>
+        <definition>HRESULT debug::EventCallbacks::ExitProcess</definition>
         <argsstring>(ULONG exitCode) override</argsstring>
         <name>ExitProcess</name>
         <qualifiedname>debug::EventCallbacks::ExitProcess</qualifiedname>
@@ -494,13 +494,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="245" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1ad35e8d11e029719ffe99c130b2219dd8">ExitProcess</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1ad35e8d11e029719ffe99c130b2219dd8">ExitProcess</referencedby>
+        <location file="debug/Callbacks.h" line="262" column="5" bodyfile="debug/Callbacks.cpp" bodystart="285" bodyend="292"/>
+        <references refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" compoundref="_callbacks_8h" startline="345">events</references>
+        <references refid="namespace_id_1af97decc9192c5dc8b0f19decaa6d69f6" compoundref="_generated_8cpp" startline="66" endline="66">Id::exited</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="structtext_1_1_diagnostics_1a38df6a8025dbafbca626a539ba1ae32c" compoundref="_text_8h" startline="76" endline="76">text::Diagnostics::processExited</references>
+        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a658f76fa3f83a3784738b3da38f930dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ac81921e484f7ddf83fd941c664ef8201" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::LoadModule</definition>
+        <definition>HRESULT debug::EventCallbacks::LoadModule</definition>
         <argsstring>(ULONG64 imageFileHandle, ULONG64 baseOffset, ULONG moduleSize, PCSTR moduleName, PCSTR imageName, ULONG checkSum, ULONG timeDateStamp) override</argsstring>
         <name>LoadModule</name>
         <qualifiedname>debug::EventCallbacks::LoadModule</qualifiedname>
@@ -600,13 +603,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="263" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a658f76fa3f83a3784738b3da38f930dd">LoadModule</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a658f76fa3f83a3784738b3da38f930dd">LoadModule</referencedby>
+        <location file="debug/Callbacks.h" line="280" column="5" bodyfile="debug/Callbacks.cpp" bodystart="294" bodyend="311"/>
+        <references refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" compoundref="_callbacks_8h" startline="345">events</references>
+        <references refid="structjam_1_1Function_1_1Map_1af9fdde9da6fe4521cb50e87d02c974be">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::get</references>
+        <references refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140">jam::Instance&lt; WHATDBGModel &gt;::getInstance</references>
+        <references refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d">jam::ignoreUnused</references>
+        <references refid="namespace_id_1a0a9d47cba14d5598367c1fa8a1c0f2b4" compoundref="_generated_8cpp" startline="99" endline="99">Id::isStepPending</references>
+        <references refid="namespace_id_1a8d7c592fb0e3bfd4d7f29d992e17da2f" compoundref="_generated_8cpp" startline="116" endline="116">Id::moduleLoad</references>
+        <references refid="structtext_1_1_diagnostics_1a827aaa176f42cf657dd2f4fbb14cdb8c" compoundref="_text_8h" startline="69" endline="69">text::Diagnostics::moduleLoaded</references>
+        <references refid="structtext_1_1_tokens_1a7f6c9756247044c058ed8e71d4a6786d" compoundref="_text_8h" startline="112" endline="112">text::Tokens::noName</references>
+        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a29ebb784233f0152eae24ab5655b5573" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ae188391cb510895aed54cc3d88ede1bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::UnloadModule</definition>
+        <definition>HRESULT debug::EventCallbacks::UnloadModule</definition>
         <argsstring>(PCSTR imageBaseName, ULONG64 baseOffset) override</argsstring>
         <name>UnloadModule</name>
         <qualifiedname>debug::EventCallbacks::UnloadModule</qualifiedname>
@@ -646,13 +656,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="274" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a29ebb784233f0152eae24ab5655b5573">UnloadModule</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a29ebb784233f0152eae24ab5655b5573">UnloadModule</referencedby>
+        <location file="debug/Callbacks.h" line="291" column="5" bodyfile="debug/Callbacks.cpp" bodystart="313" bodyend="316"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1aab0f7b83e2c9e1a318b68cb9202c6612" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a934b0003a49e40eeaf59efb47bb0e6b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::SystemError</definition>
+        <definition>HRESULT debug::EventCallbacks::SystemError</definition>
         <argsstring>(ULONG error, ULONG level) override</argsstring>
         <name>SystemError</name>
         <qualifiedname>debug::EventCallbacks::SystemError</qualifiedname>
@@ -692,13 +700,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="283" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1aab0f7b83e2c9e1a318b68cb9202c6612">SystemError</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1aab0f7b83e2c9e1a318b68cb9202c6612">SystemError</referencedby>
+        <location file="debug/Callbacks.h" line="300" column="5" bodyfile="debug/Callbacks.cpp" bodystart="318" bodyend="321"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a1d2b155dcad0ec91f1d6a687dc86b23d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a463fe1f056559c03da4bb42877d43514" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::SessionStatus</definition>
+        <definition>HRESULT debug::EventCallbacks::SessionStatus</definition>
         <argsstring>(ULONG status) override</argsstring>
         <name>SessionStatus</name>
         <qualifiedname>debug::EventCallbacks::SessionStatus</qualifiedname>
@@ -726,13 +732,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="291" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a1d2b155dcad0ec91f1d6a687dc86b23d">SessionStatus</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a1d2b155dcad0ec91f1d6a687dc86b23d">SessionStatus</referencedby>
+        <location file="debug/Callbacks.h" line="308" column="5" bodyfile="debug/Callbacks.cpp" bodystart="323" bodyend="326"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a3e011387931e6f7dd8c7b0a126f68260" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1af3d0c4748dac01c787f7aac019adbb4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::ChangeDebuggeeState</definition>
+        <definition>HRESULT debug::EventCallbacks::ChangeDebuggeeState</definition>
         <argsstring>(ULONG flags, ULONG64 argument) override</argsstring>
         <name>ChangeDebuggeeState</name>
         <qualifiedname>debug::EventCallbacks::ChangeDebuggeeState</qualifiedname>
@@ -772,13 +776,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="301" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a3e011387931e6f7dd8c7b0a126f68260">ChangeDebuggeeState</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a3e011387931e6f7dd8c7b0a126f68260">ChangeDebuggeeState</referencedby>
+        <location file="debug/Callbacks.h" line="318" column="5" bodyfile="debug/Callbacks.cpp" bodystart="328" bodyend="331"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ac0febd27da577e72f6b335c99cedfa0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1ad7d3870483f375d8c58d653e16151195" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::ChangeEngineState</definition>
+        <definition>HRESULT debug::EventCallbacks::ChangeEngineState</definition>
         <argsstring>(ULONG flags, ULONG64 argument) override</argsstring>
         <name>ChangeEngineState</name>
         <qualifiedname>debug::EventCallbacks::ChangeEngineState</qualifiedname>
@@ -818,13 +820,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="310" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1ac0febd27da577e72f6b335c99cedfa0d">ChangeEngineState</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1ac0febd27da577e72f6b335c99cedfa0d">ChangeEngineState</referencedby>
+        <location file="debug/Callbacks.h" line="327" column="5" bodyfile="debug/Callbacks.cpp" bodystart="333" bodyend="336"/>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a3980117444c9d20a5c83f7b80966dfd6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a111f33ce93664cdd476484e9ef4bb21c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>STDMETHOD</type>
-        <definition>STDMETHOD debug::EventCallbacks::ChangeSymbolState</definition>
+        <definition>HRESULT debug::EventCallbacks::ChangeSymbolState</definition>
         <argsstring>(ULONG flags, ULONG64 argument) override</argsstring>
         <name>ChangeSymbolState</name>
         <qualifiedname>debug::EventCallbacks::ChangeSymbolState</qualifiedname>
@@ -864,9 +864,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="319" column="5"/>
-        <references refid="classdebug_1_1_event_callbacks_1a3980117444c9d20a5c83f7b80966dfd6">ChangeSymbolState</references>
-        <referencedby refid="classdebug_1_1_event_callbacks_1a3980117444c9d20a5c83f7b80966dfd6">ChangeSymbolState</referencedby>
+        <location file="debug/Callbacks.h" line="336" column="5" bodyfile="debug/Callbacks.cpp" bodystart="338" bodyend="341"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -885,58 +883,104 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="325" column="11" bodyfile="debug/Callbacks.h" bodystart="325" bodyend="325"/>
+        <location file="debug/Callbacks.h" line="342" column="11" bodyfile="debug/Callbacks.h" bodystart="342" bodyend="342"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a415bbe28b0344d7eda4a4ad0aeed3e03" compoundref="_callbacks_8cpp" startline="163" endline="166">AddRef</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a67e49350ae2c43d597a692ebf347bc3f" compoundref="_callbacks_8cpp" startline="168" endline="171">Release</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" prot="private" static="no" mutable="no">
-        <type><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> &amp;</type>
+        <type><ref refid="namespacedebug_1a16676d5985db351061eea2a67d2dadab" kindref="member">Events</ref> &amp;</type>
         <definition>Events&amp; debug::EventCallbacks::events</definition>
         <argsstring></argsstring>
         <name>events</name>
         <qualifiedname>debug::EventCallbacks::events</qualifiedname>
         <briefdescription>
+<para>Owning session&apos;s event dispatch map receiving breakpoint, exception, module, and lifecycle notifications. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="327" column="12" bodyfile="debug/Callbacks.h" bodystart="327" bodyend="-1"/>
+        <location file="debug/Callbacks.h" line="345" column="12" bodyfile="debug/Callbacks.h" bodystart="345" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ac02c50a34f8500e044560afa92efc6cb" compoundref="_callbacks_8cpp" startline="204" endline="224">Breakpoint</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a4e81450a433595744f81bbedfbc66b90" compoundref="_callbacks_8cpp" startline="263" endline="283">CreateProcess</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a0d1556575804fd165e425bdf4a24b2f1" compoundref="_callbacks_8cpp" startline="157" endline="161">EventCallbacks</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a96ead16320ba94b8f040e68564c5e2f4" compoundref="_callbacks_8cpp" startline="226" endline="251">Exception</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ad0b567581d7b33ffebdd402abd788623" compoundref="_callbacks_8cpp" startline="285" endline="292">ExitProcess</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ac81921e484f7ddf83fd941c664ef8201" compoundref="_callbacks_8cpp" startline="294" endline="311">LoadModule</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classdebug_1_1_event_callbacks_1a7c6fd85cd38ab8194cd294d17dfe5cca" prot="private" static="no" mutable="no">
+        <type>const std::optional&lt; std::int32_t &gt; &amp;</type>
+        <definition>const std::optional&lt;std::int32_t&gt;&amp; debug::EventCallbacks::stepOutBreakpointEngineId</definition>
+        <argsstring></argsstring>
+        <name>stepOutBreakpointEngineId</name>
+        <qualifiedname>debug::EventCallbacks::stepOutBreakpointEngineId</qualifiedname>
+        <briefdescription>
+<para>Reference to <computeroutput><ref refid="classdebug_1_1_session_1aace0ed0086f9491ebba55c67eeb9fd2e" kindref="member">Session::stepOutBreakpointEngineId</ref></computeroutput> identifying the internal one-shot return-address breakpoint during <computeroutput>stepOut()</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="debug/Callbacks.h" line="348" column="25" bodyfile="debug/Callbacks.h" bodystart="348" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ac02c50a34f8500e044560afa92efc6cb" compoundref="_callbacks_8cpp" startline="204" endline="224">Breakpoint</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a0d1556575804fd165e425bdf4a24b2f1" compoundref="_callbacks_8cpp" startline="157" endline="161">EventCallbacks</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a2e0df34d23c7673d0640aabbdcea8983" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_event_callbacks_1a0d1556575804fd165e425bdf4a24b2f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>debug::EventCallbacks::EventCallbacks</definition>
-        <argsstring>(Events &amp;newEvents)</argsstring>
+        <argsstring>(Events &amp;newEvents, const std::optional&lt; std::int32_t &gt; &amp;newStepOutBreakpointEngineId)</argsstring>
         <name>EventCallbacks</name>
         <qualifiedname>debug::EventCallbacks::EventCallbacks</qualifiedname>
         <param>
-          <type><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> &amp;</type>
+          <type><ref refid="namespacedebug_1a16676d5985db351061eea2a67d2dadab" kindref="member">Events</ref> &amp;</type>
           <declname>newEvents</declname>
         </param>
+        <param>
+          <type>const std::optional&lt; std::int32_t &gt; &amp;</type>
+          <declname>newStepOutBreakpointEngineId</declname>
+        </param>
         <briefdescription>
+<para>Binds the COM event sink to the owning session&apos;s <computeroutput><ref refid="namespacedebug_1a16676d5985db351061eea2a67d2dadab" kindref="member">Events</ref></computeroutput> map and live step-out breakpoint slot. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>newEvents</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Event dispatch map receiving translated engine events. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>newStepOutBreakpointEngineId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Live reference to <computeroutput><ref refid="classdebug_1_1_session_1aace0ed0086f9491ebba55c67eeb9fd2e" kindref="member">Session::stepOutBreakpointEngineId</ref></computeroutput> so hits on the internal step-out return breakpoint fire <computeroutput>step</computeroutput> instead of <computeroutput>breakpoint</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Callbacks.h" line="132" column="14"/>
+        <location file="debug/Callbacks.h" line="149" column="5" bodyfile="debug/Callbacks.cpp" bodystart="157" bodyend="161"/>
+        <references refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" compoundref="_callbacks_8h" startline="345">events</references>
+        <references refid="classdebug_1_1_event_callbacks_1a7c6fd85cd38ab8194cd294d17dfe5cca" compoundref="_callbacks_8h" startline="348">stepOutBreakpointEngineId</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Receives process, exception, breakpoint, and module-load events from dbgeng. </para>
+<para>Member-allocated <computeroutput>IDebugEventCallbacks</computeroutput> sink translating <computeroutput>dbgeng</computeroutput> process, module, breakpoint, and exception stops into <computeroutput><ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref></computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
-<para>Registered with IDebugClient5::SetEventCallbacks. Each handled callback fires an event on <ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref> and returns a status that tells dbgeng whether to keep the target stopped. Callbacks run on the engine context, inside WaitForEvent.</para>
-<para><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref> that each callback fires:<itemizedlist>
-<listitem><para>Breakpoint → breakpoint, with the engine breakpoint id. Returns DEBUG_STATUS_BREAK.</para>
-</listitem><listitem><para>Exception → EXCEPTION_BREAKPOINT fires initialBreak while launching, pause while isPausePending, and exception otherwise. Other codes fire exception on a second-chance notification only.</para>
-</listitem><listitem><para>LoadModule → moduleLoad, with the image name, unless a step is pending.</para>
-</listitem><listitem><para>ExitProcess → exited, with the exit code.</para>
-</listitem><listitem><para>CreateProcess → targetProcessId, with the process id.</para>
-</listitem></itemizedlist>
-</para>
-<para>GetInterestMask selects the breakpoint, exception, create-process, exit-process, and load-module events. dbgeng never invokes the other methods.</para>
-<para><simplesect kind="note"><para>Owned by <ref refid="classdebug_1_1_session" kindref="compound">Session</ref> as a member. setDebugInterfaces registers it, and shutdown unregisters it. </para>
+<para>Registered with <computeroutput>IDebugClient5::SetEventCallbacks</computeroutput> and invoked synchronously on the engine serial context inside <computeroutput>IDebugControl4::WaitForEvent</computeroutput>. Translates user breakpoints (distinguishing internal one-shot <computeroutput>stepOut</computeroutput> return breakpoints via <computeroutput><ref refid="classdebug_1_1_event_callbacks_1a7c6fd85cd38ab8194cd294d17dfe5cca" kindref="member">stepOutBreakpointEngineId</ref></computeroutput>), loader/pause/second-chance exceptions, module loads, process creation, and process exit into typed <computeroutput><ref refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" kindref="member">Session::events</ref></computeroutput> callbacks while returning the <computeroutput>DEBUG_STATUS_*</computeroutput> continuation directive.</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">std::optional&lt;std::int32_t&gt;<sp/>stepOutBpId<sp/>{};</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classdebug_1_1_event_callbacks_1a0d1556575804fd165e425bdf4a24b2f1" kindref="member">EventCallbacks</ref><sp/>callbacks<sp/>{<sp/>sessionEvents,<sp/>stepOutBpId<sp/>};</highlight></codeline>
+<codeline><highlight class="normal">debugClient-&gt;SetEventCallbacks<sp/>(&amp;callbacks);</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="see"><para><ref refid="classdebug_1_1_output_callbacks" kindref="compound">OutputCallbacks</ref>, <ref refid="classdebug_1_1_session" kindref="compound">Session</ref> </para>
 </simplesect>
 </para>
     </detaileddescription>
@@ -966,50 +1010,51 @@
       </node>
       <node id="5">
         <label>jam::Array&lt; Bucket &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="6" relation="public-inheritance">
         </childnode>
       </node>
       <node id="6">
         <label>jam::DummyCriticalSection</label>
-        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1DummyCriticalSection" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="3">
-        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(int64_t), void(int64_t, int64_t, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="4">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="5" relation="usage">
           <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="debug/Callbacks.h" line="129" column="1" bodyfile="debug/Callbacks.h" bodystart="130" bodyend="330"/>
+    <location file="debug/Callbacks.h" line="140" column="1" bodyfile="debug/Callbacks.h" bodystart="141" bodyend="351"/>
     <listofallmembers>
-      <member refid="classdebug_1_1_event_callbacks_1af733324938bfd61f1199ae4896a719c8" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>Breakpoint</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a3e011387931e6f7dd8c7b0a126f68260" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ChangeDebuggeeState</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1ac0febd27da577e72f6b335c99cedfa0d" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ChangeEngineState</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a3980117444c9d20a5c83f7b80966dfd6" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ChangeSymbolState</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a413822966c447b5f87722b3e0aa5be0a" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>CreateProcess</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1afec3d85563766979717b676ec3c2bbfa" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>CreateThread</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a2e0df34d23c7673d0640aabbdcea8983" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>EventCallbacks</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a415bbe28b0344d7eda4a4ad0aeed3e03" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>AddRef</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1ac02c50a34f8500e044560afa92efc6cb" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>Breakpoint</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1af3d0c4748dac01c787f7aac019adbb4f" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ChangeDebuggeeState</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1ad7d3870483f375d8c58d653e16151195" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ChangeEngineState</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a111f33ce93664cdd476484e9ef4bb21c" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ChangeSymbolState</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a4e81450a433595744f81bbedfbc66b90" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>CreateProcess</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a34a3413c11b429f2177c710dc62808c7" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>CreateThread</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a0d1556575804fd165e425bdf4a24b2f1" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>EventCallbacks</name></member>
       <member refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" prot="private" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>events</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1aef32a24e120836a6cb6da34f39a3fa6a" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>Exception</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1ad35e8d11e029719ffe99c130b2219dd8" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ExitProcess</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1ac3d9c55b970d3ac7bb7755fcf69b289a" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ExitThread</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1af20e2b9b120f323f4552f55e3902cd4d" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>GetInterestMask</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a658f76fa3f83a3784738b3da38f930dd" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>LoadModule</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a9e6fefe242b068cd4317c5005fb2174b" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>QueryInterface</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a96ead16320ba94b8f040e68564c5e2f4" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>Exception</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1ad0b567581d7b33ffebdd402abd788623" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ExitProcess</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a17487c8177971e9f4d1e39a345ecbd3f" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>ExitThread</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1aabfc1dc5cc191da52b2e9b30972c6286" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>GetInterestMask</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1ac81921e484f7ddf83fd941c664ef8201" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>LoadModule</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1aea948dace17853fb50374cd83f6a3216" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>QueryInterface</name></member>
       <member refid="classdebug_1_1_event_callbacks_1a18a737a0ccb8ddb808351d40273fff6f" prot="private" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>refCount</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a1d2b155dcad0ec91f1d6a687dc86b23d" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>SessionStatus</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a72793df67996cc3da682fb9b2fde4471" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>STDMETHOD_</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a22dafc139ec5e6b0729c08370d50fdfb" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>STDMETHOD_</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1aab0f7b83e2c9e1a318b68cb9202c6612" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>SystemError</name></member>
-      <member refid="classdebug_1_1_event_callbacks_1a29ebb784233f0152eae24ab5655b5573" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>UnloadModule</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a67e49350ae2c43d597a692ebf347bc3f" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>Release</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a463fe1f056559c03da4bb42877d43514" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>SessionStatus</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a7c6fd85cd38ab8194cd294d17dfe5cca" prot="private" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>stepOutBreakpointEngineId</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1a934b0003a49e40eeaf59efb47bb0e6b8" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>SystemError</name></member>
+      <member refid="classdebug_1_1_event_callbacks_1ae188391cb510895aed54cc3d88ede1bf" prot="public" virt="non-virtual"><scope>debug::EventCallbacks</scope><name>UnloadModule</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

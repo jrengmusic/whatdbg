@@ -5,13 +5,13 @@
     <includes refid="_breakpoint_manager_8h" local="no">BreakpointManager.h</includes>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a51041af16ba813b4afb8ef0752242b0d" prot="public" static="no" mutable="no">
-        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
+        <type><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
         <definition>jam::String debug::BreakpointInfo::sourcePath</definition>
         <argsstring></argsstring>
         <name>sourcePath</name>
         <qualifiedname>debug::BreakpointInfo::sourcePath</qualifiedname>
         <briefdescription>
-<para>Source path as the DAP client sent it. </para>
+<para>Source path from the DAP client, with each backslash replaced by a slash. </para>
         </briefdescription>
         <detaileddescription>
 <para><ref refid="classdebug_1_1_session" kindref="compound">Session</ref> converts it to the native form. </para>
@@ -19,26 +19,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="debug/BreakpointManager.h" line="18" column="19" bodyfile="debug/BreakpointManager.h" bodystart="18" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">debug::BreakpointManager::addBreakpoint</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a1b2a417a812e056e29a216399fe59668" prot="public" static="no" mutable="no">
-        <type>std::uint16_t</type>
-        <definition>std::uint16_t debug::BreakpointInfo::dapId</definition>
-        <argsstring></argsstring>
-        <name>dapId</name>
-        <qualifiedname>debug::BreakpointInfo::dapId</qualifiedname>
-        <initializer>{ 0 }</initializer>
-        <briefdescription>
-<para>DAP-assigned breakpoint ID, reported to the client in the setBreakpoints response. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="21" column="19" bodyfile="debug/BreakpointManager.h" bodystart="21" bodyend="21"/>
-      </memberdef>
-      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a6be5a5941825d07e11457828a448e345" prot="public" static="no" mutable="no">
-        <type>std::uint16_t</type>
-        <definition>std::uint16_t debug::BreakpointInfo::line</definition>
+      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1aade9f640519729cea8ed92369fb81c6c" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int debug::BreakpointInfo::line</definition>
         <argsstring></argsstring>
         <name>line</name>
         <qualifiedname>debug::BreakpointInfo::line</qualifiedname>
@@ -50,11 +35,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="24" column="19" bodyfile="debug/BreakpointManager.h" bodystart="24" bodyend="24"/>
+        <location file="debug/BreakpointManager.h" line="21" column="9" bodyfile="debug/BreakpointManager.h" bodystart="21" bodyend="21"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">debug::BreakpointManager::addBreakpoint</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1adf813a68303f2d367c2ce418fadc0396" prot="public" static="no" mutable="no">
-        <type>std::uint16_t</type>
-        <definition>std::uint16_t debug::BreakpointInfo::resolvedLine</definition>
+      <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a90b979e052f0b6277d33dcf17c25f7e6" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int debug::BreakpointInfo::resolvedLine</definition>
         <argsstring></argsstring>
         <name>resolvedLine</name>
         <qualifiedname>debug::BreakpointInfo::resolvedLine</qualifiedname>
@@ -67,7 +53,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="31" column="19" bodyfile="debug/BreakpointManager.h" bodystart="31" bodyend="31"/>
+        <location file="debug/BreakpointManager.h" line="28" column="9" bodyfile="debug/BreakpointManager.h" bodystart="28" bodyend="28"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">debug::BreakpointManager::addBreakpoint</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structdebug_1_1_breakpoint_info_1a3b417aa7c235babae8869f2bb37b7038" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::int32_t &gt;</type>
@@ -81,11 +68,12 @@
         </briefdescription>
         <detaileddescription>
 <para>Empty until the engine has assigned one.</para>
-<para>Used to match a stop or a location change to its entry, and to call <ref refid="classdebug_1_1_session_1a066eb66ab2b227b7e8ce6b1062e4d105" kindref="member">Session::removeBreakpoint</ref> during cleanup. </para>
+<para>Used to match a stop or a location change to its entry, and to call <ref refid="classdebug_1_1_session_1a287a27c8d746c3d90c3250be4368d21b" kindref="member">Session::removeBreakpoint</ref> during cleanup. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="38" column="19" bodyfile="debug/BreakpointManager.h" bodystart="38" bodyend="38"/>
+        <location file="debug/BreakpointManager.h" line="35" column="19" bodyfile="debug/BreakpointManager.h" bodystart="35" bodyend="35"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">debug::BreakpointManager::addBreakpoint</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -104,7 +92,7 @@
       </node>
       <node id="2">
         <label>jam::String</label>
-        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1String" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="usage">
           <edgelabel>storage</edgelabel>
         </childnode>
@@ -118,12 +106,11 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="debug/BreakpointManager.h" line="15" column="1" bodyfile="debug/BreakpointManager.h" bodystart="16" bodyend="39"/>
+    <location file="debug/BreakpointManager.h" line="15" column="1" bodyfile="debug/BreakpointManager.h" bodystart="16" bodyend="36"/>
     <listofallmembers>
-      <member refid="structdebug_1_1_breakpoint_info_1a1b2a417a812e056e29a216399fe59668" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>dapId</name></member>
       <member refid="structdebug_1_1_breakpoint_info_1a3b417aa7c235babae8869f2bb37b7038" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>engineId</name></member>
-      <member refid="structdebug_1_1_breakpoint_info_1a6be5a5941825d07e11457828a448e345" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>line</name></member>
-      <member refid="structdebug_1_1_breakpoint_info_1adf813a68303f2d367c2ce418fadc0396" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>resolvedLine</name></member>
+      <member refid="structdebug_1_1_breakpoint_info_1aade9f640519729cea8ed92369fb81c6c" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>line</name></member>
+      <member refid="structdebug_1_1_breakpoint_info_1a90b979e052f0b6277d33dcf17c25f7e6" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>resolvedLine</name></member>
       <member refid="structdebug_1_1_breakpoint_info_1a51041af16ba813b4afb8ef0752242b0d" prot="public" virt="non-virtual"><scope>debug::BreakpointInfo</scope><name>sourcePath</name></member>
     </listofallmembers>
   </compounddef>

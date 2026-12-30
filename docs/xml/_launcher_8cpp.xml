@@ -19,8 +19,6 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
@@ -33,6 +31,8 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
       </node>
       <node id="2">
         <label>Launcher.h</label>
@@ -40,7 +40,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="7">
+      <node id="8">
         <label>Files.h</label>
         <link refid="_files_8h"/>
       </node>
@@ -53,6 +53,8 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
       </node>
       <node id="6">
         <label>Identifiers.h</label>
@@ -62,28 +64,32 @@
         <label>ProjectInfo.h</label>
         <link refid="_project_info_8h"/>
       </node>
-      <node id="3">
-        <label>JuceHeader.h</label>
-      </node>
-      <node id="10">
-        <label>cerrno</label>
-      </node>
-      <node id="8">
-        <label>fcntl.h</label>
-      </node>
-      <node id="12">
-        <label>signal.h</label>
+      <node id="7">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
       </node>
       <node id="11">
-        <label>spawn.h</label>
-      </node>
-      <node id="13">
-        <label>sys/event.h</label>
-      </node>
-      <node id="14">
-        <label>sys/wait.h</label>
+        <label>cerrno</label>
       </node>
       <node id="9">
+        <label>fcntl.h</label>
+      </node>
+      <node id="3">
+        <label>jam.h</label>
+      </node>
+      <node id="13">
+        <label>signal.h</label>
+      </node>
+      <node id="12">
+        <label>spawn.h</label>
+      </node>
+      <node id="14">
+        <label>sys/event.h</label>
+      </node>
+      <node id="15">
+        <label>sys/wait.h</label>
+      </node>
+      <node id="10">
         <label>unistd.h</label>
       </node>
     </incdepgraph>
@@ -100,7 +106,148 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Launcher.cpp" line="13" column="13" declfile="Launcher.cpp" declline="13" declcolumn="13"/>
-        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">Launcher::run</referencedby>
+        <referencedby refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" compoundref="_launcher_8cpp" startline="206" endline="228">spawnSuspendedTarget</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt;</type>
+        <definition>static std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt; createLauncherJob</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>createLauncherJob</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.cpp" line="121" column="24" bodyfile="Launcher.cpp" bodystart="121" bodyend="137"/>
+        <references refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" compoundref="_launcher_8cpp" startline="121" endline="137">createLauncherJob</references>
+        <referencedby refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" compoundref="_launcher_8cpp" startline="121" endline="137">createLauncherJob</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">Launcher::run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool createSuspendedTarget</definition>
+        <argsstring>(std::wstring &amp;commandLine, PROCESS_INFORMATION &amp;processInformation) noexcept</argsstring>
+        <name>createSuspendedTarget</name>
+        <param>
+          <type>std::wstring &amp;</type>
+          <declname>commandLine</declname>
+        </param>
+        <param>
+          <type>PROCESS_INFORMATION &amp;</type>
+          <declname>processInformation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.cpp" line="139" column="13" bodyfile="Launcher.cpp" bodystart="139" bodyend="143"/>
+        <references refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" compoundref="_launcher_8cpp" startline="139" endline="143">createSuspendedTarget</references>
+        <referencedby refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" compoundref="_launcher_8cpp" startline="139" endline="143">createSuspendedTarget</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">Launcher::run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>DWORD</type>
+        <definition>static DWORD waitForTargetExit</definition>
+        <argsstring>(HANDLE process, DWORD fallbackExitCode) noexcept</argsstring>
+        <name>waitForTargetExit</name>
+        <param>
+          <type>HANDLE</type>
+          <declname>process</declname>
+        </param>
+        <param>
+          <type>DWORD</type>
+          <declname>fallbackExitCode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.cpp" line="145" column="14" bodyfile="Launcher.cpp" bodystart="145" bodyend="157"/>
+        <references refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d">jam::ignoreUnused</references>
+        <references refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" compoundref="_launcher_8cpp" startline="145" endline="157">waitForTargetExit</references>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">Launcher::run</referencedby>
+        <referencedby refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" compoundref="_launcher_8cpp" startline="145" endline="157">waitForTargetExit</referencedby>
+        <referencedby refid="_launcher_8cpp_1af42b812b2cfea3f6f79815324deef911" compoundref="_launcher_8cpp" startline="230" endline="245">waitForTargetExit</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void terminateTargetProcess</definition>
+        <argsstring>(HANDLE process, DWORD exitCode) noexcept</argsstring>
+        <name>terminateTargetProcess</name>
+        <param>
+          <type>HANDLE</type>
+          <declname>process</declname>
+        </param>
+        <param>
+          <type>DWORD</type>
+          <declname>exitCode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.cpp" line="159" column="13" bodyfile="Launcher.cpp" bodystart="159" bodyend="164"/>
+        <references refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d">jam::ignoreUnused</references>
+        <references refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" compoundref="_launcher_8cpp" startline="159" endline="164">terminateTargetProcess</references>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">Launcher::run</referencedby>
+        <referencedby refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" compoundref="_launcher_8cpp" startline="159" endline="164">terminateTargetProcess</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool spawnSuspendedTarget</definition>
+        <argsstring>(const jam::Strings &amp;launchTarget, pid_t &amp;processId)</argsstring>
+        <name>spawnSuspendedTarget</name>
+        <param>
+          <type>const <ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref> &amp;</type>
+          <declname>launchTarget</declname>
+        </param>
+        <param>
+          <type>pid_t &amp;</type>
+          <declname>processId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.cpp" line="206" column="13" bodyfile="Launcher.cpp" bodystart="206" bodyend="228"/>
+        <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
+        <references refid="classjam_1_1Array_1a96fa6f0e5a1ecbb84176758bfb7b4117">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::data</references>
+        <references refid="classjam_1_1Array_1a79e89487d47591c2c1dcceb7ba5aa61e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::ensureStorageAllocated</references>
+        <references refid="_launcher_8cpp_1aa006daaf11f1e2e45a6ababaf463212b">environ</references>
+        <references refid="classjam_1_1Array_1a10879699a5b164961982be5124b4709d">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::first</references>
+        <references refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::size</references>
+        <references refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259">jam::Strings::size</references>
+        <references refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" compoundref="_launcher_8cpp" startline="206" endline="228">spawnSuspendedTarget</references>
+        <referencedby refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" compoundref="_launcher_8cpp" startline="206" endline="228">spawnSuspendedTarget</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_launcher_8cpp_1af42b812b2cfea3f6f79815324deef911" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int waitForTargetExit</definition>
+        <argsstring>(int queue)</argsstring>
+        <name>waitForTargetExit</name>
+        <param>
+          <type>int</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Launcher.cpp" line="230" column="12" bodyfile="Launcher.cpp" bodystart="230" bodyend="245"/>
+        <references refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" compoundref="_launcher_8cpp" startline="145" endline="157">waitForTargetExit</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -111,7 +258,7 @@
 <codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_launcher_8h" kindref="compound">Launcher.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
-<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;fcntl.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;unistd.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cerrno&gt;</highlight><highlight class="normal"></highlight></codeline>
@@ -123,224 +270,286 @@
 <codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">**<sp/><ref refid="_launcher_8cpp_1aa006daaf11f1e2e45a6ababaf463212b" kindref="member">environ</ref>;</highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight></codeline>
-<codeline lineno="16" refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" refkind="member"><highlight class="normal"><ref refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" kindref="member">Launcher::Launcher</ref><sp/>(std::string_view<sp/>newCommFile,<sp/><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/>newLaunchTarget)</highlight></codeline>
+<codeline lineno="16" refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" refkind="member"><highlight class="normal"><ref refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" kindref="member">Launcher::Launcher</ref><sp/>(std::string_view<sp/>newCommFile,<sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/>newLaunchTarget)</highlight></codeline>
 <codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/><ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref><sp/>(newCommFile),<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref><sp/>(<ref refid="namespacestd" kindref="compound">std</ref>::move<sp/>(newLaunchTarget))</highlight></codeline>
 <codeline lineno="18"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(not<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1afe1d60d427a4f9c69030ec5d6eebc803" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">isEmpty</ref><sp/>());</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(not<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1afe1d60d427a4f9c69030ec5d6eebc803" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">isEmpty</ref>());</highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
-<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1ac0883d3e06f478146bed10a693dd1a26" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">set</ref><sp/>(0,<sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>{<sp/><ref refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File::getCurrentWorkingDirectory</ref><sp/>().<ref refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getChildFile</ref><sp/>(<ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1a39cef69c10fe3119b141e623c9c7df37" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">at</ref><sp/>(0).toJuceString<sp/>()).<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>()<sp/>});</highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>{<sp/>0<sp/>};<sp/>i<sp/>&lt;<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref><sp/>();<sp/>++i)</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>element<sp/>{<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">getView</ref><sp/>(i)<sp/>};</highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(element.find<sp/>(</highlight><highlight class="charliteral">&apos;<sp/>&apos;</highlight><highlight class="normal">)<sp/>!=<sp/>std::string_view::npos<sp/>and<sp/>element.at<sp/>(0)<sp/>!=<sp/></highlight><highlight class="charliteral">&apos;&quot;&apos;</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1ac0883d3e06f478146bed10a693dd1a26" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">set</ref><sp/>(i,<sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>{<sp/>element<sp/>}.<ref refid="classjam_1_1String_1a6ebbb03d6b89d4bf72df54dd117c7bef" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">quoted</ref><sp/>());</highlight></codeline>
-<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"></highlight></codeline>
-<codeline lineno="34" refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" kindref="member">Launcher::sendPid</ref><sp/>(std::uint32_t<sp/>processId)</highlight></codeline>
-<codeline lineno="35"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>json;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1ac0883d3e06f478146bed10a693dd1a26" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">set</ref><sp/>(0,<sp/><ref refid="structjam_1_1File_1ae8015ac2c4f0875de1595c7218fa4155" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::getCurrentWorkingDirectory</ref>().getChildFile<sp/>(<ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getView</ref><sp/>(0)).<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>());</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" kindref="member">Launcher::sendPid</ref><sp/>(std::uint32_t<sp/>processId)</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>json;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[processId]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/>Id::type);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendString</ref><sp/>(members,<sp/><ref refid="namespace_id_1add2ce1b446bc918a82791363cfd1540a" kindref="member">Id::pid</ref>);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespace_id_1add2ce1b446bc918a82791363cfd1540a" kindref="member">Id::pid</ref>);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String::appendDecimal</ref><sp/>(members,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(processId));</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight></codeline>
-<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[processId]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1ae2559e80e4375169470d13901f481780" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::kind</ref>);</highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendString</ref><sp/>(members,<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(<ref refid="namespaceId_1add2ce1b446bc918a82791363cfd1540a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::pid</ref>.toString<sp/>()));</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1add2ce1b446bc918a82791363cfd1540a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::pid</ref>);</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String::appendDecimal</ref><sp/>(members,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(processId));</highlight></codeline>
-<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>json.<ref refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">pushBack</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(Chars::newline));</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" kindref="member">writeLine</ref><sp/>(json);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">Launcher::sendError</ref><sp/>(std::string_view<sp/><ref refid="namespacetext" kindref="compound">text</ref>)</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>json;</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>json.<ref refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">pushBack</ref><sp/>(</highlight><highlight class="charliteral">&apos;\n&apos;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" kindref="member">writeLine</ref><sp/>(json);</highlight></codeline>
-<codeline lineno="48"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="50" refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">Launcher::sendError</ref><sp/>(std::string_view<sp/><ref refid="namespacetext" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">text</ref>)</highlight></codeline>
-<codeline lineno="51"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>json;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[<ref refid="namespacetext" kindref="compound">text</ref>]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/>Id::type);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendString</ref><sp/>(members,<sp/><ref refid="namespace_id_1a83bac070663d8bd87e7b5d46d135780d" kindref="member">Id::error</ref>);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespace_id_1a83bac070663d8bd87e7b5d46d135780d" kindref="member">Id::error</ref>);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendString</ref><sp/>(members,<sp/><ref refid="namespacetext" kindref="compound">text</ref>);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
 <codeline lineno="53"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendObject</ref><sp/>(json,<sp/>[<ref refid="namespacetext" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">text</ref>]<sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;<sp/>members)</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1ae2559e80e4375169470d13901f481780" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::kind</ref>);</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendString</ref><sp/>(members,<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(<ref refid="namespaceId_1a83bac070663d8bd87e7b5d46d135780d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::error</ref>.toString<sp/>()));</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendKey</ref><sp/>(members,<sp/><ref refid="namespaceId_1a83bac070663d8bd87e7b5d46d135780d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::error</ref>);</highlight></codeline>
-<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonWriter::appendString</ref><sp/>(members,<sp/><ref refid="namespacetext" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">text</ref>);</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>json.<ref refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">pushBack</ref><sp/>(</highlight><highlight class="charliteral">&apos;\n&apos;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" kindref="member">writeLine</ref><sp/>(json);</highlight></codeline>
-<codeline lineno="64"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="65"><highlight class="normal"></highlight></codeline>
-<codeline lineno="66" refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" kindref="member">Launcher::writeLine</ref><sp/>(std::string_view<sp/>line)</highlight></codeline>
-<codeline lineno="67"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/>bytesWritten<sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="bellard__compat_8h_1a050c65e107f0c828f856a231f4b4e788" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">BOOL</ref><sp/>isWritten<sp/>{<sp/>WriteFile<sp/>(pipe.get<sp/>(),<sp/>line.data<sp/>(),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">DWORD</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(line.size<sp/>()),<sp/>&amp;bytesWritten,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>};</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"></highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(isWritten);</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ignoreUnused</ref><sp/>(isWritten);</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="75"><highlight class="normal"></highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>writeFifo<sp/>{<sp/>open<sp/>(<ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>(<ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref>.toJuceString<sp/>()).<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>().<ref refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toRawUTF8</ref><sp/>(),<sp/>O_WRONLY)<sp/>};</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"></highlight></codeline>
-<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(writeFifo<sp/>&gt;=<sp/>0);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>json.<ref refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">pushBack</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(Chars::newline));</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" kindref="member">writeLine</ref><sp/>(json);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58" refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a7f4638973e1aa18b108ad20b14f6a618" kindref="member">Launcher::writeLine</ref><sp/>(std::string_view<sp/>line)</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/>bytesWritten<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>BOOL<sp/>isWritten<sp/>{<sp/>WriteFile<sp/>(<ref refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" kindref="member">pipe</ref>.get(),<sp/>line.data(),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">DWORD</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(line.size()),<sp/>&amp;bytesWritten,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>};</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(isWritten);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(isWritten);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>writeFifo<sp/>{<sp/>open<sp/>(<ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>{<sp/><ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref><sp/>}.<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>().c_str(),<sp/>O_WRONLY)<sp/>};</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(writeFifo<sp/>&gt;=<sp/>0);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>bytesWritten<sp/>{<sp/>write<sp/>(writeFifo,<sp/>line.data(),<sp/>line.size())<sp/>};</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(bytesWritten<sp/>==<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">decltype<sp/>(bytesWritten)</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(line.size()));</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(bytesWritten);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>close<sp/>(writeFifo);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="80"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>bytesWritten<sp/>{<sp/>write<sp/>(writeFifo,<sp/>line.data<sp/>(),<sp/>line.size<sp/>())<sp/>};</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"></highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(bytesWritten<sp/>==<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">decltype<sp/>(bytesWritten)</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(line.size<sp/>()));</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ignoreUnused</ref><sp/>(bytesWritten);</highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>close<sp/>(writeFifo);</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="87"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="81" refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" refkind="member"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" kindref="member">Launcher::getLine</ref>()</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>line;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>character<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/>bytesRead<sp/>{<sp/>0<sp/>};</highlight></codeline>
 <codeline lineno="88"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89" refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" refkind="member"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" kindref="member">Launcher::getLine</ref><sp/>()</highlight></codeline>
-<codeline lineno="90"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>line;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ReadFile<sp/>(<ref refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" kindref="member">pipe</ref>.get(),<sp/>&amp;character,<sp/>1,<sp/>&amp;bytesRead,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>and<sp/>bytesRead<sp/>==<sp/>1<sp/>and<sp/>character<sp/>!=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(Chars::newline))</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>line.<ref refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">pushBack</ref><sp/>(character);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="92"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>character<sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/>bytesRead<sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="96"><highlight class="normal"></highlight></codeline>
-<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ReadFile<sp/>(pipe.get<sp/>(),<sp/>&amp;character,<sp/>1,<sp/>&amp;bytesRead,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>and<sp/>bytesRead<sp/>==<sp/>1<sp/>and<sp/>character<sp/>!=<sp/></highlight><highlight class="charliteral">&apos;\n&apos;</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>line.pushBack<sp/>(character);</highlight></codeline>
-<codeline lineno="99"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="100"><highlight class="normal"></highlight></codeline>
-<codeline lineno="101"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>character<sp/>{<sp/>fgetc<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get<sp/>())<sp/>};</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>character<sp/>!=<sp/></highlight><highlight class="charliteral">&apos;\n&apos;</highlight><highlight class="normal"><sp/>and<sp/>(character<sp/>!=<sp/>EOF<sp/>or<sp/>(ferror<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get<sp/>())<sp/>!=<sp/>0<sp/>and<sp/>errno<sp/>==<sp/>EINTR));</highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>character<sp/>=<sp/>fgetc<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get<sp/>()))</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(character<sp/>==<sp/>EOF)</highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>clearerr<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get<sp/>());</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>line.pushBack<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(character));</highlight></codeline>
-<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="111"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="112"><highlight class="normal"></highlight></codeline>
-<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>line;</highlight></codeline>
-<codeline lineno="114"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="115"><highlight class="normal"></highlight></codeline>
-<codeline lineno="116" refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" kindref="member">Launcher::isAttached</ref><sp/>(std::string_view<sp/>line)</highlight></codeline>
-<codeline lineno="117"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>document<sp/>(<ref refid="structjam_1_1JsonDocument_1a90799dd13771233d118011eb2f2fdf85" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument::read</ref><sp/>(line));</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>character<sp/>{<sp/>fgetc<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get())<sp/>};</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>character<sp/>!=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(Chars::newline)<sp/>and<sp/>(character<sp/>!=<sp/>EOF<sp/>or<sp/>(ferror<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get())<sp/>!=<sp/>0<sp/>and<sp/>errno<sp/>==<sp/>EINTR));</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>character<sp/>=<sp/>fgetc<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get()))</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(character<sp/>==<sp/>EOF)</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>clearerr<sp/>(<ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.get());</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>line.<ref refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">pushBack</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(character));</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>line;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108" refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" kindref="member">Launcher::isAttached</ref><sp/>(std::string_view<sp/>line)</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>document<sp/>{<sp/><ref refid="structjam_1_1JsonDocument_1a90799dd13771233d118011eb2f2fdf85" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument::read</ref><sp/>(line)<sp/>};</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(document<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>document-&gt;contains<sp/>(*document-&gt;getRoot()-&gt;firstChild,<sp/>Id::type)<sp/>and<sp/><ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref><sp/>{<sp/>document-&gt;getString<sp/>(document-&gt;get<sp/>(*document-&gt;getRoot()-&gt;firstChild,<sp/>Id::type))<sp/>}<sp/>==<sp/><ref refid="namespace_id_1a430f76fd89fb63ec682d2d9ff9188eab" kindref="member">Id::didAttach</ref>;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="119"><highlight class="normal"></highlight></codeline>
-<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(document<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>document-&gt;contains<sp/>(*document-&gt;getRoot<sp/>()-&gt;firstChild,<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(<ref refid="namespaceId_1ae2559e80e4375169470d13901f481780" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::kind</ref>.<ref refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">toString</ref><sp/>()))<sp/>and<sp/><ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref><sp/>{<sp/>document-&gt;getString<sp/>(document-&gt;get<sp/>(*document-&gt;getRoot<sp/>()-&gt;firstChild,<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(<ref refid="namespaceId_1ae2559e80e4375169470d13901f481780" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::kind</ref>.<ref refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">toString</ref><sp/>())))<sp/>}<sp/>==<sp/><ref refid="namespaceId_1a430f76fd89fb63ec682d2d9ff9188eab" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::didAttach</ref>;</highlight></codeline>
-<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="121" refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/><ref refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" kindref="member">createLauncherJob</ref>()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>job<sp/>{<sp/>CreateJobObjectW<sp/>(</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">),<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
 <codeline lineno="124"><highlight class="normal"></highlight></codeline>
-<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="127"><highlight class="normal"></highlight></codeline>
-<codeline lineno="128"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="129"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">Launcher::run</ref><sp/>()</highlight></codeline>
-<codeline lineno="130"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>pipe.reset<sp/>(CreateFileW<sp/>(<ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref>.toJuceString<sp/>().toWideCharPointer<sp/>(),<sp/>GENERIC_READ<sp/>|<sp/>GENERIC_WRITE,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>OPEN_EXISTING,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">));</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(pipe.get<sp/>()<sp/>!=<sp/>INVALID_HANDLE_VALUE);</highlight></codeline>
-<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>std::wstring<sp/>commandLine<sp/>{<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1a346a83af973754f899f49eca139bf940" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">joinIntoString</ref><sp/>(</highlight><highlight class="stringliteral">&quot;<sp/>&quot;</highlight><highlight class="normal">).toJuceString<sp/>().toWideCharPointer<sp/>()<sp/>};</highlight></codeline>
-<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>STARTUPINFOW<sp/>startupInfo<sp/>{<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal"><sp/>(STARTUPINFOW)<sp/>};</highlight></codeline>
-<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>PROCESS_INFORMATION<sp/>processInformation<sp/>{};</highlight></codeline>
-<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/><ref refid="namespaceId_1a9340d64d9d937729e0ca444fe3f58807" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">exitCode</ref><sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">DWORD</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" kindref="member">failedLaunchExitCode</ref>)<sp/>};</highlight></codeline>
-<codeline lineno="137"><highlight class="normal"></highlight></codeline>
-<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(CreateProcessW<sp/>(</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>commandLine.data<sp/>(),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>FALSE,<sp/>CREATE_SUSPENDED,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;startupInfo,<sp/>&amp;processInformation))</highlight></codeline>
-<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>process<sp/>{<sp/>processInformation.hProcess,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
-<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>thread<sp/>{<sp/>processInformation.hThread,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
-<codeline lineno="142"><highlight class="normal"></highlight></codeline>
-<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" kindref="member">sendPid</ref><sp/>(processInformation.dwProcessId);</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(job<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>JOBOBJECT_EXTENDED_LIMIT_INFORMATION<sp/>limits<sp/>{};</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>limits.BasicLimitInformation.LimitFlags<sp/>=<sp/>JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>BOOL<sp/>isConfigured<sp/>{<sp/>SetInformationJobObject<sp/>(job.get(),<sp/>JobObjectExtendedLimitInformation,<sp/>&amp;limits,<sp/>sizeof<sp/>(limits))<sp/>};</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(isConfigured<sp/>!=<sp/>FALSE);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(isConfigured<sp/>!=<sp/>FALSE)</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>job;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="137"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139" refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" kindref="member">createSuspendedTarget</ref><sp/>(std::wstring&amp;<sp/>commandLine,<sp/>PROCESS_INFORMATION&amp;<sp/>processInformation)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>STARTUPINFOW<sp/>startupInfo<sp/>{<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal"><sp/>(STARTUPINFOW)<sp/>};</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>CreateProcessW<sp/>(</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>commandLine.data(),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>FALSE,<sp/>CREATE_SUSPENDED,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;startupInfo,<sp/>&amp;processInformation)<sp/>!=<sp/>FALSE;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="144"><highlight class="normal"></highlight></codeline>
-<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" kindref="member">isAttached</ref><sp/>(<ref refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" kindref="member">getLine</ref><sp/>()))</highlight></codeline>
-<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WaitForSingleObject<sp/>(<ref refid="namespaceId_1a33173bd9e39b9d1595fbde1f8ae970bc" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">process</ref>.get<sp/>(),<sp/>INFINITE);</highlight></codeline>
-<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>GetExitCodeProcess<sp/>(<ref refid="namespaceId_1a33173bd9e39b9d1595fbde1f8ae970bc" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">process</ref>.get<sp/>(),<sp/>&amp;exitCode);</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TerminateProcess<sp/>(<ref refid="namespaceId_1a33173bd9e39b9d1595fbde1f8ae970bc" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">process</ref>.get<sp/>(),<sp/>exitCode);</highlight></codeline>
-<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">sendError</ref><sp/>(</highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>launch<sp/>target<sp/>process&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="159"><highlight class="normal"></highlight></codeline>
-<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="namespaceId_1a9340d64d9d937729e0ca444fe3f58807" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">exitCode</ref>);</highlight></codeline>
-<codeline lineno="161"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="162"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="163"><highlight class="normal"></highlight></codeline>
-<codeline lineno="164"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="165" refid="class_launcher_1a725a3958001b044eb14d96569b77f115" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">Launcher::run</ref><sp/>()</highlight></codeline>
-<codeline lineno="166"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>signalExitBase<sp/>{<sp/>128<sp/>};</highlight></codeline>
-<codeline lineno="168"><highlight class="normal"></highlight></codeline>
-<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>readFile<sp/>{<sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>(<ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref>.toJuceString<sp/>()).<ref refid="classjuce_1_1File_1ac31f041a838c7fdde643ef556aa4e785" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">withFileExtension</ref><sp/>(<ref refid="namespaceId_1a430f76fd89fb63ec682d2d9ff9188eab" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::didAttach</ref>.toString<sp/>().toJuceString<sp/>())<sp/>};</highlight></codeline>
-<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>spawned<sp/>target<sp/>inherits<sp/>each<sp/>open<sp/>descriptor<sp/>of<sp/>this<sp/>process<sp/>that<sp/>is<sp/>not<sp/>close-on-exec.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>target<sp/>must<sp/>not<sp/>hold<sp/>the<sp/>reply<sp/>FIFO.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.reset<sp/>(fdopen<sp/>(open<sp/>(readFile.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>().<ref refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toRawUTF8</ref><sp/>(),<sp/>O_RDWR<sp/>|<sp/>O_CLOEXEC),<sp/></highlight><highlight class="stringliteral">&quot;r&quot;</highlight><highlight class="normal">));</highlight></codeline>
-<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;jam::String&gt;<sp/>ownedArguments;</highlight></codeline>
-<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>ownedArguments.reserve<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref><sp/>()));</highlight></codeline>
-<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;char*&gt;<sp/>argumentPointers;</highlight></codeline>
-<codeline lineno="176"><highlight class="normal"></highlight></codeline>
-<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>element<sp/>:<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>)</highlight></codeline>
-<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ownedArguments.push_back<sp/>(element);</highlight></codeline>
-<codeline lineno="179"><highlight class="normal"></highlight></codeline>
-<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>owned<sp/>:<sp/>ownedArguments)</highlight></codeline>
-<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>argumentPointers.push_back<sp/>(</highlight><highlight class="keyword">const_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(owned.c_str<sp/>()));</highlight></codeline>
-<codeline lineno="182"><highlight class="normal"></highlight></codeline>
-<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>argumentPointers.push_back<sp/>(</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="145" refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>DWORD<sp/><ref refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" kindref="member">waitForTargetExit</ref><sp/>(HANDLE<sp/>process,<sp/>DWORD<sp/>fallbackExitCode)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/>exitCode<sp/>{<sp/>fallbackExitCode<sp/>};</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>DWORD<sp/>waitResult<sp/>{<sp/>WaitForSingleObject<sp/>(process,<sp/>INFINITE)<sp/>};</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(waitResult<sp/>==<sp/>WAIT_OBJECT_0);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(waitResult);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>BOOL<sp/>hasExitCode<sp/>{<sp/>GetExitCodeProcess<sp/>(process,<sp/>&amp;exitCode)<sp/>};</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(hasExitCode<sp/>!=<sp/>FALSE);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(hasExitCode);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>exitCode;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159" refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" kindref="member">terminateTargetProcess</ref><sp/>(HANDLE<sp/>process,<sp/>DWORD<sp/>exitCode)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>BOOL<sp/>isTerminated<sp/>{<sp/>TerminateProcess<sp/>(process,<sp/>exitCode)<sp/>};</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(isTerminated<sp/>!=<sp/>FALSE);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(isTerminated);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166" refid="class_launcher_1a725a3958001b044eb14d96569b77f115" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">Launcher::run</ref>()</highlight></codeline>
+<codeline lineno="167"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HANDLE<sp/>handle<sp/>{<sp/>CreateFileW<sp/>(<ref refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Codec::Utf16::toWideString</ref><sp/>(<ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref>).c_str(),<sp/>GENERIC_READ<sp/>|<sp/>GENERIC_WRITE,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>OPEN_EXISTING,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>};</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" kindref="member">pipe</ref>.reset<sp/>(handle<sp/>!=<sp/>INVALID_HANDLE_VALUE<sp/>?<sp/>handle<sp/>:<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(<ref refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" kindref="member">pipe</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>std::wstring<sp/>commandLine<sp/>{<sp/><ref refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Codec::Utf16::toWideString</ref><sp/>(<ref refid="classjam_1_1ChildProcess_1a9bd9d5f34aa6b98ac296e42a85f359bf" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ChildProcess::getCommandLine</ref><sp/>(<ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>.<ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getView</ref><sp/>(0),<sp/><ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>))<sp/>};</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>PROCESS_INFORMATION<sp/>processInformation<sp/>{};</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>DWORD<sp/>exitCode<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">DWORD</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" kindref="member">failedLaunchExitCode</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" kindref="member">createSuspendedTarget</ref><sp/>(commandLine,<sp/>processInformation))</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>process<sp/>{<sp/>processInformation.hProcess,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;void,<sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal"><sp/>(&amp;CloseHandle)&gt;<sp/>thread<sp/>{<sp/>processInformation.hThread,<sp/>&amp;CloseHandle<sp/>};</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>job<sp/>{<sp/><ref refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" kindref="member">createLauncherJob</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(job<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>and<sp/>AssignProcessToJobObject<sp/>(job.get(),<sp/>process.get())<sp/>!=<sp/>FALSE)</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" kindref="member">sendPid</ref><sp/>(processInformation.dwProcessId);</highlight></codeline>
 <codeline lineno="184"><highlight class="normal"></highlight></codeline>
-<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>posix_spawnattr_t<sp/>attributes<sp/>{};</highlight></codeline>
-<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/>posix_spawnattr_init<sp/>(&amp;attributes);</highlight></codeline>
-<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1ErasedScopeGuard" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ErasedScopeGuard</ref><sp/>attributesDestroy<sp/>{<sp/>[&amp;attributes]<sp/>{<sp/>posix_spawnattr_destroy<sp/>(&amp;attributes);<sp/>}<sp/>};</highlight></codeline>
-<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>posix_spawnattr_setflags<sp/>(&amp;attributes,<sp/>POSIX_SPAWN_START_SUSPENDED);</highlight></codeline>
-<codeline lineno="189"><highlight class="normal"></highlight></codeline>
-<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>pid_t<sp/>processId<sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>exitCode<sp/>{<sp/><ref refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" kindref="member">failedLaunchExitCode</ref><sp/>};</highlight></codeline>
-<codeline lineno="192"><highlight class="normal"></highlight></codeline>
-<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(posix_spawnp<sp/>(&amp;processId,<sp/>argumentPointers.front<sp/>(),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;attributes,<sp/>argumentPointers.data<sp/>(),<sp/><ref refid="_launcher_8cpp_1aa006daaf11f1e2e45a6ababaf463212b" kindref="member">environ</ref>)<sp/>==<sp/>0)</highlight></codeline>
-<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>When<sp/>the<sp/>debugger<sp/>attaches,<sp/>the<sp/>kernel<sp/>makes<sp/>the<sp/>debugger<sp/>the<sp/>parent<sp/>of<sp/>the<sp/>target.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Then<sp/>waitpid<sp/>in<sp/>this<sp/>process<sp/>fails,<sp/>because<sp/>the<sp/>target<sp/>is<sp/>not<sp/>its<sp/>child.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>When<sp/>the<sp/>debugger<sp/>reaps<sp/>the<sp/>target,<sp/>the<sp/>kernel<sp/>gives<sp/>it<sp/>back<sp/>and<sp/>posts<sp/>this<sp/>exit<sp/>event.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>queue<sp/>{<sp/>kqueue<sp/>()<sp/>};</highlight></codeline>
-<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(queue<sp/>&gt;=<sp/>0);</highlight></codeline>
-<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1ErasedScopeGuard" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ErasedScopeGuard</ref><sp/>queueClose<sp/>{<sp/>[queue]<sp/>{<sp/>close<sp/>(queue);<sp/>}<sp/>};</highlight></codeline>
-<codeline lineno="201"><highlight class="normal"></highlight></codeline>
-<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">kevent<sp/>exitWatch<sp/>{};</highlight></codeline>
-<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EV_SET<sp/>(&amp;exitWatch,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uintptr_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(processId),<sp/>EVFILT_PROC,<sp/>EV_ADD<sp/>|<sp/>EV_ONESHOT,<sp/>NOTE_EXIT<sp/>|<sp/>NOTE_EXITSTATUS,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" kindref="member">isAttached</ref><sp/>(<ref refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" kindref="member">getLine</ref>()))</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exitCode<sp/>=<sp/><ref refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" kindref="member">waitForTargetExit</ref><sp/>(process.get(),<sp/>exitCode);</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" kindref="member">terminateTargetProcess</ref><sp/>(process.get(),<sp/>exitCode);</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" kindref="member">terminateTargetProcess</ref><sp/>(process.get(),<sp/>exitCode);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">sendError</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" kindref="member">text::Diagnostics::failLaunchTarget</ref>);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">sendError</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" kindref="member">text::Diagnostics::failLaunchTarget</ref>);</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(exitCode);</highlight></codeline>
+<codeline lineno="202"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="204"><highlight class="normal"></highlight></codeline>
-<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isWatched<sp/>{<sp/>kevent<sp/>(queue,<sp/>&amp;exitWatch,<sp/>1,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>==<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(isWatched);</highlight></codeline>
-<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ignoreUnused</ref><sp/>(isWatched);</highlight></codeline>
-<codeline lineno="208"><highlight class="normal"></highlight></codeline>
-<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" kindref="member">sendPid</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::uint32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(processId));</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="206" refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" kindref="member">spawnSuspendedTarget</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref>&amp;<sp/>launchTarget,<sp/>pid_t&amp;<sp/>processId)</highlight></codeline>
+<codeline lineno="207"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Array" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Array&lt;jam::String&gt;</ref><sp/>ownedArguments<sp/>{};</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>ownedArguments.<ref refid="classjam_1_1Array_1a79e89487d47591c2c1dcceb7ba5aa61e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">ensureStorageAllocated</ref><sp/>(launchTarget.<ref refid="classjam_1_1Strings_1a6e9725c26e13e395def58defc50d7259" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">size</ref>());</highlight></codeline>
 <codeline lineno="210"><highlight class="normal"></highlight></codeline>
-<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" kindref="member">isAttached</ref><sp/>(<ref refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" kindref="member">getLine</ref><sp/>()))</highlight></codeline>
-<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">kevent<sp/>exitEvent<sp/>{};</highlight></codeline>
-<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>numEvents<sp/>{<sp/>kevent<sp/>(queue,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>0,<sp/>&amp;exitEvent,<sp/>1,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>};</highlight></codeline>
-<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(numEvents<sp/>==<sp/>1);</highlight></codeline>
-<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ignoreUnused</ref><sp/>(numEvents);</highlight></codeline>
-<codeline lineno="217"><highlight class="normal"></highlight></codeline>
-<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>status<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(exitEvent.data)<sp/>};</highlight></codeline>
-<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exitCode<sp/>=<sp/>WIFEXITED<sp/>(status)<sp/>?<sp/>WEXITSTATUS<sp/>(status)<sp/>:<sp/>signalExitBase<sp/>+<sp/>WTERMSIG<sp/>(status);</highlight></codeline>
-<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kill<sp/>(processId,<sp/>SIGKILL);</highlight></codeline>
-<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">sendError</ref><sp/>(</highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>launch<sp/>target<sp/>process&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="230"><highlight class="normal"></highlight></codeline>
-<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>exitCode;</highlight></codeline>
-<codeline lineno="232"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="233"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>element<sp/>:<sp/>launchTarget)</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ownedArguments.<ref refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">add</ref><sp/>(std::move<sp/>(element));</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Array" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Array&lt;char*&gt;</ref><sp/>argumentPointers<sp/>{};</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>argumentPointers.<ref refid="classjam_1_1Array_1a79e89487d47591c2c1dcceb7ba5aa61e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">ensureStorageAllocated</ref><sp/>(ownedArguments.<ref refid="classjam_1_1Array_1a15af995542610b93595677080ed7672e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">size</ref>()<sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>owned<sp/>:<sp/>ownedArguments)</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>argumentPointers.<ref refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">add</ref><sp/>(owned.rawData());</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/>argumentPointers.<ref refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">add</ref><sp/>(</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/>posix_spawnattr_t<sp/>attributes<sp/>{};</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/>posix_spawnattr_init<sp/>(&amp;attributes);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1ScopeGuard" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ScopeGuard</ref><sp/>attributesDestroy<sp/>{<sp/>[&amp;attributes]<sp/>{<sp/>posix_spawnattr_destroy<sp/>(&amp;attributes);<sp/>}<sp/>};</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>posix_spawnattr_setflags<sp/>(&amp;attributes,<sp/>POSIX_SPAWN_START_SUSPENDED);</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>posix_spawnp<sp/>(&amp;processId,<sp/>argumentPointers.<ref refid="classjam_1_1Array_1a10879699a5b164961982be5124b4709d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">first</ref>(),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;attributes,<sp/>argumentPointers.<ref refid="classjam_1_1Array_1a96fa6f0e5a1ecbb84176758bfb7b4117" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">data</ref>(),<sp/><ref refid="_launcher_8cpp_1aa006daaf11f1e2e45a6ababaf463212b" kindref="member">environ</ref>)<sp/>==<sp/>0;</highlight></codeline>
+<codeline lineno="228"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"></highlight></codeline>
+<codeline lineno="230" refid="_launcher_8cpp_1af42b812b2cfea3f6f79815324deef911" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" kindref="member">waitForTargetExit</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>queue)</highlight></codeline>
+<codeline lineno="231"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>signalExitBase<sp/>{<sp/>128<sp/>};</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">kevent<sp/>exitEvent<sp/>{};</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>numEvents<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>numEvents<sp/>=<sp/>kevent<sp/>(queue,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>0,<sp/>&amp;exitEvent,<sp/>1,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(numEvents<sp/>==<sp/>-1<sp/>and<sp/>errno<sp/>==<sp/>EINTR);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(numEvents<sp/>==<sp/>1);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>status<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(exitEvent.data)<sp/>};</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>WIFEXITED<sp/>(status)<sp/>?<sp/>WEXITSTATUS<sp/>(status)<sp/>:<sp/>signalExitBase<sp/>+<sp/>WTERMSIG<sp/>(status);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">Launcher::run</ref>()</highlight></codeline>
+<codeline lineno="248"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kindref="member">exitCode</ref><sp/>{<sp/><ref refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" kindref="member">failedLaunchExitCode</ref><sp/>};</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>jam::File<sp/>readFile<sp/>{<sp/>jam::File<sp/>{<sp/><ref refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kindref="member">commFile</ref><sp/>}.withFileExtension<sp/>(<ref refid="namespace_id_1a430f76fd89fb63ec682d2d9ff9188eab" kindref="member">Id::didAttach</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>spawned<sp/>target<sp/>inherits<sp/>each<sp/>open<sp/>descriptor<sp/>of<sp/>this<sp/>process<sp/>that<sp/>is<sp/>not<sp/>close-on-exec.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>target<sp/>must<sp/>not<sp/>hold<sp/>the<sp/>reply<sp/>FIFO.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>replyFifo<sp/>{<sp/>open<sp/>(readFile.<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>().<ref refid="classjam_1_1String_1a18bc760bc602dc44f60b6a387396a15e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">c_str</ref>(),<sp/>O_RDONLY<sp/>|<sp/>O_CLOEXEC)<sp/>};</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(replyFifo<sp/>&gt;=<sp/>0)</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kindref="member">readFifo</ref>.reset<sp/>(fdopen<sp/>(replyFifo,<sp/><ref refid="structtext_1_1_tokens_1a72cf920364dddcf1cf8b91bf5162ed70" kindref="member">text::Tokens::readMode</ref>.data()));</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pid_t<sp/>processId<sp/>{<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" kindref="member">spawnSuspendedTarget</ref><sp/>(<ref refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kindref="member">launchTarget</ref>,<sp/>processId))</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>When<sp/>the<sp/>debugger<sp/>attaches,<sp/>the<sp/>kernel<sp/>makes<sp/>the<sp/>debugger<sp/>the<sp/>parent<sp/>of<sp/>the<sp/>target.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Then<sp/>waitpid<sp/>in<sp/>this<sp/>process<sp/>fails,<sp/>because<sp/>the<sp/>target<sp/>is<sp/>not<sp/>its<sp/>child.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>When<sp/>the<sp/>debugger<sp/>reaps<sp/>the<sp/>target,<sp/>the<sp/>kernel<sp/>gives<sp/>it<sp/>back<sp/>and<sp/>posts<sp/>this<sp/>exit<sp/>event.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>queue<sp/>{<sp/>kqueue()<sp/>};</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(queue<sp/>&gt;=<sp/>0);</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespacejam_1a3c4b057df758880a1459493006592ce2" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ScopeGuard</ref><sp/>queueClose<sp/>{<sp/>[queue]<sp/>{<sp/>close<sp/>(queue);<sp/>}<sp/>};</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"></highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">kevent<sp/>exitWatch<sp/>{};</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EV_SET<sp/>(&amp;exitWatch,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uintptr_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(processId),<sp/>EVFILT_PROC,<sp/>EV_ADD<sp/>|<sp/>EV_ONESHOT,<sp/>NOTE_EXIT<sp/>|<sp/>NOTE_EXITSTATUS,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"></highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isWatched<sp/>{<sp/>kevent<sp/>(queue,<sp/>&amp;exitWatch,<sp/>1,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>0,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>==<sp/>0<sp/>};</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(isWatched);</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(isWatched);</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a5321ca455c727f3180428c67f53731d3" kindref="member">sendPid</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::uint32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(processId));</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_launcher_1ae809cd7a9a5b27e45d0d5d750ae3ac01" kindref="member">isAttached</ref><sp/>(<ref refid="class_launcher_1a8be52ad3e762a456a39f144d0c2fbc46" kindref="member">getLine</ref>()))</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kindref="member">exitCode</ref><sp/>=<sp/><ref refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" kindref="member">waitForTargetExit</ref><sp/>(queue);</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>kill<sp/>(processId,<sp/>SIGKILL);</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_launcher_1a52a0791063a5fe309715331b8a9b9cc2" kindref="member">sendError</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" kindref="member">text::Diagnostics::failLaunchTarget</ref>);</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fprintf<sp/>(stderr,<sp/><ref refid="structtext_1_1_tokens_1a13444b1ae251d14fa9db5d0acf4918b3" kindref="member">text::Tokens::formatStringPairLine</ref>.data(),<sp/><ref refid="structtext_1_1_diagnostics_1a887397a321d88a40753a12dd0721f927" kindref="member">text::Diagnostics::failAttachTarget</ref>,<sp/>std::strerror<sp/>(errno));</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"></highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kindref="member">exitCode</ref>;</highlight></codeline>
+<codeline lineno="294"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="Launcher.cpp"/>
   </compounddef>

@@ -101,7 +101,7 @@ void Session::send (const jam::String& requestId,
     }
 }
 
-bool Session::requestEvents (const jam::String& requestId, int timeoutMs)
+bool Session::requestEvents (const jam::String& requestId, int timeoutMilliseconds)
 {
     if (eventsTree.getNumChildren() > 0)
     {
@@ -111,14 +111,14 @@ bool Session::requestEvents (const jam::String& requestId, int timeoutMs)
     {
         onToolError (requestId, text::Diagnostics::failEventsWaiting);
     }
-    else if (timeoutMs == 0)
+    else if (timeoutMilliseconds == 0)
     {
         onResponse (requestId, text::Tokens::emptyArray);
     }
     else
     {
         row.setProperty (Id::events, jam::PropertyValue { requestId });
-        startTimer (timeoutMs);
+        startTimer (timeoutMilliseconds);
     }
 
     return jam::PropertyConvert::toInt (row.getProperty (Id::isOpen)) != 0;
@@ -176,6 +176,7 @@ bool Session::setPendingMessages()
 bool Session::setClosed()
 {
     jam::ignoreUnused (setPendingMessages());
+    client.close();
 
     while (pendingTree.getNumChildren() > 0)
     {
@@ -191,12 +192,31 @@ bool Session::setClosed()
     if (waitingId.isNotEmpty())
         sendQueuedEvents (waitingId);
 
-    return eventsTree.getNumChildren() > 0;
+    if (eventsTree.getNumChildren() > 0)
+    {
+        startTimer (closedDrainTimeoutMs);
+        return true;
+    }
+
+    return false;
 }
 
 void Session::timerCallback()
 {
-    sendQueuedEvents (jam::PropertyConvert::toString (row.getProperty (Id::events)));
+    const jam::String waitingId { jam::PropertyConvert::toString (row.getProperty (Id::events)) };
+
+    if (waitingId.isNotEmpty())
+    {
+        sendQueuedEvents (waitingId);
+    }
+    else
+    {
+        stopTimer();
+        eventsTree.removeAllChildren();
+
+        if (onExpired != nullptr)
+            onExpired();
+    }
 }
 
 void Session::sendRequest (const jam::String& requestId,
@@ -205,15 +225,15 @@ void Session::sendRequest (const jam::String& requestId,
                            std::string_view prepareCommand,
                            std::string_view prepareArguments)
 {
-    const int seq { jam::PropertyConvert::toInt (row.getProperty (Id::nextSequenceNumber)) };
-    row.setProperty (Id::nextSequenceNumber, jam::PropertyValue { seq + 1 });
+    const int sequenceNumber { jam::PropertyConvert::toInt (row.getProperty (Id::nextSequenceNumber)) };
+    row.setProperty (Id::nextSequenceNumber, jam::PropertyValue { sequenceNumber + 1 });
 
     jam::String json;
 
-    jam::JsonWriter::appendObject (json, [seq, command, argumentsJson] (jam::String& members)
+    jam::JsonWriter::appendObject (json, [sequenceNumber, command, argumentsJson] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::seq);
-        jam::String::appendDecimal (members, seq);
+        jam::String::appendDecimal (members, sequenceNumber);
         jam::JsonWriter::appendKey (members, Id::type);
         jam::JsonWriter::appendString (members, Id::request);
         jam::JsonWriter::appendKey (members, Id::command);
@@ -226,7 +246,7 @@ void Session::sendRequest (const jam::String& requestId,
 
     jam::Properties pendingRow { jam::Identifier::toType (Id::row) };
 
-    pendingRow.setProperty (Id::requestSeq, jam::PropertyValue { seq });
+    pendingRow.setProperty (Id::requestSeq, jam::PropertyValue { sequenceNumber });
     pendingRow.setProperty (Id::id, jam::PropertyValue { requestId });
     pendingRow.setProperty (Id::command, jam::PropertyValue { jam::String { command } });
 

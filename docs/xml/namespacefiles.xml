@@ -3,23 +3,274 @@
   <compounddef id="namespacefiles" kind="namespace" language="C++">
     <compoundname>files</compoundname>
     <sectiondef kind="var">
-      <memberdef kind="variable" id="namespacefiles_1a278086d46e17b4ae72b6688a9ceddf96" prot="public" static="no" mutable="no">
-        <type>const juce::String</type>
-        <definition>const juce::String files::whatdbgHelp</definition>
+      <memberdef kind="variable" id="namespacefiles_1a534a7555f703f47659abf30d24553412" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::whatdbgHelp</definition>
         <argsstring></argsstring>
         <name>whatdbgHelp</name>
         <qualifiedname>files::whatdbgHelp</qualifiedname>
-        <initializer>{ juce::String::fromUTF8 (&quot;HELP.md&quot;) }</initializer>
+        <initializer>{ &quot;HELP.frame&quot; }</initializer>
         <briefdescription>
-<para>File names whatdbg reads: help. </para>
+<para>File and directory names whatdbg reads and writes. </para>
         </briefdescription>
         <detaileddescription>
 <para>Rendered help text. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="generated/Generated.cpp" line="177" column="20" bodyfile="generated/Generated.cpp" bodystart="177" bodyend="177" declfile="generated/Files.h" declline="30" declcolumn="27"/>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="239" endline="274">main</referencedby>
+        <location file="generated/Generated.cpp" line="208" column="23" bodyfile="generated/Generated.cpp" bodystart="208" bodyend="208" declfile="generated/Files.h" declline="30" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a52e780a7b73a149de0955ff4aee7e8b2" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::whatdbgTools</definition>
+        <argsstring></argsstring>
+        <name>whatdbgTools</name>
+        <qualifiedname>files::whatdbgTools</qualifiedname>
+        <initializer>{ &quot;tools.json&quot; }</initializer>
+        <briefdescription>
+<para>MCP tool definitions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="209" column="23" bodyfile="generated/Generated.cpp" bodystart="209" bodyend="209" declfile="generated/Files.h" declline="31" declcolumn="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a6a837ac229fde8d30347f0b1d51d0ab3" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::configDirectory</definition>
+        <argsstring></argsstring>
+        <name>configDirectory</name>
+        <qualifiedname>files::configDirectory</qualifiedname>
+        <initializer>{ &quot;.config/whatdbg&quot; }</initializer>
+        <briefdescription>
+<para>User configuration directory in home directory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="210" column="23" bodyfile="generated/Generated.cpp" bodystart="210" bodyend="210" declfile="generated/Files.h" declline="32" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" compoundref="_main_8cpp" startline="36" endline="39">getConfigDirectory</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a202753a5a344b49310918925341c180f" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::logFile</definition>
+        <argsstring></argsstring>
+        <name>logFile</name>
+        <qualifiedname>files::logFile</qualifiedname>
+        <initializer>{ &quot;whatdbg.log&quot; }</initializer>
+        <briefdescription>
+<para>Debug log file in configuration directory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="211" column="23" bodyfile="generated/Generated.cpp" bodystart="211" bodyend="211" declfile="generated/Files.h" declline="33" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1af1d861d63b7bd3f2e576a354ce903cc3" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::liblldbDirectory</definition>
+        <argsstring></argsstring>
+        <name>liblldbDirectory</name>
+        <qualifiedname>files::liblldbDirectory</qualifiedname>
+        <initializer>{ &quot;liblldb&quot; }</initializer>
+        <briefdescription>
+<para>macOS sidecar directory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="212" column="23" bodyfile="generated/Generated.cpp" bodystart="212" bodyend="212" declfile="generated/Files.h" declline="34" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a4865f5a9c1dfea0990e1544b3fbabbbc" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::liblldbBinary</definition>
+        <argsstring></argsstring>
+        <name>liblldbBinary</name>
+        <qualifiedname>files::liblldbBinary</qualifiedname>
+        <initializer>{ &quot;liblldb.dylib&quot; }</initializer>
+        <briefdescription>
+<para>macOS LLDB engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="213" column="23" bodyfile="generated/Generated.cpp" bodystart="213" bodyend="213" declfile="generated/Files.h" declline="35" declcolumn="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1add4bd0527bd7d877515f57e5b65106ba" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::dbgengDirectory</definition>
+        <argsstring></argsstring>
+        <name>dbgengDirectory</name>
+        <qualifiedname>files::dbgengDirectory</qualifiedname>
+        <initializer>{ &quot;dbgeng&quot; }</initializer>
+        <briefdescription>
+<para>Windows sidecar directory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="214" column="23" bodyfile="generated/Generated.cpp" bodystart="214" bodyend="214" declfile="generated/Files.h" declline="36" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a033f81454629b6c6de34f314217cb7dd" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::dbgengBinary</definition>
+        <argsstring></argsstring>
+        <name>dbgengBinary</name>
+        <qualifiedname>files::dbgengBinary</qualifiedname>
+        <initializer>{ &quot;dbgeng.dll&quot; }</initializer>
+        <briefdescription>
+<para>Windows debug engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="215" column="23" bodyfile="generated/Generated.cpp" bodystart="215" bodyend="215" declfile="generated/Files.h" declline="37" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+        <referencedby refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" compoundref="_loader_8cpp" startline="24" endline="43">debug::Loader::load</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a118d19af1366827145e0e4806ece036f" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::dbghelpBinary</definition>
+        <argsstring></argsstring>
+        <name>dbghelpBinary</name>
+        <qualifiedname>files::dbghelpBinary</qualifiedname>
+        <initializer>{ &quot;dbghelp.dll&quot; }</initializer>
+        <briefdescription>
+<para>Windows symbol handling. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="216" column="23" bodyfile="generated/Generated.cpp" bodystart="216" bodyend="216" declfile="generated/Files.h" declline="38" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1aa718fe687e00b9620045da1def3694b1" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::dbgcoreBinary</definition>
+        <argsstring></argsstring>
+        <name>dbgcoreBinary</name>
+        <qualifiedname>files::dbgcoreBinary</qualifiedname>
+        <initializer>{ &quot;dbgcore.dll&quot; }</initializer>
+        <briefdescription>
+<para>Windows dump core. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="217" column="23" bodyfile="generated/Generated.cpp" bodystart="217" bodyend="217" declfile="generated/Files.h" declline="39" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a13ab9ef01fa26a2559adfb0a982ec827" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::symsrvBinary</definition>
+        <argsstring></argsstring>
+        <name>symsrvBinary</name>
+        <qualifiedname>files::symsrvBinary</qualifiedname>
+        <initializer>{ &quot;symsrv.dll&quot; }</initializer>
+        <briefdescription>
+<para>Windows symbol server client. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="218" column="23" bodyfile="generated/Generated.cpp" bodystart="218" bodyend="218" declfile="generated/Files.h" declline="40" declcolumn="30"/>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a7b40f473557f15c87ccdbcd29f4ff06e" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::standardErrorPrefix</definition>
+        <argsstring></argsstring>
+        <name>standardErrorPrefix</name>
+        <qualifiedname>files::standardErrorPrefix</qualifiedname>
+        <initializer>{ &quot;whatdbg-stderr&quot; }</initializer>
+        <briefdescription>
+<para>Start of the temporary stderr FIFO name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="219" column="23" bodyfile="generated/Generated.cpp" bodystart="219" bodyend="219" declfile="generated/Files.h" declline="41" declcolumn="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1ad0d1d2f499ef90cdb175132a32378b39" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::commFilePrefix</definition>
+        <argsstring></argsstring>
+        <name>commFilePrefix</name>
+        <qualifiedname>files::commFilePrefix</qualifiedname>
+        <initializer>{ &quot;whatdbg-run-in-terminal&quot; }</initializer>
+        <briefdescription>
+<para>Start of the temporary launcher channel name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="220" column="23" bodyfile="generated/Generated.cpp" bodystart="220" bodyend="220" declfile="generated/Files.h" declline="42" declcolumn="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a006a6264e8ddd0c1949fe1a6542d928d" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::nullDevice</definition>
+        <argsstring></argsstring>
+        <name>nullDevice</name>
+        <qualifiedname>files::nullDevice</qualifiedname>
+        <initializer>{ &quot;/dev/null&quot; }</initializer>
+        <briefdescription>
+<para>Device that holds no data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="221" column="23" bodyfile="generated/Generated.cpp" bodystart="221" bodyend="221" declfile="generated/Files.h" declline="43" declcolumn="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a8fc533b561928cde6822fd9d55803359" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::pipePrefix</definition>
+        <argsstring></argsstring>
+        <name>pipePrefix</name>
+        <qualifiedname>files::pipePrefix</qualifiedname>
+        <initializer>{ &quot;\\\\.\\pipe\\whatdbg-&quot; }</initializer>
+        <briefdescription>
+<para>Start of a Windows output pipe name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="222" column="23" bodyfile="generated/Generated.cpp" bodystart="222" bodyend="222" declfile="generated/Files.h" declline="44" declcolumn="30"/>
+        <referencedby refid="namespacedebug_1a8cd9821fd0c3362e645ec20944e3ed2f" compoundref="debug_2_session_8cpp" startline="199" endline="206">debug::getOutputPipeName</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="namespacefiles_1a96aaffbe17c26b10a37e42da57adad80" prot="public" static="no" mutable="no">
+        <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref></type>
+        <definition>const jam::Identifier files::commPipePrefix</definition>
+        <argsstring></argsstring>
+        <name>commPipePrefix</name>
+        <qualifiedname>files::commPipePrefix</qualifiedname>
+        <initializer>{ &quot;\\\\.\\pipe\\whatdbg-run-in-terminal-&quot; }</initializer>
+        <briefdescription>
+<para>Start of the Windows launcher channel name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Generated.cpp" line="223" column="23" bodyfile="generated/Generated.cpp" bodystart="223" bodyend="223" declfile="generated/Files.h" declline="45" declcolumn="30"/>
+        <referencedby refid="namespacedebug_1a3efb0375492768ef05eb3e6b547e4614" compoundref="debug_2_session_8cpp" startline="225" endline="230">debug::getCommPipeName</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

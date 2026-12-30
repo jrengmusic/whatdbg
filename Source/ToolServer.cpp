@@ -87,8 +87,8 @@ void ToolServer::propertyChanged (jam::Properties& tree, const jam::Identifier& 
             {
                 if (not session->setPendingMessages())
                 {
-                    jam::ignoreUnused (session->setClosed());
-                    closeSession (handle);
+                    if (not session->setClosed())
+                        closeSession (handle);
                 }
             }
             else if (property == Id::isOpen and jam::PropertyConvert::toInt (tree.getProperty (property)) == 0)
@@ -107,9 +107,16 @@ void ToolServer::handleAsyncUpdate()
 
 void ToolServer::closeSession (const jam::String& handle)
 {
-    closedSessions.add (std::move (sessions.at (handle)));
-    sessions.erase (handle);
-    triggerAsyncUpdate();
+    const auto sessionEntry { sessions.find (handle) };
+
+    if (sessionEntry != sessions.end())
+    {
+        auto& [sessionHandle, session] { *sessionEntry };
+        jam::ignoreUnused (sessionHandle);
+        closedSessions.add (std::move (session));
+        sessions.erase (sessionEntry);
+        triggerAsyncUpdate();
+    }
 }
 
 void ToolServer::startSession (const jam::String& requestId,
@@ -131,6 +138,11 @@ void ToolServer::startSession (const jam::String& requestId,
     session->onToolError = [this] (const jam::String& id, std::string_view text)
     {
         server.sendToolError (id, text);
+    };
+
+    session->onExpired = [this, handle]
+    {
+        closeSession (handle);
     };
 
     const bool isOpened { session->open (jam::File::getCurrentExecutableFile(), workingDirectory) };
@@ -174,7 +186,7 @@ void ToolServer::requestSessionEvents (const jam::String& requestId,
                                        const jam::Document::Element& arguments)
 {
     const jam::String handle { document.getString (document.get (arguments, Id::session)) };
-    const auto timeoutMs { jam::String::getNumber<int> (document.getView (document.get (arguments, Id::timeoutMs))) };
+    const auto timeoutMilliseconds { jam::String::getNumber<int> (document.getView (document.get (arguments, Id::timeoutMs))) };
 
     const auto sessionEntry { sessions.find (handle) };
 
@@ -182,7 +194,7 @@ void ToolServer::requestSessionEvents (const jam::String& requestId,
     {
         const auto& [sessionHandle, session] { *sessionEntry };
 
-        if (not session->requestEvents (requestId, timeoutMs))
+        if (not session->requestEvents (requestId, timeoutMilliseconds))
             closeSession (handle);
     }
     else

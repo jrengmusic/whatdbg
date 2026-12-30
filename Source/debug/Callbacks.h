@@ -1,3 +1,7 @@
+/**
+ * @file Callbacks.h
+ * @brief Windows `dbgeng` COM output and event callback sinks forwarding debuggee notifications into `debug::Session::events`.
+ */
 #pragma once
 #include <jam.h>
 
@@ -9,15 +13,20 @@ namespace debug
 {
 /*____________________________________________________________________________*/
 
-/** Receives debug output from dbgeng: the target's console text and the engine's own text.
+/**
+ * @class OutputCallbacks
+ * @brief Stack/member-allocated `IDebugOutputCallbacks2` sink forwarding `DEBUG_OUTPUT_DEBUGGEE` console text to `Session::events`.
  *
- *  Registered with IDebugClient5::SetOutputCallbacks. Implements IDebugOutputCallbacks2,
- *  and its GetInterestMask requests DEBUG_OUTCBI_TEXT, so dbgeng calls Output2 with plain text only.
- *  Output2 fires Id::console on Session::events for text that carries the
- *  DEBUG_OUTPUT_DEBUGGEE mask bit.
+ * Registered via `IDebugClient5::SetOutputCallbacks` with `DEBUG_OUTCBI_TEXT` so `dbgeng` delivers UTF-16 text chunks
+ * directly to `Output2()`, filtering debuggee console writes onto `Id::console` while keeping lifetime tied by value
+ * to `debug::Session` (never heap-freed by `Release()`).
  *
- *  @note Owned by Session as a member. setDebugInterfaces registers it, and shutdown
- *        unregisters it.
+ * @code{.cpp}
+ * OutputCallbacks callbacks { sessionEvents };
+ * debugClient->SetOutputCallbacks (&callbacks);
+ * @endcode
+ *
+ * @see EventCallbacks, Session
  */
 class OutputCallbacks : public IDebugOutputCallbacks,
                         public IDebugOutputCallbacks2
@@ -36,7 +45,7 @@ public:
      *
      *  @return Updated reference count.
      */
-    STDMETHOD_ (ULONG, AddRef)() override;
+    ULONG AddRef() noexcept override;
 
     /** Decrement the reference count.
      *
@@ -45,7 +54,7 @@ public:
      *  @note This object is a member of Session. The reference count is managed
      *        manually, and the object is never deleted through Release.
      */
-    STDMETHOD_ (ULONG, Release)() override;
+    ULONG Release() noexcept override;
 
     /** Return a pointer to the requested interface.
      *
@@ -105,40 +114,39 @@ private:
     /** COM reference count, tracked by AddRef/Release. This object is a member of Session and is never deleted. */
     ULONG refCount { 1 };
 
+    /** @brief Owning session's event dispatch table receiving `Id::console` debuggee text notifications. */
     Events& events;
 
     JAM_DECLARE_NON_COPYABLE (OutputCallbacks)
 };
 
-/** Receives process, exception, breakpoint, and module-load events from dbgeng.
+/**
+ * @class EventCallbacks
+ * @brief Member-allocated `IDebugEventCallbacks` sink translating `dbgeng` process, module, breakpoint, and exception stops into `Session::events`.
  *
- *  Registered with IDebugClient5::SetEventCallbacks. Each handled callback fires an
- *  event on Session::events and returns a status that tells dbgeng whether to keep
- *  the target stopped. Callbacks run on the engine context, inside WaitForEvent.
+ * Registered with `IDebugClient5::SetEventCallbacks` and invoked synchronously on the engine serial context inside
+ * `IDebugControl4::WaitForEvent`. Translates user breakpoints (distinguishing internal one-shot `stepOut` return
+ * breakpoints via `stepOutBreakpointEngineId`), loader/pause/second-chance exceptions, module loads, process creation,
+ * and process exit into typed `Session::events` callbacks while returning the `DEBUG_STATUS_*` continuation directive.
  *
- *  Events that each callback fires:
- *  - Breakpoint     → breakpoint, with the engine breakpoint id. Returns DEBUG_STATUS_BREAK.
- *  - Exception      → EXCEPTION_BREAKPOINT fires initialBreak while launching, pause while
- *                     isPausePending, and exception otherwise. Other codes fire exception
- *                     on a second-chance notification only.
- *  - LoadModule     → moduleLoad, with the image name, unless a step is pending.
- *  - ExitProcess    → exited, with the exit code.
- *  - CreateProcess  → targetProcessId, with the process id.
+ * @code{.cpp}
+ * std::optional<std::int32_t> stepOutBpId {};
+ * EventCallbacks callbacks { sessionEvents, stepOutBpId };
+ * debugClient->SetEventCallbacks (&callbacks);
+ * @endcode
  *
- *  GetInterestMask selects the breakpoint, exception, create-process, exit-process, and
- *  load-module events. dbgeng never invokes the other methods.
- *
- *  @note Owned by Session as a member. setDebugInterfaces registers it, and shutdown
- *        unregisters it.
+ * @see OutputCallbacks, Session
  */
 class EventCallbacks : public IDebugEventCallbacks
 {
 public:
-    /** Keeps a reference to the event map of the session that owns this object.
+    /**
+     * @brief Binds the COM event sink to the owning session's `Events` map and live step-out breakpoint slot.
      *
-     *  @param newEvents  Event map that receives the engine events.
+     * @param newEvents                    Event dispatch map receiving translated engine events.
+     * @param newStepOutBreakpointEngineId Live reference to `Session::stepOutBreakpointEngineId` so hits on the internal step-out return breakpoint fire `step` instead of `breakpoint`.
      */
-    explicit EventCallbacks (Events& newEvents);
+    EventCallbacks (Events& newEvents, const std::optional<std::int32_t>& newStepOutBreakpointEngineId);
 
     /** @name IUnknown */
     ///@{
@@ -147,13 +155,13 @@ public:
      *
      *  @return Updated reference count.
      */
-    STDMETHOD_ (ULONG, AddRef)() override;
+    ULONG AddRef() noexcept override;
 
     /** Decrement the reference count.
      *
      *  @return Updated reference count.
      */
-    STDMETHOD_ (ULONG, Release)() override;
+    ULONG Release() noexcept override;
 
     /** Return a pointer to the requested interface.
      *
@@ -333,7 +341,11 @@ private:
     /** COM reference count, tracked by AddRef/Release. This object is a member of Session and is never deleted. */
     ULONG refCount { 1 };
 
+    /** @brief Owning session's event dispatch map receiving breakpoint, exception, module, and lifecycle notifications. */
     Events& events;
+
+    /** @brief Reference to `Session::stepOutBreakpointEngineId` identifying the internal one-shot return-address breakpoint during `stepOut()`. */
+    const std::optional<std::int32_t>& stepOutBreakpointEngineId;
 
     JAM_DECLARE_NON_COPYABLE (EventCallbacks)
 };

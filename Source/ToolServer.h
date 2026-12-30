@@ -9,9 +9,19 @@
 
 /**
  * @class ToolServer
- * @brief Runs the application loop for the whatdbg MCP stdio server.
+ * @brief Root MCP stdio application supervising per-session child `whatdbg` DAP processes on the message thread.
  *
- * Registers MCP tool callbacks and dispatches child session events on the message thread.
+ * Exposes `whatdbg_*` debugging tools to AI and IDE MCP clients over `jam::ModelContextServer`, spawning one dedicated
+ * `Session` subprocess per `whatdbg_launch` or `whatdbg_attach` call so multiple concurrent debuggees stay isolated.
+ * Closed sessions move into `closedSessions` and are destroyed asynchronously in `handleAsyncUpdate()` so a session
+ * never deletes itself while its own callback is on the call stack.
+ *
+ * @code{.cpp}
+ * ToolServer app;
+ * app.initialise ({});
+ * @endcode
+ *
+ * @see Session, Processor
  */
 class ToolServer : public jam::ApplicationBase,
                    private jam::Properties::Listener,

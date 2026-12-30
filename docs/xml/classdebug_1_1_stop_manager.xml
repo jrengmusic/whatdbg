@@ -4,37 +4,23 @@
     <compoundname>debug::StopManager</compoundname>
     <includes refid="_stop_manager_8h" local="no">StopManager.h</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classdebug_1_1_stop_manager_1a786cd3a0124b91df050bfb4d27f2f460" prot="private" static="no" mutable="no">
-        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1" kindref="member">StopReason</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, <ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref>(const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;)&gt;</type>
-        <definition>jam::Function::Map&lt;StopReason, jam::Function::pointerCapacity, jam::Strings (const jam::String&amp;)&gt; debug::StopManager::stops</definition>
+      <memberdef kind="variable" id="classdebug_1_1_stop_manager_1af9632577887faf544e1443326a2e092d" prot="private" static="no" mutable="no">
+        <type><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt; <ref refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1" kindref="member">StopReason</ref>, <ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>, <ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref>()&gt;</type>
+        <definition>jam::Function::Map&lt;StopReason, jam::Function::pointerCapacity, jam::Strings()&gt; debug::StopManager::stops</definition>
         <argsstring></argsstring>
         <name>stops</name>
         <qualifiedname>debug::StopManager::stops</qualifiedname>
         <briefdescription>
+<para>Maps each stop reason to its drain. </para>
         </briefdescription>
         <detaileddescription>
+<para>A stop reason of none has no entry. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="60" column="24" bodyfile="debug/StopManager.h" bodystart="60" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_stop_manager_1aaa8684490a3e26ceac1d93a49faa52e5" compoundref="_stop_manager_8cpp" startline="84" endline="95">onStop</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="classdebug_1_1_stop_manager_1af20b0ab48a68af0c32f23554c2d01170" prot="private" static="no" mutable="no">
-        <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref></type>
-        <definition>jam::String debug::StopManager::lastLoadedImageName</definition>
-        <argsstring></argsstring>
-        <name>lastLoadedImageName</name>
-        <qualifiedname>debug::StopManager::lastLoadedImageName</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="debug/StopManager.h" line="62" column="17" bodyfile="debug/StopManager.h" bodystart="62" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="164">drainModuleLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="30" endline="82">registerEvents</referencedby>
+        <location file="debug/StopManager.h" line="77" column="24" bodyfile="debug/StopManager.h" bodystart="77" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1a1a96410b918262a57874810841013e9b" compoundref="_stop_manager_8cpp" startline="87" endline="101">onStop</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" prot="private" static="no" mutable="no">
         <type><ref refid="class_session" kindref="compound">Session</ref> &amp;</type>
@@ -48,16 +34,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="64" column="13" bodyfile="debug/StopManager.h" bodystart="64" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">drainBreakpointHit</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">drainExceptionStopped</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="164">drainModuleLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="139" endline="152">drainPauseCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">drainStepCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="30" endline="82">registerEvents</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">resumeAfterInitialBreak</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="229" endline="233">resumeExecution</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <location file="debug/StopManager.h" line="79" column="13" bodyfile="debug/StopManager.h" bodystart="79" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="111" endline="123">drainBreakpointHit</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="193">drainExceptionStopped</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="166">drainModuleLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="140" endline="152">drainPauseCompleted</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="125" endline="138">drainStepCompleted</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="31" endline="85">registerEvents</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">resumeAfterInitialBreak</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="230" endline="236">resumeExecution</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" prot="private" static="no" mutable="no">
         <type><ref refid="classdebug_1_1_breakpoint_manager" kindref="compound">BreakpointManager</ref> &amp;</type>
@@ -71,12 +57,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="66" column="23" bodyfile="debug/StopManager.h" bodystart="66" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">drainBreakpointHit</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="164">drainModuleLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">drainStepCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">resumeAfterInitialBreak</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <location file="debug/StopManager.h" line="81" column="23" bodyfile="debug/StopManager.h" bodystart="81" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="111" endline="123">drainBreakpointHit</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="166">drainModuleLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="125" endline="138">drainStepCompleted</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">resumeAfterInitialBreak</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" prot="private" static="no" mutable="no">
         <type><ref refid="classdebug_1_1_variable_manager" kindref="compound">VariableManager</ref> &amp;</type>
@@ -90,12 +76,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="68" column="21" bodyfile="debug/StopManager.h" bodystart="68" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">drainBreakpointHit</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">drainExceptionStopped</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="139" endline="152">drainPauseCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">drainStepCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <location file="debug/StopManager.h" line="83" column="21" bodyfile="debug/StopManager.h" bodystart="83" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="230" endline="236">resumeExecution</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" prot="private" static="no" mutable="no">
         <type><ref refid="class_w_h_a_t_d_b_g_model" kindref="compound">WHATDBGModel</ref> &amp;</type>
@@ -103,25 +86,24 @@
         <argsstring></argsstring>
         <name>model</name>
         <qualifiedname>debug::StopManager::model</qualifiedname>
-        <initializer>{ *<ref refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">WHATDBGModel::getInstance</ref>() }</initializer>
+        <initializer>{ *<ref refid="structjam_1_1Instance_1ad5d2bbb58e37d8d260b428b334823140" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">WHATDBGModel::getInstance</ref>() }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="70" column="18" bodyfile="debug/StopManager.h" bodystart="70" bodyend="70"/>
-        <referencedby refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" compoundref="_stop_manager_8cpp" startline="166" endline="173">drainBreakIn</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">drainBreakpointHit</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">drainExceptionStopped</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ae08c21fce7c751038ffe1682cc0c8082" compoundref="_stop_manager_8cpp" startline="97" endline="106">drainInitialBreak</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="164">drainModuleLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="139" endline="152">drainPauseCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">drainStepCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1aaa8684490a3e26ceac1d93a49faa52e5" compoundref="_stop_manager_8cpp" startline="84" endline="95">onStop</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="30" endline="82">registerEvents</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">resumeAfterInitialBreak</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="229" endline="233">resumeExecution</referencedby>
+        <location file="debug/StopManager.h" line="85" column="18" bodyfile="debug/StopManager.h" bodystart="85" bodyend="85"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="111" endline="123">drainBreakpointHit</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="193">drainExceptionStopped</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a19647bbdc27994d3e458188fad1e87ce" compoundref="_stop_manager_8cpp" startline="103" endline="109">drainInitialBreak</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="166">drainModuleLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="140" endline="152">drainPauseCompleted</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="125" endline="138">drainStepCompleted</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a1a96410b918262a57874810841013e9b" compoundref="_stop_manager_8cpp" startline="87" endline="101">onStop</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="31" endline="85">registerEvents</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">resumeAfterInitialBreak</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="230" endline="236">resumeExecution</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -168,7 +150,7 @@
 <parametername>newVariableManager</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Registry that the breakpoint, step, pause, and exception drains reset. Not owned. </para>
+<para>Registry that resumeExecution resets. Not owned. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -176,67 +158,85 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="27" column="5" bodyfile="debug/StopManager.cpp" bodystart="14" bodyend="28"/>
+        <location file="debug/StopManager.h" line="26" column="5" bodyfile="debug/StopManager.cpp" bodystart="15" bodyend="29"/>
         <references refid="structjam_1_1Function_1_1Map_1a00db11c115633978d6894657b19aa50a">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" compoundref="_state_8h" startline="53">debug::breakIn</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1ad36231bfe8094177a5104fea07cdf7fd" compoundref="_state_8h" startline="49">debug::breakpoint</references>
-        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="66">breakpointManager</references>
-        <references refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" compoundref="_stop_manager_8cpp" startline="166" endline="173">drainBreakIn</references>
-        <references refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">drainBreakpointHit</references>
-        <references refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="195">drainExceptionStopped</references>
-        <references refid="classdebug_1_1_stop_manager_1ae08c21fce7c751038ffe1682cc0c8082" compoundref="_stop_manager_8cpp" startline="97" endline="106">drainInitialBreak</references>
-        <references refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="164">drainModuleLoaded</references>
-        <references refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="139" endline="152">drainPauseCompleted</references>
-        <references refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">drainStepCompleted</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" compoundref="_state_8h" startline="52">debug::exception</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a02ffbaf2c33dfa38c9f01c3546190fcd" compoundref="_state_8h" startline="47">debug::initialBreak</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a52e70aaa8740d19f45d6a5661663dd87" compoundref="_state_8h" startline="48">debug::moduleLoad</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" compoundref="_state_8h" startline="51">debug::pause</references>
-        <references refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="30" endline="82">registerEvents</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a2764ca9d34e90313978d044f27ae433b" compoundref="_state_8h" startline="50">debug::step</references>
-        <references refid="classdebug_1_1_stop_manager_1a786cd3a0124b91df050bfb4d27f2f460" compoundref="_stop_manager_8h" startline="60">stops</references>
-        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="68">variableManager</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" compoundref="_state_8h" startline="54">debug::breakIn</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1ad36231bfe8094177a5104fea07cdf7fd" compoundref="_state_8h" startline="50">debug::breakpoint</references>
+        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="81">breakpointManager</references>
+        <references refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" compoundref="_stop_manager_8cpp" startline="168" endline="173">drainBreakIn</references>
+        <references refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="111" endline="123">drainBreakpointHit</references>
+        <references refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="193">drainExceptionStopped</references>
+        <references refid="classdebug_1_1_stop_manager_1a19647bbdc27994d3e458188fad1e87ce" compoundref="_stop_manager_8cpp" startline="103" endline="109">drainInitialBreak</references>
+        <references refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="166">drainModuleLoaded</references>
+        <references refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="140" endline="152">drainPauseCompleted</references>
+        <references refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="125" endline="138">drainStepCompleted</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" compoundref="_state_8h" startline="53">debug::exception</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a02ffbaf2c33dfa38c9f01c3546190fcd" compoundref="_state_8h" startline="48">debug::initialBreak</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a52e70aaa8740d19f45d6a5661663dd87" compoundref="_state_8h" startline="49">debug::moduleLoad</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" compoundref="_state_8h" startline="52">debug::pause</references>
+        <references refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" compoundref="_stop_manager_8cpp" startline="31" endline="85">registerEvents</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a2764ca9d34e90313978d044f27ae433b" compoundref="_state_8h" startline="51">debug::step</references>
+        <references refid="classdebug_1_1_stop_manager_1af9632577887faf544e1443326a2e092d" compoundref="_stop_manager_8h" startline="77">stops</references>
+        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="83">variableManager</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_stop_manager_1aaa8684490a3e26ceac1d93a49faa52e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+      <memberdef kind="function" id="classdebug_1_1_stop_manager_1a1a96410b918262a57874810841013e9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::onStop</definition>
-        <argsstring>(const jam::String &amp;targetProgram)</argsstring>
+        <argsstring>()</argsstring>
         <name>onStop</name>
         <qualifiedname>debug::StopManager::onStop</qualifiedname>
-        <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
-          <declname>targetProgram</declname>
-        </param>
         <briefdescription>
 <para>Runs the drain for the stored stop reason, and returns the DAP messages it builds. </para>
         </briefdescription>
         <detaileddescription>
-<para><ref refid="class_processor_1a4d5b69863bf9e8adaebef21f090421c0" kindref="member">Processor::process</ref> calls it on each pass of the engine context. A stop reason of none gives no messages.</para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>targetProgram</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Program path of a launch. Empty for an attach. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>DAP messages to send, in order. Empty when no drain runs. </para>
+<para><ref refid="class_processor_1a4d5b69863bf9e8adaebef21f090421c0" kindref="member">Processor::process</ref> calls it on each pass of the engine context. A stop reason of none gives no messages. While a terminate deadline is set, the drain runs and its messages are dropped, so the client sees no stop for the kill.</para>
+<para><simplesect kind="return"><para>DAP messages to send, in order. Empty when no drain runs. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="37" column="18" bodyfile="debug/StopManager.cpp" bodystart="84" bodyend="95"/>
+        <location file="debug/StopManager.h" line="36" column="18" bodyfile="debug/StopManager.cpp" bodystart="87" bodyend="101"/>
         <references refid="classjam_1_1HashMap_1ae3cb3c001d91422060b8e8fbd1208d26">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::end</references>
         <references refid="classjam_1_1HashMap_1af23c69cba9d0769612ed742375ca788e">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::find</references>
-        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
-        <references refid="classdebug_1_1_stop_manager_1a786cd3a0124b91df050bfb4d27f2f460" compoundref="_stop_manager_8h" startline="60">stops</references>
-        <referencedby refid="class_processor_1a4d5b69863bf9e8adaebef21f090421c0" compoundref="_processor_8cpp" startline="70" endline="99">Processor::process</referencedby>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
+        <references refid="classdebug_1_1_stop_manager_1af9632577887faf544e1443326a2e092d" compoundref="_stop_manager_8h" startline="77">stops</references>
+        <references refid="namespace_id_1a544df819646fc676a8be7c2d9827ab54" compoundref="_generated_8cpp" startline="186" endline="186">Id::terminateDeadlineMs</references>
+        <referencedby refid="class_processor_1a4d5b69863bf9e8adaebef21f090421c0" compoundref="_processor_8cpp" startline="67" endline="104">Processor::process</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void debug::StopManager::resumeExecution</definition>
+        <argsstring>()</argsstring>
+        <name>resumeExecution</name>
+        <qualifiedname>debug::StopManager::resumeExecution</qualifiedname>
+        <briefdescription>
+<para>Resets the variable references, clears the stop reason, resumes the target, and stores the running state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="debug/StopManager.h" line="39" column="10" bodyfile="debug/StopManager.cpp" bodystart="230" bodyend="236"/>
+        <references refid="namespace_id_1aa65402327c7b0b4504bec79bd5d1a971" compoundref="_generated_8cpp" startline="64" endline="64">Id::executionState</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="25">debug::VariableManager::resetVariablesState</references>
+        <references refid="classdebug_1_1_session_1a9f7c2e504324a2f1f505ce8797878835" compoundref="debug_2_session_8cpp" startline="661" endline="667">debug::Session::resume</references>
+        <references refid="namespacedebug_1a7fcf3c307ac2e74d561af749211343b6a75101dcdfc88455bcafc9e53e0b06689" compoundref="_state_8h" startline="18">debug::running</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
+        <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
+        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="83">variableManager</references>
+        <referencedby refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" compoundref="_stop_manager_8cpp" startline="168" endline="173">drainBreakIn</referencedby>
+        <referencedby refid="class_processor_1ae1ecb162fa0f9c4cc71d53778f67883d" compoundref="_processor_8cpp" startline="743" endline="765">Processor::onContinue</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">resumeAfterInitialBreak</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -247,305 +247,287 @@
         <name>registerEvents</name>
         <qualifiedname>debug::StopManager::registerEvents</qualifiedname>
         <briefdescription>
+<para>Adds the handlers of the session stop events. </para>
         </briefdescription>
         <detaileddescription>
+<para>Each one stores the stop reason, so the drain runs later in onStop. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="40" column="10" bodyfile="debug/StopManager.cpp" bodystart="30" bodyend="82"/>
+        <location file="debug/StopManager.h" line="43" column="10" bodyfile="debug/StopManager.cpp" bodystart="31" bodyend="85"/>
         <references refid="structjam_1_1Function_1_1Map_1a00db11c115633978d6894657b19aa50a">jam::Function::Map&lt; typename KeyType, size_t capacity, typename... Signatures &gt;::add</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" compoundref="_state_8h" startline="53">debug::breakIn</references>
-        <references refid="namespaceId_1ab28bb58c5ed5b21343047d1203a107e0" compoundref="_generated_8cpp" startline="32" endline="32">Id::breakIn</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1ad36231bfe8094177a5104fea07cdf7fd" compoundref="_state_8h" startline="49">debug::breakpoint</references>
-        <references refid="namespaceId_1a7d586aed27e1e27d0b6b8256a8f49b5f" compoundref="_generated_8cpp" startline="34" endline="34">Id::breakpoint</references>
-        <references refid="namespaceId_1a4f1e5bcc8a44b5051876171c4be23c90" compoundref="_generated_8cpp" startline="35" endline="35">Id::breakpointEngineId</references>
-        <references refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" compoundref="debug_2_session_8h" startline="262">debug::Session::events</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" compoundref="_state_8h" startline="52">debug::exception</references>
-        <references refid="namespaceId_1affab26b8757dbcf1536079a5e2d40fb8" compoundref="_generated_8cpp" startline="51" endline="51">Id::exception</references>
-        <references refid="namespaceId_1accf17542ff0d1c59033e374224bc7adc" compoundref="_generated_8cpp" startline="52" endline="52">Id::exceptionAddress</references>
-        <references refid="namespaceId_1a88cc2c3f87194f595f05284164a9f615" compoundref="_generated_8cpp" startline="53" endline="53">Id::exceptionCode</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a1effb212d97ec8c2a44fb353b35c0363" compoundref="_w_h_a_t_d_b_g_model_8h" startline="23" endline="23">WHATDBGModel::exceptionTag</references>
-        <references refid="namespaceId_1aa65402327c7b0b4504bec79bd5d1a971" compoundref="_generated_8cpp" startline="56" endline="56">Id::executionState</references>
-        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a02ffbaf2c33dfa38c9f01c3546190fcd" compoundref="_state_8h" startline="47">debug::initialBreak</references>
-        <references refid="namespaceId_1a94f45d9b2a103fe7e93af5effc6ddd46" compoundref="_generated_8cpp" startline="66" endline="66">Id::initialBreak</references>
-        <references refid="namespaceId_1a85e1fb43241c41ae2313546b9cf38d5b" compoundref="_generated_8cpp" startline="72" endline="72">Id::isBreakInPending</references>
-        <references refid="namespaceId_1a1d81790fbd999683a797dc1f9efc7aa8" compoundref="_generated_8cpp" startline="76" endline="76">Id::isMachException</references>
-        <references refid="namespaceId_1a4ba74e1eefd4ad556e5bf1c4dc17c6e6" compoundref="_generated_8cpp" startline="77" endline="77">Id::isPausePending</references>
-        <references refid="namespaceId_1a0a9d47cba14d5598367c1fa8a1c0f2b4" compoundref="_generated_8cpp" startline="80" endline="80">Id::isStepPending</references>
-        <references refid="classdebug_1_1_stop_manager_1af20b0ab48a68af0c32f23554c2d01170" compoundref="_stop_manager_8h" startline="62">lastLoadedImageName</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a52e70aaa8740d19f45d6a5661663dd87" compoundref="_state_8h" startline="48">debug::moduleLoad</references>
-        <references refid="namespaceId_1a8d7c592fb0e3bfd4d7f29d992e17da2f" compoundref="_generated_8cpp" startline="86" endline="86">Id::moduleLoad</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" compoundref="_state_8h" startline="51">debug::pause</references>
-        <references refid="namespaceId_1a2912151755b2bc8441c31d0041a34f15" compoundref="_generated_8cpp" startline="91" endline="91">Id::pause</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a2764ca9d34e90313978d044f27ae433b" compoundref="_state_8h" startline="50">debug::step</references>
-        <references refid="namespaceId_1adb8ec4ed9a04b44eb3b35dba5c641f4e" compoundref="_generated_8cpp" startline="118" endline="118">Id::step</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" compoundref="_state_8h" startline="54">debug::breakIn</references>
+        <references refid="namespace_id_1ab28bb58c5ed5b21343047d1203a107e0" compoundref="_generated_8cpp" startline="35" endline="35">Id::breakIn</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1ad36231bfe8094177a5104fea07cdf7fd" compoundref="_state_8h" startline="50">debug::breakpoint</references>
+        <references refid="namespace_id_1a7d586aed27e1e27d0b6b8256a8f49b5f" compoundref="_generated_8cpp" startline="37" endline="37">Id::breakpoint</references>
+        <references refid="namespace_id_1a4f1e5bcc8a44b5051876171c4be23c90" compoundref="_generated_8cpp" startline="38" endline="38">Id::breakpointEngineId</references>
+        <references refid="classdebug_1_1_session_1a81f6eec8b52b3becaada99d133d8840f" compoundref="debug_2_session_8h" startline="256">debug::Session::events</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" compoundref="_state_8h" startline="53">debug::exception</references>
+        <references refid="namespace_id_1affab26b8757dbcf1536079a5e2d40fb8" compoundref="_generated_8cpp" startline="59" endline="59">Id::exception</references>
+        <references refid="namespace_id_1accf17542ff0d1c59033e374224bc7adc" compoundref="_generated_8cpp" startline="60" endline="60">Id::exceptionAddress</references>
+        <references refid="namespace_id_1a88cc2c3f87194f595f05284164a9f615" compoundref="_generated_8cpp" startline="61" endline="61">Id::exceptionCode</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a1effb212d97ec8c2a44fb353b35c0363" compoundref="_w_h_a_t_d_b_g_model_8h" startline="21" endline="21">WHATDBGModel::exceptionTag</references>
+        <references refid="namespace_id_1aa65402327c7b0b4504bec79bd5d1a971" compoundref="_generated_8cpp" startline="64" endline="64">Id::executionState</references>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a02ffbaf2c33dfa38c9f01c3546190fcd" compoundref="_state_8h" startline="48">debug::initialBreak</references>
+        <references refid="namespace_id_1a94f45d9b2a103fe7e93af5effc6ddd46" compoundref="_generated_8cpp" startline="83" endline="83">Id::initialBreak</references>
+        <references refid="namespace_id_1a85e1fb43241c41ae2313546b9cf38d5b" compoundref="_generated_8cpp" startline="91" endline="91">Id::isBreakInPending</references>
+        <references refid="namespace_id_1a1d81790fbd999683a797dc1f9efc7aa8" compoundref="_generated_8cpp" startline="95" endline="95">Id::isMachException</references>
+        <references refid="namespace_id_1a4ba74e1eefd4ad556e5bf1c4dc17c6e6" compoundref="_generated_8cpp" startline="96" endline="96">Id::isPausePending</references>
+        <references refid="namespace_id_1a0a9d47cba14d5598367c1fa8a1c0f2b4" compoundref="_generated_8cpp" startline="99" endline="99">Id::isStepPending</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a52e70aaa8740d19f45d6a5661663dd87" compoundref="_state_8h" startline="49">debug::moduleLoad</references>
+        <references refid="namespace_id_1a8d7c592fb0e3bfd4d7f29d992e17da2f" compoundref="_generated_8cpp" startline="116" endline="116">Id::moduleLoad</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" compoundref="_state_8h" startline="52">debug::pause</references>
+        <references refid="namespace_id_1a2912151755b2bc8441c31d0041a34f15" compoundref="_generated_8cpp" startline="132" endline="132">Id::pause</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a2764ca9d34e90313978d044f27ae433b" compoundref="_state_8h" startline="51">debug::step</references>
+        <references refid="namespace_id_1adb8ec4ed9a04b44eb3b35dba5c641f4e" compoundref="_generated_8cpp" startline="169" endline="169">Id::step</references>
         <references refid="namespacedebug_1a7fcf3c307ac2e74d561af749211343b6af0a0bfe6bc7d2c58d2989034f83183e0" compoundref="_state_8h" startline="19">debug::stopped</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
         <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_stop_manager_1ae08c21fce7c751038ffe1682cc0c8082" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+      <memberdef kind="function" id="classdebug_1_1_stop_manager_1a19647bbdc27994d3e458188fad1e87ce" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainInitialBreak</definition>
-        <argsstring>(const jam::String &amp;targetProgram)</argsstring>
+        <argsstring>()</argsstring>
         <name>drainInitialBreak</name>
         <qualifiedname>debug::StopManager::drainInitialBreak</qualifiedname>
-        <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
-          <declname>targetProgram</declname>
-        </param>
         <briefdescription>
+<para>Resumes the target after the initial break, when the client sent configurationDone. </para>
         </briefdescription>
         <detaileddescription>
+<para>Until then it keeps the stop reason, so the next pass tries again. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="42" column="18" bodyfile="debug/StopManager.cpp" bodystart="97" bodyend="106"/>
-        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
-        <references refid="namespaceId_1ad4a72ac10b1257243dca3314da7e808d" compoundref="_generated_8cpp" startline="73" endline="73">Id::isConfigurationDone</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">resumeAfterInitialBreak</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
-        <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <location file="debug/StopManager.h" line="49" column="18" bodyfile="debug/StopManager.cpp" bodystart="103" bodyend="109"/>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="namespace_id_1ad4a72ac10b1257243dca3314da7e808d" compoundref="_generated_8cpp" startline="92" endline="92">Id::isConfigurationDone</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">resumeAfterInitialBreak</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainBreakpointHit</definition>
         <argsstring>()</argsstring>
         <name>drainBreakpointHit</name>
         <qualifiedname>debug::StopManager::drainBreakpointHit</qualifiedname>
         <briefdescription>
+<para>Returns the stopped event of the breakpoint that the engine reported. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="44" column="18" bodyfile="debug/StopManager.cpp" bodystart="108" bodyend="121"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="49" endline="77">debug::BreakpointManager::appendBreakpointStoppedEvent</references>
-        <references refid="namespaceId_1a4f1e5bcc8a44b5051876171c4be23c90" compoundref="_generated_8cpp" startline="35" endline="35">Id::breakpointEngineId</references>
-        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="66">breakpointManager</references>
-        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="_session__mac_8cpp" startline="655" endline="660">debug::Session::getEventThreadSystemId</references>
-        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">debug::VariableManager::resetVariablesState</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
+        <location file="debug/StopManager.h" line="52" column="18" bodyfile="debug/StopManager.cpp" bodystart="111" bodyend="123"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="43" endline="71">debug::BreakpointManager::appendBreakpointStoppedEvent</references>
+        <references refid="namespace_id_1a4f1e5bcc8a44b5051876171c4be23c90" compoundref="_generated_8cpp" startline="38" endline="38">Id::breakpointEngineId</references>
+        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="81">breakpointManager</references>
+        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="debug_2_session_8cpp" startline="1108" endline="1127">debug::Session::getEventThreadSystemId</references>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
         <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="68">variableManager</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainStepCompleted</definition>
         <argsstring>()</argsstring>
         <name>drainStepCompleted</name>
         <qualifiedname>debug::StopManager::drainStepCompleted</qualifiedname>
         <briefdescription>
+<para>Returns the stopped event of a step and the changed breakpoint events. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="46" column="18" bodyfile="debug/StopManager.cpp" bodystart="123" bodyend="137"/>
-        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="66">breakpointManager</references>
-        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="_session__mac_8cpp" startline="655" endline="660">debug::Session::getEventThreadSystemId</references>
-        <references refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" compoundref="_types_8cpp" startline="189" endline="204">dap::getStoppedEvent</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">debug::BreakpointManager::onReload</references>
-        <references refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">debug::VariableManager::resetVariablesState</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1adb8ec4ed9a04b44eb3b35dba5c641f4e" compoundref="_generated_8cpp" startline="118" endline="118">Id::step</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
+        <location file="debug/StopManager.h" line="55" column="18" bodyfile="debug/StopManager.cpp" bodystart="125" bodyend="138"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="classjam_1_1Strings_1a46e11c16f5ffc83cb20b363c4240c28b">jam::Strings::addArray</references>
+        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="81">breakpointManager</references>
+        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="debug_2_session_8cpp" startline="1108" endline="1127">debug::Session::getEventThreadSystemId</references>
+        <references refid="namespacedap_1a7e063870dd9be407dbe8a26469f0e27b" compoundref="_types_8cpp" startline="154" endline="169">dap::getStoppedEvent</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">debug::BreakpointManager::onReload</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1adb8ec4ed9a04b44eb3b35dba5c641f4e" compoundref="_generated_8cpp" startline="169" endline="169">Id::step</references>
+        <references refid="structtext_1_1_diagnostics_1aca664dbd743adc8fc32e120cc83a5fa4" compoundref="_text_8h" startline="83" endline="83">text::Diagnostics::stepCompleted</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
         <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="68">variableManager</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainPauseCompleted</definition>
         <argsstring>()</argsstring>
         <name>drainPauseCompleted</name>
         <qualifiedname>debug::StopManager::drainPauseCompleted</qualifiedname>
         <briefdescription>
+<para>Returns the stopped event of a pause request. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="48" column="18" bodyfile="debug/StopManager.cpp" bodystart="139" bodyend="152"/>
-        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="_session__mac_8cpp" startline="655" endline="660">debug::Session::getEventThreadSystemId</references>
-        <references refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" compoundref="_types_8cpp" startline="189" endline="204">dap::getStoppedEvent</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="namespaceId_1a2912151755b2bc8441c31d0041a34f15" compoundref="_generated_8cpp" startline="91" endline="91">Id::pause</references>
-        <references refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">debug::VariableManager::resetVariablesState</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
+        <location file="debug/StopManager.h" line="58" column="18" bodyfile="debug/StopManager.cpp" bodystart="140" bodyend="152"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="debug_2_session_8cpp" startline="1108" endline="1127">debug::Session::getEventThreadSystemId</references>
+        <references refid="namespacedap_1a7e063870dd9be407dbe8a26469f0e27b" compoundref="_types_8cpp" startline="154" endline="169">dap::getStoppedEvent</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="namespace_id_1a2912151755b2bc8441c31d0041a34f15" compoundref="_generated_8cpp" startline="132" endline="132">Id::pause</references>
+        <references refid="structtext_1_1_diagnostics_1a9aab551a0062a5577b557d3a1f3f6732" compoundref="_text_8h" startline="72" endline="72">text::Diagnostics::pauseCompleted</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
         <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="68">variableManager</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainModuleLoaded</definition>
         <argsstring>()</argsstring>
         <name>drainModuleLoaded</name>
         <qualifiedname>debug::StopManager::drainModuleLoaded</qualifiedname>
         <briefdescription>
+<para>Returns the breakpoint events that the loaded module causes, and resumes the target. </para>
         </briefdescription>
         <detaileddescription>
+<para>The client sees no stop. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="50" column="18" bodyfile="debug/StopManager.cpp" bodystart="154" bodyend="164"/>
-        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="66">breakpointManager</references>
-        <references refid="classdebug_1_1_stop_manager_1af20b0ab48a68af0c32f23554c2d01170" compoundref="_stop_manager_8h" startline="62">lastLoadedImageName</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="237" endline="248">debug::BreakpointManager::onModuleLoad</references>
-        <references refid="classdebug_1_1_session_1a9f7c2e504324a2f1f505ce8797878835" compoundref="_session__mac_8cpp" startline="410" endline="413">debug::Session::resume</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
+        <location file="debug/StopManager.h" line="61" column="18" bodyfile="debug/StopManager.cpp" bodystart="154" bodyend="166"/>
+        <references refid="classjam_1_1Strings_1a46e11c16f5ffc83cb20b363c4240c28b">jam::Strings::addArray</references>
+        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="81">breakpointManager</references>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="classjam_1_1Parameters_1ac6c2bd2dc8790a60587465fe65c64805">jam::Parameters::getText</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespace_id_1a8d7c592fb0e3bfd4d7f29d992e17da2f" compoundref="_generated_8cpp" startline="116" endline="116">Id::moduleLoad</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="234" endline="245">debug::BreakpointManager::onModuleLoad</references>
+        <references refid="classdebug_1_1_session_1a9f7c2e504324a2f1f505ce8797878835" compoundref="debug_2_session_8cpp" startline="661" endline="667">debug::Session::resume</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
         <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainBreakIn</definition>
         <argsstring>()</argsstring>
         <name>drainBreakIn</name>
         <qualifiedname>debug::StopManager::drainBreakIn</qualifiedname>
         <briefdescription>
+<para>Resumes the target after the break-in that let a deferred request run. </para>
         </briefdescription>
         <detaileddescription>
+<para>Returns no messages. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="52" column="18" bodyfile="debug/StopManager.cpp" bodystart="166" bodyend="173"/>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="229" endline="233">resumeExecution</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
-        <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <location file="debug/StopManager.h" line="64" column="18" bodyfile="debug/StopManager.cpp" bodystart="168" bodyend="173"/>
+        <references refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="230" endline="236">resumeExecution</references>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::drainExceptionStopped</definition>
         <argsstring>()</argsstring>
         <name>drainExceptionStopped</name>
         <qualifiedname>debug::StopManager::drainExceptionStopped</qualifiedname>
         <briefdescription>
+<para>Returns the stopped event and the output event of an exception. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="54" column="18" bodyfile="debug/StopManager.cpp" bodystart="175" bodyend="195"/>
-        <references refid="namespaceId_1accf17542ff0d1c59033e374224bc7adc" compoundref="_generated_8cpp" startline="52" endline="52">Id::exceptionAddress</references>
-        <references refid="namespaceId_1a88cc2c3f87194f595f05284164a9f615" compoundref="_generated_8cpp" startline="53" endline="53">Id::exceptionCode</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a1effb212d97ec8c2a44fb353b35c0363" compoundref="_w_h_a_t_d_b_g_model_8h" startline="23" endline="23">WHATDBGModel::exceptionTag</references>
-        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="_session__mac_8cpp" startline="655" endline="660">debug::Session::getEventThreadSystemId</references>
-        <references refid="namespacedap_1a5da53c8fb40e090a02e0748d8afccf11" compoundref="_types_8cpp" startline="206" endline="214">dap::getExceptionDescription</references>
-        <references refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" compoundref="_session__mac_8cpp" startline="673" endline="726">debug::getExceptionName</references>
-        <references refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" compoundref="_types_8cpp" startline="237" endline="250">dap::getExceptionOutputEvent</references>
-        <references refid="namespacedap_1a4e3d8ee08677431e5578a2887297a017" compoundref="_types_8cpp" startline="216" endline="235">dap::getExceptionStoppedEvent</references>
-        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
-        <references refid="namespaceId_1a1d81790fbd999683a797dc1f9efc7aa8" compoundref="_generated_8cpp" startline="76" endline="76">Id::isMachException</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="46">debug::none</references>
-        <references refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" compoundref="_variable_manager_8cpp" startline="18" endline="26">debug::VariableManager::resetVariablesState</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="122" endline="122">Id::stopReason</references>
+        <location file="debug/StopManager.h" line="67" column="18" bodyfile="debug/StopManager.cpp" bodystart="175" bodyend="193"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="namespace_id_1accf17542ff0d1c59033e374224bc7adc" compoundref="_generated_8cpp" startline="60" endline="60">Id::exceptionAddress</references>
+        <references refid="namespace_id_1a88cc2c3f87194f595f05284164a9f615" compoundref="_generated_8cpp" startline="61" endline="61">Id::exceptionCode</references>
+        <references refid="structtext_1_1_diagnostics_1a13ae842d2e1a0e46ce57bf6477d02f28" compoundref="_text_8h" startline="41" endline="41">text::Diagnostics::exceptionStopped</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a1effb212d97ec8c2a44fb353b35c0363" compoundref="_w_h_a_t_d_b_g_model_8h" startline="21" endline="21">WHATDBGModel::exceptionTag</references>
+        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="debug_2_session_8cpp" startline="1108" endline="1127">debug::Session::getEventThreadSystemId</references>
+        <references refid="namespacedap_1a337e3aa4c1c0054f2f465251794fa23e" compoundref="_types_8cpp" startline="171" endline="178">dap::getExceptionDescription</references>
+        <references refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" compoundref="debug_2_session_8cpp" startline="135" endline="171">debug::getExceptionName</references>
+        <references refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" compoundref="_types_8cpp" startline="201" endline="220">dap::getExceptionOutputEvent</references>
+        <references refid="namespacedap_1a3c346fd48b14e9a3ee4c32736a905446" compoundref="_types_8cpp" startline="180" endline="199">dap::getExceptionStoppedEvent</references>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="namespace_id_1a1d81790fbd999683a797dc1f9efc7aa8" compoundref="_generated_8cpp" startline="95" endline="95">Id::isMachException</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="_state_8h" startline="47">debug::none</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" compoundref="_generated_8cpp" startline="173" endline="173">Id::stopReason</references>
         <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <references refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" compoundref="_stop_manager_8h" startline="68">variableManager</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="14" endline="28">StopManager</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" compoundref="_stop_manager_8cpp" startline="15" endline="29">StopManager</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+      <memberdef kind="function" id="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::StopManager::resumeAfterInitialBreak</definition>
-        <argsstring>(const jam::String &amp;targetProgram)</argsstring>
+        <argsstring>()</argsstring>
         <name>resumeAfterInitialBreak</name>
         <qualifiedname>debug::StopManager::resumeAfterInitialBreak</qualifiedname>
-        <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
-          <declname>targetProgram</declname>
-        </param>
         <briefdescription>
+<para>Resumes the target, and returns the events that start the session for the client. </para>
         </briefdescription>
         <detaileddescription>
+<para>The messages are the breakpoint events, the process event of a launch, and the thread event. It reads the event thread before the resume, because the target then runs. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/StopManager.h" line="56" column="18" bodyfile="debug/StopManager.cpp" bodystart="197" bodyend="227"/>
+        <location file="debug/StopManager.h" line="74" column="18" bodyfile="debug/StopManager.cpp" bodystart="195" bodyend="228"/>
+        <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
+        <references refid="classjam_1_1Strings_1a46e11c16f5ffc83cb20b363c4240c28b">jam::Strings::addArray</references>
         <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
         <references refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" compoundref="_types_8cpp" startline="73" endline="79">dap::appendEvent</references>
         <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
-        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
-        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="66">breakpointManager</references>
-        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="_session__mac_8cpp" startline="655" endline="660">debug::Session::getEventThreadSystemId</references>
-        <references refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" compoundref="_types_8cpp" startline="252" endline="269">dap::getProcessEvent</references>
-        <references refid="classjam_1_1Model_1a229ab4beed6004e0288b2b1f9c1e76dc">jam::Model::getValue</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="classjam_1_1String_1a124b521f4d85cdacc59d4cdbbd09047e">jam::String::isNotEmpty</references>
-        <references refid="namespaceId_1a357959d85aeb7fb81c2645835ab74735" compoundref="_generated_8cpp" startline="82" endline="82">Id::launch</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">debug::BreakpointManager::onReload</references>
-        <references refid="namespaceId_1a8fbc2ecfd99b6cdc476a5c6e4fe31deb" compoundref="_generated_8cpp" startline="99" endline="99">Id::reason</references>
-        <references refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="229" endline="233">resumeExecution</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="namespaceId_1ad1b982bdd71a750d2bbb43472bb0883d" compoundref="_generated_8cpp" startline="116" endline="116">Id::started</references>
-        <references refid="namespaceId_1a65895e1bbf372803d6a85b0a86f6ff6f" compoundref="_generated_8cpp" startline="157" endline="157">Id::targetProcessId</references>
-        <references refid="namespaceId_1aead59b0478de913b2782fb2e8a0ab253" compoundref="_generated_8cpp" startline="162" endline="162">Id::thread</references>
-        <references refid="namespaceId_1a68c03d01c04a5feae4fa2f4172395b98" compoundref="_generated_8cpp" startline="163" endline="163">Id::threadId</references>
-        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
+        <references refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc">jam::JsonWriter::appendString</references>
+        <references refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" compoundref="_stop_manager_8h" startline="81">breakpointManager</references>
+        <references refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" compoundref="debug_2_session_8cpp" startline="1108" endline="1127">debug::Session::getEventThreadSystemId</references>
+        <references refid="classjam_1_1Model_1a7b1d7158dfc850360f2818288a8bf3b9">jam::Model::getParameters</references>
+        <references refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" compoundref="_types_8cpp" startline="222" endline="239">dap::getProcessEvent</references>
+        <references refid="classjam_1_1Parameters_1ac6c2bd2dc8790a60587465fe65c64805">jam::Parameters::getText</references>
+        <references refid="structtext_1_1_diagnostics_1a0675b6fdccb1afc1f6380e6ffa68c689" compoundref="_text_8h" startline="67" endline="67">text::Diagnostics::initialBreakResumed</references>
+        <references refid="namespace_id_1a357959d85aeb7fb81c2645835ab74735" compoundref="_generated_8cpp" startline="101" endline="101">Id::launch</references>
+        <references refid="classjam_1_1Parameters_1a76754a9c7830a050d9c23821144bf003">jam::Parameters::load</references>
+        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="85" endline="85">model</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">debug::BreakpointManager::onReload</references>
+        <references refid="namespace_id_1a6160b70e7e953433e3805460654513b3" compoundref="_generated_8cpp" startline="139" endline="139">Id::program</references>
+        <references refid="namespace_id_1a8fbc2ecfd99b6cdc476a5c6e4fe31deb" compoundref="_generated_8cpp" startline="140" endline="140">Id::reason</references>
+        <references refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" compoundref="_stop_manager_8cpp" startline="230" endline="236">resumeExecution</references>
+        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="79">session</references>
+        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="18" endline="18">WHATDBGModel::sessionTag</references>
+        <references refid="namespace_id_1ad1b982bdd71a750d2bbb43472bb0883d" compoundref="_generated_8cpp" startline="167" endline="167">Id::started</references>
+        <references refid="namespace_id_1a65895e1bbf372803d6a85b0a86f6ff6f" compoundref="_generated_8cpp" startline="183" endline="183">Id::targetProcessId</references>
+        <references refid="namespace_id_1aead59b0478de913b2782fb2e8a0ab253" compoundref="_generated_8cpp" startline="188" endline="188">Id::thread</references>
+        <references refid="namespace_id_1a68c03d01c04a5feae4fa2f4172395b98" compoundref="_generated_8cpp" startline="189" endline="189">Id::threadId</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1ae08c21fce7c751038ffe1682cc0c8082" compoundref="_stop_manager_8cpp" startline="97" endline="106">drainInitialBreak</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void debug::StopManager::resumeExecution</definition>
-        <argsstring>()</argsstring>
-        <name>resumeExecution</name>
-        <qualifiedname>debug::StopManager::resumeExecution</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="debug/StopManager.h" line="58" column="10" bodyfile="debug/StopManager.cpp" bodystart="229" bodyend="233"/>
-        <references refid="namespaceId_1aa65402327c7b0b4504bec79bd5d1a971" compoundref="_generated_8cpp" startline="56" endline="56">Id::executionState</references>
-        <references refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" compoundref="_stop_manager_8h" startline="70" endline="70">model</references>
-        <references refid="classdebug_1_1_session_1a9f7c2e504324a2f1f505ce8797878835" compoundref="_session__mac_8cpp" startline="410" endline="413">debug::Session::resume</references>
-        <references refid="namespacedebug_1a7fcf3c307ac2e74d561af749211343b6a75101dcdfc88455bcafc9e53e0b06689" compoundref="_state_8h" startline="18">debug::running</references>
-        <references refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" compoundref="_stop_manager_8h" startline="64">session</references>
-        <references refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" compoundref="_w_h_a_t_d_b_g_model_8h" startline="20" endline="20">WHATDBGModel::sessionTag</references>
-        <references refid="classjam_1_1Model_1a181f5e4125a5923eba4788abc2febb86">jam::Model::storeValue</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" compoundref="_stop_manager_8cpp" startline="166" endline="173">drainBreakIn</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">resumeAfterInitialBreak</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a19647bbdc27994d3e458188fad1e87ce" compoundref="_stop_manager_8cpp" startline="103" endline="109">drainInitialBreak</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -555,46 +537,104 @@
 <para>The session fires the stop events. The handlers that <ref refid="classdebug_1_1_stop_manager" kindref="compound">StopManager</ref> registers store the stop reason in the model, and most of them also store the execution state. onStop then runs the drain for the stored reason. A drain returns the DAP messages to send. </para>
     </detaileddescription>
     <collaborationgraph>
-      <node id="26">
+      <node id="31">
+        <label>IDebugEventCallbacks</label>
+      </node>
+      <node id="28">
+        <label>IDebugOutputCallbacks</label>
+      </node>
+      <node id="29">
+        <label>IDebugOutputCallbacks2</label>
+      </node>
+      <node id="39">
         <label>WHATDBGModel</label>
         <link refid="class_w_h_a_t_d_b_g_model"/>
-        <childnode refid="27" relation="public-inheritance">
+        <childnode refid="40" relation="public-inheritance">
         </childnode>
-        <childnode refid="49" relation="public-inheritance">
+        <childnode refid="64" relation="public-inheritance">
         </childnode>
-        <childnode refid="37" relation="usage">
+        <childnode refid="53" relation="usage">
           <edgelabel>exceptionTag</edgelabel>
           <edgelabel>sessionTag</edgelabel>
         </childnode>
       </node>
-      <node id="20">
-        <label>debug::BreakpointInfo</label>
-        <link refid="structdebug_1_1_breakpoint_info"/>
-        <childnode refid="6" relation="usage">
-          <edgelabel>sourcePath</edgelabel>
-        </childnode>
-      </node>
-      <node id="18">
+      <node id="34">
         <label>debug::BreakpointManager</label>
         <link refid="classdebug_1_1_breakpoint_manager"/>
-        <childnode refid="9" relation="usage">
+        <childnode refid="6" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="19" relation="usage">
+        <childnode refid="35" relation="usage">
           <edgelabel>breakpoints</edgelabel>
         </childnode>
       </node>
-      <node id="9">
-        <label>debug::Session</label>
-        <link refid="classdebug_1_1_session"/>
-        <childnode refid="10" relation="usage">
+      <node id="30">
+        <label>debug::EventCallbacks</label>
+        <link refid="classdebug_1_1_event_callbacks"/>
+        <childnode refid="31" relation="public-inheritance">
+        </childnode>
+        <childnode refid="7" relation="usage">
           <edgelabel>events</edgelabel>
         </childnode>
-        <childnode refid="11" relation="usage">
+      </node>
+      <node id="26">
+        <label>debug::Loader</label>
+        <link refid="classdebug_1_1_loader"/>
+      </node>
+      <node id="27">
+        <label>debug::OutputCallbacks</label>
+        <link refid="classdebug_1_1_output_callbacks"/>
+        <childnode refid="28" relation="public-inheritance">
+        </childnode>
+        <childnode refid="29" relation="public-inheritance">
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>events</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>debug::Session</label>
+        <link refid="classdebug_1_1_session"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>events</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>launcherOutput</edgelabel>
+          <edgelabel>standardError</edgelabel>
+          <edgelabel>standardOutput</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
           <edgelabel>launcherBytes</edgelabel>
           <edgelabel>standardErrorBytes</edgelabel>
+          <edgelabel>standardOutputBytes</edgelabel>
         </childnode>
-        <childnode refid="17" relation="usage">
+        <childnode refid="21" relation="usage">
+          <edgelabel>isWaiting</edgelabel>
+          <edgelabel>isWakePending</edgelabel>
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>connectEvent</edgelabel>
+          <edgelabel>launcherPipe</edgelabel>
+          <edgelabel>standardErrorPipe</edgelabel>
+          <edgelabel>standardOutputPipe</edgelabel>
+          <edgelabel>targetJob</edgelabel>
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>connectSource</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>loader</edgelabel>
+        </childnode>
+        <childnode refid="27" relation="usage">
+          <edgelabel>outputCallbacks</edgelabel>
+        </childnode>
+        <childnode refid="30" relation="usage">
+          <edgelabel>eventCallbacks</edgelabel>
+        </childnode>
+        <childnode refid="32" relation="usage">
+          <edgelabel>variables</edgelabel>
+        </childnode>
+        <childnode refid="33" relation="usage">
           <edgelabel>commFile</edgelabel>
           <edgelabel>standardErrorFile</edgelabel>
         </childnode>
@@ -606,322 +646,406 @@
           <edgelabel>stops</edgelabel>
         </childnode>
         <childnode refid="6" relation="usage">
-          <edgelabel>lastLoadedImageName</edgelabel>
-        </childnode>
-        <childnode refid="9" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="18" relation="usage">
+        <childnode refid="34" relation="usage">
           <edgelabel>breakpointManager</edgelabel>
         </childnode>
-        <childnode refid="21" relation="usage">
+        <childnode refid="36" relation="usage">
           <edgelabel>variableManager</edgelabel>
         </childnode>
-        <childnode refid="26" relation="usage">
+        <childnode refid="39" relation="usage">
           <edgelabel>model</edgelabel>
         </childnode>
       </node>
-      <node id="21">
+      <node id="36">
         <label>debug::VariableManager</label>
         <link refid="classdebug_1_1_variable_manager"/>
-        <childnode refid="9" relation="usage">
+        <childnode refid="6" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="22" relation="usage">
+        <childnode refid="37" relation="usage">
           <edgelabel>variablesRefMap</edgelabel>
         </childnode>
-        <childnode refid="24" relation="usage">
+        <childnode refid="38" relation="usage">
           <edgelabel>frameIdMap</edgelabel>
         </childnode>
       </node>
       <node id="4">
         <label>jam::Array&lt; Bucket &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="44">
-        <label>jam::AsyncUpdater</label>
-        <link refid="classjam_1_1AsyncUpdater" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="45" relation="usage">
-          <edgelabel>pending</edgelabel>
+      <node id="32">
+        <label>jam::Array&lt; std::pair&lt; int, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
-        <label>jam::ByteFIFO</label>
-        <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="12" relation="public-inheritance">
+      <node id="8">
+        <label>jam::AsyncOutputStream</label>
+        <link refid="classjam_1_1AsyncOutputStream" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>onBytesReady</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
-          <edgelabel>fifo</edgelabel>
+        <childnode refid="10" relation="usage">
+          <edgelabel>onEvent</edgelabel>
         </childnode>
-        <childnode refid="15" relation="usage">
+        <childnode refid="11" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="16">
+      <node id="42">
+        <label>jam::AsyncUpdater</label>
+        <link refid="classjam_1_1AsyncUpdater" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="21" relation="usage">
+          <edgelabel>pending</edgelabel>
+          <edgelabel>queued</edgelabel>
+        </childnode>
+        <childnode refid="42" relation="usage">
+          <edgelabel>firstQueuedUpdater</edgelabel>
+          <edgelabel>nextUpdater</edgelabel>
+        </childnode>
+        <childnode refid="43" relation="usage">
+          <edgelabel>lastTriggeredUpdater</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>jam::ByteFIFO</label>
+        <link refid="classjam_1_1ByteFIFO" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>fifo</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>native</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
         <label>jam::ByteFIFO::Native</label>
-        <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="structjam_1_1ByteFIFO_1_1Native" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="5">
         <label>jam::DummyCriticalSection</label>
-        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1DummyCriticalSection" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="13">
+      <node id="17">
         <label>jam::FIFO</label>
-        <link refid="classjam_1_1FIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="14" relation="usage">
+        <link refid="classjam_1_1FIFO" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="18" relation="usage">
           <edgelabel>readIndex</edgelabel>
           <edgelabel>writeIndex</edgelabel>
         </childnode>
       </node>
-      <node id="46">
-        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *4, void(const PropertyValue &amp;)&gt;</label>
-        <link refid="classjam_1_1FixedSizeFunction" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-      </node>
-      <node id="2">
-        <label>jam::Function::Map&lt; StopReason, jam::Function::pointerCapacity, jam::Strings(const jam::String &amp;)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="3" relation="public-inheritance">
+      <node id="33">
+        <label>jam::File</label>
+        <link refid="structjam_1_1File" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>fullPath</edgelabel>
         </childnode>
       </node>
       <node id="10">
-        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *8, int()&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="9">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *8, void(int)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="25">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity, void()&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="24">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity, void(int)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="61">
+        <label>jam::FixedSizeFunction&lt; attachmentCallbackCapacity, void(const PropertyValue &amp;)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="2">
+        <label>jam::Function::Map&lt; StopReason, jam::Function::pointerCapacity, jam::Strings()&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(int64_t), void(int64_t, int64_t, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="usage">
           <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
-      <node id="48">
-        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="38">
+        <label>jam::HashMap&lt; int, std::pair&lt; std::uint32_t, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="usage">
           <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
       <node id="37">
+        <label>jam::HashMap&lt; int, std::tuple&lt; std::uint32_t, int, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="63">
+        <label>jam::HashMap&lt; jam::Identifier, jam::HashMap&lt; jam::Identifier, int &gt; &gt;</label>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="35">
+        <label>jam::HashMap&lt; std::uint16_t, debug::BreakpointInfo &gt;</label>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
+      </node>
+      <node id="53">
         <label>jam::Identifier</label>
-        <link refid="classjam_1_1Identifier" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="37" relation="usage">
+        <link refid="classjam_1_1Identifier" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="53" relation="usage">
           <edgelabel>null</edgelabel>
         </childnode>
-        <childnode refid="6" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>entry</edgelabel>
         </childnode>
       </node>
-      <node id="49">
+      <node id="64">
         <label>jam::Instance&lt; WHATDBGModel &gt;</label>
-        <link refid="structjam_1_1Instance" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="structjam_1_1Instance" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="27">
+      <node id="40">
         <label>jam::Model</label>
-        <link refid="classjam_1_1Model" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="28" relation="private-inheritance">
+        <link refid="classjam_1_1Model" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="41" relation="private-inheritance">
         </childnode>
-        <childnode refid="29" relation="private-inheritance">
+        <childnode refid="42" relation="private-inheritance">
         </childnode>
-        <childnode refid="32" relation="usage">
+        <childnode refid="44" relation="private-inheritance">
+        </childnode>
+        <childnode refid="47" relation="usage">
           <edgelabel>properties</edgelabel>
         </childnode>
-        <childnode refid="34" relation="usage">
+        <childnode refid="49" relation="usage">
           <edgelabel>parameters</edgelabel>
         </childnode>
       </node>
-      <node id="12">
-        <label>jam::OutputStream</label>
-        <link refid="classjam_1_1OutputStream" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="49">
+        <label>jam::Model::ModelParameters</label>
+        <link refid="classjam_1_1Model_1_1ModelParameters" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="50" relation="public-inheritance">
+        </childnode>
       </node>
-      <node id="34">
+      <node id="13">
+        <label>jam::OutputStream</label>
+        <link refid="classjam_1_1OutputStream" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>newLineString</edgelabel>
+        </childnode>
+      </node>
+      <node id="50">
         <label>jam::Parameters</label>
-        <link refid="classjam_1_1Parameters" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="35" relation="usage">
+        <link refid="classjam_1_1Parameters" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="51" relation="usage">
           <edgelabel>slots</edgelabel>
         </childnode>
-        <childnode refid="47" relation="usage">
+        <childnode refid="62" relation="usage">
           <edgelabel>processorDirty</edgelabel>
           <edgelabel>treeDirty</edgelabel>
         </childnode>
-        <childnode refid="48" relation="usage">
+        <childnode refid="63" relation="usage">
           <edgelabel>slotIndexMap</edgelabel>
         </childnode>
-      </node>
-      <node id="43">
-        <label>jam::Parameters::Attachment</label>
-        <link refid="classjam_1_1Parameters_1_1Attachment" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="44" relation="private-inheritance">
+        <childnode refid="25" relation="usage">
+          <edgelabel>onDirty</edgelabel>
         </childnode>
-        <childnode refid="34" relation="usage">
+      </node>
+      <node id="60">
+        <label>jam::Parameters::Attachment</label>
+        <link refid="classjam_1_1Parameters_1_1Attachment" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="42" relation="private-inheritance">
+        </childnode>
+        <childnode refid="50" relation="usage">
           <edgelabel>parameters</edgelabel>
         </childnode>
-        <childnode refid="46" relation="usage">
+        <childnode refid="61" relation="usage">
           <edgelabel>onChange</edgelabel>
         </childnode>
       </node>
-      <node id="36">
+      <node id="52">
         <label>jam::Parameters::Slot</label>
-        <link refid="structjam_1_1Parameters_1_1Slot" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="37" relation="usage">
+        <link refid="structjam_1_1Parameters_1_1Slot" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="53" relation="usage">
           <edgelabel>group</edgelabel>
           <edgelabel>id</edgelabel>
         </childnode>
-        <childnode refid="38" relation="usage">
+        <childnode refid="54" relation="usage">
           <edgelabel>rawValue</edgelabel>
         </childnode>
-        <childnode refid="39" relation="usage">
+        <childnode refid="55" relation="usage">
           <edgelabel>textRing</edgelabel>
         </childnode>
-        <childnode refid="40" relation="usage">
+        <childnode refid="57" relation="usage">
           <edgelabel>writeCursor</edgelabel>
         </childnode>
-        <childnode refid="41" relation="usage">
+        <childnode refid="58" relation="usage">
           <edgelabel>attachments</edgelabel>
         </childnode>
       </node>
-      <node id="32">
+      <node id="47">
         <label>jam::Properties</label>
-        <link refid="classjam_1_1Properties" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="33" relation="usage">
+        <link refid="classjam_1_1Properties" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="48" relation="usage">
           <edgelabel>object</edgelabel>
         </childnode>
       </node>
-      <node id="28">
+      <node id="41">
         <label>jam::Properties::Listener</label>
-        <link refid="classjam_1_1Properties_1_1Listener" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Properties_1_1Listener" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="33">
+      <node id="23">
+        <label>jam::SerialContext::Source</label>
+        <link refid="classjam_1_1SerialContext_1_1Source" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="24" relation="usage">
+          <edgelabel>onReady</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>onTimer</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>native</edgelabel>
+        </childnode>
+      </node>
+      <node id="48">
         <label>jam::SharedObject&lt; Data &gt;</label>
-        <link refid="classjam_1_1SharedObject" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1SharedObject" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="6">
+      <node id="14">
         <label>jam::String</label>
-        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="7" relation="usage">
+        <link refid="classjam_1_1String" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="15" relation="usage">
           <edgelabel>storage</edgelabel>
         </childnode>
       </node>
-      <node id="29">
+      <node id="44">
         <label>jam::Timer</label>
-        <link refid="classjam_1_1Timer" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="30" relation="usage">
+        <link refid="classjam_1_1Timer" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="45" relation="usage">
           <edgelabel>nextTimerKey</edgelabel>
         </childnode>
-        <childnode refid="31" relation="usage">
+        <childnode refid="46" relation="usage">
           <edgelabel>timerThreadInstancePointer</edgelabel>
         </childnode>
       </node>
-      <node id="17">
-        <label>juce::File</label>
-        <link refid="classjuce_1_1File" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="35">
+      <node id="51">
         <label>std::array&lt; jam::Parameters::Slot, maxParameters &gt;</label>
-        <childnode refid="36" relation="usage">
+        <childnode refid="52" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="41">
+      <node id="58">
         <label>std::array&lt; std::atomic&lt; jam::Parameters::Attachment * &gt;, maxAttachmentsPerSlot &gt;</label>
-        <childnode refid="42" relation="usage">
+        <childnode refid="59" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="47">
+      <node id="62">
         <label>std::array&lt; std::atomic&lt; uint64_t &gt;, 2 &gt;</label>
-        <childnode refid="30" relation="usage">
+        <childnode refid="45" relation="usage">
           <edgelabel>elements</edgelabel>
         </childnode>
       </node>
-      <node id="31">
+      <node id="46">
         <label>std::atomic&lt; TimerThread * &gt;</label>
       </node>
-      <node id="45">
+      <node id="21">
         <label>std::atomic&lt; bool &gt;</label>
       </node>
-      <node id="14">
+      <node id="56">
+        <label>std::atomic&lt; char &gt;</label>
+      </node>
+      <node id="18">
         <label>std::atomic&lt; int &gt;</label>
       </node>
-      <node id="38">
+      <node id="54">
         <label>std::atomic&lt; int64_t &gt;</label>
       </node>
-      <node id="42">
-        <label>std::atomic&lt; jam::Parameters::Attachment * &gt;</label>
-        <childnode refid="43" relation="usage">
+      <node id="43">
+        <label>std::atomic&lt; jam::AsyncUpdater * &gt;</label>
+        <childnode refid="42" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="40">
-        <label>std::atomic&lt; uint32_t &gt;</label>
-      </node>
-      <node id="30">
-        <label>std::atomic&lt; uint64_t &gt;</label>
-      </node>
-      <node id="8">
-        <label>std::basic_string&lt; Char &gt;</label>
-      </node>
-      <node id="23">
-        <label>std::pair&lt; int, int &gt;</label>
-      </node>
-      <node id="25">
-        <label>std::pair&lt; std::uint32_t, int &gt;</label>
-      </node>
-      <node id="7">
-        <label>std::string</label>
-        <childnode refid="8" relation="public-inheritance">
+      <node id="59">
+        <label>std::atomic&lt; jam::Parameters::Attachment * &gt;</label>
+        <childnode refid="60" relation="usage">
+          <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="39">
-        <label>std::unique_ptr&lt; char[]&gt;</label>
+      <node id="57">
+        <label>std::atomic&lt; uint32_t &gt;</label>
+      </node>
+      <node id="45">
+        <label>std::atomic&lt; uint64_t &gt;</label>
+      </node>
+      <node id="16">
+        <label>std::basic_string&lt; Char &gt;</label>
       </node>
       <node id="15">
+        <label>std::string</label>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>std::unique_ptr&lt; Native &gt;</label>
+      </node>
+      <node id="19">
         <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
-        <childnode refid="16" relation="usage">
+        <childnode refid="20" relation="usage">
+          <edgelabel>ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="55">
+        <label>std::unique_ptr&lt; std::atomic&lt; char &gt;[]&gt;</label>
+        <childnode refid="56" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
       <node id="22">
-        <label>std::unordered_map&lt; int, std::pair&lt; int, int &gt; &gt;</label>
-        <childnode refid="23" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="24">
-        <label>std::unordered_map&lt; int, std::pair&lt; std::uint32_t, int &gt; &gt;</label>
-        <childnode refid="25" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
-      </node>
-      <node id="19">
-        <label>std::unordered_map&lt; std::uint16_t, debug::BreakpointInfo &gt;</label>
-        <childnode refid="20" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
+        <label>std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt;</label>
       </node>
     </collaborationgraph>
-    <location file="debug/StopManager.h" line="18" column="1" bodyfile="debug/StopManager.h" bodystart="19" bodyend="73"/>
+    <location file="debug/StopManager.h" line="17" column="1" bodyfile="debug/StopManager.h" bodystart="18" bodyend="88"/>
     <listofallmembers>
       <member refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>breakpointManager</name></member>
       <member refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainBreakIn</name></member>
       <member refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainBreakpointHit</name></member>
       <member refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainExceptionStopped</name></member>
-      <member refid="classdebug_1_1_stop_manager_1ae08c21fce7c751038ffe1682cc0c8082" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainInitialBreak</name></member>
+      <member refid="classdebug_1_1_stop_manager_1a19647bbdc27994d3e458188fad1e87ce" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainInitialBreak</name></member>
       <member refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainModuleLoaded</name></member>
       <member refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainPauseCompleted</name></member>
       <member refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>drainStepCompleted</name></member>
-      <member refid="classdebug_1_1_stop_manager_1af20b0ab48a68af0c32f23554c2d01170" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>lastLoadedImageName</name></member>
       <member refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>model</name></member>
-      <member refid="classdebug_1_1_stop_manager_1aaa8684490a3e26ceac1d93a49faa52e5" prot="public" virt="non-virtual"><scope>debug::StopManager</scope><name>onStop</name></member>
+      <member refid="classdebug_1_1_stop_manager_1a1a96410b918262a57874810841013e9b" prot="public" virt="non-virtual"><scope>debug::StopManager</scope><name>onStop</name></member>
       <member refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>registerEvents</name></member>
-      <member refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>resumeAfterInitialBreak</name></member>
-      <member refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>resumeExecution</name></member>
+      <member refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>resumeAfterInitialBreak</name></member>
+      <member refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" prot="public" virt="non-virtual"><scope>debug::StopManager</scope><name>resumeExecution</name></member>
       <member refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>session</name></member>
       <member refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" prot="public" virt="non-virtual"><scope>debug::StopManager</scope><name>StopManager</name></member>
-      <member refid="classdebug_1_1_stop_manager_1a786cd3a0124b91df050bfb4d27f2f460" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>stops</name></member>
+      <member refid="classdebug_1_1_stop_manager_1af9632577887faf544e1443326a2e092d" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>stops</name></member>
       <member refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" prot="private" virt="non-virtual"><scope>debug::StopManager</scope><name>variableManager</name></member>
     </listofallmembers>
   </compounddef>

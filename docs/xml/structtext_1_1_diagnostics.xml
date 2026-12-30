@@ -1,0 +1,1117 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_diagnostics" kind="struct" language="C++" prot="public">
+    <compoundname>text::Diagnostics</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1af063d08d56baedb3b903afcbb3f278eb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::attachReceived</definition>
+        <argsstring></argsstring>
+        <name>attachReceived</name>
+        <qualifiedname>text::Diagnostics::attachReceived</qualifiedname>
+        <initializer>{ &quot;WHATDBG: attach pid:&quot;                                                  }</initializer>
+        <briefdescription>
+<para>Log line of the attach request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="31" column="39" bodyfile="generated/Text.h" bodystart="31" bodyend="31"/>
+        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="554" endline="586">Processor::onAttach</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1acd1d4c57423a8f90ca7e55990a948177" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::breakpointDeferred</definition>
+        <argsstring></argsstring>
+        <name>breakpointDeferred</name>
+        <qualifiedname>text::Diagnostics::breakpointDeferred</qualifiedname>
+        <initializer>{ &quot;WHATDBG: deferred breakpoint set, dapId, requested, resolved:&quot;         }</initializer>
+        <briefdescription>
+<para>Log line of a breakpoint that a module load resolves. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="32" column="39" bodyfile="generated/Text.h" bodystart="32" bodyend="32"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">debug::BreakpointManager::onSymbolsLoaded</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a068a369496f6b308aa2717f064afbca5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::breakpointHit</definition>
+        <argsstring></argsstring>
+        <name>breakpointHit</name>
+        <qualifiedname>text::Diagnostics::breakpointHit</qualifiedname>
+        <initializer>{ &quot;WHATDBG: breakpoint hit, engineId:&quot;                                    }</initializer>
+        <briefdescription>
+<para>Log line of a breakpoint hit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="33" column="39" bodyfile="generated/Text.h" bodystart="33" bodyend="33"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ac02c50a34f8500e044560afa92efc6cb" compoundref="_callbacks_8cpp" startline="204" endline="224">debug::EventCallbacks::Breakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a1fb1198678a12db129a8d38bd26ddd35" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::breakpointPending</definition>
+        <argsstring></argsstring>
+        <name>breakpointPending</name>
+        <qualifiedname>text::Diagnostics::breakpointPending</qualifiedname>
+        <initializer>{ &quot;WHATDBG: breakpoint pending, path, line, dapId:&quot;                       }</initializer>
+        <briefdescription>
+<para>Log line of a breakpoint whose module is not loaded. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="34" column="39" bodyfile="generated/Text.h" bodystart="34" bodyend="34"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">debug::BreakpointManager::addBreakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a6a67e4f6be30629032e0e852c58d0d8b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::breakpointSet</definition>
+        <argsstring></argsstring>
+        <name>breakpointSet</name>
+        <qualifiedname>text::Diagnostics::breakpointSet</qualifiedname>
+        <initializer>{ &quot;WHATDBG: breakpoint set, dapId, line, engineId:&quot;                       }</initializer>
+        <briefdescription>
+<para>Log line of a breakpoint that the engine accepts. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="35" column="39" bodyfile="generated/Text.h" bodystart="35" bodyend="35"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">debug::BreakpointManager::addBreakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a3fd19902b4d4fd004d200a117f96a11b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::breakpointsReceived</definition>
+        <argsstring></argsstring>
+        <name>breakpointsReceived</name>
+        <qualifiedname>text::Diagnostics::breakpointsReceived</qualifiedname>
+        <initializer>{ &quot;WHATDBG: setBreakpoints, path, count:&quot;                                 }</initializer>
+        <briefdescription>
+<para>Log line of the setBreakpoints request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="36" column="39" bodyfile="generated/Text.h" bodystart="36" bodyend="36"/>
+        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="632" endline="658">Processor::onSetBreakpoints</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a5c8ec47e8c4281225f93d47814db8b6a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::commandReceived</definition>
+        <argsstring></argsstring>
+        <name>commandReceived</name>
+        <qualifiedname>text::Diagnostics::commandReceived</qualifiedname>
+        <initializer>{ &quot;WHATDBG: command, seq:&quot;                                                }</initializer>
+        <briefdescription>
+<para>Log line of each request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="37" column="39" bodyfile="generated/Text.h" bodystart="37" bodyend="37"/>
+        <referencedby refid="class_processor_1a1da3cc94181a5ba57e6066a8152f3ff5" compoundref="_processor_8cpp" startline="302" endline="324">Processor::onCommand</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a0966371c6b4f31242465c896378f8ba6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::crashed</definition>
+        <argsstring></argsstring>
+        <name>crashed</name>
+        <qualifiedname>text::Diagnostics::crashed</qualifiedname>
+        <initializer>{ &quot;WHATDBG: CRASH&quot;                                                        }</initializer>
+        <briefdescription>
+<para>Log line before the stack text of a crash. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="38" column="39" bodyfile="generated/Text.h" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ab5e9fb3617ac382180e32a521928392c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::engineStepCompleted</definition>
+        <argsstring></argsstring>
+        <name>engineStepCompleted</name>
+        <qualifiedname>text::Diagnostics::engineStepCompleted</qualifiedname>
+        <initializer>{ &quot;WHATDBG: engine step completed&quot;                                        }</initializer>
+        <briefdescription>
+<para>Log line of a step that the debug engine ends. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="39" column="39" bodyfile="generated/Text.h" bodystart="39" bodyend="39"/>
+        <referencedby refid="classdebug_1_1_session_1a4f8f6c065eb08299a27bd7e7aebbea63" compoundref="debug_2_session_8cpp" startline="669" endline="712">debug::Session::pollEvents</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a0b6b1f550e2664232f97f2e49def6375" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::exceptionRaised</definition>
+        <argsstring></argsstring>
+        <name>exceptionRaised</name>
+        <qualifiedname>text::Diagnostics::exceptionRaised</qualifiedname>
+        <initializer>{ &quot;WHATDBG: exception, code, firstChance:&quot;                                }</initializer>
+        <briefdescription>
+<para>Log line of an exception event of the debug engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="40" column="39" bodyfile="generated/Text.h" bodystart="40" bodyend="40"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a96ead16320ba94b8f040e68564c5e2f4" compoundref="_callbacks_8cpp" startline="226" endline="251">debug::EventCallbacks::Exception</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a13ae842d2e1a0e46ce57bf6477d02f28" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::exceptionStopped</definition>
+        <argsstring></argsstring>
+        <name>exceptionStopped</name>
+        <qualifiedname>text::Diagnostics::exceptionStopped</qualifiedname>
+        <initializer>{ &quot;WHATDBG: exception stopped, name, description, threadId:&quot;              }</initializer>
+        <briefdescription>
+<para>Log line of the stopped event of an exception. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="41" column="39" bodyfile="generated/Text.h" bodystart="41" bodyend="41"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" compoundref="_stop_manager_8cpp" startline="175" endline="193">debug::StopManager::drainExceptionStopped</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a00269b8fe9d2d57e277a0f61515bd348" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::exitCode</definition>
+        <argsstring></argsstring>
+        <name>exitCode</name>
+        <qualifiedname>text::Diagnostics::exitCode</qualifiedname>
+        <initializer>{ &quot;WHATDBG: exit code&quot;                                                    }</initializer>
+        <briefdescription>
+<para>Log line of the exit code of the adapter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="42" column="39" bodyfile="generated/Text.h" bodystart="42" bodyend="42"/>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a0b7c511fb312dc1d8bc252e4d0706c38" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failAddBreakpoint</definition>
+        <argsstring></argsstring>
+        <name>failAddBreakpoint</name>
+        <qualifiedname>text::Diagnostics::failAddBreakpoint</qualifiedname>
+        <initializer>{ &quot;WHATDBG: addBreakpoint: HRESULT 0x&quot;                                    }</initializer>
+        <briefdescription>
+<para>The debug engine refused a new breakpoint. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="43" column="39" bodyfile="generated/Text.h" bodystart="43" bodyend="43"/>
+        <referencedby refid="classdebug_1_1_session_1a00245f416fba22c5bd673c0df8b85ecb" compoundref="debug_2_session_8cpp" startline="898" endline="922">debug::Session::addBreakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a0776c82259f3702eeeab971722bfe36f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failAttach</definition>
+        <argsstring></argsstring>
+        <name>failAttach</name>
+        <qualifiedname>text::Diagnostics::failAttach</qualifiedname>
+        <initializer>{ &quot;Failed to attach&quot;                                                      }</initializer>
+        <briefdescription>
+<para>Reply to an attach request that failed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="44" column="39" bodyfile="generated/Text.h" bodystart="44" bodyend="44"/>
+        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="554" endline="586">Processor::onAttach</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1aaf432b7857c3b538f83ed51a375f35cb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failAttachProcess</definition>
+        <argsstring></argsstring>
+        <name>failAttachProcess</name>
+        <qualifiedname>text::Diagnostics::failAttachProcess</qualifiedname>
+        <initializer>{ &quot;WHATDBG: AttachProcess failed, hr=0x&quot;                                  }</initializer>
+        <briefdescription>
+<para>The debug engine did not attach to the process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="45" column="39" bodyfile="generated/Text.h" bodystart="45" bodyend="45"/>
+        <referencedby refid="classdebug_1_1_session_1a0256ab4b53b6d1b4056adf934833d156" compoundref="debug_2_session_8cpp" startline="534" endline="555">debug::Session::attach</referencedby>
+        <referencedby refid="classdebug_1_1_session_1a7e3aafe12f530e84426134a953e74eb7" compoundref="debug_2_session_8cpp" startline="332" endline="377">debug::Session::launchCaptured</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a887397a321d88a40753a12dd0721f927" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failAttachTarget</definition>
+        <argsstring></argsstring>
+        <name>failAttachTarget</name>
+        <qualifiedname>text::Diagnostics::failAttachTarget</qualifiedname>
+        <initializer>{ &quot;Failed to attach to the target process&quot;                                }</initializer>
+        <briefdescription>
+<para>Error event of a terminal launch that did not attach. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="46" column="39" bodyfile="generated/Text.h" bodystart="46" bodyend="46"/>
+        <referencedby refid="classdebug_1_1_session_1a49143bfa071e7f4a6bd0f80e2c7dd541" compoundref="debug_2_session_8cpp" startline="479" endline="490">debug::Session::attachLaunchTarget</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ae388a50578155cb2bb9b34c619092138" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failCreateProcess</definition>
+        <argsstring></argsstring>
+        <name>failCreateProcess</name>
+        <qualifiedname>text::Diagnostics::failCreateProcess</qualifiedname>
+        <initializer>{ &quot;WHATDBG: CreateProcessW failed, error:&quot;                                }</initializer>
+        <briefdescription>
+<para>Windows did not start the target process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="47" column="39" bodyfile="generated/Text.h" bodystart="47" bodyend="47"/>
+        <referencedby refid="namespacedebug_1a8aeb200c14b6b7a1d9c85f634c9eb566" compoundref="debug_2_session_8cpp" startline="265" endline="292">debug::createSuspendedProcess</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a20aee17cf17a3573b3a89e388bae094e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failDebugCreate</definition>
+        <argsstring></argsstring>
+        <name>failDebugCreate</name>
+        <qualifiedname>text::Diagnostics::failDebugCreate</qualifiedname>
+        <initializer>{ &quot;WHATDBG: DebugCreate failed, hr=0x&quot;                                    }</initializer>
+        <briefdescription>
+<para>The debug engine did not start. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="48" column="39" bodyfile="generated/Text.h" bodystart="48" bodyend="48"/>
+        <referencedby refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" compoundref="_loader_8cpp" startline="45" endline="62">debug::Loader::createDebugClient</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a0a066b8944f619f9251486131148749d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failEndSession</definition>
+        <argsstring></argsstring>
+        <name>failEndSession</name>
+        <qualifiedname>text::Diagnostics::failEndSession</qualifiedname>
+        <initializer>{ &quot;WHATDBG: EndSession failed, hr=0x&quot;                                     }</initializer>
+        <briefdescription>
+<para>The debug engine did not end the session. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="49" column="39" bodyfile="generated/Text.h" bodystart="49" bodyend="49"/>
+        <referencedby refid="classdebug_1_1_session_1a46fe0c92fd2edc5251d39acf04b8ea34" compoundref="debug_2_session_8cpp" startline="714" endline="755">debug::Session::shutdown</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a38d9ba6aef9b9f7b83f740a2418151c8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failEvaluate</definition>
+        <argsstring></argsstring>
+        <name>failEvaluate</name>
+        <qualifiedname>text::Diagnostics::failEvaluate</qualifiedname>
+        <initializer>{ &quot;Could not evaluate: &quot;                                                  }</initializer>
+        <briefdescription>
+<para>Reply to an expression that has no value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="50" column="39" bodyfile="generated/Text.h" bodystart="50" bodyend="50"/>
+        <referencedby refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" compoundref="_processor_8cpp" startline="833" endline="865">Processor::onEvaluate</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a3355df0fa023cf37807eb342388f0915" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failEventsWaiting</definition>
+        <argsstring></argsstring>
+        <name>failEventsWaiting</name>
+        <qualifiedname>text::Diagnostics::failEventsWaiting</qualifiedname>
+        <initializer>{ &quot;events already waiting&quot;                                                }</initializer>
+        <briefdescription>
+<para>A second events call arrived before the first one ended. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="51" column="39" bodyfile="generated/Text.h" bodystart="51" bodyend="51"/>
+        <referencedby refid="class_session_1aa183e0937ce9a9c092d7818e1d4dffd2" compoundref="_session_8cpp" startline="104" endline="125">Session::requestEvents</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ad9e0815b165f2ed7da3909790c0c0fb7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failInitialize</definition>
+        <argsstring></argsstring>
+        <name>failInitialize</name>
+        <qualifiedname>text::Diagnostics::failInitialize</qualifiedname>
+        <initializer>{ &quot;WHATDBG: initialization failed&quot;                                        }</initializer>
+        <briefdescription>
+<para>The debug engine interfaces are not available. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="52" column="39" bodyfile="generated/Text.h" bodystart="52" bodyend="52"/>
+        <referencedby refid="classdebug_1_1_session_1a164524472670ed1d858884e9cfdba6bc" compoundref="debug_2_session_8cpp" startline="97" endline="115">debug::Session::initialize</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1afeb2d9163c154c44649ac4e7ae3bc95e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failLaunch</definition>
+        <argsstring></argsstring>
+        <name>failLaunch</name>
+        <qualifiedname>text::Diagnostics::failLaunch</qualifiedname>
+        <initializer>{ &quot;Failed to launch process&quot;                                              }</initializer>
+        <briefdescription>
+<para>Reply to a launch request that failed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="53" column="39" bodyfile="generated/Text.h" bodystart="53" bodyend="53"/>
+        <referencedby refid="class_processor_1a2111d9f613cf39a289478603279113fd" compoundref="_processor_8cpp" startline="484" endline="504">Processor::launchInConsole</referencedby>
+        <referencedby refid="class_processor_1a207dccb2adb946ae15a03bd12fba5b1d" compoundref="_processor_8cpp" startline="506" endline="532">Processor::launchInTerminal</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failLaunchTarget</definition>
+        <argsstring></argsstring>
+        <name>failLaunchTarget</name>
+        <qualifiedname>text::Diagnostics::failLaunchTarget</qualifiedname>
+        <initializer>{ &quot;Failed to launch target process&quot;                                       }</initializer>
+        <briefdescription>
+<para>The launcher did not start the target process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="54" column="39" bodyfile="generated/Text.h" bodystart="54" bodyend="54"/>
+        <referencedby refid="namespacedebug_1a8bc0704a1b15d7d98f0d6a26cb36ddf9" compoundref="debug_2_session_8cpp" startline="307" endline="330">debug::createTargetJob</referencedby>
+        <referencedby refid="classdebug_1_1_session_1aea85a71c179cb2babbeffb17a34d50df" compoundref="debug_2_session_8cpp" startline="492" endline="532">debug::Session::drainLauncherOutput</referencedby>
+        <referencedby refid="classdebug_1_1_session_1a7e3aafe12f530e84426134a953e74eb7" compoundref="debug_2_session_8cpp" startline="332" endline="377">debug::Session::launchCaptured</referencedby>
+        <referencedby refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">Launcher::run</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1af16035f2f3f3fc5b540e225323562a32" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failReexec</definition>
+        <argsstring></argsstring>
+        <name>failReexec</name>
+        <qualifiedname>text::Diagnostics::failReexec</qualifiedname>
+        <initializer>{ &quot;whatdbg: re-exec failed&quot;                                               }</initializer>
+        <briefdescription>
+<para>The adapter did not start again with the sidecar. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="55" column="39" bodyfile="generated/Text.h" bodystart="55" bodyend="55"/>
+        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1abc46749b63a50834093710a67da899cc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failRemoveBreakpoint</definition>
+        <argsstring></argsstring>
+        <name>failRemoveBreakpoint</name>
+        <qualifiedname>text::Diagnostics::failRemoveBreakpoint</qualifiedname>
+        <initializer>{ &quot;removeBreakpoint: HRESULT 0x&quot;                                          }</initializer>
+        <briefdescription>
+<para>The debug engine did not remove the breakpoint. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="56" column="39" bodyfile="generated/Text.h" bodystart="56" bodyend="56"/>
+        <referencedby refid="classdebug_1_1_session_1a287a27c8d746c3d90c3250be4368d21b" compoundref="debug_2_session_8cpp" startline="948" endline="960">debug::Session::removeBreakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a2f5ab97d286b70b4d4d2833013037816" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failRequest</definition>
+        <argsstring></argsstring>
+        <name>failRequest</name>
+        <qualifiedname>text::Diagnostics::failRequest</qualifiedname>
+        <initializer>{ &quot;request failed&quot;                                                        }</initializer>
+        <briefdescription>
+<para>Tool error of a failed response that has no message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="57" column="39" bodyfile="generated/Text.h" bodystart="57" bodyend="57"/>
+        <referencedby refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" compoundref="_session_8cpp" startline="295" endline="360">Session::setResponse</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a849aa81dea5e2abe409a1375e710b3d7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failRunInTerminal</definition>
+        <argsstring></argsstring>
+        <name>failRunInTerminal</name>
+        <qualifiedname>text::Diagnostics::failRunInTerminal</qualifiedname>
+        <initializer>{ &quot;runInTerminal failed: &quot;                                                }</initializer>
+        <briefdescription>
+<para>Reply to a launch whose terminal request failed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="58" column="39" bodyfile="generated/Text.h" bodystart="58" bodyend="58"/>
+        <referencedby refid="class_processor_1abb3695ba57fea2803c9dfcf37e7f6240" compoundref="_processor_8cpp" startline="326" endline="341">Processor::onRunInTerminal</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a1afe6b3b10f0c6a70fe1f131bb82b858" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failSessionEnded</definition>
+        <argsstring></argsstring>
+        <name>failSessionEnded</name>
+        <qualifiedname>text::Diagnostics::failSessionEnded</qualifiedname>
+        <initializer>{ &quot;session ended&quot;                                                         }</initializer>
+        <briefdescription>
+<para>The session closed before the reply. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="59" column="39" bodyfile="generated/Text.h" bodystart="59" bodyend="59"/>
+        <referencedby refid="class_session_1a2d9212dc3f633c592224887a34aa5726" compoundref="_session_8cpp" startline="82" endline="102">Session::send</referencedby>
+        <referencedby refid="class_session_1ac4023f0d7bc60fc54cecac0f973f47d1" compoundref="_session_8cpp" startline="176" endline="202">Session::setClosed</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ab1ed2200e3e97645341ddb4875bf1ae2" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failSessionOpen</definition>
+        <argsstring></argsstring>
+        <name>failSessionOpen</name>
+        <qualifiedname>text::Diagnostics::failSessionOpen</qualifiedname>
+        <initializer>{ &quot;failed to open whatdbg session&quot;                                        }</initializer>
+        <briefdescription>
+<para>The child adapter did not start. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="60" column="39" bodyfile="generated/Text.h" bodystart="60" bodyend="60"/>
+        <referencedby refid="class_tool_server_1a0ecb0dbc098d1aa1006141b276409f72" compoundref="_tool_server_8cpp" startline="122" endline="162">ToolServer::startSession</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failSidecar</definition>
+        <argsstring></argsstring>
+        <name>failSidecar</name>
+        <qualifiedname>text::Diagnostics::failSidecar</qualifiedname>
+        <initializer>{ &quot;whatdbg: sidecar extraction failed&quot;                                    }</initializer>
+        <briefdescription>
+<para>The debug engine files were not written. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="61" column="39" bodyfile="generated/Text.h" bodystart="61" bodyend="61"/>
+        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1afe77f87a96a014796f7ae91dffc2c919" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failTerminalUnsupported</definition>
+        <argsstring></argsstring>
+        <name>failTerminalUnsupported</name>
+        <qualifiedname>text::Diagnostics::failTerminalUnsupported</qualifiedname>
+        <initializer>{ &quot;Client does not support runInTerminal; set console to internalConsole&quot; }</initializer>
+        <briefdescription>
+<para>Reply to a terminal launch that the client cannot do. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="62" column="39" bodyfile="generated/Text.h" bodystart="62" bodyend="62"/>
+        <referencedby refid="class_processor_1a207dccb2adb946ae15a03bd12fba5b1d" compoundref="_processor_8cpp" startline="506" endline="532">Processor::launchInTerminal</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ac8bfbdcaebd80d1b25077e7ceb81b985" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failTerminateDebuggee</definition>
+        <argsstring></argsstring>
+        <name>failTerminateDebuggee</name>
+        <qualifiedname>text::Diagnostics::failTerminateDebuggee</qualifiedname>
+        <initializer>{ &quot;WHATDBG: terminateDebuggee failed:&quot;                                    }</initializer>
+        <briefdescription>
+<para>LLDB did not stop the target process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="63" column="39" bodyfile="generated/Text.h" bodystart="63" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a4b5abe75472ff23cb592a6869ab39fcc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failTerminateProcesses</definition>
+        <argsstring></argsstring>
+        <name>failTerminateProcesses</name>
+        <qualifiedname>text::Diagnostics::failTerminateProcesses</qualifiedname>
+        <initializer>{ &quot;WHATDBG: TerminateProcesses failed, hr=0x&quot;                             }</initializer>
+        <briefdescription>
+<para>The debug engine did not stop the target process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="64" column="39" bodyfile="generated/Text.h" bodystart="64" bodyend="64"/>
+        <referencedby refid="classdebug_1_1_session_1a1e8cce9a3af4721294742910b4bc2374" compoundref="debug_2_session_8cpp" startline="857" endline="870">debug::Session::terminateDebuggee</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ae3e524bc685ce9c94462762c40c70278" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failUnknownCommand</definition>
+        <argsstring></argsstring>
+        <name>failUnknownCommand</name>
+        <qualifiedname>text::Diagnostics::failUnknownCommand</qualifiedname>
+        <initializer>{ &quot;Unknown command&quot;                                                       }</initializer>
+        <briefdescription>
+<para>Reply to a command that the adapter does not know. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="65" column="39" bodyfile="generated/Text.h" bodystart="65" bodyend="65"/>
+        <referencedby refid="class_processor_1a1da3cc94181a5ba57e6066a8152f3ff5" compoundref="_processor_8cpp" startline="302" endline="324">Processor::onCommand</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a299cde7a13f4eada0a8de35dbf454d4b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::failUnknownSession</definition>
+        <argsstring></argsstring>
+        <name>failUnknownSession</name>
+        <qualifiedname>text::Diagnostics::failUnknownSession</qualifiedname>
+        <initializer>{ &quot;unknown session: &quot;                                                     }</initializer>
+        <briefdescription>
+<para>Tool error of a session handle that does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="66" column="39" bodyfile="generated/Text.h" bodystart="66" bodyend="66"/>
+        <referencedby refid="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" compoundref="_tool_server_8cpp" startline="206" endline="212">ToolServer::sendUnknownSessionError</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a0675b6fdccb1afc1f6380e6ffa68c689" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::initialBreakResumed</definition>
+        <argsstring></argsstring>
+        <name>initialBreakResumed</name>
+        <qualifiedname>text::Diagnostics::initialBreakResumed</qualifiedname>
+        <initializer>{ &quot;WHATDBG: resumed after initial break&quot;                                  }</initializer>
+        <briefdescription>
+<para>Log line of the resume after the initial break. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="67" column="39" bodyfile="generated/Text.h" bodystart="67" bodyend="67"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">debug::StopManager::resumeAfterInitialBreak</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ae4fd24f7f7259a1fa979756d7e7c50e5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::launchReceived</definition>
+        <argsstring></argsstring>
+        <name>launchReceived</name>
+        <qualifiedname>text::Diagnostics::launchReceived</qualifiedname>
+        <initializer>{ &quot;WHATDBG: launch:&quot;                                                      }</initializer>
+        <briefdescription>
+<para>Log line of the launch request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="68" column="39" bodyfile="generated/Text.h" bodystart="68" bodyend="68"/>
+        <referencedby refid="class_processor_1aa886ddeb67c969bcaecb3e1844ab9f79" compoundref="_processor_8cpp" startline="466" endline="482">Processor::onLaunch</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a827aaa176f42cf657dd2f4fbb14cdb8c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::moduleLoaded</definition>
+        <argsstring></argsstring>
+        <name>moduleLoaded</name>
+        <qualifiedname>text::Diagnostics::moduleLoaded</qualifiedname>
+        <initializer>{ &quot;WHATDBG: LoadModule, module, image:&quot;                                   }</initializer>
+        <briefdescription>
+<para>Log line of a module load. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="69" column="39" bodyfile="generated/Text.h" bodystart="69" bodyend="69"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ac81921e484f7ddf83fd941c664ef8201" compoundref="_callbacks_8cpp" startline="294" endline="311">debug::EventCallbacks::LoadModule</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a4c1201c1875b5d34a57e097ad2cbac16" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::modulePending</definition>
+        <argsstring></argsstring>
+        <name>modulePending</name>
+        <qualifiedname>text::Diagnostics::modulePending</qualifiedname>
+        <initializer>{ &quot;WHATDBG: pending - module not loaded for &quot;                             }</initializer>
+        <briefdescription>
+<para>Message of a breakpoint whose module is not loaded. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="70" column="39" bodyfile="generated/Text.h" bodystart="70" bodyend="70"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" compoundref="_breakpoint_manager_8cpp" startline="154" endline="187">debug::BreakpointManager::appendBreakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a3c7d5dddb140d663bef48ad3776b91eb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::moduleReloaded</definition>
+        <argsstring></argsstring>
+        <name>moduleReloaded</name>
+        <qualifiedname>text::Diagnostics::moduleReloaded</qualifiedname>
+        <initializer>{ &quot;WHATDBG: .reload /f, module, hr:&quot;                                      }</initializer>
+        <briefdescription>
+<para>Log line of the symbol load of one module. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="71" column="39" bodyfile="generated/Text.h" bodystart="71" bodyend="71"/>
+        <referencedby refid="classdebug_1_1_session_1a392b494980380ed32a056844b77842d4" compoundref="debug_2_session_8cpp" startline="872" endline="885">debug::Session::loadModuleSymbols</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a9aab551a0062a5577b557d3a1f3f6732" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::pauseCompleted</definition>
+        <argsstring></argsstring>
+        <name>pauseCompleted</name>
+        <qualifiedname>text::Diagnostics::pauseCompleted</qualifiedname>
+        <initializer>{ &quot;WHATDBG: pause completed, emitted stopped event&quot;                       }</initializer>
+        <briefdescription>
+<para>Log line of the stopped event of a pause. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="72" column="39" bodyfile="generated/Text.h" bodystart="72" bodyend="72"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" compoundref="_stop_manager_8cpp" startline="140" endline="152">debug::StopManager::drainPauseCompleted</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a27b2ede64111561b654134eb8fb6a1a6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processAttached</definition>
+        <argsstring></argsstring>
+        <name>processAttached</name>
+        <qualifiedname>text::Diagnostics::processAttached</qualifiedname>
+        <initializer>{ &quot;WHATDBG: attached to process:&quot;                                         }</initializer>
+        <briefdescription>
+<para>Log line of an attached process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="73" column="39" bodyfile="generated/Text.h" bodystart="73" bodyend="73"/>
+        <referencedby refid="classdebug_1_1_session_1a0256ab4b53b6d1b4056adf934833d156" compoundref="debug_2_session_8cpp" startline="534" endline="555">debug::Session::attach</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1acc817e3112aca4ed59839cd517b5a96c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processCreated</definition>
+        <argsstring></argsstring>
+        <name>processCreated</name>
+        <qualifiedname>text::Diagnostics::processCreated</qualifiedname>
+        <initializer>{ &quot;WHATDBG: CreateProcess, module, pid:&quot;                                  }</initializer>
+        <briefdescription>
+<para>Log line of the process event of the debug engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="74" column="39" bodyfile="generated/Text.h" bodystart="74" bodyend="74"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a4e81450a433595744f81bbedfbc66b90" compoundref="_callbacks_8cpp" startline="263" endline="283">debug::EventCallbacks::CreateProcess</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1aef22b5ad1f92c305d1b2cb2b5d28b5fa" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processesTerminated</definition>
+        <argsstring></argsstring>
+        <name>processesTerminated</name>
+        <qualifiedname>text::Diagnostics::processesTerminated</qualifiedname>
+        <initializer>{ &quot;WHATDBG: TerminateProcesses success&quot;                                   }</initializer>
+        <briefdescription>
+<para>Log line of a stopped target process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="75" column="39" bodyfile="generated/Text.h" bodystart="75" bodyend="75"/>
+        <referencedby refid="classdebug_1_1_session_1a1e8cce9a3af4721294742910b4bc2374" compoundref="debug_2_session_8cpp" startline="857" endline="870">debug::Session::terminateDebuggee</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a38df6a8025dbafbca626a539ba1ae32c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processExited</definition>
+        <argsstring></argsstring>
+        <name>processExited</name>
+        <qualifiedname>text::Diagnostics::processExited</qualifiedname>
+        <initializer>{ &quot;WHATDBG: ExitProcess, code:&quot;                                           }</initializer>
+        <briefdescription>
+<para>Log line of the exit event of the debug engine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="76" column="39" bodyfile="generated/Text.h" bodystart="76" bodyend="76"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ad0b567581d7b33ffebdd402abd788623" compoundref="_callbacks_8cpp" startline="285" endline="292">debug::EventCallbacks::ExitProcess</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a025c1af521689dd32a57d958454fccfa" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processInterrupted</definition>
+        <argsstring></argsstring>
+        <name>processInterrupted</name>
+        <qualifiedname>text::Diagnostics::processInterrupted</qualifiedname>
+        <initializer>{ &quot;WHATDBG: DebugBreakProcess, pid, result, error:&quot;                       }</initializer>
+        <briefdescription>
+<para>Log line of a break into a target that runs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="77" column="39" bodyfile="generated/Text.h" bodystart="77" bodyend="77"/>
+        <referencedby refid="classdebug_1_1_session_1ae7c14c2cf1e95f21fbda76633fc49902" compoundref="debug_2_session_8cpp" startline="844" endline="855">debug::Session::interrupt</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1afa4100bed9763d71cd4e469cc0f25eca" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processLaunched</definition>
+        <argsstring></argsstring>
+        <name>processLaunched</name>
+        <qualifiedname>text::Diagnostics::processLaunched</qualifiedname>
+        <initializer>{ &quot;WHATDBG: launched process:&quot;                                            }</initializer>
+        <briefdescription>
+<para>Log line of a launched process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="78" column="39" bodyfile="generated/Text.h" bodystart="78" bodyend="78"/>
+        <referencedby refid="classdebug_1_1_session_1a09add0ed7eafe397ff1812dd3fb68601" compoundref="debug_2_session_8cpp" startline="384" endline="396">debug::Session::launch</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a370eee8189cb11f23508fc1427e079ec" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::processStarted</definition>
+        <argsstring></argsstring>
+        <name>processStarted</name>
+        <qualifiedname>text::Diagnostics::processStarted</qualifiedname>
+        <initializer>{ &quot;WHATDBG: CreateProcessW pid:&quot;                                          }</initializer>
+        <briefdescription>
+<para>Log line of the process that Windows started. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="79" column="39" bodyfile="generated/Text.h" bodystart="79" bodyend="79"/>
+        <referencedby refid="namespacedebug_1a8aeb200c14b6b7a1d9c85f634c9eb566" compoundref="debug_2_session_8cpp" startline="265" endline="292">debug::createSuspendedProcess</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ad74569a1f558dc19f8cb2ed29b66ac00" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::sidecarDirectory</definition>
+        <argsstring></argsstring>
+        <name>sidecarDirectory</name>
+        <qualifiedname>text::Diagnostics::sidecarDirectory</qualifiedname>
+        <initializer>{ &quot;WHATDBG: sidecar at&quot;                                                   }</initializer>
+        <briefdescription>
+<para>Log line of the sidecar directory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="80" column="39" bodyfile="generated/Text.h" bodystart="80" bodyend="80"/>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1ab00b6ea472d403f8e689921e1521c3ef" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::sourcePathAppended</definition>
+        <argsstring></argsstring>
+        <name>sourcePathAppended</name>
+        <qualifiedname>text::Diagnostics::sourcePathAppended</qualifiedname>
+        <initializer>{ &quot;WHATDBG: appended source path:&quot;                                        }</initializer>
+        <briefdescription>
+<para>Log line of a new source path. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="81" column="39" bodyfile="generated/Text.h" bodystart="81" bodyend="81"/>
+        <referencedby refid="classdebug_1_1_session_1a3df23340473026e37a3ff08560e313b4" compoundref="debug_2_session_8cpp" startline="775" endline="783">debug::Session::appendSourcePath</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a7bd8fa6b66a45d3240a14f8a66b89f43" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::started</definition>
+        <argsstring></argsstring>
+        <name>started</name>
+        <qualifiedname>text::Diagnostics::started</qualifiedname>
+        <initializer>{ &quot;WHATDBG: started&quot;                                                      }</initializer>
+        <briefdescription>
+<para>First log line of the adapter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="82" column="39" bodyfile="generated/Text.h" bodystart="82" bodyend="82"/>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1aca664dbd743adc8fc32e120cc83a5fa4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::stepCompleted</definition>
+        <argsstring></argsstring>
+        <name>stepCompleted</name>
+        <qualifiedname>text::Diagnostics::stepCompleted</qualifiedname>
+        <initializer>{ &quot;WHATDBG: step completed, emitted stopped event&quot;                        }</initializer>
+        <briefdescription>
+<para>Log line of the stopped event of a step. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="83" column="39" bodyfile="generated/Text.h" bodystart="83" bodyend="83"/>
+        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="125" endline="138">debug::StopManager::drainStepCompleted</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1adb8103908ea989f2012061c4c2b16cb0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::symbolPathAppended</definition>
+        <argsstring></argsstring>
+        <name>symbolPathAppended</name>
+        <qualifiedname>text::Diagnostics::symbolPathAppended</qualifiedname>
+        <initializer>{ &quot;WHATDBG: appended symbol path:&quot;                                        }</initializer>
+        <briefdescription>
+<para>Log line of a new symbol path. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="84" column="39" bodyfile="generated/Text.h" bodystart="84" bodyend="84"/>
+        <referencedby refid="classdebug_1_1_session_1a6444fd6ea12fe3773ac54485a0a5b4bf" compoundref="debug_2_session_8cpp" startline="765" endline="773">debug::Session::appendSymbolPath</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a94803d996983ac9ac6417fa299e5e408" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::symbolsReloaded</definition>
+        <argsstring></argsstring>
+        <name>symbolsReloaded</name>
+        <qualifiedname>text::Diagnostics::symbolsReloaded</qualifiedname>
+        <initializer>{ &quot;WHATDBG: .reload /f, hr:&quot;                                              }</initializer>
+        <briefdescription>
+<para>Log line of the symbol load of the modules. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="85" column="39" bodyfile="generated/Text.h" bodystart="85" bodyend="85"/>
+        <referencedby refid="classdebug_1_1_session_1a3b49aa3e94db8d1c628cc86d29b3f270" compoundref="debug_2_session_8cpp" startline="887" endline="896">debug::Session::forceReloadAllSymbols</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a8b9d48efd94014e3bb00ff5ce4413b02" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::targetExited</definition>
+        <argsstring></argsstring>
+        <name>targetExited</name>
+        <qualifiedname>text::Diagnostics::targetExited</qualifiedname>
+        <initializer>{ &quot;WHATDBG: emitting exited and <ref refid="structtext_1_1_diagnostics_1af7d0ced4d1acae6e3431fc461dae9902" kindref="member">terminated</ref> events, exit code:&quot;            }</initializer>
+        <briefdescription>
+<para>Log line of the end of the target. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="86" column="39" bodyfile="generated/Text.h" bodystart="86" bodyend="86"/>
+        <referencedby refid="class_processor_1ac13b3d40eaebb4fcad6b533e49eeec41" compoundref="_processor_8cpp" startline="364" endline="392">Processor::drainProcessExited</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1af7d0ced4d1acae6e3431fc461dae9902" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::terminated</definition>
+        <argsstring></argsstring>
+        <name>terminated</name>
+        <qualifiedname>text::Diagnostics::terminated</qualifiedname>
+        <initializer>{ &quot;WHATDBG: TERMINATE (no active exception)&quot;                              }</initializer>
+        <briefdescription>
+<para>Log line of a terminate call with no exception. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="87" column="39" bodyfile="generated/Text.h" bodystart="87" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a12785dbd357e63f87fb78d55a8a9675d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::terminatedByException</definition>
+        <argsstring></argsstring>
+        <name>terminatedByException</name>
+        <qualifiedname>text::Diagnostics::terminatedByException</qualifiedname>
+        <initializer>{ &quot;WHATDBG: TERMINATE std::exception:&quot;                                    }</initializer>
+        <briefdescription>
+<para>Log line of a standard exception that nothing catches. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="88" column="39" bodyfile="generated/Text.h" bodystart="88" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1aa5ef23d51945fef6bdb06177466fe747" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::terminatedByUnknown</definition>
+        <argsstring></argsstring>
+        <name>terminatedByUnknown</name>
+        <qualifiedname>text::Diagnostics::terminatedByUnknown</qualifiedname>
+        <initializer>{ &quot;WHATDBG: TERMINATE unknown exception&quot;                                  }</initializer>
+        <briefdescription>
+<para>Log line of an exception of another type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="89" column="39" bodyfile="generated/Text.h" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1af75d6c9c9b0ee111b3019bbf8ebde624" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::terminateTimedOut</definition>
+        <argsstring></argsstring>
+        <name>terminateTimedOut</name>
+        <qualifiedname>text::Diagnostics::terminateTimedOut</qualifiedname>
+        <initializer>{ &quot;WHATDBG: terminate timed out, forcing exit, ms:&quot;                       }</initializer>
+        <briefdescription>
+<para>Log line of a target that did not stop in time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="90" column="39" bodyfile="generated/Text.h" bodystart="90" bodyend="90"/>
+        <referencedby refid="class_processor_1ae3dd418216ebb9a28fbc82c5eb61de8b" compoundref="_processor_8cpp" startline="394" endline="407">Processor::drainTerminateTimeout</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_diagnostics_1a4fbd19d17adfd853c8ab297cad3ac794" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>const char *const</type>
+        <definition>const char* const text::Diagnostics::unhandledException</definition>
+        <argsstring></argsstring>
+        <name>unhandledException</name>
+        <qualifiedname>text::Diagnostics::unhandledException</qualifiedname>
+        <initializer>{ &quot;Unhandled exception: &quot;                                                 }</initializer>
+        <briefdescription>
+<para>Output text of the stopped event of an exception. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="91" column="39" bodyfile="generated/Text.h" bodystart="91" bodyend="91"/>
+        <referencedby refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" compoundref="_types_8cpp" startline="201" endline="220">dap::getExceptionOutputEvent</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>whatdbg message strings: the log lines, and the failures that a client reads. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="generated/Text.h" line="29" column="1" bodyfile="generated/Text.h" bodystart="30" bodyend="92"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_diagnostics_1af063d08d56baedb3b903afcbb3f278eb" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>attachReceived</name></member>
+      <member refid="structtext_1_1_diagnostics_1acd1d4c57423a8f90ca7e55990a948177" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>breakpointDeferred</name></member>
+      <member refid="structtext_1_1_diagnostics_1a068a369496f6b308aa2717f064afbca5" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>breakpointHit</name></member>
+      <member refid="structtext_1_1_diagnostics_1a1fb1198678a12db129a8d38bd26ddd35" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>breakpointPending</name></member>
+      <member refid="structtext_1_1_diagnostics_1a6a67e4f6be30629032e0e852c58d0d8b" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>breakpointSet</name></member>
+      <member refid="structtext_1_1_diagnostics_1a3fd19902b4d4fd004d200a117f96a11b" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>breakpointsReceived</name></member>
+      <member refid="structtext_1_1_diagnostics_1a5c8ec47e8c4281225f93d47814db8b6a" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>commandReceived</name></member>
+      <member refid="structtext_1_1_diagnostics_1a0966371c6b4f31242465c896378f8ba6" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>crashed</name></member>
+      <member refid="structtext_1_1_diagnostics_1ab5e9fb3617ac382180e32a521928392c" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>engineStepCompleted</name></member>
+      <member refid="structtext_1_1_diagnostics_1a0b6b1f550e2664232f97f2e49def6375" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>exceptionRaised</name></member>
+      <member refid="structtext_1_1_diagnostics_1a13ae842d2e1a0e46ce57bf6477d02f28" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>exceptionStopped</name></member>
+      <member refid="structtext_1_1_diagnostics_1a00269b8fe9d2d57e277a0f61515bd348" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>exitCode</name></member>
+      <member refid="structtext_1_1_diagnostics_1a0b7c511fb312dc1d8bc252e4d0706c38" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failAddBreakpoint</name></member>
+      <member refid="structtext_1_1_diagnostics_1a0776c82259f3702eeeab971722bfe36f" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failAttach</name></member>
+      <member refid="structtext_1_1_diagnostics_1aaf432b7857c3b538f83ed51a375f35cb" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failAttachProcess</name></member>
+      <member refid="structtext_1_1_diagnostics_1a887397a321d88a40753a12dd0721f927" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failAttachTarget</name></member>
+      <member refid="structtext_1_1_diagnostics_1ae388a50578155cb2bb9b34c619092138" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failCreateProcess</name></member>
+      <member refid="structtext_1_1_diagnostics_1a20aee17cf17a3573b3a89e388bae094e" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failDebugCreate</name></member>
+      <member refid="structtext_1_1_diagnostics_1a0a066b8944f619f9251486131148749d" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failEndSession</name></member>
+      <member refid="structtext_1_1_diagnostics_1a38d9ba6aef9b9f7b83f740a2418151c8" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failEvaluate</name></member>
+      <member refid="structtext_1_1_diagnostics_1a3355df0fa023cf37807eb342388f0915" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failEventsWaiting</name></member>
+      <member refid="structtext_1_1_diagnostics_1ad9e0815b165f2ed7da3909790c0c0fb7" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failInitialize</name></member>
+      <member refid="structtext_1_1_diagnostics_1afeb2d9163c154c44649ac4e7ae3bc95e" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failLaunch</name></member>
+      <member refid="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failLaunchTarget</name></member>
+      <member refid="structtext_1_1_diagnostics_1af16035f2f3f3fc5b540e225323562a32" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failReexec</name></member>
+      <member refid="structtext_1_1_diagnostics_1abc46749b63a50834093710a67da899cc" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failRemoveBreakpoint</name></member>
+      <member refid="structtext_1_1_diagnostics_1a2f5ab97d286b70b4d4d2833013037816" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failRequest</name></member>
+      <member refid="structtext_1_1_diagnostics_1a849aa81dea5e2abe409a1375e710b3d7" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failRunInTerminal</name></member>
+      <member refid="structtext_1_1_diagnostics_1a1afe6b3b10f0c6a70fe1f131bb82b858" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failSessionEnded</name></member>
+      <member refid="structtext_1_1_diagnostics_1ab1ed2200e3e97645341ddb4875bf1ae2" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failSessionOpen</name></member>
+      <member refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failSidecar</name></member>
+      <member refid="structtext_1_1_diagnostics_1afe77f87a96a014796f7ae91dffc2c919" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failTerminalUnsupported</name></member>
+      <member refid="structtext_1_1_diagnostics_1ac8bfbdcaebd80d1b25077e7ceb81b985" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failTerminateDebuggee</name></member>
+      <member refid="structtext_1_1_diagnostics_1a4b5abe75472ff23cb592a6869ab39fcc" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failTerminateProcesses</name></member>
+      <member refid="structtext_1_1_diagnostics_1ae3e524bc685ce9c94462762c40c70278" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failUnknownCommand</name></member>
+      <member refid="structtext_1_1_diagnostics_1a299cde7a13f4eada0a8de35dbf454d4b" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>failUnknownSession</name></member>
+      <member refid="structtext_1_1_diagnostics_1a0675b6fdccb1afc1f6380e6ffa68c689" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>initialBreakResumed</name></member>
+      <member refid="structtext_1_1_diagnostics_1ae4fd24f7f7259a1fa979756d7e7c50e5" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>launchReceived</name></member>
+      <member refid="structtext_1_1_diagnostics_1a827aaa176f42cf657dd2f4fbb14cdb8c" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>moduleLoaded</name></member>
+      <member refid="structtext_1_1_diagnostics_1a4c1201c1875b5d34a57e097ad2cbac16" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>modulePending</name></member>
+      <member refid="structtext_1_1_diagnostics_1a3c7d5dddb140d663bef48ad3776b91eb" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>moduleReloaded</name></member>
+      <member refid="structtext_1_1_diagnostics_1a9aab551a0062a5577b557d3a1f3f6732" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>pauseCompleted</name></member>
+      <member refid="structtext_1_1_diagnostics_1a27b2ede64111561b654134eb8fb6a1a6" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processAttached</name></member>
+      <member refid="structtext_1_1_diagnostics_1acc817e3112aca4ed59839cd517b5a96c" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processCreated</name></member>
+      <member refid="structtext_1_1_diagnostics_1aef22b5ad1f92c305d1b2cb2b5d28b5fa" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processesTerminated</name></member>
+      <member refid="structtext_1_1_diagnostics_1a38df6a8025dbafbca626a539ba1ae32c" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processExited</name></member>
+      <member refid="structtext_1_1_diagnostics_1a025c1af521689dd32a57d958454fccfa" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processInterrupted</name></member>
+      <member refid="structtext_1_1_diagnostics_1afa4100bed9763d71cd4e469cc0f25eca" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processLaunched</name></member>
+      <member refid="structtext_1_1_diagnostics_1a370eee8189cb11f23508fc1427e079ec" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>processStarted</name></member>
+      <member refid="structtext_1_1_diagnostics_1ad74569a1f558dc19f8cb2ed29b66ac00" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>sidecarDirectory</name></member>
+      <member refid="structtext_1_1_diagnostics_1ab00b6ea472d403f8e689921e1521c3ef" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>sourcePathAppended</name></member>
+      <member refid="structtext_1_1_diagnostics_1a7bd8fa6b66a45d3240a14f8a66b89f43" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>started</name></member>
+      <member refid="structtext_1_1_diagnostics_1aca664dbd743adc8fc32e120cc83a5fa4" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>stepCompleted</name></member>
+      <member refid="structtext_1_1_diagnostics_1adb8103908ea989f2012061c4c2b16cb0" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>symbolPathAppended</name></member>
+      <member refid="structtext_1_1_diagnostics_1a94803d996983ac9ac6417fa299e5e408" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>symbolsReloaded</name></member>
+      <member refid="structtext_1_1_diagnostics_1a8b9d48efd94014e3bb00ff5ce4413b02" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>targetExited</name></member>
+      <member refid="structtext_1_1_diagnostics_1af7d0ced4d1acae6e3431fc461dae9902" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>terminated</name></member>
+      <member refid="structtext_1_1_diagnostics_1a12785dbd357e63f87fb78d55a8a9675d" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>terminatedByException</name></member>
+      <member refid="structtext_1_1_diagnostics_1aa5ef23d51945fef6bdb06177466fe747" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>terminatedByUnknown</name></member>
+      <member refid="structtext_1_1_diagnostics_1af75d6c9c9b0ee111b3019bbf8ebde624" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>terminateTimedOut</name></member>
+      <member refid="structtext_1_1_diagnostics_1a4fbd19d17adfd853c8ab297cad3ac794" prot="public" virt="non-virtual"><scope>text::Diagnostics</scope><name>unhandledException</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

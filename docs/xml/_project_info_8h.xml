@@ -12,16 +12,16 @@
         <label>Main.cpp</label>
         <link refid="_main_8cpp"/>
       </node>
-      <node id="19">
+      <node id="11">
         <label>Processor.cpp</label>
         <link refid="_processor_8cpp"/>
       </node>
-      <node id="18">
+      <node id="10">
         <label>Processor.h</label>
         <link refid="_processor_8h"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -57,87 +57,111 @@
         <link refid="_w_h_a_t_d_b_g_model_8h"/>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
-      <node id="11">
+      <node id="13">
         <label>Whatdbg.cpp</label>
         <link refid="_whatdbg_8cpp"/>
       </node>
-      <node id="10">
+      <node id="12">
         <label>Whatdbg.h</label>
         <link refid="_whatdbg_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>dap/Types.cpp</label>
-        <link refid="_types_8cpp"/>
-      </node>
-      <node id="30">
-        <label>dap/Types.h</label>
-        <link refid="_types_8h"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="21">
-        <label>debug/BreakpointManager.cpp</label>
-        <link refid="_breakpoint_manager_8cpp"/>
-      </node>
-      <node id="20">
-        <label>debug/BreakpointManager.h</label>
-        <link refid="_breakpoint_manager_8h"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
       <node id="15">
-        <label>debug/Callbacks.cpp</label>
-        <link refid="_callbacks_8cpp"/>
+        <label>dap/Types.cpp</label>
+        <link refid="_types_8cpp"/>
       </node>
-      <node id="16">
-        <label>debug/Callbacks.h</label>
-        <link refid="_callbacks_8h"/>
-      </node>
-      <node id="24">
-        <label>debug/Session.cpp</label>
-        <link refid="debug_2_session_8cpp"/>
-      </node>
-      <node id="17">
-        <label>debug/Session.h</label>
-        <link refid="debug_2_session_8h"/>
+      <node id="21">
+        <label>dap/Types.h</label>
+        <link refid="_types_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+      </node>
+      <node id="22">
+        <label>debug/BreakpointManager.cpp</label>
+        <link refid="_breakpoint_manager_8cpp"/>
+      </node>
+      <node id="30">
+        <label>debug/BreakpointManager.h</label>
+        <link refid="_breakpoint_manager_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>debug/Callbacks.cpp</label>
+        <link refid="_callbacks_8cpp"/>
+      </node>
+      <node id="28">
+        <label>debug/Callbacks.h</label>
+        <link refid="_callbacks_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>debug/Loader.cpp</label>
+        <link refid="_loader_8cpp"/>
+      </node>
+      <node id="24">
+        <label>debug/PrettyPrint.h</label>
+        <link refid="_pretty_print_8h"/>
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+      </node>
+      <node id="17">
+        <label>debug/Session.cpp</label>
+        <link refid="debug_2_session_8cpp"/>
+      </node>
+      <node id="29">
+        <label>debug/Session.h</label>
+        <link refid="debug_2_session_8h"/>
+        <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
       <node id="25">
@@ -148,53 +172,47 @@
         <label>debug/SessionPrettyPrint_mac.cpp</label>
         <link refid="_session_pretty_print__mac_8cpp"/>
       </node>
-      <node id="27">
+      <node id="18">
         <label>debug/Session_mac.cpp</label>
         <link refid="_session__mac_8cpp"/>
       </node>
-      <node id="13">
+      <node id="27">
         <label>debug/State.h</label>
         <link refid="_state_8h"/>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="23">
-        <label>debug/StopManager.cpp</label>
-        <link refid="_stop_manager_8cpp"/>
-      </node>
-      <node id="22">
-        <label>debug/StopManager.h</label>
-        <link refid="_stop_manager_8h"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>debug/VariableManager.cpp</label>
-        <link refid="_variable_manager_8cpp"/>
-      </node>
-      <node id="28">
-        <label>debug/VariableManager.h</label>
-        <link refid="_variable_manager_8h"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
       </node>
+      <node id="20">
+        <label>debug/StopManager.cpp</label>
+        <link refid="_stop_manager_8cpp"/>
+      </node>
+      <node id="19">
+        <label>debug/StopManager.h</label>
+        <link refid="_stop_manager_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>debug/VariableManager.cpp</label>
+        <link refid="_variable_manager_8cpp"/>
+      </node>
       <node id="31">
+        <label>debug/VariableManager.h</label>
+        <link refid="_variable_manager_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
         <label>generated/Generated.cpp</label>
         <link refid="_generated_8cpp"/>
       </node>
@@ -207,15 +225,17 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -260,11 +280,8 @@
 <codeline lineno="35" refid="namespace_project_info_1a9b435df60395ecec1378ecbaba7ccb75" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespace_project_info_1a9b435df60395ecec1378ecbaba7ccb75" kindref="member">companyName</ref><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;JRENG&quot;</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
 <codeline lineno="36" refid="namespace_project_info_1a75557edf46fa8becc81d2bff04c4c24b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespace_project_info_1a75557edf46fa8becc81d2bff04c4c24b" kindref="member">legalCompanyName</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;Jubilant<sp/>Research<sp/>of<sp/>Eclectic<sp/>Novelty<sp/>Generation&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
 <codeline lineno="37" refid="namespace_project_info_1a7e092322572cc0554d2ee7e6963b22fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespace_project_info_1a7e092322572cc0554d2ee7e6963b22fe" kindref="member">versionString</ref><sp/><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;0.0.1&quot;</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="38" refid="namespace_project_info_1a3dfad1d1308874f47f13297fa6e93c49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_project_info_1a3dfad1d1308874f47f13297fa6e93c49" kindref="member">versionNumber</ref><sp/><sp/><sp/><sp/>{<sp/>0x1<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="39" refid="namespace_project_info_1a53f184d022499b38a6958b0ea2e88ab9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespace_project_info_1a53f184d022499b38a6958b0ea2e88ab9" kindref="member">productWebsite</ref><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;https://jrengmusic.com&quot;</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="40" refid="namespace_project_info_1a9f61dfba4aab183c0a33c730776e3227" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespace_project_info_1a9f61dfba4aab183c0a33c730776e3227" kindref="member">companyEmail</ref><sp/><sp/><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;info@jrengmusic.com&quot;</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="41"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43"><highlight class="normal">}</highlight><highlight class="comment">//<sp/>namespace<sp/>ProjectInfo</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}</highlight><highlight class="comment">//<sp/>namespace<sp/>ProjectInfo</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="generated/ProjectInfo.h"/>
   </compounddef>

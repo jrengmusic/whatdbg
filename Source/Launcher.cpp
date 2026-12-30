@@ -118,31 +118,79 @@ bool Launcher::isAttached (std::string_view line)
 }
 
 #if JAM_WINDOWS
+static std::unique_ptr<void, decltype (&CloseHandle)> createLauncherJob() noexcept
+{
+    std::unique_ptr<void, decltype (&CloseHandle)> job { CreateJobObjectW (nullptr, nullptr), &CloseHandle };
+
+    if (job != nullptr)
+    {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits {};
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        const BOOL isConfigured { SetInformationJobObject (job.get(), JobObjectExtendedLimitInformation, &limits, sizeof (limits)) };
+        EXPECT (isConfigured != FALSE);
+
+        if (isConfigured != FALSE)
+            return job;
+    }
+
+    return { nullptr, &CloseHandle };
+}
+
+static bool createSuspendedTarget (std::wstring& commandLine, PROCESS_INFORMATION& processInformation) noexcept
+{
+    STARTUPINFOW startupInfo { sizeof (STARTUPINFOW) };
+    return CreateProcessW (nullptr, commandLine.data(), nullptr, nullptr, FALSE, CREATE_SUSPENDED, nullptr, nullptr, &startupInfo, &processInformation) != FALSE;
+}
+
+static DWORD waitForTargetExit (HANDLE process, DWORD fallbackExitCode) noexcept
+{
+    DWORD exitCode { fallbackExitCode };
+    const DWORD waitResult { WaitForSingleObject (process, INFINITE) };
+    EXPECT (waitResult == WAIT_OBJECT_0);
+    jam::ignoreUnused (waitResult);
+
+    const BOOL hasExitCode { GetExitCodeProcess (process, &exitCode) };
+    EXPECT (hasExitCode != FALSE);
+    jam::ignoreUnused (hasExitCode);
+
+    return exitCode;
+}
+
+static void terminateTargetProcess (HANDLE process, DWORD exitCode) noexcept
+{
+    const BOOL isTerminated { TerminateProcess (process, exitCode) };
+    EXPECT (isTerminated != FALSE);
+    jam::ignoreUnused (isTerminated);
+}
+
 int Launcher::run()
 {
     const HANDLE handle { CreateFileW (jam::Codec::Utf16::toWideString (commFile).c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr) };
     pipe.reset (handle != INVALID_HANDLE_VALUE ? handle : nullptr);
     EXPECT (pipe != nullptr);
     std::wstring commandLine { jam::Codec::Utf16::toWideString (jam::ChildProcess::getCommandLine (launchTarget.getView (0), launchTarget)) };
-    STARTUPINFOW startupInfo { sizeof (STARTUPINFOW) };
     PROCESS_INFORMATION processInformation {};
     DWORD exitCode { static_cast<DWORD> (failedLaunchExitCode) };
 
-    if (CreateProcessW (nullptr, commandLine.data(), nullptr, nullptr, FALSE, CREATE_SUSPENDED, nullptr, nullptr, &startupInfo, &processInformation))
+    if (createSuspendedTarget (commandLine, processInformation))
     {
         const std::unique_ptr<void, decltype (&CloseHandle)> process { processInformation.hProcess, &CloseHandle };
         const std::unique_ptr<void, decltype (&CloseHandle)> thread { processInformation.hThread, &CloseHandle };
+        const auto job { createLauncherJob() };
 
-        sendPid (processInformation.dwProcessId);
-
-        if (isAttached (getLine()))
+        if (job != nullptr and AssignProcessToJobObject (job.get(), process.get()) != FALSE)
         {
-            WaitForSingleObject (process.get(), INFINITE);
-            GetExitCodeProcess (process.get(), &exitCode);
+            sendPid (processInformation.dwProcessId);
+
+            if (isAttached (getLine()))
+                exitCode = waitForTargetExit (process.get(), exitCode);
+            else
+                terminateTargetProcess (process.get(), exitCode);
         }
         else
         {
-            TerminateProcess (process.get(), exitCode);
+            terminateTargetProcess (process.get(), exitCode);
+            sendError (text::Diagnostics::failLaunchTarget);
         }
     }
     else
@@ -155,10 +203,49 @@ int Launcher::run()
 #endif
 
 #if JAM_MAC
-int Launcher::run()
+static bool spawnSuspendedTarget (const jam::Strings& launchTarget, pid_t& processId)
+{
+    jam::Array<jam::String> ownedArguments {};
+    ownedArguments.ensureStorageAllocated (launchTarget.size());
+
+    for (auto element : launchTarget)
+        ownedArguments.add (std::move (element));
+
+    jam::Array<char*> argumentPointers {};
+    argumentPointers.ensureStorageAllocated (ownedArguments.size() + 1);
+
+    for (auto& owned : ownedArguments)
+        argumentPointers.add (owned.rawData());
+
+    argumentPointers.add (nullptr);
+
+    posix_spawnattr_t attributes {};
+    posix_spawnattr_init (&attributes);
+    const jam::ScopeGuard attributesDestroy { [&attributes] { posix_spawnattr_destroy (&attributes); } };
+    posix_spawnattr_setflags (&attributes, POSIX_SPAWN_START_SUSPENDED);
+
+    return posix_spawnp (&processId, argumentPointers.first(), nullptr, &attributes, argumentPointers.data(), environ) == 0;
+}
+
+static int waitForTargetExit (int queue)
 {
     static constexpr int signalExitBase { 128 };
+    struct kevent exitEvent {};
+    int numEvents { 0 };
 
+    do
+    {
+        numEvents = kevent (queue, nullptr, 0, &exitEvent, 1, nullptr);
+    } while (numEvents == -1 and errno == EINTR);
+
+    EXPECT (numEvents == 1);
+
+    const int status { static_cast<int> (exitEvent.data) };
+    return WIFEXITED (status) ? WEXITSTATUS (status) : signalExitBase + WTERMSIG (status);
+}
+
+int Launcher::run()
+{
     int exitCode { failedLaunchExitCode };
     const jam::File readFile { jam::File { commFile }.withFileExtension (Id::didAttach) };
     // The spawned target inherits each open descriptor of this process that is not close-on-exec.
@@ -168,28 +255,9 @@ int Launcher::run()
     if (replyFifo >= 0)
     {
         readFifo.reset (fdopen (replyFifo, text::Tokens::readMode.data()));
-        jam::Array<jam::String> ownedArguments;
-        ownedArguments.ensureStorageAllocated (launchTarget.size());
-
-        for (auto element : launchTarget)
-            ownedArguments.add (std::move (element));
-
-        jam::Array<char*> argumentPointers;
-        argumentPointers.ensureStorageAllocated (ownedArguments.size() + 1);
-
-        for (auto& owned : ownedArguments)
-            argumentPointers.add (owned.rawData());
-
-        argumentPointers.add (nullptr);
-
-        posix_spawnattr_t attributes {};
-        posix_spawnattr_init (&attributes);
-        const jam::ScopeGuard attributesDestroy { [&attributes] { posix_spawnattr_destroy (&attributes); } };
-        posix_spawnattr_setflags (&attributes, POSIX_SPAWN_START_SUSPENDED);
-
         pid_t processId { 0 };
 
-        if (posix_spawnp (&processId, argumentPointers.first(), nullptr, &attributes, argumentPointers.data(), environ) == 0)
+        if (spawnSuspendedTarget (launchTarget, processId))
         {
             // When the debugger attaches, the kernel makes the debugger the parent of the target.
             // Then waitpid in this process fails, because the target is not its child.
@@ -208,24 +276,9 @@ int Launcher::run()
             sendPid (static_cast<std::uint32_t> (processId));
 
             if (isAttached (getLine()))
-            {
-                struct kevent exitEvent {};
-                int numEvents { 0 };
-
-                do
-                {
-                    numEvents = kevent (queue, nullptr, 0, &exitEvent, 1, nullptr);
-                } while (numEvents == -1 and errno == EINTR);
-
-                EXPECT (numEvents == 1);
-
-                const int status { static_cast<int> (exitEvent.data) };
-                exitCode = WIFEXITED (status) ? WEXITSTATUS (status) : signalExitBase + WTERMSIG (status);
-            }
+                exitCode = waitForTargetExit (queue);
             else
-            {
                 kill (processId, SIGKILL);
-            }
         }
         else
         {

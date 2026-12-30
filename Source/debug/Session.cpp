@@ -114,7 +114,7 @@ bool Session::initialize (const jam::File& sidecarDir) noexcept
     return isInitialized;
 }
 
-static jam::String getNativePath (const jam::String& path) noexcept
+static jam::String getNativePath (std::string_view path) noexcept
 {
     return jam::File::getCurrentWorkingDirectory().getChildFile (path).getFullPathName();
 }
@@ -205,7 +205,7 @@ static jam::String getOutputPipeName (const jam::AsyncOutputStream& stream)
     return pipeName;
 }
 
-static std::unique_ptr<void, decltype (&CloseHandle)> createPipe (const jam::String& name, DWORD openMode) noexcept
+static std::unique_ptr<void, decltype (&CloseHandle)> createPipe (std::string_view name, DWORD openMode) noexcept
 {
     static constexpr DWORD maxPipeInstances { 1 };
     static constexpr DWORD defaultPipeTimeoutMs { 0 };
@@ -229,7 +229,7 @@ static jam::String getCommPipeName()
     return pipeName;
 }
 
-static std::unique_ptr<void, decltype (&CloseHandle)> createPipeClient (const jam::String& name) noexcept
+static std::unique_ptr<void, decltype (&CloseHandle)> createPipeClient (std::string_view name) noexcept
 {
     SECURITY_ATTRIBUTES inheritableSecurity { sizeof (SECURITY_ATTRIBUTES), nullptr, TRUE };
     const HANDLE client { CreateFileW (jam::Codec::Utf16::toWideString (name).c_str(), GENERIC_WRITE, 0, &inheritableSecurity, OPEN_EXISTING, 0, nullptr) };
@@ -257,12 +257,12 @@ static auto getHandleAttributeList (std::array<HANDLE, 2>& inheritedHandles) noe
     EXPECT (isListInitialised and isListUpdated);
     jam::ignoreUnused (isListInitialised, isListUpdated);
 
-    auto deleteList = [ownedBuffer = std::move (attributeListBuffer)] (LPPROC_THREAD_ATTRIBUTE_LIST list) { DeleteProcThreadAttributeList (list); };
+    auto deleteList { [ownedBuffer = std::move (attributeListBuffer)] (LPPROC_THREAD_ATTRIBUTE_LIST list) { DeleteProcThreadAttributeList (list); } };
 
     return std::unique_ptr<std::remove_pointer_t<LPPROC_THREAD_ATTRIBUTE_LIST>, decltype (deleteList)> { attributeList, std::move (deleteList) };
 }
 
-static std::unique_ptr<void, decltype (&CloseHandle)> createSuspendedProcess (const jam::String& commandLine, HANDLE outputClient, HANDLE errorClient) noexcept
+static std::unique_ptr<void, decltype (&CloseHandle)> createSuspendedProcess (std::string_view commandLine, HANDLE outputClient, HANDLE errorClient) noexcept
 {
     std::array<HANDLE, 2> inheritedHandles { outputClient, errorClient };
     std::wstring commandLineBuffer { jam::Codec::Utf16::toWideString (commandLine) };
@@ -304,7 +304,32 @@ std::unique_ptr<void, decltype (&CloseHandle)> Session::openOutput (jam::AsyncOu
     return outputClient;
 }
 
-HRESULT Session::launchCaptured (const jam::String& commandLine) noexcept
+static std::unique_ptr<void, decltype (&CloseHandle)> createTargetJob() noexcept
+{
+    std::unique_ptr<void, decltype (&CloseHandle)> job { CreateJobObjectW (nullptr, nullptr), &CloseHandle };
+
+    if (job != nullptr)
+    {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits {};
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+
+        if (SetInformationJobObject (job.get(), JobObjectExtendedLimitInformation, &limits, sizeof (limits)))
+            return job;
+#if JAM_DEBUG
+        jam::Logger::write (text::Diagnostics::failLaunchTarget, static_cast<int64_t> (GetLastError()));
+#endif
+    }
+    else
+    {
+#if JAM_DEBUG
+        jam::Logger::write (text::Diagnostics::failLaunchTarget, static_cast<int64_t> (GetLastError()));
+#endif
+    }
+
+    return { nullptr, &CloseHandle };
+}
+
+HRESULT Session::launchCaptured (std::string_view commandLine) noexcept
 {
     static constexpr UINT failedAttachExitCode { 1 };
     static constexpr DWORD outputPipeMode { PIPE_ACCESS_INBOUND | FILE_FLAG_OVERLAPPED | FILE_FLAG_FIRST_PIPE_INSTANCE };
@@ -319,14 +344,29 @@ HRESULT Session::launchCaptured (const jam::String& commandLine) noexcept
 
     if (process != nullptr)
     {
-        result = attachSuspended (GetProcessId (process.get()));
+        auto job { createTargetJob() };
 
-        if (FAILED (result))
+        if (job != nullptr and AssignProcessToJobObject (job.get(), process.get()))
         {
-            TerminateProcess (process.get(), failedAttachExitCode);
+            targetJob = std::move (job);
+            result = attachSuspended (GetProcessId (process.get()));
+
+            if (FAILED (result))
+            {
+                targetJob.reset();
+                TerminateProcess (process.get(), failedAttachExitCode);
 #if JAM_DEBUG
-            jam::Logger::write (getResultText (text::Diagnostics::failAttachProcess, result));
+                jam::Logger::write (getResultText (text::Diagnostics::failAttachProcess, result));
 #endif
+            }
+        }
+        else
+        {
+#if JAM_DEBUG
+            if (job != nullptr)
+                jam::Logger::write (text::Diagnostics::failLaunchTarget, static_cast<int64_t> (GetLastError()));
+#endif
+            TerminateProcess (process.get(), failedAttachExitCode);
         }
     }
 
@@ -551,7 +591,7 @@ std::optional<std::int32_t> Session::getBreakpointAtInstruction() noexcept
     return std::nullopt;
 }
 
-void Session::enableSteppedBreakpoint() noexcept
+bool Session::enableSteppedBreakpoint() noexcept
 {
     IDebugBreakpoint2* breakpoint { nullptr };
     control->GetBreakpointById2 (static_cast<ULONG> (*steppedBreakpointEngineId), &breakpoint);
@@ -564,10 +604,14 @@ void Session::enableSteppedBreakpoint() noexcept
     steppedBreakpointEngineId = std::nullopt;
 
     auto* model { WHATDBGModel::getInstance() };
+    const bool shouldResume { model->getParameters().load<int> (model->sessionTag, Id::stopReason) == static_cast<int> (debug::StopReason::none)
+                              and (model->getParameters().load<int> (model->sessionTag, Id::isStepPending) == 0
+                                   or stepOutBreakpointEngineId.has_value()) };
 
-    if (model->getParameters().load<int> (model->sessionTag, Id::stopReason) == static_cast<int> (debug::StopReason::none)
-        and model->getParameters().load<int> (model->sessionTag, Id::isStepPending) == 0)
+    if (shouldResume)
         control->SetExecutionStatus (DEBUG_STATUS_GO);
+
+    return shouldResume;
 }
 
 void Session::setEventThread() noexcept
@@ -603,8 +647,20 @@ void Session::disableBreakpointAtInstruction() noexcept
     }
 }
 
+void Session::removeStepOutBreakpoint() noexcept
+{
+    if (stepOutBreakpointEngineId.has_value())
+    {
+        if (control != nullptr)
+            removeBreakpoint (*stepOutBreakpointEngineId);
+
+        stepOutBreakpointEngineId = std::nullopt;
+    }
+}
+
 void Session::resume() noexcept
 {
+    removeStepOutBreakpoint();
     setEventThread();
     disableBreakpointAtInstruction();
     control->SetExecutionStatus (steppedBreakpointEngineId.has_value() ? DEBUG_STATUS_STEP_INTO : DEBUG_STATUS_GO);
@@ -613,8 +669,7 @@ void Session::resume() noexcept
 void Session::pollEvents (std::uint32_t timeoutMs) noexcept
 {
     auto* model { WHATDBGModel::getInstance() };
-    const bool isTerminating { model->getParameters().load<int64_t> (model->sessionTag, Id::terminateDeadlineMs) != 0 };
-    const ULONG waitTimeoutMs { isTerminating ? static_cast<ULONG> (timeoutMs) : INFINITE };
+    const ULONG waitTimeoutMs { static_cast<ULONG> (timeoutMs) };
 
     isWaiting.store (true);
 
@@ -625,14 +680,28 @@ void Session::pollEvents (std::uint32_t timeoutMs) noexcept
 
     control->GetInterrupt();
 
-    if (hr == S_OK and steppedBreakpointEngineId.has_value())
-        enableSteppedBreakpoint();
+    const bool isResumed { hr == S_OK and steppedBreakpointEngineId.has_value() and enableSteppedBreakpoint() };
+
+    if (hr == S_OK and not isResumed and stepOutBreakpointEngineId.has_value())
+    {
+        const auto stopReason { model->getParameters().load<int> (model->sessionTag, Id::stopReason) };
+
+        if (stopReason == static_cast<int> (debug::StopReason::none))
+        {
+            stepOutBreakpointEngineId = std::nullopt;
+        }
+        else
+        {
+            removeStepOutBreakpoint();
+            model->storeValue (model->sessionTag, Id::isStepPending, 0);
+        }
+    }
 
     if (hr == E_UNEXPECTED)
     {
         events.get (Id::terminated);
     }
-    else if (hr == S_OK and model->getParameters().load<int> (model->sessionTag, Id::isStepPending) != 0)
+    else if (hr == S_OK and not isResumed and model->getParameters().load<int> (model->sessionTag, Id::isStepPending) != 0)
     {
         events.get (Id::step);
 
@@ -644,9 +713,17 @@ void Session::pollEvents (std::uint32_t timeoutMs) noexcept
 
 void Session::shutdown (EndMode mode) noexcept
 {
+    removeStepOutBreakpoint();
     closeCommFile();
     closeOutput();
 
+    if (mode == EndMode::detach and targetJob != nullptr)
+    {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION clearLimits {};
+        const BOOL isCleared { SetInformationJobObject (targetJob.get(), JobObjectExtendedLimitInformation, &clearLimits, sizeof (clearLimits)) };
+        EXPECT (isCleared);
+        jam::ignoreUnused (isCleared);
+    }
     if (client != nullptr)
     {
         ULONG endFlag { DEBUG_END_PASSIVE };
@@ -665,6 +742,8 @@ void Session::shutdown (EndMode mode) noexcept
         client->SetEventCallbacks (nullptr);
         client->SetOutputCallbacks (nullptr);
     }
+
+    targetJob.reset();
 
     resetSymbolGroupCache();
     systemObjects = nullptr;
@@ -705,6 +784,7 @@ void Session::appendSourcePath (const jam::String& path) noexcept
 
 void Session::stepOver() noexcept
 {
+    removeStepOutBreakpoint();
     disableBreakpointAtInstruction();
 
     control->SetExecutionStatus (DEBUG_STATUS_STEP_OVER);
@@ -712,16 +792,53 @@ void Session::stepOver() noexcept
 
 void Session::stepInto() noexcept
 {
+    removeStepOutBreakpoint();
     disableBreakpointAtInstruction();
 
     control->SetExecutionStatus (DEBUG_STATUS_STEP_INTO);
 }
 
+bool Session::queueStepOutBreakpoint() noexcept
+{
+    static constexpr ULONG singleFrame { 1 };
+    DEBUG_STACK_FRAME frame {};
+    ULONG framesFilled { 0 };
+    ULONG currentEngineId { 0 };
+
+    if (SUCCEEDED (control->GetStackTrace (0, 0, 0, &frame, singleFrame, &framesFilled))
+        and framesFilled == singleFrame
+        and frame.ReturnOffset != 0
+        and SUCCEEDED (systemObjects->GetCurrentThreadId (&currentEngineId)))
+    {
+        IDebugBreakpoint2* breakpoint { nullptr };
+        if (SUCCEEDED (control->AddBreakpoint2 (DEBUG_BREAKPOINT_CODE, DEBUG_ANY_ID, &breakpoint)) and breakpoint != nullptr)
+        {
+            ULONG engineId { 0 };
+            if (SUCCEEDED (breakpoint->SetOffset (frame.ReturnOffset))
+                and SUCCEEDED (breakpoint->SetMatchThreadId (currentEngineId))
+                and SUCCEEDED (breakpoint->SetFlags (DEBUG_BREAKPOINT_ENABLED bitor DEBUG_BREAKPOINT_ONE_SHOT))
+                and SUCCEEDED (breakpoint->GetId (&engineId)))
+            {
+                stepOutBreakpointEngineId = static_cast<std::int32_t> (engineId);
+                return true;
+            }
+            control->RemoveBreakpoint2 (breakpoint);
+        }
+    }
+
+    return false;
+}
+
 void Session::stepOut() noexcept
 {
+    removeStepOutBreakpoint();
+    setEventThread();
     disableBreakpointAtInstruction();
 
-    control->Execute (DEBUG_OUTCTL_IGNORE, text::Tokens::stepOutCommand.data(), DEBUG_EXECUTE_NOT_LOGGED);
+    if (queueStepOutBreakpoint())
+        control->SetExecutionStatus (steppedBreakpointEngineId.has_value() ? DEBUG_STATUS_STEP_INTO : DEBUG_STATUS_GO);
+    else
+        control->Execute (DEBUG_OUTCTL_IGNORE, text::Tokens::stepOutCommand.data(), DEBUG_EXECUTE_NOT_LOGGED);
 }
 
 bool Session::interrupt (std::uint32_t processId) noexcept
@@ -782,17 +899,17 @@ std::optional<std::int32_t> Session::addBreakpoint (std::uint64_t offset) noexce
 {
     std::optional<std::int32_t> engineId;
 
-    IDebugBreakpoint2* bp { nullptr };
-    const HRESULT hr { control->AddBreakpoint2 (DEBUG_BREAKPOINT_CODE, DEBUG_ANY_ID, &bp) };
+    IDebugBreakpoint2* breakpoint { nullptr };
+    const HRESULT hr { control->AddBreakpoint2 (DEBUG_BREAKPOINT_CODE, DEBUG_ANY_ID, &breakpoint) };
 
-    if (hr == S_OK and bp != nullptr)
+    if (hr == S_OK and breakpoint != nullptr)
     {
         ULONG rawEngineId { 0 };
 
-        if (SUCCEEDED (bp->SetOffset (offset)) and SUCCEEDED (bp->AddFlags (DEBUG_BREAKPOINT_ENABLED)) and SUCCEEDED (bp->GetId (&rawEngineId)))
+        if (SUCCEEDED (breakpoint->SetOffset (offset)) and SUCCEEDED (breakpoint->AddFlags (DEBUG_BREAKPOINT_ENABLED)) and SUCCEEDED (breakpoint->GetId (&rawEngineId)))
             engineId = static_cast<std::int32_t> (rawEngineId);
         else
-            control->RemoveBreakpoint2 (bp);
+            control->RemoveBreakpoint2 (breakpoint);
     }
     else
     {
@@ -830,11 +947,11 @@ std::optional<BreakpointLocation> Session::addBreakpointByLocation (const jam::S
 
 void Session::removeBreakpoint (std::int32_t engineId) noexcept
 {
-    IDebugBreakpoint2* bp { nullptr };
-    HRESULT hr { control->GetBreakpointById2 (static_cast<ULONG> (engineId), &bp) };
+    IDebugBreakpoint2* breakpoint { nullptr };
+    HRESULT hr { control->GetBreakpointById2 (static_cast<ULONG> (engineId), &breakpoint) };
 
     if (SUCCEEDED (hr))
-        hr = control->RemoveBreakpoint2 (bp);
+        hr = control->RemoveBreakpoint2 (breakpoint);
 
 #if JAM_DEBUG
     if (FAILED (hr))
@@ -920,14 +1037,14 @@ jam::String Session::getThreadName (std::uint32_t systemId) noexcept
 
     if (handle != 0)
     {
-        PWSTR desc { nullptr };
-        const HRESULT descResult { GetThreadDescription (
-            reinterpret_cast<HANDLE> (static_cast<ULONG_PTR> (handle)), &desc) };
+        PWSTR description { nullptr };
+        const HRESULT descriptionResult { GetThreadDescription (
+            reinterpret_cast<HANDLE> (static_cast<ULONG_PTR> (handle)), &description) };
 
-        if (SUCCEEDED (descResult) and desc != nullptr)
+        if (SUCCEEDED (descriptionResult) and description != nullptr)
         {
-            const jam::String threadName { jam::Codec::Utf16::fromWideString (desc) };
-            LocalFree (desc);
+            const jam::String threadName { jam::Codec::Utf16::fromWideString (description) };
+            LocalFree (description);
 
             if (threadName.isNotEmpty())
             {
@@ -1052,7 +1169,7 @@ static jam::String getSymbolTypeName (IDebugSymbolGroup2* group, ULONG index) no
 
 static jam::String getSymbolValue (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSpaces,
                                    IDebugSymbols3* symbols, ULONG index,
-                                   const jam::String& typeName) noexcept
+                                   std::string_view typeName) noexcept
 {
     static constexpr int symbolValueSize { 512 };
 
@@ -1063,7 +1180,7 @@ static jam::String getSymbolValue (IDebugSymbolGroup2* group, IDebugDataSpaces4*
         ? formatSymbolValue (valueBuffer.data())
         : jam::String { text::Tokens::unavailableValue } };
 
-    const jam::String prettyValue { prettyPrint (group, dataSpaces, symbols, static_cast<int> (index), typeName) };
+    const jam::String prettyValue { prettyPrint (group, dataSpaces, symbols, static_cast<int> (index), jam::String { typeName }) };
 
     if (prettyValue.isNotEmpty())
         displayValue = prettyValue;
@@ -1137,8 +1254,8 @@ static void applyToSymbols (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSp
 
         if (symbol == DEBUG_ANY_ID) break;
 
-        DEBUG_SYMBOL_PARAMETERS params {};
-        const HRESULT paramResult { group->GetSymbolParameters (symbol, 1, &params) };
+        DEBUG_SYMBOL_PARAMETERS symbolParameters {};
+        const HRESULT paramResult { group->GetSymbolParameters (symbol, 1, &symbolParameters) };
 
         if (SUCCEEDED (paramResult))
         {
@@ -1153,7 +1270,7 @@ static void applyToSymbols (IDebugSymbolGroup2* group, IDebugDataSpaces4* dataSp
                 const int symbolIndex { variables.size() };
                 variables.add (std::pair<int, int> { parentVariable, position });
 
-                function (symbolName, displayValue, typeName, params.SubElements > 0, symbolIndex);
+                function (symbolName, displayValue, typeName, symbolParameters.SubElements > 0, symbolIndex);
             }
         }
     }
@@ -1285,6 +1402,6 @@ jam::String Session::evaluateExpression (const jam::String& expression, int fram
 }
 
 /**______________________________END OF NAMESPACE______________________________*/
-} // namespace debug
+}// namespace debug
 
 #endif // JAM_WINDOWS

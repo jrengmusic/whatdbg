@@ -2,82 +2,129 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="_loader_8cpp" kind="file" language="C++">
     <compoundname>Loader.cpp</compoundname>
-    <includes local="no">JuceHeader.h</includes>
+    <includes refid="_loader_8h" local="yes">Loader.h</includes>
+    <includes refid="_generated_8h" local="yes">../generated/Generated.h</includes>
     <incdepgraph>
       <node id="1">
         <label>debug/Loader.cpp</label>
         <link refid="_loader_8cpp"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
       </node>
       <node id="2">
-        <label>JuceHeader.h</label>
+        <label>Loader.h</label>
+        <link refid="_loader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>Files.h</label>
+        <link refid="_files_8h"/>
+      </node>
+      <node id="6">
+        <label>../generated/Generated.h</label>
+        <link refid="_generated_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Identifiers.h</label>
+        <link refid="_identifiers_8h"/>
+      </node>
+      <node id="7">
+        <label>ProjectInfo.h</label>
+        <link refid="_project_info_8h"/>
+      </node>
+      <node id="9">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
+      <node id="4">
+        <label>dbgeng.h</label>
+      </node>
+      <node id="3">
+        <label>jam.h</label>
+      </node>
+      <node id="5">
+        <label>wrl/client.h</label>
       </node>
     </incdepgraph>
+    <innernamespace refid="namespacedebug">debug</innernamespace>
     <briefdescription>
-<para>Windows dbgeng.dll explicit loader via LoadLibrary + GetProcAddress. </para>
+<para>Windows dbgeng.dll explicit loader via LoadLibraryExW + GetProcAddress. </para>
     </briefdescription>
     <detaileddescription>
 <para>Loads the sidecar dbgeng.dll from the extraction directory and resolves the DebugCreate export. All other debug interfaces (IDebugControl, IDebugSymbols, etc.) are obtained via COM QueryInterface from the root IDebugClient5 pointer. </para>
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
-<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_loader_8h" kindref="compound">Loader.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_loader_8h" kindref="compound">Loader.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">../generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="13"><highlight class="normal"></highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacedebug" kindref="compound">debug</ref></highlight></codeline>
 <codeline lineno="15"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"></highlight></codeline>
-<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Intentionally<sp/>leaks<sp/>dbgengModule:<sp/>FreeLibrary<sp/>on<sp/>dbgeng.dll<sp/>hangs<sp/>or<sp/>crashes</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">//<sp/>because<sp/>dbgeng<sp/>spawns<sp/>symsrv<sp/>threads<sp/>and<sp/>holds<sp/>COM<sp/>state<sp/>that<sp/>cannot<sp/>be<sp/>safely</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">//<sp/>torn<sp/>down<sp/>at<sp/>module<sp/>unload.<sp/>The<sp/>HMODULE<sp/>lives<sp/>for<sp/>the<sp/>entire<sp/>process<sp/>lifetime,</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">//<sp/>so<sp/>OS<sp/>process<sp/>teardown<sp/>reclaims<sp/>it.<sp/>Named<sp/>threat:<sp/>FreeLibrary(dbgeng)<sp/>hang.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="21"><highlight class="normal"><ref refid="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389" kindref="member">Loader::~Loader</ref><sp/>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" kindref="member">Loader::load</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::File&amp;<sp/>sidecarDirectory)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>juce::File<sp/>dllPath<sp/>{<sp/>sidecarDirectory.getChildFile<sp/>(</highlight><highlight class="stringliteral">&quot;dbgeng.dll&quot;</highlight><highlight class="normal">)<sp/>};</highlight></codeline>
-<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>HMODULE<sp/>loadedModule<sp/>{<sp/>LoadLibraryW<sp/>(dllPath.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>().<ref refid="classjuce_1_1String_1a9ea0b29bd5ad162c3259d43c8f7a491c" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toWideCharPointer</ref><sp/>())<sp/>};</highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(loadedModule<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FARPROC<sp/>procAddress<sp/>{<sp/>GetProcAddress<sp/>(loadedModule,<sp/></highlight><highlight class="stringliteral">&quot;DebugCreate&quot;</highlight><highlight class="normal">)<sp/>};</highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(procAddress<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dbgengModule<sp/>=<sp/>loadedModule;</highlight></codeline>
-<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>debugCreateFn<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">DebugCreateFn</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(procAddress);</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FreeLibrary<sp/>(loadedModule);</highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dbgengModule<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>and<sp/>debugCreateFn<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="44"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="46"><highlight class="normal">IDebugClient5*<sp/><ref refid="classdebug_1_1_loader_1a62ba00feaf2f23de7bfdf46767f2e493" kindref="member">Loader::createDebugClient</ref><sp/>()<sp/>const<sp/>noexcept</highlight></codeline>
-<codeline lineno="47"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(<ref refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" kindref="member">debugCreateFn</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight></codeline>
-<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>IDebugClient5*<sp/>client<sp/>{<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HRESULT<sp/><ref refid="namespaceId_1a857123a4ebc1323926e5881b03834837" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">result</ref><sp/>{<sp/><ref refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" kindref="member">debugCreateFn</ref><sp/>(__uuidof<sp/>(IDebugClient5),<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">PVOID*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(&amp;client))<sp/>};</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"></highlight></codeline>
-<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(FAILED<sp/>(result))</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_DEBUG</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>jam::String<sp/><ref refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">message</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>DebugCreate<sp/>failed,<sp/>hr=0x&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Codec_1_1Hex_1afc83cad0e9f68cc697f2b91850516e75" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Codec::Hex::appendEncoded</ref><sp/>(message,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(result)));</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(message);</highlight></codeline>
-<codeline lineno="59"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>client;</highlight></codeline>
-<codeline lineno="63"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">/*____________________________________________________________________________*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Intentionally<sp/>leaks<sp/>the<sp/>module<sp/>that<sp/>load<sp/>opens:<sp/>FreeLibrary<sp/>on<sp/>dbgeng.dll<sp/>hangs<sp/>or<sp/>crashes</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">//<sp/>because<sp/>dbgeng<sp/>spawns<sp/>symsrv<sp/>threads<sp/>and<sp/>holds<sp/>COM<sp/>state<sp/>that<sp/>cannot<sp/>be<sp/>safely</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">//<sp/>torn<sp/>down<sp/>at<sp/>module<sp/>unload.<sp/>The<sp/>HMODULE<sp/>lives<sp/>for<sp/>the<sp/>entire<sp/>process<sp/>lifetime,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">//<sp/>so<sp/>OS<sp/>process<sp/>teardown<sp/>reclaims<sp/>it.<sp/>Named<sp/>threat:<sp/>FreeLibrary(dbgeng)<sp/>hang.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><ref refid="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389" kindref="member">Loader::~Loader</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" kindref="member">Loader::load</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref>&amp;<sp/>sidecarDirectory)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>dllPath<sp/>{<sp/>sidecarDirectory.getChildFile<sp/>(<ref refid="namespacefiles_1a033f81454629b6c6de34f314217cb7dd" kindref="member">files::dbgengBinary</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>HMODULE<sp/>loadedModule<sp/>{<sp/>LoadLibraryExW<sp/>(<ref refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Codec::Utf16::toWideString</ref><sp/>(dllPath.<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>()).c_str(),<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR<sp/>|<sp/>LOAD_LIBRARY_SEARCH_DEFAULT_DIRS)<sp/>};</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(loadedModule<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FARPROC<sp/>procAddress<sp/>{<sp/>GetProcAddress<sp/>(loadedModule,<sp/><ref refid="namespace_id_1ad015ba4ba8a2f88998e8dea3b106a20d" kindref="member">Id::debugCreate</ref>.toString().c_str())<sp/>};</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(procAddress<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" kindref="member">debugCreateFn</ref><sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal"><ref refid="classdebug_1_1_loader_1ad3b8ed8285fa9cb19a7f61aa40048916" kindref="member">DebugCreateFn</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(procAddress);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FreeLibrary<sp/>(loadedModule);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" refkind="member"><highlight class="normal">Microsoft::WRL::ComPtr&lt;IDebugClient5&gt;<sp/><ref refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" kindref="member">Loader::createDebugClient</ref>()<sp/>const<sp/>noexcept</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(<ref refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" kindref="member">debugCreateFn</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>Microsoft::WRL::ComPtr&lt;IDebugClient5&gt;<sp/>client;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HRESULT<sp/>result<sp/>{<sp/><ref refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" kindref="member">debugCreateFn</ref><sp/>(IID_PPV_ARGS<sp/>(client.GetAddressOf()))<sp/>};</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(FAILED<sp/>(result))</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>message<sp/>{<sp/><ref refid="structtext_1_1_diagnostics_1a20aee17cf17a3573b3a89e388bae094e" kindref="member">text::Diagnostics::failDebugCreate</ref><sp/>};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Codec_1_1Hex_1ae0a7d06eb03885156556c044faa1147e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Codec::Hex::appendEncoded</ref><sp/>(message,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(result)));</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(message);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>client;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
 <codeline lineno="65"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>

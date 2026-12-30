@@ -2,55 +2,119 @@
 <doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
   <compound refid="structdebug_1_1_breakpoint_info" kind="struct"><name>debug::BreakpointInfo</name>
     <member refid="structdebug_1_1_breakpoint_info_1a51041af16ba813b4afb8ef0752242b0d" kind="variable"><name>sourcePath</name></member>
-    <member refid="structdebug_1_1_breakpoint_info_1a1b2a417a812e056e29a216399fe59668" kind="variable"><name>dapId</name></member>
-    <member refid="structdebug_1_1_breakpoint_info_1a6be5a5941825d07e11457828a448e345" kind="variable"><name>line</name></member>
-    <member refid="structdebug_1_1_breakpoint_info_1adf813a68303f2d367c2ce418fadc0396" kind="variable"><name>resolvedLine</name></member>
+    <member refid="structdebug_1_1_breakpoint_info_1aade9f640519729cea8ed92369fb81c6c" kind="variable"><name>line</name></member>
+    <member refid="structdebug_1_1_breakpoint_info_1a90b979e052f0b6277d33dcf17c25f7e6" kind="variable"><name>resolvedLine</name></member>
     <member refid="structdebug_1_1_breakpoint_info_1a3b417aa7c235babae8869f2bb37b7038" kind="variable"><name>engineId</name></member>
   </compound>
   <compound refid="classdebug_1_1_breakpoint_manager" kind="class"><name>debug::BreakpointManager</name>
     <member refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" kind="variable"><name>session</name></member>
-    <member refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" kind="variable"><name>breakpoints</name></member>
+    <member refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" kind="variable"><name>breakpoints</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a898cff5d67b7f533cf38e8ccbf31a136" kind="variable"><name>nextDapId</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1af44310e6631d8debd0dcd5160d87ea76" kind="function"><name>BreakpointManager</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" kind="function"><name>onSetBreakpoints</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" kind="function"><name>onModuleLoad</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" kind="function"><name>onReload</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" kind="function"><name>appendBreakpointStoppedEvent</name></member>
-    <member refid="classdebug_1_1_breakpoint_manager_1a9525971c019e19a407a92e985ad46325" kind="function"><name>onBreakpointLocationFound</name></member>
+    <member refid="classdebug_1_1_breakpoint_manager_1a0cb555dcb1c6571d2e093ac2e0dc199e" kind="function"><name>onBreakpointLocationFound</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" kind="function"><name>hasUnresolvedBreakpoints</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" kind="function"><name>onSymbolsLoaded</name></member>
     <member refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" kind="function"><name>setBreakpointLocation</name></member>
-    <member refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" kind="function"><name>removeOrphanedBreakpoints</name></member>
-    <member refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" kind="function"><name>addBreakpoint</name></member>
-    <member refid="classdebug_1_1_breakpoint_manager_1abfcd3f818ede254902698eda6c8dda0f" kind="function"><name>getRequestedLines</name></member>
-    <member refid="classdebug_1_1_breakpoint_manager_1adeaee123af5bad8d24432755fd821eb0" kind="function"><name>appendBreakpoint</name></member>
+    <member refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" kind="function"><name>removeOrphanedBreakpoints</name></member>
+    <member refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" kind="function"><name>addBreakpoint</name></member>
+    <member refid="classdebug_1_1_breakpoint_manager_1acea79dee7089078dd13bc8c6ddb37033" kind="function"><name>getRequestedLines</name></member>
+    <member refid="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" kind="function"><name>appendBreakpoint</name></member>
+  </compound>
+  <compound refid="structtext_1_1_diagnostics" kind="struct"><name>text::Diagnostics</name>
+    <member refid="structtext_1_1_diagnostics_1af063d08d56baedb3b903afcbb3f278eb" kind="variable"><name>attachReceived</name></member>
+    <member refid="structtext_1_1_diagnostics_1acd1d4c57423a8f90ca7e55990a948177" kind="variable"><name>breakpointDeferred</name></member>
+    <member refid="structtext_1_1_diagnostics_1a068a369496f6b308aa2717f064afbca5" kind="variable"><name>breakpointHit</name></member>
+    <member refid="structtext_1_1_diagnostics_1a1fb1198678a12db129a8d38bd26ddd35" kind="variable"><name>breakpointPending</name></member>
+    <member refid="structtext_1_1_diagnostics_1a6a67e4f6be30629032e0e852c58d0d8b" kind="variable"><name>breakpointSet</name></member>
+    <member refid="structtext_1_1_diagnostics_1a3fd19902b4d4fd004d200a117f96a11b" kind="variable"><name>breakpointsReceived</name></member>
+    <member refid="structtext_1_1_diagnostics_1a5c8ec47e8c4281225f93d47814db8b6a" kind="variable"><name>commandReceived</name></member>
+    <member refid="structtext_1_1_diagnostics_1a0966371c6b4f31242465c896378f8ba6" kind="variable"><name>crashed</name></member>
+    <member refid="structtext_1_1_diagnostics_1ab5e9fb3617ac382180e32a521928392c" kind="variable"><name>engineStepCompleted</name></member>
+    <member refid="structtext_1_1_diagnostics_1a0b6b1f550e2664232f97f2e49def6375" kind="variable"><name>exceptionRaised</name></member>
+    <member refid="structtext_1_1_diagnostics_1a13ae842d2e1a0e46ce57bf6477d02f28" kind="variable"><name>exceptionStopped</name></member>
+    <member refid="structtext_1_1_diagnostics_1a00269b8fe9d2d57e277a0f61515bd348" kind="variable"><name>exitCode</name></member>
+    <member refid="structtext_1_1_diagnostics_1a0b7c511fb312dc1d8bc252e4d0706c38" kind="variable"><name>failAddBreakpoint</name></member>
+    <member refid="structtext_1_1_diagnostics_1a0776c82259f3702eeeab971722bfe36f" kind="variable"><name>failAttach</name></member>
+    <member refid="structtext_1_1_diagnostics_1aaf432b7857c3b538f83ed51a375f35cb" kind="variable"><name>failAttachProcess</name></member>
+    <member refid="structtext_1_1_diagnostics_1a887397a321d88a40753a12dd0721f927" kind="variable"><name>failAttachTarget</name></member>
+    <member refid="structtext_1_1_diagnostics_1ae388a50578155cb2bb9b34c619092138" kind="variable"><name>failCreateProcess</name></member>
+    <member refid="structtext_1_1_diagnostics_1a20aee17cf17a3573b3a89e388bae094e" kind="variable"><name>failDebugCreate</name></member>
+    <member refid="structtext_1_1_diagnostics_1a0a066b8944f619f9251486131148749d" kind="variable"><name>failEndSession</name></member>
+    <member refid="structtext_1_1_diagnostics_1a38d9ba6aef9b9f7b83f740a2418151c8" kind="variable"><name>failEvaluate</name></member>
+    <member refid="structtext_1_1_diagnostics_1a3355df0fa023cf37807eb342388f0915" kind="variable"><name>failEventsWaiting</name></member>
+    <member refid="structtext_1_1_diagnostics_1ad9e0815b165f2ed7da3909790c0c0fb7" kind="variable"><name>failInitialize</name></member>
+    <member refid="structtext_1_1_diagnostics_1afeb2d9163c154c44649ac4e7ae3bc95e" kind="variable"><name>failLaunch</name></member>
+    <member refid="structtext_1_1_diagnostics_1a69f6b637dcbe3d4c8acec10be0bf4001" kind="variable"><name>failLaunchTarget</name></member>
+    <member refid="structtext_1_1_diagnostics_1af16035f2f3f3fc5b540e225323562a32" kind="variable"><name>failReexec</name></member>
+    <member refid="structtext_1_1_diagnostics_1abc46749b63a50834093710a67da899cc" kind="variable"><name>failRemoveBreakpoint</name></member>
+    <member refid="structtext_1_1_diagnostics_1a2f5ab97d286b70b4d4d2833013037816" kind="variable"><name>failRequest</name></member>
+    <member refid="structtext_1_1_diagnostics_1a849aa81dea5e2abe409a1375e710b3d7" kind="variable"><name>failRunInTerminal</name></member>
+    <member refid="structtext_1_1_diagnostics_1a1afe6b3b10f0c6a70fe1f131bb82b858" kind="variable"><name>failSessionEnded</name></member>
+    <member refid="structtext_1_1_diagnostics_1ab1ed2200e3e97645341ddb4875bf1ae2" kind="variable"><name>failSessionOpen</name></member>
+    <member refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" kind="variable"><name>failSidecar</name></member>
+    <member refid="structtext_1_1_diagnostics_1afe77f87a96a014796f7ae91dffc2c919" kind="variable"><name>failTerminalUnsupported</name></member>
+    <member refid="structtext_1_1_diagnostics_1ac8bfbdcaebd80d1b25077e7ceb81b985" kind="variable"><name>failTerminateDebuggee</name></member>
+    <member refid="structtext_1_1_diagnostics_1a4b5abe75472ff23cb592a6869ab39fcc" kind="variable"><name>failTerminateProcesses</name></member>
+    <member refid="structtext_1_1_diagnostics_1ae3e524bc685ce9c94462762c40c70278" kind="variable"><name>failUnknownCommand</name></member>
+    <member refid="structtext_1_1_diagnostics_1a299cde7a13f4eada0a8de35dbf454d4b" kind="variable"><name>failUnknownSession</name></member>
+    <member refid="structtext_1_1_diagnostics_1a0675b6fdccb1afc1f6380e6ffa68c689" kind="variable"><name>initialBreakResumed</name></member>
+    <member refid="structtext_1_1_diagnostics_1ae4fd24f7f7259a1fa979756d7e7c50e5" kind="variable"><name>launchReceived</name></member>
+    <member refid="structtext_1_1_diagnostics_1a827aaa176f42cf657dd2f4fbb14cdb8c" kind="variable"><name>moduleLoaded</name></member>
+    <member refid="structtext_1_1_diagnostics_1a4c1201c1875b5d34a57e097ad2cbac16" kind="variable"><name>modulePending</name></member>
+    <member refid="structtext_1_1_diagnostics_1a3c7d5dddb140d663bef48ad3776b91eb" kind="variable"><name>moduleReloaded</name></member>
+    <member refid="structtext_1_1_diagnostics_1a9aab551a0062a5577b557d3a1f3f6732" kind="variable"><name>pauseCompleted</name></member>
+    <member refid="structtext_1_1_diagnostics_1a27b2ede64111561b654134eb8fb6a1a6" kind="variable"><name>processAttached</name></member>
+    <member refid="structtext_1_1_diagnostics_1acc817e3112aca4ed59839cd517b5a96c" kind="variable"><name>processCreated</name></member>
+    <member refid="structtext_1_1_diagnostics_1aef22b5ad1f92c305d1b2cb2b5d28b5fa" kind="variable"><name>processesTerminated</name></member>
+    <member refid="structtext_1_1_diagnostics_1a38df6a8025dbafbca626a539ba1ae32c" kind="variable"><name>processExited</name></member>
+    <member refid="structtext_1_1_diagnostics_1a025c1af521689dd32a57d958454fccfa" kind="variable"><name>processInterrupted</name></member>
+    <member refid="structtext_1_1_diagnostics_1afa4100bed9763d71cd4e469cc0f25eca" kind="variable"><name>processLaunched</name></member>
+    <member refid="structtext_1_1_diagnostics_1a370eee8189cb11f23508fc1427e079ec" kind="variable"><name>processStarted</name></member>
+    <member refid="structtext_1_1_diagnostics_1ad74569a1f558dc19f8cb2ed29b66ac00" kind="variable"><name>sidecarDirectory</name></member>
+    <member refid="structtext_1_1_diagnostics_1ab00b6ea472d403f8e689921e1521c3ef" kind="variable"><name>sourcePathAppended</name></member>
+    <member refid="structtext_1_1_diagnostics_1a7bd8fa6b66a45d3240a14f8a66b89f43" kind="variable"><name>started</name></member>
+    <member refid="structtext_1_1_diagnostics_1aca664dbd743adc8fc32e120cc83a5fa4" kind="variable"><name>stepCompleted</name></member>
+    <member refid="structtext_1_1_diagnostics_1adb8103908ea989f2012061c4c2b16cb0" kind="variable"><name>symbolPathAppended</name></member>
+    <member refid="structtext_1_1_diagnostics_1a94803d996983ac9ac6417fa299e5e408" kind="variable"><name>symbolsReloaded</name></member>
+    <member refid="structtext_1_1_diagnostics_1a8b9d48efd94014e3bb00ff5ce4413b02" kind="variable"><name>targetExited</name></member>
+    <member refid="structtext_1_1_diagnostics_1af7d0ced4d1acae6e3431fc461dae9902" kind="variable"><name>terminated</name></member>
+    <member refid="structtext_1_1_diagnostics_1a12785dbd357e63f87fb78d55a8a9675d" kind="variable"><name>terminatedByException</name></member>
+    <member refid="structtext_1_1_diagnostics_1aa5ef23d51945fef6bdb06177466fe747" kind="variable"><name>terminatedByUnknown</name></member>
+    <member refid="structtext_1_1_diagnostics_1af75d6c9c9b0ee111b3019bbf8ebde624" kind="variable"><name>terminateTimedOut</name></member>
+    <member refid="structtext_1_1_diagnostics_1a4fbd19d17adfd853c8ab297cad3ac794" kind="variable"><name>unhandledException</name></member>
   </compound>
   <compound refid="classdebug_1_1_event_callbacks" kind="class"><name>debug::EventCallbacks</name>
-    <member refid="classdebug_1_1_event_callbacks_1a72793df67996cc3da682fb9b2fde4471" kind="function"><name>STDMETHOD_</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a22dafc139ec5e6b0729c08370d50fdfb" kind="function"><name>STDMETHOD_</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a9e6fefe242b068cd4317c5005fb2174b" kind="function"><name>QueryInterface</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1af20e2b9b120f323f4552f55e3902cd4d" kind="function"><name>GetInterestMask</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1af733324938bfd61f1199ae4896a719c8" kind="function"><name>Breakpoint</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1aef32a24e120836a6cb6da34f39a3fa6a" kind="function"><name>Exception</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1afec3d85563766979717b676ec3c2bbfa" kind="function"><name>CreateThread</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1ac3d9c55b970d3ac7bb7755fcf69b289a" kind="function"><name>ExitThread</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a413822966c447b5f87722b3e0aa5be0a" kind="function"><name>CreateProcess</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1ad35e8d11e029719ffe99c130b2219dd8" kind="function"><name>ExitProcess</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a658f76fa3f83a3784738b3da38f930dd" kind="function"><name>LoadModule</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a29ebb784233f0152eae24ab5655b5573" kind="function"><name>UnloadModule</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1aab0f7b83e2c9e1a318b68cb9202c6612" kind="function"><name>SystemError</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a1d2b155dcad0ec91f1d6a687dc86b23d" kind="function"><name>SessionStatus</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a3e011387931e6f7dd8c7b0a126f68260" kind="function"><name>ChangeDebuggeeState</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1ac0febd27da577e72f6b335c99cedfa0d" kind="function"><name>ChangeEngineState</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a3980117444c9d20a5c83f7b80966dfd6" kind="function"><name>ChangeSymbolState</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a415bbe28b0344d7eda4a4ad0aeed3e03" kind="function"><name>AddRef</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a67e49350ae2c43d597a692ebf347bc3f" kind="function"><name>Release</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1aea948dace17853fb50374cd83f6a3216" kind="function"><name>QueryInterface</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1aabfc1dc5cc191da52b2e9b30972c6286" kind="function"><name>GetInterestMask</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1ac02c50a34f8500e044560afa92efc6cb" kind="function"><name>Breakpoint</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a96ead16320ba94b8f040e68564c5e2f4" kind="function"><name>Exception</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a34a3413c11b429f2177c710dc62808c7" kind="function"><name>CreateThread</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a17487c8177971e9f4d1e39a345ecbd3f" kind="function"><name>ExitThread</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a4e81450a433595744f81bbedfbc66b90" kind="function"><name>CreateProcess</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1ad0b567581d7b33ffebdd402abd788623" kind="function"><name>ExitProcess</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1ac81921e484f7ddf83fd941c664ef8201" kind="function"><name>LoadModule</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1ae188391cb510895aed54cc3d88ede1bf" kind="function"><name>UnloadModule</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a934b0003a49e40eeaf59efb47bb0e6b8" kind="function"><name>SystemError</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a463fe1f056559c03da4bb42877d43514" kind="function"><name>SessionStatus</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1af3d0c4748dac01c787f7aac019adbb4f" kind="function"><name>ChangeDebuggeeState</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1ad7d3870483f375d8c58d653e16151195" kind="function"><name>ChangeEngineState</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a111f33ce93664cdd476484e9ef4bb21c" kind="function"><name>ChangeSymbolState</name></member>
     <member refid="classdebug_1_1_event_callbacks_1a18a737a0ccb8ddb808351d40273fff6f" kind="variable"><name>refCount</name></member>
     <member refid="classdebug_1_1_event_callbacks_1acd699a43499bbfe7020314de3c18fa34" kind="variable"><name>events</name></member>
-    <member refid="classdebug_1_1_event_callbacks_1a2e0df34d23c7673d0640aabbdcea8983" kind="function"><name>EventCallbacks</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a7c6fd85cd38ab8194cd294d17dfe5cca" kind="variable"><name>stepOutBreakpointEngineId</name></member>
+    <member refid="classdebug_1_1_event_callbacks_1a0d1556575804fd165e425bdf4a24b2f1" kind="function"><name>EventCallbacks</name></member>
   </compound>
   <compound refid="class_launcher" kind="class"><name>Launcher</name>
     <member refid="class_launcher_1acaefa076045ad11b8ccf653f7e807290" kind="variable"><name>failedLaunchExitCode</name></member>
     <member refid="class_launcher_1ab96a681023edfd37d0adf441ead2ffd2" kind="variable"><name>commFile</name></member>
     <member refid="class_launcher_1aa13596b3d1a32db680d27e12685c95a4" kind="variable"><name>launchTarget</name></member>
+    <member refid="class_launcher_1a6e42592ca5918971513a12cd96154a8a" kind="variable"><name>pipe</name></member>
     <member refid="class_launcher_1aae7877068a4f4f250f2203ea4c08369c" kind="variable"><name>readFifo</name></member>
     <member refid="class_launcher_1aec56ba36528c70c6cef907e3fe7b5d62" kind="function"><name>Launcher</name></member>
     <member refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kind="function"><name>run</name></member>
@@ -62,20 +126,19 @@
   </compound>
   <compound refid="classdebug_1_1_loader" kind="class"><name>debug::Loader</name>
     <member refid="classdebug_1_1_loader_1ad3b8ed8285fa9cb19a7f61aa40048916" kind="typedef"><name>DebugCreateFn</name></member>
-    <member refid="classdebug_1_1_loader_1a8a730cb0b007bf2f0f1b8ebc800cc3e6" kind="variable"><name>dbgengModule</name></member>
     <member refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" kind="variable"><name>debugCreateFn</name></member>
     <member refid="classdebug_1_1_loader_1ab7518ba453d253d36be0d44da562da60" kind="function"><name>Loader</name></member>
     <member refid="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389" kind="function"><name>~Loader</name></member>
-    <member refid="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" kind="function"><name>load</name></member>
-    <member refid="classdebug_1_1_loader_1a62ba00feaf2f23de7bfdf46767f2e493" kind="function"><name>createDebugClient</name></member>
+    <member refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" kind="function"><name>load</name></member>
+    <member refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" kind="function"><name>createDebugClient</name></member>
   </compound>
   <compound refid="classdebug_1_1_output_callbacks" kind="class"><name>debug::OutputCallbacks</name>
-    <member refid="classdebug_1_1_output_callbacks_1a6574743c1cfd29521d57e5d41b05e33d" kind="function"><name>STDMETHOD_</name></member>
-    <member refid="classdebug_1_1_output_callbacks_1af5bb09e7e08eb764720df17203c3d28d" kind="function"><name>STDMETHOD_</name></member>
-    <member refid="classdebug_1_1_output_callbacks_1a08cedc2fc792ef1771ce3b0f06db1ff4" kind="function"><name>QueryInterface</name></member>
-    <member refid="classdebug_1_1_output_callbacks_1a41ad0df26b14aea0d9093e9bcaa077be" kind="function"><name>Output</name></member>
-    <member refid="classdebug_1_1_output_callbacks_1a819712bcd7bfef73973ab8671cd90362" kind="function"><name>GetInterestMask</name></member>
-    <member refid="classdebug_1_1_output_callbacks_1a1caabfde7b221759b9df1690a072c5a9" kind="function"><name>Output2</name></member>
+    <member refid="classdebug_1_1_output_callbacks_1af9db24933e43dcdeb3303aaa1003b8a7" kind="function"><name>AddRef</name></member>
+    <member refid="classdebug_1_1_output_callbacks_1a30f8f34747097a7af7d720ed7f3b14e9" kind="function"><name>Release</name></member>
+    <member refid="classdebug_1_1_output_callbacks_1ae8ec1d39b891624fcc2167ce4210da01" kind="function"><name>QueryInterface</name></member>
+    <member refid="classdebug_1_1_output_callbacks_1ae7585eb0c1e5a6397ab1f78313179724" kind="function"><name>Output</name></member>
+    <member refid="classdebug_1_1_output_callbacks_1a7b53d1ebf9716fe903739326e6088578" kind="function"><name>GetInterestMask</name></member>
+    <member refid="classdebug_1_1_output_callbacks_1aadd3810605f6ea389591feeee73a026f" kind="function"><name>Output2</name></member>
     <member refid="classdebug_1_1_output_callbacks_1a45b9e75bb91dff19d9e99ea8ee9610c8" kind="variable"><name>refCount</name></member>
     <member refid="classdebug_1_1_output_callbacks_1a8efe487a35c6a568fdbdecfb72a17301" kind="variable"><name>events</name></member>
     <member refid="classdebug_1_1_output_callbacks_1a06b9a244c2a016c07937bd7fa6719d50" kind="function"><name>OutputCallbacks</name></member>
@@ -86,36 +149,38 @@
     <member refid="class_processor_1af1b24c3e9fa50af924be538680983ad1" kind="variable"><name>breakpointManager</name></member>
     <member refid="class_processor_1a2441c080ec1ac60ca277a4e1da1b78ce" kind="variable"><name>variableManager</name></member>
     <member refid="class_processor_1a7fc62190e15c16603d7d061db882e6e1" kind="variable"><name>stopManager</name></member>
-    <member refid="class_processor_1a05d0b39e296b1799cab6a5eb078bd650" kind="variable"><name>deferrals</name></member>
+    <member refid="class_processor_1a3ca2e12165a0b0987190e2fc859da1be" kind="variable"><name>deferrals</name></member>
     <member refid="class_processor_1a268d5b8aaeb31ea4dcfb285eded5384c" kind="variable"><name>requests</name></member>
-    <member refid="class_processor_1a92a765d1f219a5af637f7afc3505eebe" kind="variable"><name>commands</name></member>
-    <member refid="class_processor_1a1b04c923a56c96eed29ad58222cdcd8f" kind="variable"><name>cancellations</name></member>
-    <member refid="class_processor_1ac1b8d9af0bbceaacb0eb6ce79395ba03" kind="variable"><name>targetProgram</name></member>
+    <member refid="class_processor_1a099e601a8f92dedce43c3a04425e97ff" kind="variable"><name>commands</name></member>
     <member refid="class_processor_1ad7c06ff6b53f8112a542ca647f7d2992" kind="variable"><name>stdio</name></member>
     <member refid="class_processor_1a0548c4573a5f4eecbba047cafefe5ccc" kind="variable"><name>bufferSize</name></member>
     <member refid="class_processor_1a9033907cdf0a5a33a26bba31e65a3767" kind="variable"><name>terminateTimeoutMs</name></member>
     <member refid="class_processor_1a0980d11b27754a2e50690a24ee15e38e" kind="variable"><name>pollTimeoutMs</name></member>
     <member refid="class_processor_1a50c89dbf76a073f4fb491628258cf292" kind="function"><name>Processor</name></member>
     <member refid="class_processor_1a3d7c16d172be09d3bfb4df3519d21b31" kind="function"><name>~Processor</name></member>
-    <member refid="class_processor_1a8edea0d4e8ecf8a4ae02c9794ff654a8" kind="function"><name>prepare</name></member>
+    <member refid="class_processor_1ac09c72558a6d9d0249b4ce3a32050f74" kind="function"><name>prepare</name></member>
     <member refid="class_processor_1a379381665169c712bb1aea2433b5395f" kind="function"><name>releaseResources</name></member>
     <member refid="class_processor_1a6487194419302dd1602150479e2f0259" kind="function"><name>handleAsyncUpdate</name></member>
     <member refid="class_processor_1a4d5b69863bf9e8adaebef21f090421c0" kind="function"><name>process</name></member>
     <member refid="class_processor_1aa519050b3bc4dedaa3a81d51138cb25f" kind="function"><name>isPolling</name></member>
-    <member refid="class_processor_1a5429f57729737f7bd4c78a1c1d027c43" kind="function"><name>setAttachedState</name></member>
-    <member refid="class_processor_1a9799b1f73561ced0b3e287dc623d10e1" kind="function"><name>onCommand</name></member>
+    <member refid="class_processor_1a7a40e0d5540d674ae0e5a71d5030b74d" kind="function"><name>isTargetRunning</name></member>
+    <member refid="class_processor_1ab59f4e839e9c9b80ce274a21818650c3" kind="function"><name>getExecutionState</name></member>
+    <member refid="class_processor_1a88c9949ee131d446b2d5d02732e6401b" kind="function"><name>drainOutput</name></member>
+    <member refid="class_processor_1ae60ac5b18c6ffb489b7796b1836b979c" kind="function"><name>setCurrentThread</name></member>
+    <member refid="class_processor_1a18c2ad920308e0f381cc522401c49638" kind="function"><name>setAttachedState</name></member>
+    <member refid="class_processor_1a1da3cc94181a5ba57e6066a8152f3ff5" kind="function"><name>onCommand</name></member>
     <member refid="class_processor_1abb3695ba57fea2803c9dfcf37e7f6240" kind="function"><name>onRunInTerminal</name></member>
-    <member refid="class_processor_1af90b813821839e15e8321c4817c07bf9" kind="function"><name>onRequest</name></member>
-    <member refid="class_processor_1a951c31df848d400fb06e0cebcb1c55f9" kind="function"><name>isDeferred</name></member>
-    <member refid="class_processor_1af56ddffd93cd4c15a34f5cea21e46661" kind="function"><name>applyPendingRequests</name></member>
+    <member refid="class_processor_1a3eacc60f7a05b3df8c47122f59b93521" kind="function"><name>onRequest</name></member>
+    <member refid="class_processor_1add99303e8eed6f1cbd504c804f3f6de8" kind="function"><name>isDeferred</name></member>
+    <member refid="class_processor_1adb17c1c35274f85342982e5af68921df" kind="function"><name>drainPendingRequests</name></member>
     <member refid="class_processor_1a6daa1391fc141ac34d6ea84d8fe23f70" kind="function"><name>onPrepare</name></member>
     <member refid="class_processor_1a57d2c4aa25b0c6786bbce3eb3a78a4a8" kind="function"><name>onReleaseResources</name></member>
     <member refid="class_processor_1a6d7ec47dd2861b544d75ae323b74a04c" kind="function"><name>onInitialize</name></member>
     <member refid="class_processor_1aa886ddeb67c969bcaecb3e1844ab9f79" kind="function"><name>onLaunch</name></member>
-    <member refid="class_processor_1a19b0308783ff705964b758f71be78307" kind="function"><name>launchInConsole</name></member>
-    <member refid="class_processor_1ab36c8ed5d28dae3a0ebecd5c2afaa78c" kind="function"><name>launchInTerminal</name></member>
+    <member refid="class_processor_1a2111d9f613cf39a289478603279113fd" kind="function"><name>launchInConsole</name></member>
+    <member refid="class_processor_1a207dccb2adb946ae15a03bd12fba5b1d" kind="function"><name>launchInTerminal</name></member>
     <member refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" kind="function"><name>onAttach</name></member>
-    <member refid="class_processor_1a20d9c2e8a56e6c9c228f87c96d00fa29" kind="function"><name>addSearchPaths</name></member>
+    <member refid="class_processor_1a348f104691a6e4992d3a13ad92707cac" kind="function"><name>addSearchPaths</name></member>
     <member refid="class_processor_1a5ef207789c74afa70eb20f95ca575828" kind="function"><name>onConfigurationDone</name></member>
     <member refid="class_processor_1a42ea23066099c2f427fe5727a86999b2" kind="function"><name>onDisconnect</name></member>
     <member refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" kind="function"><name>onSetBreakpoints</name></member>
@@ -124,9 +189,7 @@
     <member refid="class_processor_1a2a6dfdbd60ed2e7984ff6695811de6f9" kind="function"><name>onScopes</name></member>
     <member refid="class_processor_1af27cd0ccd0080ce67fc335b824205832" kind="function"><name>onVariables</name></member>
     <member refid="class_processor_1ae1ecb162fa0f9c4cc71d53778f67883d" kind="function"><name>onContinue</name></member>
-    <member refid="class_processor_1afaefc4bb257610f38607543e26e6bc5a" kind="function"><name>onNext</name></member>
-    <member refid="class_processor_1a11e8b89e7970451e3ef3fa039c3c9ddb" kind="function"><name>onStepIn</name></member>
-    <member refid="class_processor_1ac50b3b5146b85ce94ab5207ce3fe9ec8" kind="function"><name>onStepOut</name></member>
+    <member refid="class_processor_1ac3100b77e22e193652d52ada32021604" kind="function"><name>onStep</name></member>
     <member refid="class_processor_1a60d424392ea9e7f45278c950fba13ad7" kind="function"><name>onPause</name></member>
     <member refid="class_processor_1abcc5411b7715d057a45415e526bfd7fe" kind="function"><name>onEvaluate</name></member>
     <member refid="class_processor_1aa69c050d1c22366ef2e99cf1e03e65b9" kind="function"><name>onExceptionInfo</name></member>
@@ -143,8 +206,8 @@
     <member refid="class_processor_1a616112bd8cbe927cec6426da3dc64d6d" kind="function"><name>getEndModeForExit</name></member>
     <member refid="class_processor_1aabc241f71309c79c1da916c072901043" kind="function"><name>getRequestSeq</name></member>
     <member refid="class_processor_1a77e66b27a4ca6bab97f8dc103ce38a2c" kind="function"><name>getNumber</name></member>
-    <member refid="class_processor_1a8884950b849cfdedf502c2a5e20f2dfb" kind="function"><name>getText</name></member>
-    <member refid="class_processor_1ab14f87880d6a5a02be8884e04b6658ba" kind="function"><name>appendLocalsScope</name></member>
+    <member refid="class_processor_1a05cad3d06b0120351e0fe183cbcfe2c8" kind="function"><name>getText</name></member>
+    <member refid="class_processor_1afbc18da326bb827cb3381b7cd6949014" kind="function"><name>appendLocalsScope</name></member>
     <member refid="class_processor_1aa7e2b89e392988b25f5b937972f47f2d" kind="function"><name>getArguments</name></member>
   </compound>
   <compound refid="classdebug_1_1_session" kind="class"><name>debug::Session</name>
@@ -154,20 +217,46 @@
     <member refid="classdebug_1_1_session_1a9c1c598bb9eda56fe8f0e0e5f6cb1813" kind="variable"><name>launcherBytes</name></member>
     <member refid="classdebug_1_1_session_1a4fd2c459e912284958dcc5fb0ff5bebf" kind="variable"><name>standardError</name></member>
     <member refid="classdebug_1_1_session_1a41501f4c1c2dbb8213a6acd40ae024b2" kind="variable"><name>standardErrorBytes</name></member>
+    <member refid="classdebug_1_1_session_1ab9e6dc23718a592e1b5ecd7ff60db4c3" kind="variable"><name>standardOutputBytes</name></member>
     <member refid="classdebug_1_1_session_1ab48af2cffc19ef5de40c1bbc4cf0388c" kind="variable"><name>launcherHandle</name></member>
+    <member refid="classdebug_1_1_session_1abb21adccd668d2241e821d24ed7b1d60" kind="variable"><name>didAttachHandle</name></member>
     <member refid="classdebug_1_1_session_1a5d25e42d0618126c9076797acf22fbd8" kind="variable"><name>standardErrorHandle</name></member>
+    <member refid="classdebug_1_1_session_1a68e809bd3a6ab7f69df935cc38b99d3a" kind="variable"><name>comInitialiser</name></member>
+    <member refid="classdebug_1_1_session_1a19c64b88c11f301d0b2dadf14ad9ecb2" kind="variable"><name>isWaiting</name></member>
+    <member refid="classdebug_1_1_session_1ab6e4dd27d0ec2edb12eaca9bb631b14f" kind="variable"><name>isWakePending</name></member>
+    <member refid="classdebug_1_1_session_1a5ba1b342b2cf43a15ec399cb1db8f14a" kind="variable"><name>standardOutput</name></member>
+    <member refid="classdebug_1_1_session_1acc6156e5d7eb75f8bb87e9fef4defbe6" kind="variable"><name>standardOutputPipe</name></member>
+    <member refid="classdebug_1_1_session_1a5370583b6d707a5642a375c1174aa6ce" kind="variable"><name>standardErrorPipe</name></member>
+    <member refid="classdebug_1_1_session_1a0c73e68fb0325d2de47b63d203a5caa4" kind="variable"><name>targetJob</name></member>
+    <member refid="classdebug_1_1_session_1ae611ec69f04c8fb41d2d10d2344426f9" kind="variable"><name>launcherPipe</name></member>
+    <member refid="classdebug_1_1_session_1ac815dc386c5faceafafd7c3b87a09499" kind="variable"><name>connectEvent</name></member>
+    <member refid="classdebug_1_1_session_1a4b6263aeb1aeaa1830d07fb485c1515a" kind="variable"><name>connectOverlapped</name></member>
+    <member refid="classdebug_1_1_session_1a216f389491514b1cca177ec0531b17bd" kind="variable"><name>connectSource</name></member>
+    <member refid="classdebug_1_1_session_1a90c000ef50fb7e7b2ac2ba232ca621dd" kind="variable"><name>loader</name></member>
+    <member refid="classdebug_1_1_session_1a2795a387a474356a686f4cdb5cffe1a4" kind="variable"><name>outputCallbacks</name></member>
+    <member refid="classdebug_1_1_session_1aace0ed0086f9491ebba55c67eeb9fd2e" kind="variable"><name>stepOutBreakpointEngineId</name></member>
+    <member refid="classdebug_1_1_session_1ac4ec87698f2b4317b12204f491d9d91d" kind="variable"><name>eventCallbacks</name></member>
+    <member refid="classdebug_1_1_session_1a2748c2d47d1647da69aefddcebc72352" kind="variable"><name>client</name></member>
+    <member refid="classdebug_1_1_session_1a26c084711fb30da1e207a62f548d6177" kind="variable"><name>control</name></member>
+    <member refid="classdebug_1_1_session_1a51b76a089ab7006c7e24b49006048625" kind="variable"><name>symbols</name></member>
+    <member refid="classdebug_1_1_session_1a2d60c776da83573f72dea84f0c81f2f8" kind="variable"><name>dataSpaces</name></member>
+    <member refid="classdebug_1_1_session_1a6c4b6155648b6d44381b1fb35e31ceb7" kind="variable"><name>systemObjects</name></member>
+    <member refid="classdebug_1_1_session_1a414d3bc8cbe4cbd371d5c484ac68b1c5" kind="variable"><name>cachedSymbolGroup</name></member>
+    <member refid="classdebug_1_1_session_1a0bd79a8d99f82d892b7e4b5792cbee04" kind="variable"><name>cachedFrameIndex</name></member>
+    <member refid="classdebug_1_1_session_1a962e0901d2fe5abbd27e466c0e9f5d96" kind="variable"><name>variables</name></member>
+    <member refid="classdebug_1_1_session_1a98a06ad389ccf51a20da706375a8990f" kind="variable"><name>unreportedThreadId</name></member>
+    <member refid="classdebug_1_1_session_1a32f0beceb6cd1d429385a1acd79649d6" kind="variable"><name>steppedBreakpointEngineId</name></member>
     <member refid="classdebug_1_1_session_1a922702df9f8dcd9fa5309289ed094198" kind="variable"><name>debugger</name></member>
     <member refid="classdebug_1_1_session_1a220e1b58a305fb7356bc036a985939d9" kind="variable"><name>listener</name></member>
     <member refid="classdebug_1_1_session_1a0f54d0f1673664de2ec62a342b93e35b" kind="variable"><name>broadcaster</name></member>
     <member refid="classdebug_1_1_session_1a38a1f0d34033a042845854f216b3a994" kind="variable"><name>target</name></member>
     <member refid="classdebug_1_1_session_1ae99dd46f3d5506b59110dfcf4c1ebb36" kind="variable"><name>process</name></member>
-    <member refid="classdebug_1_1_session_1abd8c2f389b2c71687b37402ed0a1ccfe" kind="variable"><name>cachedFrameVariables</name></member>
-    <member refid="classdebug_1_1_session_1a0bd79a8d99f82d892b7e4b5792cbee04" kind="variable"><name>cachedFrameIndex</name></member>
-    <member refid="classdebug_1_1_session_1a7e5ddceec0223930cf152a9e67f91fd6" kind="variable"><name>commFile</name></member>
-    <member refid="classdebug_1_1_session_1aca52e06e99143ed35e0ef40b5d01c5d1" kind="variable"><name>standardErrorFile</name></member>
+    <member refid="classdebug_1_1_session_1a580397f519c6242b09e8b4398ec693e6" kind="variable"><name>variables</name></member>
+    <member refid="classdebug_1_1_session_1a930a417183a32846175b53b470febc12" kind="variable"><name>commFile</name></member>
+    <member refid="classdebug_1_1_session_1ac0d35fd9eddbbd5bf66766b63f981627" kind="variable"><name>standardErrorFile</name></member>
     <member refid="classdebug_1_1_session_1ad92ef09b872c9227e38a6efdd4d8a837" kind="function"><name>Session</name></member>
     <member refid="classdebug_1_1_session_1a8753bb9dee966b7d39abc9b7237cd665" kind="function"><name>~Session</name></member>
-    <member refid="classdebug_1_1_session_1a6ffa2e4ee0e8de2ff6282ce0b9407642" kind="function"><name>initialize</name></member>
+    <member refid="classdebug_1_1_session_1a164524472670ed1d858884e9cfdba6bc" kind="function"><name>initialize</name></member>
     <member refid="classdebug_1_1_session_1a09add0ed7eafe397ff1812dd3fb68601" kind="function"><name>launch</name></member>
     <member refid="classdebug_1_1_session_1a982bdc7006835b27fef89682538155ac" kind="function"><name>createCommFile</name></member>
     <member refid="classdebug_1_1_session_1a0256ab4b53b6d1b4056adf934833d156" kind="function"><name>attach</name></member>
@@ -175,25 +264,23 @@
     <member refid="classdebug_1_1_session_1a4f8f6c065eb08299a27bd7e7aebbea63" kind="function"><name>pollEvents</name></member>
     <member refid="classdebug_1_1_session_1a46fe0c92fd2edc5251d39acf04b8ea34" kind="function"><name>shutdown</name></member>
     <member refid="classdebug_1_1_session_1af8ec527c933d6a3b512337ee80efc530" kind="function"><name>wake</name></member>
-    <member refid="classdebug_1_1_session_1a4498e4230a34dd3723f57a92801517c2" kind="function"><name>cancel</name></member>
-    <member refid="classdebug_1_1_session_1a3c9645d4da23d16897a45b18f0b30dc0" kind="function"><name>resetCancel</name></member>
-    <member refid="classdebug_1_1_session_1aa980c166c6c34e835ef5100e37ae901e" kind="function"><name>drainOutput</name></member>
+    <member refid="classdebug_1_1_session_1a1568207f1a3e9a59944a952fe278fdbd" kind="function"><name>sendOutput</name></member>
     <member refid="classdebug_1_1_session_1aea85a71c179cb2babbeffb17a34d50df" kind="function"><name>drainLauncherOutput</name></member>
     <member refid="classdebug_1_1_session_1a00245f416fba22c5bd673c0df8b85ecb" kind="function"><name>addBreakpoint</name></member>
-    <member refid="classdebug_1_1_session_1a6b574ad43691eedbe966a9722427e7b4" kind="function"><name>addBreakpointByLocation</name></member>
-    <member refid="classdebug_1_1_session_1a066eb66ab2b227b7e8ce6b1062e4d105" kind="function"><name>removeBreakpoint</name></member>
-    <member refid="classdebug_1_1_session_1a400fe52da5f07f0aea8294b1e7999da7" kind="function"><name>loadModuleSymbols</name></member>
-    <member refid="classdebug_1_1_session_1a2504936da63d0f76c0d9b77ba6948c57" kind="function"><name>forceReloadAllSymbols</name></member>
+    <member refid="classdebug_1_1_session_1a8dd3f5ecb0efc955e82261b511d9d0c8" kind="function"><name>addBreakpointByLocation</name></member>
+    <member refid="classdebug_1_1_session_1a287a27c8d746c3d90c3250be4368d21b" kind="function"><name>removeBreakpoint</name></member>
+    <member refid="classdebug_1_1_session_1a392b494980380ed32a056844b77842d4" kind="function"><name>loadModuleSymbols</name></member>
+    <member refid="classdebug_1_1_session_1a3b49aa3e94db8d1c628cc86d29b3f270" kind="function"><name>forceReloadAllSymbols</name></member>
     <member refid="classdebug_1_1_session_1a401d91f0d5879904f6c5bffeaee9b924" kind="function"><name>stepOver</name></member>
     <member refid="classdebug_1_1_session_1a756fef2e7094d63e493078142b41da6b" kind="function"><name>stepInto</name></member>
     <member refid="classdebug_1_1_session_1a25ed0420e8b12129a89856f4782dcc7d" kind="function"><name>stepOut</name></member>
-    <member refid="classdebug_1_1_session_1a40802e21c63e63c2bdfaa8b2857a78c4" kind="function"><name>interrupt</name></member>
-    <member refid="classdebug_1_1_session_1af2bdc5593be87d27425d76257a785fc1" kind="function"><name>terminateDebuggee</name></member>
+    <member refid="classdebug_1_1_session_1ae7c14c2cf1e95f21fbda76633fc49902" kind="function"><name>interrupt</name></member>
+    <member refid="classdebug_1_1_session_1a1e8cce9a3af4721294742910b4bc2374" kind="function"><name>terminateDebuggee</name></member>
     <member refid="classdebug_1_1_session_1a6444fd6ea12fe3773ac54485a0a5b4bf" kind="function"><name>appendSymbolPath</name></member>
     <member refid="classdebug_1_1_session_1a3df23340473026e37a3ff08560e313b4" kind="function"><name>appendSourcePath</name></member>
-    <member refid="classdebug_1_1_session_1a6523ae85d1b3e82d5e8dee19841208b9" kind="function"><name>appendStackFrames</name></member>
-    <member refid="classdebug_1_1_session_1a6f9a959a858c82c5e7eb9521cbd5bf03" kind="function"><name>applyToLocals</name></member>
-    <member refid="classdebug_1_1_session_1ac8a1055b08658beca0476b1a99eeae16" kind="function"><name>applyToVariableChildren</name></member>
+    <member refid="classdebug_1_1_session_1a75af003822a4433636948cd0f405d005" kind="function"><name>appendStackFrames</name></member>
+    <member refid="classdebug_1_1_session_1ac49c58cc8baf1758a7cd924c8333d99e" kind="function"><name>applyToLocals</name></member>
+    <member refid="classdebug_1_1_session_1a5ff48f3fe08a2b453287813a1894f097" kind="function"><name>applyToVariableChildren</name></member>
     <member refid="classdebug_1_1_session_1ac61df82a03a9392487c396b49da22de5" kind="function"><name>evaluateExpression</name></member>
     <member refid="classdebug_1_1_session_1a81e5c300dc2ecfc700b990c126fe6b62" kind="function"><name>appendThreads</name></member>
     <member refid="classdebug_1_1_session_1a6e6197c6b89133f5dcd6767cebbee6e9" kind="function"><name>getEventThreadSystemId</name></member>
@@ -201,79 +288,129 @@
     <member refid="classdebug_1_1_session_1a01eb6eb888c65d4dd30461363bafaf43" kind="function"><name>resetSymbolGroupCache</name></member>
     <member refid="classdebug_1_1_session_1ac566224c9cc9a902fdc6389820b5d07f" kind="function"><name>sendDidAttach</name></member>
     <member refid="classdebug_1_1_session_1a49143bfa071e7f4a6bd0f80e2c7dd541" kind="function"><name>attachLaunchTarget</name></member>
-    <member refid="classdebug_1_1_session_1aa6a84e59f8214e493cafedac1bc4a428" kind="function"><name>cacheFrameVariables</name></member>
+    <member refid="classdebug_1_1_session_1a488d7fb8114c4c7c0a1666921d3d47cc" kind="function"><name>closeCommFile</name></member>
+    <member refid="classdebug_1_1_session_1a544167d2b9d43ea2e922a0d46a282482" kind="function"><name>closeOutput</name></member>
+    <member refid="classdebug_1_1_session_1aa7a149df1bae1bdfc3e38987f977402e" kind="function"><name>getOrCreateSymbolGroup</name></member>
+    <member refid="classdebug_1_1_session_1a114f63db81877933b17fabb6d359b449" kind="function"><name>setScope</name></member>
+    <member refid="classdebug_1_1_session_1a6c7d99cb66d45d3ba1a39124388c287d" kind="function"><name>getBreakpointAtInstruction</name></member>
+    <member refid="classdebug_1_1_session_1a7b315b243323b1ba3f825fcdb5765f7c" kind="function"><name>disableBreakpointAtInstruction</name></member>
+    <member refid="classdebug_1_1_session_1a2967ab37bc8f3915f0aefcf3b8ad15fd" kind="function"><name>setEventThread</name></member>
+    <member refid="classdebug_1_1_session_1a24304607a52b00da8984b9f821afdb90" kind="function"><name>enableSteppedBreakpoint</name></member>
+    <member refid="classdebug_1_1_session_1a630428532c57bbf9966e23d424bb01d7" kind="function"><name>appendUnreportedThreads</name></member>
+    <member refid="classdebug_1_1_session_1abe3ab4bc966d4a01d5205342b801661d" kind="function"><name>appendStackFrame</name></member>
+    <member refid="classdebug_1_1_session_1a11a0597f5d739f4877248cbcfeb83d28" kind="function"><name>getThreadName</name></member>
+    <member refid="classdebug_1_1_session_1a027e80749592a07d5c2e72bfdae46eb1" kind="function"><name>getFrameName</name></member>
+    <member refid="classdebug_1_1_session_1aa3b31cb5c6777ee6d9e81bdd4a6bad0f" kind="function"><name>createDebugInterfaces</name></member>
+    <member refid="classdebug_1_1_session_1ac38a5d5569f6a3e2aa5d350ca4dcce40" kind="function"><name>setDebugInterfaces</name></member>
+    <member refid="classdebug_1_1_session_1a7e3aafe12f530e84426134a953e74eb7" kind="function"><name>launchCaptured</name></member>
+    <member refid="classdebug_1_1_session_1aa1c1b0298dd2cc678cbf7fb5a673c19e" kind="function"><name>openOutput</name></member>
+    <member refid="classdebug_1_1_session_1a82cc7572d7070455e7dca4e2d5d4e277" kind="function"><name>attachSuspended</name></member>
+    <member refid="classdebug_1_1_session_1af7119359ab27d77284dde9eea26cc62c" kind="function"><name>queueStepOutBreakpoint</name></member>
+    <member refid="classdebug_1_1_session_1af22efc3b4cf72cc3c532754e40da25ea" kind="function"><name>removeStepOutBreakpoint</name></member>
     <member refid="classdebug_1_1_session_1a83f7d1068d6d52de2ca049feeedfbdb5" kind="function"><name>appendStackFrame</name></member>
   </compound>
   <compound refid="class_session" kind="class"><name>Session</name>
-    <member refid="class_session_1accfc179ae3503a5962a7a5933819494c" kind="variable"><name>onResponse</name></member>
-    <member refid="class_session_1a895c00fa4423a46a356448d563cf70b8" kind="variable"><name>onToolError</name></member>
-    <member refid="class_session_1ab61af8f6303dfcd07234476c56a0214d" kind="variable"><name>onFailed</name></member>
+    <member refid="class_session_1a07c8fd55c9ba7f0321bef1d2c842fcae" kind="variable"><name>onResponse</name></member>
+    <member refid="class_session_1a61135520a1080463088bbf52bce811ab" kind="variable"><name>onToolError</name></member>
+    <member refid="class_session_1a384847a316b5f6453d9d12b918fb8858" kind="variable"><name>onExpired</name></member>
     <member refid="class_session_1aab33002afdb849efcd8e32a2e5322cdc" kind="variable"><name>bufferSize</name></member>
-    <member refid="class_session_1aa323cd88676fad2f9a5a1648571fc6b4" kind="variable"><name>maximumPeriodMilliseconds</name></member>
-    <member refid="class_session_1a77244fe048d6d9f5140a1bf92fa16ba7" kind="variable"><name>emptyArray</name></member>
-    <member refid="class_session_1a52953c7c70c696f28fbcda58589c1760" kind="variable"><name>row</name></member>
-    <member refid="class_session_1a62b0308f8ad9abfd8fa0f4f6102c1782" kind="variable"><name>eventsTree</name></member>
-    <member refid="class_session_1a880679f9971619426a09ee7fdf880537" kind="variable"><name>pendingTree</name></member>
-    <member refid="class_session_1a51fdb00145a3a7c0520405bb0aa48074" kind="variable"><name>numMessages</name></member>
-    <member refid="class_session_1a182ccca3748a3ca41d75479ef18bd7dd" kind="variable"><name>isOpen</name></member>
-    <member refid="class_session_1abc35c2aba85ba37055200777426f308e" kind="variable"><name>numMessagesAttachment</name></member>
-    <member refid="class_session_1a208da1ec2627d2f6dde53c682aae666c" kind="variable"><name>isOpenAttachment</name></member>
+    <member refid="class_session_1ad11b1c0201431d3815629faae651a11c" kind="variable"><name>closedDrainTimeoutMs</name></member>
+    <member refid="class_session_1a465d149579815185aa34bb963f4d5e21" kind="variable"><name>row</name></member>
+    <member refid="class_session_1a67c2476e6ec9180107024659803b9974" kind="variable"><name>eventsTree</name></member>
+    <member refid="class_session_1a981ffc2b2c255f940d3db6d00feb0871" kind="variable"><name>pendingTree</name></member>
+    <member refid="class_session_1a1945336aabca64b59dd7a0dd6b329b63" kind="variable"><name>parameters</name></member>
+    <member refid="class_session_1a5fb792e28a58514d3005b23bb2b79697" kind="variable"><name>numMessagesSlot</name></member>
+    <member refid="class_session_1a7d9fef232b725f15cc5a711b262ab15c" kind="variable"><name>isOpenSlot</name></member>
+    <member refid="class_session_1ad74cffb50688eb1b8ca31d1d219bc78f" kind="variable"><name>numMessagesAttachment</name></member>
+    <member refid="class_session_1a2fc055eb2f7aa685d9c9e75f987d81e1" kind="variable"><name>isOpenAttachment</name></member>
     <member refid="class_session_1ab72f2ba22dc1fd4ce563ab9278b3bb84" kind="variable"><name>client</name></member>
     <member refid="class_session_1a29d46012d895879a4c79a5c04bb2b9b2" kind="function"><name>Session</name></member>
     <member refid="class_session_1a0f31ff6c59ea04a520655cbc11cf63bc" kind="function"><name>~Session</name></member>
-    <member refid="class_session_1a69e3805d33cdd76d7d1e1515a00842f7" kind="function"><name>open</name></member>
-    <member refid="class_session_1a9417d27295e5f0f5fb5615d4442a28a9" kind="function"><name>startHandshake</name></member>
+    <member refid="class_session_1a33cb4289181dee89abb355594dcaaeac" kind="function"><name>open</name></member>
+    <member refid="class_session_1a295743018280ab932bde7edabf2c71ab" kind="function"><name>startHandshake</name></member>
     <member refid="class_session_1a2d9212dc3f633c592224887a34aa5726" kind="function"><name>send</name></member>
-    <member refid="class_session_1aa9b765cb864532c5e9c12448f4f2fb2e" kind="function"><name>requestEvents</name></member>
+    <member refid="class_session_1aa183e0937ce9a9c092d7818e1d4dffd2" kind="function"><name>requestEvents</name></member>
     <member refid="class_session_1a20527ed37c844d02506828de203cf642" kind="function"><name>cancelRequest</name></member>
-    <member refid="class_session_1ad54a071887745fd38ab79dae5eea4174" kind="function"><name>setPendingMessages</name></member>
-    <member refid="class_session_1ac6fba1afe7ddfc3f3d0134044217e75a" kind="function"><name>setClosed</name></member>
+    <member refid="class_session_1a10aac722017efe331bbd3e87e4f83e84" kind="function"><name>setPendingMessages</name></member>
+    <member refid="class_session_1ac4023f0d7bc60fc54cecac0f973f47d1" kind="function"><name>setClosed</name></member>
     <member refid="class_session_1a03a75d08255d54405cdd0b61b53b4cbe" kind="function"><name>timerCallback</name></member>
-    <member refid="class_session_1a96d7f76b49d08bc819de7557a28b41fd" kind="function"><name>sendRequest</name></member>
+    <member refid="class_session_1af6cb53a405a729071291220bfddeb6f3" kind="function"><name>sendRequest</name></member>
     <member refid="class_session_1af3972380fee2512c3385e7b8efa3871d" kind="function"><name>setMessage</name></member>
     <member refid="class_session_1a918524f66bafd0cbda4faac17fe0c6c8" kind="function"><name>setResponse</name></member>
     <member refid="class_session_1ae085fb0261c052ceb67d2f04d6ed9aea" kind="function"><name>getQueuedEventsJson</name></member>
+    <member refid="class_session_1a7e597d38beb2764c82416f445341050d" kind="function"><name>sendQueuedEvents</name></member>
     <member refid="class_session_1afe50431674e8733cf5e0cd8121e99824" kind="function"><name>appendObjectMembers</name></member>
     <member refid="class_session_1a66b2bf3c46f9e0de73e86608cb9b4621" kind="function"><name>getValueView</name></member>
   </compound>
   <compound refid="classdebug_1_1_stop_manager" kind="class"><name>debug::StopManager</name>
-    <member refid="classdebug_1_1_stop_manager_1a786cd3a0124b91df050bfb4d27f2f460" kind="variable"><name>stops</name></member>
-    <member refid="classdebug_1_1_stop_manager_1af20b0ab48a68af0c32f23554c2d01170" kind="variable"><name>lastLoadedImageName</name></member>
+    <member refid="classdebug_1_1_stop_manager_1af9632577887faf544e1443326a2e092d" kind="variable"><name>stops</name></member>
     <member refid="classdebug_1_1_stop_manager_1ad30b88281c80d287e1ab8cc5a791d649" kind="variable"><name>session</name></member>
     <member refid="classdebug_1_1_stop_manager_1a96fab0f2c2a02f01081083ecc2f2126d" kind="variable"><name>breakpointManager</name></member>
     <member refid="classdebug_1_1_stop_manager_1a591fce037dfaadedc01275ee38b4717e" kind="variable"><name>variableManager</name></member>
     <member refid="classdebug_1_1_stop_manager_1acd3c4e6e2ac25b936be690d01737cee9" kind="variable"><name>model</name></member>
     <member refid="classdebug_1_1_stop_manager_1a8c9af005a458cbe292d33ded2e5f9c65" kind="function"><name>StopManager</name></member>
-    <member refid="classdebug_1_1_stop_manager_1aaa8684490a3e26ceac1d93a49faa52e5" kind="function"><name>onStop</name></member>
+    <member refid="classdebug_1_1_stop_manager_1a1a96410b918262a57874810841013e9b" kind="function"><name>onStop</name></member>
+    <member refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" kind="function"><name>resumeExecution</name></member>
     <member refid="classdebug_1_1_stop_manager_1a6edd385a82ffc6225fb2afecf2836136" kind="function"><name>registerEvents</name></member>
-    <member refid="classdebug_1_1_stop_manager_1ae08c21fce7c751038ffe1682cc0c8082" kind="function"><name>drainInitialBreak</name></member>
+    <member refid="classdebug_1_1_stop_manager_1a19647bbdc27994d3e458188fad1e87ce" kind="function"><name>drainInitialBreak</name></member>
     <member refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" kind="function"><name>drainBreakpointHit</name></member>
     <member refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" kind="function"><name>drainStepCompleted</name></member>
     <member refid="classdebug_1_1_stop_manager_1ae491549724477f1c2457f0005f4e11e2" kind="function"><name>drainPauseCompleted</name></member>
     <member refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" kind="function"><name>drainModuleLoaded</name></member>
     <member refid="classdebug_1_1_stop_manager_1a573bbe1668776da7f0c144e90f3b0849" kind="function"><name>drainBreakIn</name></member>
     <member refid="classdebug_1_1_stop_manager_1a413712232ea415e6fb8fbcd989f3b4d0" kind="function"><name>drainExceptionStopped</name></member>
-    <member refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" kind="function"><name>resumeAfterInitialBreak</name></member>
-    <member refid="classdebug_1_1_stop_manager_1a11cf2cbc87df89b6ac71d2c9192cda02" kind="function"><name>resumeExecution</name></member>
+    <member refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" kind="function"><name>resumeAfterInitialBreak</name></member>
+  </compound>
+  <compound refid="structtext_1_1_tokens" kind="struct"><name>text::Tokens</name>
+    <member refid="structtext_1_1_tokens_1a661991ebd5f53d06a12c769962991063" kind="variable"><name>adapterName</name></member>
+    <member refid="structtext_1_1_tokens_1a6f3b0fe24e06ac537150c4c8cf6dcbcb" kind="variable"><name>addressPrefix</name></member>
+    <member refid="structtext_1_1_tokens_1ad5d1681eaedad98b52a755fbec369ea0" kind="variable"><name>argumentSeparator</name></member>
+    <member refid="structtext_1_1_tokens_1a0034e380dc4d9d1f6209a0d725febf01" kind="variable"><name>classPrefix</name></member>
+    <member refid="structtext_1_1_tokens_1a74c6c956a1c813563ec87f92c7cf2a03" kind="variable"><name>decimalPrefix</name></member>
+    <member refid="structtext_1_1_tokens_1a18f51da9b8cba4fe63e7ed86c2d3152d" kind="variable"><name>defaultFrameName</name></member>
+    <member refid="structtext_1_1_tokens_1a940a307307a775ba1c9a20d7a1c86bd1" kind="variable"><name>defaultThreadName</name></member>
+    <member refid="structtext_1_1_tokens_1a479e2bf6201dcea2c29ad452e56eef79" kind="variable"><name>digitSeparator</name></member>
+    <member refid="structtext_1_1_tokens_1a498df07e6d4a39149c1870042955460e" kind="variable"><name>emptyArray</name></member>
+    <member refid="structtext_1_1_tokens_1a7ed67e9fe459dc7478f96709f7bf0ff9" kind="variable"><name>emptyObject</name></member>
+    <member refid="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" kind="variable"><name>formatStringLine</name></member>
+    <member refid="structtext_1_1_tokens_1a13444b1ae251d14fa9db5d0acf4918b3" kind="variable"><name>formatStringPairLine</name></member>
+    <member refid="structtext_1_1_tokens_1a0db3975721f78d1d25ae9aa15b2c1833" kind="variable"><name>jamSentinel</name></member>
+    <member refid="structtext_1_1_tokens_1afa77db44cb6300dec2bad88f3af8f739" kind="variable"><name>jamStringType</name></member>
+    <member refid="structtext_1_1_tokens_1ae039273673d5cf215cbb4520d3ff48ad" kind="variable"><name>juceSentinel</name></member>
+    <member refid="structtext_1_1_tokens_1a3ba5dda4972509c4cdfe46b2eb24b3a4" kind="variable"><name>localsScope</name></member>
+    <member refid="structtext_1_1_tokens_1a7f6c9756247044c058ed8e71d4a6786d" kind="variable"><name>noName</name></member>
+    <member refid="structtext_1_1_tokens_1a10eee979d61d1443b98d19d614a7eb6b" kind="variable"><name>numBytesSuffix</name></member>
+    <member refid="structtext_1_1_tokens_1a0cc6bf31eca75d811a5a26cb86e6599e" kind="variable"><name>numElementsPrefix</name></member>
+    <member refid="structtext_1_1_tokens_1a281b08168c71881e8e1af15ecded9927" kind="variable"><name>pointerSuffix</name></member>
+    <member refid="structtext_1_1_tokens_1ac2e86f6986808b0dc830c25cbbce598e" kind="variable"><name>processIdPrefix</name></member>
+    <member refid="structtext_1_1_tokens_1a72cf920364dddcf1cf8b91bf5162ed70" kind="variable"><name>readMode</name></member>
+    <member refid="structtext_1_1_tokens_1acf255261d7198ba9e47da3f0d7907d73" kind="variable"><name>reloadAllCommand</name></member>
+    <member refid="structtext_1_1_tokens_1a6d30d7f036d7dfe95d9f2630f93eb09e" kind="variable"><name>sourceMapCommand</name></member>
+    <member refid="structtext_1_1_tokens_1aec189cd74a03b045f894ffa3c10f9e19" kind="variable"><name>stepOutCommand</name></member>
+    <member refid="structtext_1_1_tokens_1a3023de8f589eb88a759eddd06a054b21" kind="variable"><name>stopOnExecVariable</name></member>
+    <member refid="structtext_1_1_tokens_1aa76b9db76344a689f195e5f295783e1c" kind="variable"><name>stringType</name></member>
+    <member refid="structtext_1_1_tokens_1afacb3ed2d75794be2253266fa03f6f21" kind="variable"><name>structPrefix</name></member>
+    <member refid="structtext_1_1_tokens_1a04010eda201a88620125e7ee8779714c" kind="variable"><name>symbolFilePathsCommand</name></member>
+    <member refid="structtext_1_1_tokens_1aa31c53f5b57274e705aded3fa040340c" kind="variable"><name>symbolServerPath</name></member>
+    <member refid="structtext_1_1_tokens_1a90777c2fe1cc71c79b53284070c72eff" kind="variable"><name>unavailableValue</name></member>
+    <member refid="structtext_1_1_tokens_1a9eed8bf37d05df63f6748452f985bcff" kind="variable"><name>uniquePointerType</name></member>
+    <member refid="structtext_1_1_tokens_1a46d42f1e623689c9d266b7da522a2fc8" kind="variable"><name>vectorType</name></member>
   </compound>
   <compound refid="class_tool_server" kind="class"><name>ToolServer</name>
     <member refid="class_tool_server_1adfc3b32dd76b39f3ea9ccf17b2f408d9" kind="variable"><name>model</name></member>
     <member refid="class_tool_server_1a8c7c8300bffeecee023693f36d7ce2e7" kind="variable"><name>server</name></member>
     <member refid="class_tool_server_1a369bd7c78c821f447e1d069675cba3a4" kind="variable"><name>sessions</name></member>
+    <member refid="class_tool_server_1ae22278ecb64ac8540ba71b0b0e28a336" kind="variable"><name>closedSessions</name></member>
     <member refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" kind="function"><name>ToolServer</name></member>
     <member refid="class_tool_server_1a3cfbb1835d9962d3b70963a4104ed339" kind="function"><name>~ToolServer</name></member>
-    <member refid="class_tool_server_1a31af82354bf12fa6d3a41782429fa064" kind="function"><name>getApplicationName</name></member>
-    <member refid="class_tool_server_1a1b55a008966cef238db44bc598a9d265" kind="function"><name>getApplicationVersion</name></member>
-    <member refid="class_tool_server_1af43b0e57a737a5674afa04d5d9360e5f" kind="function"><name>moreThanOneInstanceAllowed</name></member>
-    <member refid="class_tool_server_1a4af67ca9c5072cdc5be506aa92c03c6c" kind="function"><name>initialise</name></member>
+    <member refid="class_tool_server_1ac379b0e04a82ed421dc6be317789d555" kind="function"><name>getApplicationName</name></member>
+    <member refid="class_tool_server_1a832d159894d1edd7cd08f1a26cb0d882" kind="function"><name>getApplicationVersion</name></member>
+    <member refid="class_tool_server_1a888b138eac3df6b4fca9121822c63a79" kind="function"><name>initialise</name></member>
     <member refid="class_tool_server_1a67dfc9edb1a9f5281909593b081771fe" kind="function"><name>shutdown</name></member>
-    <member refid="class_tool_server_1aa299599f820fa8446a1436f1fe3b19cf" kind="function"><name>anotherInstanceStarted</name></member>
-    <member refid="class_tool_server_1a8b5d6f747e68809ff4f242232e5294d3" kind="function"><name>systemRequestedQuit</name></member>
-    <member refid="class_tool_server_1a1d4d56a6a9d996a22275de87f8d2ad16" kind="function"><name>suspended</name></member>
-    <member refid="class_tool_server_1adf52b030d2835bd4b593fcad5f4b8389" kind="function"><name>resumed</name></member>
-    <member refid="class_tool_server_1a1ed4198ef4a64aa94d268aceb7353406" kind="function"><name>unhandledException</name></member>
-    <member refid="class_tool_server_1ad3c7f1c07437d5bcb8c9dba5c37e8fcf" kind="function"><name>valueTreePropertyChanged</name></member>
-    <member refid="class_tool_server_1ac1496ae526514db2cc76913841ca880e" kind="function"><name>startSession</name></member>
+    <member refid="class_tool_server_1a63ccd8cbc5e41e3c7271333d7aa1d766" kind="function"><name>propertyChanged</name></member>
+    <member refid="class_tool_server_1a62f8578c963ebb3ff5fe1f96d055f6e4" kind="function"><name>handleAsyncUpdate</name></member>
+    <member refid="class_tool_server_1a42fbbf852b266e7b32ec30518159e0ac" kind="function"><name>closeSession</name></member>
+    <member refid="class_tool_server_1a0ecb0dbc098d1aa1006141b276409f72" kind="function"><name>startSession</name></member>
     <member refid="class_tool_server_1abbab94dfb29cb3b99390918baf7b7655" kind="function"><name>sendToSession</name></member>
     <member refid="class_tool_server_1ae044f7206416c56aeb73f1fa821265dd" kind="function"><name>requestSessionEvents</name></member>
     <member refid="class_tool_server_1aea4385be3c42bf114902963bca8d5b07" kind="function"><name>sendUnknownSessionError</name></member>
@@ -281,38 +418,26 @@
   <compound refid="classdebug_1_1_variable_manager" kind="class"><name>debug::VariableManager</name>
     <member refid="classdebug_1_1_variable_manager_1a0c5aeb58dd5196e230a3c954ec036e84" kind="variable"><name>session</name></member>
     <member refid="classdebug_1_1_variable_manager_1a107152bcc6766e61c27b707ea7959109" kind="variable"><name>nextVariablesRef</name></member>
-    <member refid="classdebug_1_1_variable_manager_1a658ab9500c7bbf4619622a180ee71864" kind="variable"><name>variablesRefMap</name></member>
+    <member refid="classdebug_1_1_variable_manager_1aea96ebdf5d3f00ef611840f39efaf60b" kind="variable"><name>variablesRefMap</name></member>
     <member refid="classdebug_1_1_variable_manager_1a56a358497bb674b37378e987ba944763" kind="variable"><name>nextFrameId</name></member>
-    <member refid="classdebug_1_1_variable_manager_1a5a7a240eb0ab98f087df0bcdac9ecc1d" kind="variable"><name>frameIdMap</name></member>
-    <member refid="classdebug_1_1_variable_manager_1adf8000c5c942649ff1c38f120f699212" kind="variable"><name>lastScopesThreadId</name></member>
+    <member refid="classdebug_1_1_variable_manager_1a22b70fbc9444cd901954d70caaf4011c" kind="variable"><name>frameIdMap</name></member>
     <member refid="classdebug_1_1_variable_manager_1a68d6afe6448ab27765bdba2d305d4ed8" kind="function"><name>VariableManager</name></member>
     <member refid="classdebug_1_1_variable_manager_1a6fdc0dccd77a2594503c6c86c7e5989c" kind="function"><name>resetVariablesState</name></member>
     <member refid="classdebug_1_1_variable_manager_1a2f5d0d100b4b20dea334e82b7be7286c" kind="function"><name>onStackTrace</name></member>
     <member refid="classdebug_1_1_variable_manager_1a3ef1621d5a704e5255a2094e800cf36f" kind="function"><name>onScopes</name></member>
     <member refid="classdebug_1_1_variable_manager_1abc03340437b7192ad7fb1c2a0054cbc4" kind="function"><name>onVariables</name></member>
     <member refid="classdebug_1_1_variable_manager_1afb5fdaf8c1eb869e54d7f33644cd3439" kind="function"><name>selectFrameFromId</name></member>
-    <member refid="classdebug_1_1_variable_manager_1ab86ee1821d4112c61a7b3bcba7be7ac3" kind="function"><name>appendVariables</name></member>
-    <member refid="classdebug_1_1_variable_manager_1acae3ef76bebcd1fca4d47797def8873b" kind="function"><name>appendVariable</name></member>
+    <member refid="classdebug_1_1_variable_manager_1aa747690a9e5818bc6d2e779eea53b160" kind="function"><name>appendVariable</name></member>
   </compound>
   <compound refid="class_whatdbg" kind="class"><name>Whatdbg</name>
     <member refid="class_whatdbg_1ab36938a78f24cd1f670d70bd76f18273" kind="variable"><name>model</name></member>
     <member refid="class_whatdbg_1aa4bc72ff3073566ee8559b68935c9649" kind="variable"><name>processor</name></member>
-    <member refid="class_whatdbg_1a9c9595681276ce278548953093c28694" kind="variable"><name>events</name></member>
-    <member refid="class_whatdbg_1a539d7d54e4422db6892e131a5c72075b" kind="variable"><name>isRunningAttachment</name></member>
+    <member refid="class_whatdbg_1aead98a36e2322510f8e5c68fd47d3c43" kind="variable"><name>isRunningAttachment</name></member>
     <member refid="class_whatdbg_1a3437440814122d96c40b764cab8f528a" kind="function"><name>Whatdbg</name></member>
-    <member refid="class_whatdbg_1a68628d77ef7d84412d44801d9628d792" kind="function"><name>~Whatdbg</name></member>
-    <member refid="class_whatdbg_1a6e397a1e3cf8f439fcace6f60215afb3" kind="function"><name>getApplicationName</name></member>
-    <member refid="class_whatdbg_1a52beab0e95094c8973145809c53213b8" kind="function"><name>getApplicationVersion</name></member>
-    <member refid="class_whatdbg_1a734f8e782ff7278629baef3319066682" kind="function"><name>moreThanOneInstanceAllowed</name></member>
-    <member refid="class_whatdbg_1a33d312004e22a30ebecf90f442d9263c" kind="function"><name>initialise</name></member>
+    <member refid="class_whatdbg_1a1755f20a56e513453a9d3c9ceae0669f" kind="function"><name>getApplicationName</name></member>
+    <member refid="class_whatdbg_1aa68216f5c8ed337b7e34d45e590592c7" kind="function"><name>getApplicationVersion</name></member>
+    <member refid="class_whatdbg_1a06c351006f65e660e659b3b198f5a380" kind="function"><name>initialise</name></member>
     <member refid="class_whatdbg_1a26962dadafd58a936a9529799cdfb501" kind="function"><name>shutdown</name></member>
-    <member refid="class_whatdbg_1abfbf0e8be70b1d12e853465a0d577f8f" kind="function"><name>anotherInstanceStarted</name></member>
-    <member refid="class_whatdbg_1a44b7a301df6a4d1fc3b1a8fdc295d42a" kind="function"><name>systemRequestedQuit</name></member>
-    <member refid="class_whatdbg_1a461635937700120e6ab90679c0883295" kind="function"><name>suspended</name></member>
-    <member refid="class_whatdbg_1afd58c6c556edc63bcda7406884e4deda" kind="function"><name>resumed</name></member>
-    <member refid="class_whatdbg_1a32283d644fe029eab8fc50e40c648dff" kind="function"><name>unhandledException</name></member>
-    <member refid="class_whatdbg_1a8a13695fc4232cd076089383a4d2ca5c" kind="function"><name>valueTreePropertyChanged</name></member>
-    <member refid="class_whatdbg_1ad2abd312b4a7640e66f8ed8c6bf706c7" kind="function"><name>registerEvents</name></member>
   </compound>
   <compound refid="class_w_h_a_t_d_b_g_model" kind="class"><name>WHATDBGModel</name>
     <member refid="class_w_h_a_t_d_b_g_model_1a95aa2a9387a1802a78861ca72e38e9f3" kind="variable"><name>sessionTag</name></member>
@@ -320,11 +445,12 @@
     <member refid="class_w_h_a_t_d_b_g_model_1a593ae2a36b251c5ecbff845694c90874" kind="function"><name>WHATDBGModel</name></member>
   </compound>
   <compound refid="namespacedap" kind="namespace"><name>dap</name>
+    <member refid="namespacedap_1a1ec0474d54dbd7b7adb6e2a532618cdc" kind="variable"><name>internalSeq</name></member>
     <member refid="namespacedap_1af10c2d4840bf9d2bd4bf68a1cf61b623" kind="function"><name>nextSeq</name></member>
-    <member refid="namespacedap_1a935541c90556035b38e6970ee88844f2" kind="function"><name>appendMessageMembers</name></member>
+    <member refid="namespacedap_1a5f1248c0877925be45a60ff06b5cc2cd" kind="function"><name>appendMessageMembers</name></member>
     <member refid="namespacedap_1a5ef979efacc9bb29757af30291daf539" kind="function"><name>appendResponseMembers</name></member>
     <member refid="namespacedap_1a3d9204a932c8fd91c8676f1def92962c" kind="function"><name>appendEventMembers</name></member>
-    <member refid="namespacedap_1a9c1fb04bd22f746b2e6cfeb7702c00f3" kind="function"><name>appendRequestMembers</name></member>
+    <member refid="namespacedap_1a662a2e81e0ea23fded3fbad73f1c0996" kind="function"><name>appendRequestMembers</name></member>
     <member refid="namespacedap_1a7c7d6f973f7ef0578dfc27de395456f2" kind="function"><name>appendResponse</name></member>
     <member refid="namespacedap_1a66e440c72b2e6732350ae9f9a566e5d6" kind="function"><name>appendErrorResponse</name></member>
     <member refid="namespacedap_1a706ded1b8cbdf58e8e5f7d31ea8aef89" kind="function"><name>appendEvent</name></member>
@@ -332,16 +458,16 @@
     <member refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" kind="function"><name>appendBreakpointChangedEvent</name></member>
     <member refid="namespacedap_1ab6fb08cb100704b64ac678d09bf4022f" kind="function"><name>appendSource</name></member>
     <member refid="namespacedap_1af23d077efbf0f28c7a63b5d4bc199584" kind="function"><name>appendCapabilities</name></member>
-    <member refid="namespacedap_1ae3a46b12fc0dd3ff0dd2c07c6f898fa0" kind="function"><name>appendRunInTerminalArguments</name></member>
-    <member refid="namespacedap_1a00fc18f39953047c6254042e3eba02b2" kind="function"><name>getStoppedEvent</name></member>
-    <member refid="namespacedap_1a5da53c8fb40e090a02e0748d8afccf11" kind="function"><name>getExceptionDescription</name></member>
-    <member refid="namespacedap_1a4e3d8ee08677431e5578a2887297a017" kind="function"><name>getExceptionStoppedEvent</name></member>
+    <member refid="namespacedap_1ac35cffcad59575daccc3b994ed7c670c" kind="function"><name>appendRunInTerminalArguments</name></member>
+    <member refid="namespacedap_1a7e063870dd9be407dbe8a26469f0e27b" kind="function"><name>getStoppedEvent</name></member>
+    <member refid="namespacedap_1a337e3aa4c1c0054f2f465251794fa23e" kind="function"><name>getExceptionDescription</name></member>
+    <member refid="namespacedap_1a3c346fd48b14e9a3ee4c32736a905446" kind="function"><name>getExceptionStoppedEvent</name></member>
     <member refid="namespacedap_1a3da32d4f419927d1f3896c7346c91f22" kind="function"><name>getExceptionOutputEvent</name></member>
     <member refid="namespacedap_1a2ee1697fbfbdd60288ec9bb4ba30f5be" kind="function"><name>getProcessEvent</name></member>
     <member refid="namespacedap_1aa7f15c25db991589eb94ac841d3aa92c" kind="function"><name>getOutputEvent</name></member>
     <member refid="namespacedap_1a5d87a0f56b0772c2956eb9914909e7f1" kind="function"><name>appendResponse</name></member>
     <member refid="namespacedap_1a0a78c68c92c57e5612403fdf5d04e54c" kind="function"><name>appendEvent</name></member>
-    <member refid="namespacedap_1a1d8d75d6d3819950a3e57fc26c810f69" kind="function"><name>appendRequest</name></member>
+    <member refid="namespacedap_1a03bda8a453dd74d4423fb688de2991cc" kind="function"><name>appendRequest</name></member>
     <member refid="namespacedap_1a026ee303448d3d1778a79fc03e223438" kind="function"><name>getRequest</name></member>
   </compound>
   <compound refid="namespacedebug" kind="namespace"><name>debug</name>
@@ -364,46 +490,272 @@
     <member refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" kind="enumvalue"><name>pause</name></member>
     <member refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" kind="enumvalue"><name>exception</name></member>
     <member refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" kind="enumvalue"><name>breakIn</name></member>
-    <member refid="namespacedebug_1aee0526408c2ffc82c78a9e7ed793c19e" kind="typedef"><name>BreakpointLocation</name></member>
-    <member refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kind="typedef"><name>Events</name></member>
+    <member refid="namespacedebug_1a4f9ca46f7fb4d11ae4b9f4d39415efd8" kind="typedef"><name>BreakpointLocation</name></member>
+    <member refid="namespacedebug_1a16676d5985db351061eea2a67d2dadab" kind="typedef"><name>Events</name></member>
+    <member refid="namespacedebug_1abd531f9653d64266d3c786baf879599f" kind="variable"><name>outputPipeSize</name></member>
     <member refid="namespacedebug_1a843227e19ef74b48d7cbb77acd10a09d" kind="variable"><name>stdioReadBufferSize</name></member>
     <member refid="namespacedebug_1a96e6155ab83215a136891405e91e92c0" kind="variable"><name>allEventsMask</name></member>
     <member refid="namespacedebug_1ab0a6e6add77bf779720e6bd1a359a87c" kind="variable"><name>wakeEventMask</name></member>
     <member refid="namespacedebug_1aaa0f604f43df5fdc671d741f03aa5e7b" kind="variable"><name>commFileBufferSize</name></member>
-    <member refid="namespacedebug_1a5b5f90069d08b7599b5af986d92889d6" kind="variable"><name>maxStackFrames</name></member>
+    <member refid="namespacedebug_1a7afe76b510bb64b832d226a9a971162f" kind="variable"><name>localsSymbolIndex</name></member>
     <member refid="namespacedebug_1a11f94586221f8111c58282c457f02101" kind="function"><name>normalizePath</name></member>
     <member refid="namespacedebug_1a6bbd4cc7b9ff3271c7b426c2f2e656d9" kind="function"><name>shouldSkipSymbol</name></member>
-    <member refid="namespacedebug_1a68f4bdcc5ecea4f23da7fab1d42765a9" kind="function"><name>parseHexAddress</name></member>
+    <member refid="namespacedebug_1a560d9b874eb5e66a05f053f27efca2a6" kind="function"><name>isTypeNamed</name></member>
+    <member refid="namespacedebug_1a4ca335768145882d7b76db160e7e64b4" kind="function"><name>formatSymbolValue</name></member>
+    <member refid="namespacedebug_1aee83c737f7c86eddfcd15ec017284940" kind="function"><name>prettyPrint</name></member>
     <member refid="namespacedebug_1a2b1ce48576dce9523e5289dbf7fedb18" kind="function"><name>prettyPrint</name></member>
+    <member refid="namespacedebug_1a855a70fa981fb27c42ed2ec6b66c982b" kind="function"><name>sendPipeText</name></member>
+    <member refid="namespacedebug_1ad6753ec06a3ae163382a7d84ca3ba07e" kind="function"><name>getNativePath</name></member>
+    <member refid="namespacedebug_1acb60841326c3f0a7bb7f3981e4da5b20" kind="function"><name>getThreadContext</name></member>
+    <member refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" kind="function"><name>getExceptionName</name></member>
+    <member refid="namespacedebug_1a8b14e4b009f0e5767073a14d2e109232" kind="function"><name>getContextStackTrace</name></member>
+    <member refid="namespacedebug_1a8cd9821fd0c3362e645ec20944e3ed2f" kind="function"><name>getOutputPipeName</name></member>
+    <member refid="namespacedebug_1af8c18f8410ddccf8daafb173df5f2328" kind="function"><name>createPipe</name></member>
+    <member refid="namespacedebug_1a3efb0375492768ef05eb3e6b547e4614" kind="function"><name>getCommPipeName</name></member>
+    <member refid="namespacedebug_1a6092cc3676fb3de50a02a6f0539981d9" kind="function"><name>createPipeClient</name></member>
+    <member refid="namespacedebug_1a6df5f76e63610b0fd5f926525b491546" kind="function"><name>getHandleAttributeList</name></member>
+    <member refid="namespacedebug_1a8aeb200c14b6b7a1d9c85f634c9eb566" kind="function"><name>createSuspendedProcess</name></member>
+    <member refid="namespacedebug_1a8bc0704a1b15d7d98f0d6a26cb36ddf9" kind="function"><name>createTargetJob</name></member>
+    <member refid="namespacedebug_1aa976ee3e7d36fda46e83aa9fd4940328" kind="function"><name>getDefaultThreadName</name></member>
+    <member refid="namespacedebug_1a3f4c032cee4e2ba14941ed54cd53f37e" kind="function"><name>appendThread</name></member>
+    <member refid="namespacedebug_1a4adcb9be20bc69cb7dd33be8543fb905" kind="function"><name>getSymbolTypeName</name></member>
+    <member refid="namespacedebug_1aa4bbe7602cfbb4aebc2a3455a837bad5" kind="function"><name>getSymbolValue</name></member>
+    <member refid="namespacedebug_1a5bc118a34b71bcbfb8f473c69212322f" kind="function"><name>findVariable</name></member>
+    <member refid="namespacedebug_1a3ebe10d82ea47ed1944477cb1f474fb1" kind="function"><name>expandVariable</name></member>
+    <member refid="namespacedebug_1a7b472e2adb00fd3fd60257f99971ed91" kind="function"><name>applyToSymbols</name></member>
     <member refid="namespacedebug_1a2e6be9ae21fb797cc0f1f00e3fcf90fb" kind="function"><name>onBreakpointStop</name></member>
     <member refid="namespacedebug_1ab801ce744621ea694d3d0ea32ea65396" kind="function"><name>onStepStop</name></member>
     <member refid="namespacedebug_1a4b4411b81b81a2aa8d7ea83e6dfddb9d" kind="function"><name>onInterruptStop</name></member>
     <member refid="namespacedebug_1a21296221342fed577c18ddbe741fa44d" kind="function"><name>onSignalStop</name></member>
     <member refid="namespacedebug_1a9652a8e4d4e6a794228ec2a9eabe2161" kind="function"><name>onExceptionStop</name></member>
-    <member refid="namespacedebug_1aa9ddd2d513c873736fd7cd93cb5f0c2f" kind="function"><name>drainProcessStdio</name></member>
+    <member refid="namespacedebug_1a17151f752342c3caeb5401521c625829" kind="function"><name>getView</name></member>
     <member refid="namespacedebug_1a7e36feaf4dfb9935470b3dec0e2474f9" kind="function"><name>onStopReason</name></member>
-    <member refid="namespacedebug_1a5b34e5dc08f5d482967f36c819a0213c" kind="function"><name>onProcessStateStopped</name></member>
-    <member refid="namespacedebug_1ae3a853e11719527b9f16a798689814eb" kind="function"><name>onProcessStateExited</name></member>
-    <member refid="namespacedebug_1abb112a9371b352c87b37197fb1d2f591" kind="function"><name>onProcessStateRunning</name></member>
-    <member refid="namespacedebug_1a043fa7438529aa581e5e62300f1cef41" kind="function"><name>onProcessEvent</name></member>
+    <member refid="namespacedebug_1ada201c486665fe9c731fa588da584b01" kind="function"><name>onProcessStateStopped</name></member>
+    <member refid="namespacedebug_1a3011e05a96315abeac87468fd88e0063" kind="function"><name>onProcessStateExited</name></member>
+    <member refid="namespacedebug_1a59442eefd07d32637baa1ca714b4f14d" kind="function"><name>onProcessStateRunning</name></member>
+    <member refid="namespacedebug_1aff1382d783848b74298802efd9533937" kind="function"><name>onProcessEvent</name></member>
     <member refid="namespacedebug_1a27b0e00372dec0855774d4ac0eba3c10" kind="function"><name>onBreakpointEvent</name></member>
-    <member refid="namespacedebug_1acd0bfcd07f3164b8dd0db830ff0f63f5" kind="function"><name>getDidAttachFile</name></member>
-    <member refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" kind="function"><name>getExceptionName</name></member>
+    <member refid="namespacedebug_1af8d6709f1deb505363471ec040587913" kind="function"><name>getDidAttachFile</name></member>
     <member refid="namespacedebug_1a7f9437c77a903e582f1c4a386221e3f5" kind="function"><name>getDisplayValue</name></member>
-    <member refid="namespacedebug_1a947d5d383ffb942c8451035af8076383" kind="function"><name>applyToVariable</name></member>
-    <member refid="namespacedebug_1aee7d39780cf10f0f43910031512bf834" kind="function"><name>prettyPrintJuceString</name></member>
-    <member refid="namespacedebug_1a78f06b840da614ad06a1e996ea73404b" kind="function"><name>prettyPrintUniquePtr</name></member>
+    <member refid="namespacedebug_1a1cb242b1750e4a34d002d960ba82ebc0" kind="function"><name>applyToVariable</name></member>
+    <member refid="namespacedebug_1a1791bf045aab72be4266ab0b1cab2217" kind="function"><name>parseHexAddress</name></member>
+    <member refid="namespacedebug_1a2317ed62b17767171a3ce04112798aa6" kind="function"><name>stripDecimalPrefix</name></member>
+    <member refid="namespacedebug_1a6900371804b91d66e630ab3dd59c38e8" kind="function"><name>readTargetString</name></member>
+    <member refid="namespacedebug_1a158e586d5ab493d0d3a8a7f300ea765a" kind="function"><name>findChildByName</name></member>
+    <member refid="namespacedebug_1a60a8c9a074a104771056a14bf4712daf" kind="function"><name>getChildValueText</name></member>
+    <member refid="namespacedebug_1a5573a922432b89bd706aa96ad2c28435" kind="function"><name>findExpandedChild</name></member>
+    <member refid="namespacedebug_1a60d2a8ee22672e34527c2555b60ba43c" kind="function"><name>findMyval2</name></member>
+    <member refid="namespacedebug_1ab0816e1accbbc7ee3565a1b734e02a4b" kind="function"><name>getChildNumber</name></member>
+    <member refid="namespacedebug_1a25afdd64ef15e32e34ed99314544f36f" kind="function"><name>getStdStringText</name></member>
+    <member refid="namespacedebug_1aa0809e5e7d756d197acb19ee9a2e1a90" kind="function"><name>prettyPrintStdString</name></member>
+    <member refid="namespacedebug_1a109a44f42df087202fd66ffd362b32bc" kind="function"><name>prettyPrintJamString</name></member>
+    <member refid="namespacedebug_1a35300d97a23a75c2a026d696c52e5792" kind="function"><name>prettyPrintUniquePtr</name></member>
+    <member refid="namespacedebug_1aa87733b28aed61b5bc5afe8d6834d62c" kind="function"><name>getVectorSize</name></member>
+    <member refid="namespacedebug_1a27dd3ff653ff301b7d5d7719314ae191" kind="function"><name>prettyPrintVector</name></member>
+    <member refid="namespacedebug_1a30e5c54ce8fe1e3c25db4bd686e721f5" kind="function"><name>prettyPrintJamString</name></member>
+  </compound>
+  <compound refid="namespacefiles" kind="namespace"><name>files</name>
+    <member refid="namespacefiles_1a534a7555f703f47659abf30d24553412" kind="variable"><name>whatdbgHelp</name></member>
+    <member refid="namespacefiles_1a52e780a7b73a149de0955ff4aee7e8b2" kind="variable"><name>whatdbgTools</name></member>
+    <member refid="namespacefiles_1a6a837ac229fde8d30347f0b1d51d0ab3" kind="variable"><name>configDirectory</name></member>
+    <member refid="namespacefiles_1a202753a5a344b49310918925341c180f" kind="variable"><name>logFile</name></member>
+    <member refid="namespacefiles_1af1d861d63b7bd3f2e576a354ce903cc3" kind="variable"><name>liblldbDirectory</name></member>
+    <member refid="namespacefiles_1a4865f5a9c1dfea0990e1544b3fbabbbc" kind="variable"><name>liblldbBinary</name></member>
+    <member refid="namespacefiles_1add4bd0527bd7d877515f57e5b65106ba" kind="variable"><name>dbgengDirectory</name></member>
+    <member refid="namespacefiles_1a033f81454629b6c6de34f314217cb7dd" kind="variable"><name>dbgengBinary</name></member>
+    <member refid="namespacefiles_1a118d19af1366827145e0e4806ece036f" kind="variable"><name>dbghelpBinary</name></member>
+    <member refid="namespacefiles_1aa718fe687e00b9620045da1def3694b1" kind="variable"><name>dbgcoreBinary</name></member>
+    <member refid="namespacefiles_1a13ab9ef01fa26a2559adfb0a982ec827" kind="variable"><name>symsrvBinary</name></member>
+    <member refid="namespacefiles_1a7b40f473557f15c87ccdbcd29f4ff06e" kind="variable"><name>standardErrorPrefix</name></member>
+    <member refid="namespacefiles_1ad0d1d2f499ef90cdb175132a32378b39" kind="variable"><name>commFilePrefix</name></member>
+    <member refid="namespacefiles_1a006a6264e8ddd0c1949fe1a6542d928d" kind="variable"><name>nullDevice</name></member>
+    <member refid="namespacefiles_1a8fc533b561928cde6822fd9d55803359" kind="variable"><name>pipePrefix</name></member>
+    <member refid="namespacefiles_1a96aaffbe17c26b10a37e42da57adad80" kind="variable"><name>commPipePrefix</name></member>
+  </compound>
+  <compound refid="namespace_id" kind="namespace"><name>Id</name>
+    <member refid="namespace_id_1a7e477c708f27b133e994e2c4fdc42fda" kind="variable"><name>accessViolation</name></member>
+    <member refid="namespace_id_1a86a6c89727b304c177399943e7cdb79e" kind="variable"><name>adapterExitCode</name></member>
+    <member refid="namespace_id_1ae0d35b2fcaeb4fa20a10fc38885ca168" kind="variable"><name>adapterId</name></member>
+    <member refid="namespace_id_1ae8bc449953fa2e630f1d8098b894bc17" kind="variable"><name>allThreadsContinued</name></member>
+    <member refid="namespace_id_1a2f76c039414a5c3c23a75e1f0c3c8f78" kind="variable"><name>allThreadsStopped</name></member>
+    <member refid="namespace_id_1adddbed024251fafe809901e2651c0304" kind="variable"><name>args</name></member>
+    <member refid="namespace_id_1a79c28cb5510f5c83ee6fef5c8e99e8be" kind="variable"><name>arguments</name></member>
+    <member refid="namespace_id_1a15c9f9d3d27fc2156253150ae07ef7e4" kind="variable"><name>arrayBoundsExceeded</name></member>
+    <member refid="namespace_id_1a14abbca852e5662a0dfc0f84014f119f" kind="variable"><name>attach</name></member>
+    <member refid="namespace_id_1ab28bb58c5ed5b21343047d1203a107e0" kind="variable"><name>breakIn</name></member>
+    <member refid="namespace_id_1a48ed97cbd80f3b387527137e11bc415a" kind="variable"><name>breakMode</name></member>
+    <member refid="namespace_id_1a7d586aed27e1e27d0b6b8256a8f49b5f" kind="variable"><name>breakpoint</name></member>
+    <member refid="namespace_id_1a4f1e5bcc8a44b5051876171c4be23c90" kind="variable"><name>breakpointEngineId</name></member>
+    <member refid="namespace_id_1ae61857763c50d241df3e2a75ea7ab1a6" kind="variable"><name>breakpointException</name></member>
+    <member refid="namespace_id_1a9ff62fcbf22b4022335736e1b385cbc7" kind="variable"><name>breakpointLocationFound</name></member>
+    <member refid="namespace_id_1a9ab0e33abe11d80996dec598aabf7f6d" kind="variable"><name>breakpoints</name></member>
+    <member refid="namespace_id_1a59dd2b6a521da0f3492a6c3d82f38188" kind="variable"><name>category</name></member>
+    <member refid="namespace_id_1a124209a6f41832635ffed25b73d5d6e0" kind="variable"><name>changed</name></member>
+    <member refid="namespace_id_1affe38c1f7b0e3f939fc3d2dc68a29f81" kind="variable"><name>column</name></member>
+    <member refid="namespace_id_1ac255d5f16d1bc0de87513b7f7674bba4" kind="variable"><name>commFileOption</name></member>
+    <member refid="namespace_id_1a5b6f73fb437d5fa0d3f603d409b998a5" kind="variable"><name>configurationDone</name></member>
+    <member refid="namespace_id_1a6081fda3d69778fb7aa6f34ac6ae4e79" kind="variable"><name>console</name></member>
+    <member refid="namespace_id_1a6f0602bfc9e6f8291b5dc4f6abb827bb" kind="variable"><name>context</name></member>
+    <member refid="namespace_id_1a478d34cd6b83dd0318d827e1e581434e" kind="variable"><name>continueCommand</name></member>
+    <member refid="namespace_id_1abd5c09cd17315cc3d7ecf9dae6acc0f2" kind="variable"><name>cppException</name></member>
+    <member refid="namespace_id_1ad015ba4ba8a2f88998e8dea3b106a20d" kind="variable"><name>debugCreate</name></member>
+    <member refid="namespace_id_1a430f76fd89fb63ec682d2d9ff9188eab" kind="variable"><name>didAttach</name></member>
+    <member refid="namespace_id_1ae8835a4e6aca5f14a71397fc68c696fa" kind="variable"><name>disconnect</name></member>
+    <member refid="namespace_id_1a682396ce0f759a7ba1086da80d52f98b" kind="variable"><name>dyldLibraryPath</name></member>
+    <member refid="namespace_id_1a24c25fb8f2e295410415b98ca6719582" kind="variable"><name>enabledValue</name></member>
+    <member refid="namespace_id_1a83bac070663d8bd87e7b5d46d135780d" kind="variable"><name>error</name></member>
+    <member refid="namespace_id_1a7e40088b1a3971fdca346eab6feca6f5" kind="variable"><name>evaluate</name></member>
+    <member refid="namespace_id_1af4a31c05fee3a177c9c78ba1edf21dad" kind="variable"><name>events</name></member>
+    <member refid="namespace_id_1affab26b8757dbcf1536079a5e2d40fb8" kind="variable"><name>exception</name></member>
+    <member refid="namespace_id_1accf17542ff0d1c59033e374224bc7adc" kind="variable"><name>exceptionAddress</name></member>
+    <member refid="namespace_id_1a88cc2c3f87194f595f05284164a9f615" kind="variable"><name>exceptionCode</name></member>
+    <member refid="namespace_id_1a96bdd840e33b666b1f4699314b2a7c2c" kind="variable"><name>exceptionId</name></member>
+    <member refid="namespace_id_1a95dd3511c1577fb957c6be474d659be5" kind="variable"><name>exceptionInfo</name></member>
+    <member refid="namespace_id_1aa65402327c7b0b4504bec79bd5d1a971" kind="variable"><name>executionState</name></member>
+    <member refid="namespace_id_1a9340d64d9d937729e0ca444fe3f58807" kind="variable"><name>exitCode</name></member>
+    <member refid="namespace_id_1af97decc9192c5dc8b0f19decaa6d69f6" kind="variable"><name>exited</name></member>
+    <member refid="namespace_id_1af0ec4e015e921a4195b729145f015544" kind="variable"><name>expensive</name></member>
+    <member refid="namespace_id_1aaa02a35cf38b103515b5ee1563fea5a7" kind="variable"><name>expression</name></member>
+    <member refid="namespace_id_1a9848db5d674ebffafe401a7ed96cac05" kind="variable"><name>external</name></member>
+    <member refid="namespace_id_1a6a9c61b9803f6f4a9e35715947606450" kind="variable"><name>externalTerminal</name></member>
+    <member refid="namespace_id_1a02f9449aa3b29c0d7a5be96d20a389c7" kind="variable"><name>floatDenormalOperand</name></member>
+    <member refid="namespace_id_1acd35c985fad405aefaeedb36def56676" kind="variable"><name>floatDivideByZero</name></member>
+    <member refid="namespace_id_1a0dda31067e51faa7b6131be3ba94179a" kind="variable"><name>floatInexactResult</name></member>
+    <member refid="namespace_id_1afb13d370f44e9a4a6152271a6079d129" kind="variable"><name>floatInvalidOperation</name></member>
+    <member refid="namespace_id_1a53af6bfd8dba3a6dd03dc9f7ff835b15" kind="variable"><name>floatOverflow</name></member>
+    <member refid="namespace_id_1ae06ce3469e3fc7f5e2672c68099ea2d7" kind="variable"><name>floatStackCheck</name></member>
+    <member refid="namespace_id_1abe7661bd8b3435f59ed0e9689a4255b9" kind="variable"><name>floatUnderflow</name></member>
+    <member refid="namespace_id_1acbfebbfe20f6679cd2bd919ce412856d" kind="variable"><name>frameId</name></member>
+    <member refid="namespace_id_1a03f570f91aafd7f260faac1e5f1b3e00" kind="variable"><name>helpOption</name></member>
+    <member refid="namespace_id_1a83ed346ea0189c93280b61886373cae2" kind="variable"><name>hitBreakpointIds</name></member>
+    <member refid="namespace_id_1a2d56787c0b9a4b5dccd8cc0ae7ed8fa8" kind="variable"><name>hover</name></member>
+    <member refid="namespace_id_1abdaa9eaa09a124513b32ef48cfdbb934" kind="variable"><name>illegalInstruction</name></member>
+    <member refid="namespace_id_1a94f45d9b2a103fe7e93af5effc6ddd46" kind="variable"><name>initialBreak</name></member>
+    <member refid="namespace_id_1a7767a21f2921c4d0d77ba67706700582" kind="variable"><name>initialize</name></member>
+    <member refid="namespace_id_1a89f0f43acb8db2c582ad84444861e29e" kind="variable"><name>initialized</name></member>
+    <member refid="namespace_id_1a9f7836977357a278ab9f4c49212cb557" kind="variable"><name>integerDivideByZero</name></member>
+    <member refid="namespace_id_1aad71ddb8618c52523d05d05a0d495911" kind="variable"><name>integerOverflow</name></member>
+    <member refid="namespace_id_1abbe83a10bfa71a8b8f000bdec908ff40" kind="variable"><name>integrated</name></member>
+    <member refid="namespace_id_1adc41d44e28134a632e9e78f1cd85336d" kind="variable"><name>internalConsole</name></member>
+    <member refid="namespace_id_1a15d10375810899eda0e38a86c008b2dc" kind="variable"><name>invalidDisposition</name></member>
+    <member refid="namespace_id_1a85e1fb43241c41ae2313546b9cf38d5b" kind="variable"><name>isBreakInPending</name></member>
+    <member refid="namespace_id_1ad4a72ac10b1257243dca3314da7e808d" kind="variable"><name>isConfigurationDone</name></member>
+    <member refid="namespace_id_1ac52e4fd6e3bf4271a8503bddcb8d34a0" kind="variable"><name>isInputClosed</name></member>
+    <member refid="namespace_id_1af58553df166bf2506ce043359ba1376c" kind="variable"><name>isLocalProcess</name></member>
+    <member refid="namespace_id_1a1d81790fbd999683a797dc1f9efc7aa8" kind="variable"><name>isMachException</name></member>
+    <member refid="namespace_id_1a4ba74e1eefd4ad556e5bf1c4dc17c6e6" kind="variable"><name>isPausePending</name></member>
+    <member refid="namespace_id_1a0742be05317b9591d706f345ef13d43c" kind="variable"><name>isRunInTerminalSupported</name></member>
+    <member refid="namespace_id_1a6c63c0b86de79925f95827929e7dd122" kind="variable"><name>isRunning</name></member>
+    <member refid="namespace_id_1a0a9d47cba14d5598367c1fa8a1c0f2b4" kind="variable"><name>isStepPending</name></member>
+    <member refid="namespace_id_1ae2559e80e4375169470d13901f481780" kind="variable"><name>kind</name></member>
+    <member refid="namespace_id_1a357959d85aeb7fb81c2645835ab74735" kind="variable"><name>launch</name></member>
+    <member refid="namespace_id_1aa711d32f9f1c35ba2708c3fba7acb317" kind="variable"><name>launchSequenceNumber</name></member>
+    <member refid="namespace_id_1aaa11bee1bd6631d15afd67aab543ec8b" kind="variable"><name>launchTargetOption</name></member>
+    <member refid="namespace_id_1acdcc6672f3617ffb0b6b094b81b11b75" kind="variable"><name>leakDetector</name></member>
+    <member refid="namespace_id_1a53132011a3dff2ebb731634f0691d519" kind="variable"><name>machArithmetic</name></member>
+    <member refid="namespace_id_1a55e94819c7452dcfc9ad91389782863d" kind="variable"><name>machBadAccess</name></member>
+    <member refid="namespace_id_1afafdab8f7e535e84e5c6efa2ef535d34" kind="variable"><name>machBadInstruction</name></member>
+    <member refid="namespace_id_1a21520296e0caec5bb4be84299c2dded0" kind="variable"><name>machBreakpoint</name></member>
+    <member refid="namespace_id_1a1dc396f085a36ff59c4ec2e9a5ced0a6" kind="variable"><name>machCrash</name></member>
+    <member refid="namespace_id_1a361b498511bfdffbff27174b33d9a5f3" kind="variable"><name>machEmulation</name></member>
+    <member refid="namespace_id_1ab72d229bdfa9cfe5246f9e04bb2a7689" kind="variable"><name>machKernelSyscall</name></member>
+    <member refid="namespace_id_1a50734f49aaf8f71d282e2f5c09c8defd" kind="variable"><name>machRpcAlert</name></member>
+    <member refid="namespace_id_1a4fdfe9af75df0eb388f6cf53558042f8" kind="variable"><name>machSoftware</name></member>
+    <member refid="namespace_id_1ab57f2a33b2be45190205bcc14bb203a1" kind="variable"><name>machSyscall</name></member>
+    <member refid="namespace_id_1a696c7637f5f5d82cbb5afd434c833b64" kind="variable"><name>mcpOption</name></member>
+    <member refid="namespace_id_1a8d7c592fb0e3bfd4d7f29d992e17da2f" kind="variable"><name>moduleLoad</name></member>
+    <member refid="namespace_id_1abc14cbcee6845bd36ede140895f0b96a" kind="variable"><name>msvcBuffer</name></member>
+    <member refid="namespace_id_1aba018e71e29f21cf0f51998aeb49f557" kind="variable"><name>msvcCapacity</name></member>
+    <member refid="namespace_id_1aadb0220427a8842aaf9e18153997a1a6" kind="variable"><name>msvcFirst</name></member>
+    <member refid="namespace_id_1a739d475a711e6f65ef3641d37b675a95" kind="variable"><name>msvcLast</name></member>
+    <member refid="namespace_id_1a015802b9de99f988d3953d9c48b9abaa" kind="variable"><name>msvcPair</name></member>
+    <member refid="namespace_id_1a6f0a66b0b59d58ce9b682151498c213b" kind="variable"><name>msvcPointer</name></member>
+    <member refid="namespace_id_1ae6dcdb9c78e761f879241beea5beebbb" kind="variable"><name>msvcSize</name></member>
+    <member refid="namespace_id_1aa14858b24aa3d10076e4692a4076f2f4" kind="variable"><name>msvcStorage</name></member>
+    <member refid="namespace_id_1a4f9aeffb32fc426b87be1cf679247681" kind="variable"><name>msvcValue</name></member>
+    <member refid="namespace_id_1a067e6c28fa6a8627da41db5edba87803" kind="variable"><name>next</name></member>
+    <member refid="namespace_id_1a4783505cdd6d47c664d3f15a2ffb0376" kind="variable"><name>nextSequenceNumber</name></member>
+    <member refid="namespace_id_1afaeeaefb6d953e7c040f7055d8b7a12f" kind="variable"><name>noDebugHeap</name></member>
+    <member refid="namespace_id_1aee0c9651cc889f7ba11a29ebc3f98b08" kind="variable"><name>noncontinuableException</name></member>
+    <member refid="namespace_id_1a3c93517a2f583dfd93721291f428aea2" kind="variable"><name>notStopped</name></member>
+    <member refid="namespace_id_1a5b287d40a6a804d4820bf11914ae771d" kind="variable"><name>output</name></member>
+    <member refid="namespace_id_1a2912151755b2bc8441c31d0041a34f15" kind="variable"><name>pause</name></member>
+    <member refid="namespace_id_1a8b7637958b165ff6e6999f88886d47f4" kind="variable"><name>pending</name></member>
+    <member refid="namespace_id_1add2ce1b446bc918a82791363cfd1540a" kind="variable"><name>pid</name></member>
+    <member refid="namespace_id_1a9a9b1328c10580a05b583e0f71cd170b" kind="variable"><name>prepare</name></member>
+    <member refid="namespace_id_1ac6e574612fdff4c959061e42be5505db" kind="variable"><name>privilegedInstruction</name></member>
+    <member refid="namespace_id_1a33173bd9e39b9d1595fbde1f8ae970bc" kind="variable"><name>process</name></member>
+    <member refid="namespace_id_1a43b7d4f142192735a747bc53d38857e6" kind="variable"><name>processExitCode</name></member>
+    <member refid="namespace_id_1a6160b70e7e953433e3805460654513b3" kind="variable"><name>program</name></member>
+    <member refid="namespace_id_1a8fbc2ecfd99b6cdc476a5c6e4fe31deb" kind="variable"><name>reason</name></member>
+    <member refid="namespace_id_1a5b3cf4241023407b4071108b7f28225e" kind="variable"><name>reexecMarker</name></member>
+    <member refid="namespace_id_1ad0bf0b87fcd772b60d203867185f62f3" kind="variable"><name>releaseResources</name></member>
+    <member refid="namespace_id_1a073a8d017d6039f04ec4eb9fb639c1b1" kind="variable"><name>request</name></member>
+    <member refid="namespace_id_1a8cf8ad9b711cb12a5f7d4cb0044aeb8a" kind="variable"><name>requestSeq</name></member>
+    <member refid="namespace_id_1af36e144d0674d304f11c1c40f1e3e5fc" kind="variable"><name>response</name></member>
+    <member refid="namespace_id_1a857123a4ebc1323926e5881b03834837" kind="variable"><name>result</name></member>
+    <member refid="namespace_id_1a838d9c084e8f2557bddfad5b249457c4" kind="variable"><name>runInTerminal</name></member>
+    <member refid="namespace_id_1a2d1a29c67991d210e6f7b793943e785f" kind="variable"><name>running</name></member>
+    <member refid="namespace_id_1a73ba20e36279b744e2ea2d960ace9762" kind="variable"><name>scopes</name></member>
+    <member refid="namespace_id_1a295de9605ed8ea2915f96495d83a030e" kind="variable"><name>seq</name></member>
+    <member refid="namespace_id_1aba4b2ab6b88628051945faccccc92252" kind="variable"><name>session</name></member>
+    <member refid="namespace_id_1a6b1dbbe3cd69a6987427e034acacce38" kind="variable"><name>setBreakpoints</name></member>
+    <member refid="namespace_id_1a16e27df84818f07cad826f7802675fcf" kind="variable"><name>shouldTerminateOnExit</name></member>
+    <member refid="namespace_id_1a4555b44919b709491bf8577ce1f0996a" kind="variable"><name>signalAbort</name></member>
+    <member refid="namespace_id_1a571f888dadcade7a115cea4cd1e62da8" kind="variable"><name>signalAlarm</name></member>
+    <member refid="namespace_id_1ae4e66553dc3faffc9ed4e16c150b4e82" kind="variable"><name>signalHangup</name></member>
+    <member refid="namespace_id_1ad22b6f4cf864c2c8556b4cc6813a4e9b" kind="variable"><name>signalInterrupt</name></member>
+    <member refid="namespace_id_1ae9f0bdc6c29a128503ba3a7878398b82" kind="variable"><name>signalKill</name></member>
+    <member refid="namespace_id_1a9e921564d13499be1a663077abb957b7" kind="variable"><name>signalPipe</name></member>
+    <member refid="namespace_id_1a3bfa41f93a295347d6823ef7c7257e4a" kind="variable"><name>signalQuit</name></member>
+    <member refid="namespace_id_1a1e9319a326cd9b42a3cf274843c1d464" kind="variable"><name>signalTerminate</name></member>
+    <member refid="namespace_id_1a61693ea65f0376e077fc4addef038589" kind="variable"><name>stackFrames</name></member>
+    <member refid="namespace_id_1abab558307fceb44e1fbe7a60bf1e8c6b" kind="variable"><name>stackOverflow</name></member>
+    <member refid="namespace_id_1a2db9dadcc3577e0b5ad2854bf7e84bd1" kind="variable"><name>stackTrace</name></member>
+    <member refid="namespace_id_1a9bbdc97ba2cc06f1a36f6e46ddb6b749" kind="variable"><name>standardError</name></member>
+    <member refid="namespace_id_1a33d5cc9dc729d965958ce99025ce1a79" kind="variable"><name>standardOutput</name></member>
+    <member refid="namespace_id_1ad1b982bdd71a750d2bbb43472bb0883d" kind="variable"><name>started</name></member>
+    <member refid="namespace_id_1a0960f387442a87586def0eac13110c2c" kind="variable"><name>startMethod</name></member>
+    <member refid="namespace_id_1adb8ec4ed9a04b44eb3b35dba5c641f4e" kind="variable"><name>step</name></member>
+    <member refid="namespace_id_1a01f4eb145ffcafb378495393454dd61a" kind="variable"><name>stepIn</name></member>
+    <member refid="namespace_id_1ac0c7d128ec21d20c055b1ee080290ec7" kind="variable"><name>stepOut</name></member>
+    <member refid="namespace_id_1a315baef69f0f77eaf2d1b1fffdfe2903" kind="variable"><name>stopped</name></member>
+    <member refid="namespace_id_1a90f59dbff71974c69125179e2959cecb" kind="variable"><name>stopReason</name></member>
+    <member refid="namespace_id_1aa6472485cf4ee9cf293ca3b05be10107" kind="variable"><name>storage</name></member>
+    <member refid="namespace_id_1add2e56934de2e6927d7b7bdeabe5e808" kind="variable"><name>success</name></member>
+    <member refid="namespace_id_1abf8bd0cc3aa947f9edc1fae679541260" kind="variable"><name>supportsConfigurationDoneRequest</name></member>
+    <member refid="namespace_id_1abf582534b943d8666aeb2da56b746bcd" kind="variable"><name>supportsEvaluateForHovers</name></member>
+    <member refid="namespace_id_1aa5ece68e3d93422ffe858d8ad1f27a94" kind="variable"><name>supportsExceptionInfoRequest</name></member>
+    <member refid="namespace_id_1a4a741983e1cb96d0b1e928413274858b" kind="variable"><name>supportsRunInTerminalRequest</name></member>
+    <member refid="namespace_id_1a26cee99a44119a089e1b6c66dea03f01" kind="variable"><name>supportsTerminateRequest</name></member>
+    <member refid="namespace_id_1ae0b5d1448c1744c6b133f4aea92f5a4f" kind="variable"><name>supportTerminateDebuggee</name></member>
+    <member refid="namespace_id_1abb64ab3a7ce6781b8f308f8295d3a002" kind="variable"><name>systemProcessId</name></member>
+    <member refid="namespace_id_1a65895e1bbf372803d6a85b0a86f6ff6f" kind="variable"><name>targetProcessId</name></member>
+    <member refid="namespace_id_1ae74ade2e008a10e257c492b71b66a53b" kind="variable"><name>terminate</name></member>
+    <member refid="namespace_id_1a94543e45779bffa43c6daa10acf2a813" kind="variable"><name>terminated</name></member>
+    <member refid="namespace_id_1a544df819646fc676a8be7c2d9827ab54" kind="variable"><name>terminateDeadlineMs</name></member>
+    <member refid="namespace_id_1a730c4a994131a05b5687a60c69228684" kind="variable"><name>terminateDebuggee</name></member>
+    <member refid="namespace_id_1aead59b0478de913b2782fb2e8a0ab253" kind="variable"><name>thread</name></member>
+    <member refid="namespace_id_1a68c03d01c04a5feae4fa2f4172395b98" kind="variable"><name>threadId</name></member>
+    <member refid="namespace_id_1a14b1edc4e907b714f85f8baf1cfe8e96" kind="variable"><name>threads</name></member>
+    <member refid="namespace_id_1ad75ac8bedc7ba9d6e46463e7102d641a" kind="variable"><name>timeoutMs</name></member>
+    <member refid="namespace_id_1a32533d55eac9c7e1351fd65419e2910a" kind="variable"><name>totalFrames</name></member>
+    <member refid="namespace_id_1ab4a19e8c6da8ab582900960482cb591b" kind="variable"><name>unhandled</name></member>
+    <member refid="namespace_id_1aaa47a56c303ba795414fea9d4d6c9631" kind="variable"><name>variables</name></member>
+    <member refid="namespace_id_1ac462aeadc37d8c4505fb3a267b4a018c" kind="variable"><name>variablesReference</name></member>
+    <member refid="namespace_id_1a647fbdeb1a0ef910e1efaa4258c11133" kind="variable"><name>verified</name></member>
+    <member refid="namespace_id_1ac7d1d8293a010a637ec1faa00d310180" kind="variable"><name>virtualTable</name></member>
+    <member refid="namespace_id_1ac2ff314302a5e8aa559c40d31c7df225" kind="variable"><name>whatdbg</name></member>
   </compound>
   <compound refid="namespace_project_info" kind="namespace"><name>ProjectInfo</name>
     <member refid="namespace_project_info_1a50f49d766351ea9313f67b3f30aa014d" kind="variable"><name>projectName</name></member>
     <member refid="namespace_project_info_1a9b435df60395ecec1378ecbaba7ccb75" kind="variable"><name>companyName</name></member>
     <member refid="namespace_project_info_1a75557edf46fa8becc81d2bff04c4c24b" kind="variable"><name>legalCompanyName</name></member>
     <member refid="namespace_project_info_1a7e092322572cc0554d2ee7e6963b22fe" kind="variable"><name>versionString</name></member>
-    <member refid="namespace_project_info_1a3dfad1d1308874f47f13297fa6e93c49" kind="variable"><name>versionNumber</name></member>
-    <member refid="namespace_project_info_1a53f184d022499b38a6958b0ea2e88ab9" kind="variable"><name>productWebsite</name></member>
-    <member refid="namespace_project_info_1a9f61dfba4aab183c0a33c730776e3227" kind="variable"><name>companyEmail</name></member>
   </compound>
   <compound refid="namespacestd" kind="namespace"><name>std</name>
+  </compound>
+  <compound refid="namespacetext" kind="namespace"><name>text</name>
   </compound>
   <compound refid="_types_8cpp" kind="file"><name>Types.cpp</name>
   </compound>
@@ -414,6 +766,9 @@
   <compound refid="_breakpoint_manager_8h" kind="file"><name>BreakpointManager.h</name>
   </compound>
   <compound refid="_callbacks_8cpp" kind="file"><name>Callbacks.cpp</name>
+    <member refid="_callbacks_8cpp_1a15a0619136660ce001ac0d366dfca601" kind="function"><name>onBreakpoint</name></member>
+    <member refid="_callbacks_8cpp_1addab971c6600a72a1776671a7cf62725" kind="function"><name>onThreadName</name></member>
+    <member refid="_callbacks_8cpp_1a500d423bbe3ad0ea58850eacdbae762e" kind="function"><name>onUnknownException</name></member>
   </compound>
   <compound refid="_callbacks_8h" kind="file"><name>Callbacks.h</name>
   </compound>
@@ -457,26 +812,29 @@
   </compound>
   <compound refid="_project_info_8h" kind="file"><name>ProjectInfo.h</name>
   </compound>
+  <compound refid="_text_8h" kind="file"><name>Text.h</name>
+  </compound>
   <compound refid="_launcher_8cpp" kind="file"><name>Launcher.cpp</name>
     <member refid="_launcher_8cpp_1aa006daaf11f1e2e45a6ababaf463212b" kind="variable"><name>environ</name></member>
+    <member refid="_launcher_8cpp_1a3183221fd39703e9a1af4416991e0dfc" kind="function"><name>createLauncherJob</name></member>
+    <member refid="_launcher_8cpp_1a989706242275220969eab4ff2dc41d61" kind="function"><name>createSuspendedTarget</name></member>
+    <member refid="_launcher_8cpp_1a77b43b4709641baf64c1ec6c17c0fea6" kind="function"><name>waitForTargetExit</name></member>
+    <member refid="_launcher_8cpp_1a4db26f09226d18cb91f85d919788c810" kind="function"><name>terminateTargetProcess</name></member>
+    <member refid="_launcher_8cpp_1acec734989315a072ffbfe133aac953f3" kind="function"><name>spawnSuspendedTarget</name></member>
+    <member refid="_launcher_8cpp_1af42b812b2cfea3f6f79815324deef911" kind="function"><name>waitForTargetExit</name></member>
   </compound>
   <compound refid="_launcher_8h" kind="file"><name>Launcher.h</name>
   </compound>
   <compound refid="_main_8cpp" kind="file"><name>Main.cpp</name>
-    <member refid="_main_8cpp_1a755bf4a1b1440c4dae1f2367d4ce4710" kind="variable"><name>sidecarDirName</name></member>
-    <member refid="_main_8cpp_1a05de6c31938aca69cf8183b9015febf1" kind="variable"><name>dbgengSubdir</name></member>
-    <member refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" kind="variable"><name>liblldbSubdir</name></member>
-    <member refid="_main_8cpp_1a88bafac5ca287c987806ecc777bf33a7" kind="variable"><name>logFileName</name></member>
-    <member refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" kind="variable"><name>enabledValue</name></member>
-    <member refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" kind="variable"><name>reexecMarker</name></member>
-    <member refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" kind="function"><name>getConfigDirectory</name></member>
-    <member refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" kind="function"><name>hasSidecarBinary</name></member>
-    <member refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kind="function"><name>setSidecarBinary</name></member>
-    <member refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" kind="function"><name>getOrCreateSidecar</name></member>
+    <member refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" kind="function"><name>getConfigDirectory</name></member>
+    <member refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" kind="function"><name>hasSidecarBinary</name></member>
+    <member refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kind="function"><name>setSidecarBinary</name></member>
+    <member refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" kind="function"><name>getOrCreateSidecar</name></member>
     <member refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" kind="function"><name>execWithSidecar</name></member>
+    <member refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" kind="function"><name>createApplication</name></member>
     <member refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" kind="function"><name>runAdapter</name></member>
-    <member refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" kind="function"><name>runLauncher</name></member>
-    <member refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" kind="function"><name>createToolServer</name></member>
+    <member refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" kind="function"><name>getCommandLineArguments</name></member>
+    <member refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" kind="function"><name>runLauncher</name></member>
     <member refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" kind="function"><name>runToolServer</name></member>
     <member refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" kind="function"><name>main</name></member>
   </compound>

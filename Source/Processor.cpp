@@ -286,14 +286,14 @@ std::string_view Processor::getText (const jam::JsonDocument& request, const jam
     return request.contains (object, key) ? request.getString (request.get (object, key)) : std::string_view {};
 }
 
-void Processor::appendLocalsScope (jam::String& json, int localsRef)
+void Processor::appendLocalsScope (jam::String& json, int localsReference)
 {
-    jam::JsonWriter::appendObject (json, [localsRef] (jam::String& members)
+    jam::JsonWriter::appendObject (json, [localsReference] (jam::String& members)
     {
         jam::JsonWriter::appendKey (members, Id::name);
         jam::JsonWriter::appendString (members, text::Tokens::localsScope);
         jam::JsonWriter::appendKey (members, Id::variablesReference);
-        jam::String::appendDecimal (members, localsRef);
+        jam::String::appendDecimal (members, localsReference);
         jam::JsonWriter::appendKey (members, Id::expensive);
         jam::JsonWriter::appendBoolean (members, false);
     });
@@ -301,10 +301,10 @@ void Processor::appendLocalsScope (jam::String& json, int localsRef)
 
 void Processor::onCommand (const jam::Identifier& command, const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
 
 #if JAM_DEBUG
-    jam::Logger::write (text::Diagnostics::commandReceived, command, seq);
+    jam::Logger::write (text::Diagnostics::commandReceived, command, sequenceNumber);
 #endif
 
     const auto commandEntry { commands.find (command) };
@@ -318,7 +318,7 @@ void Processor::onCommand (const jam::Identifier& command, const jam::JsonDocume
     {
         jam::String json;
 
-        dap::appendErrorResponse (json, seq, command, text::Diagnostics::failUnknownCommand);
+        dap::appendErrorResponse (json, sequenceNumber, command, text::Diagnostics::failUnknownCommand);
         addMessage (json);
     }
 }
@@ -451,11 +451,11 @@ void Processor::onReleaseResources (const jam::JsonDocument&)
 
 void Processor::onInitialize (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     jam::String json;
 
     model.storeValue (model.sessionTag, Id::isRunInTerminalSupported, document.contains (getArguments (document), Id::supportsRunInTerminalRequest) and document.getBoolean (document.get (getArguments (document), Id::supportsRunInTerminalRequest)) ? 1 : 0);
-    dap::appendResponse (json, seq, Id::initialize, true, &dap::appendCapabilities);
+    dap::appendResponse (json, sequenceNumber, Id::initialize, true, &dap::appendCapabilities);
     addMessage (json);
 
     json.clear();
@@ -465,44 +465,45 @@ void Processor::onInitialize (const jam::JsonDocument& document)
 
 void Processor::onLaunch (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
     const jam::String program { getText (document, arguments, Id::program) };
     const std::string_view console { getText (document, arguments, Id::console) };
-    const jam::String cwd { getText (document, arguments, Id::cwd) };
+    const jam::String workingDirectory { getText (document, arguments, Id::cwd) };
 
 #if JAM_DEBUG
     jam::Logger::write (text::Diagnostics::launchReceived, program);
 #endif
 
     if (console.compare (Id::internalConsole) == 0)
-        launchInConsole (seq, program, cwd);
+        launchInConsole (sequenceNumber, program, workingDirectory);
     else
-        launchInTerminal (seq, program, console, cwd);
+        launchInTerminal (sequenceNumber, program, console, workingDirectory);
 }
 
-void Processor::launchInConsole (int seq, const jam::String& program, const jam::String& cwd)
+void Processor::launchInConsole (int sequenceNumber, const jam::String& program, const jam::String& workingDirectory)
 {
     jam::String json;
     const bool isLaunched { session.launch (program) };
 
     if (isLaunched)
     {
-        addSearchPaths (cwd);
+        addSearchPaths (workingDirectory);
 
         model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::launching));
         model.storeValue (model.sessionTag, Id::program, program.view());
-        dap::appendResponse (json, seq, Id::launch, true);
+        model.storeValue (model.sessionTag, Id::shouldTerminateOnExit, 1);
+        dap::appendResponse (json, sequenceNumber, Id::launch, true);
     }
     else
     {
-        dap::appendErrorResponse (json, seq, Id::launch, text::Diagnostics::failLaunch);
+        dap::appendErrorResponse (json, sequenceNumber, Id::launch, text::Diagnostics::failLaunch);
     }
 
     addMessage (json);
 }
 
-void Processor::launchInTerminal (int seq, const jam::String& program, std::string_view console, const jam::String& cwd)
+void Processor::launchInTerminal (int sequenceNumber, const jam::String& program, std::string_view console, const jam::String& workingDirectory)
 {
     jam::String json;
 
@@ -510,38 +511,38 @@ void Processor::launchInTerminal (int seq, const jam::String& program, std::stri
 
     if (isSupported and program.isNotEmpty())
     {
-        addSearchPaths (cwd);
-        const jam::String terminalCwd { cwd.isNotEmpty() ? cwd : jam::File::getCurrentWorkingDirectory().getFullPathName() };
+        addSearchPaths (workingDirectory);
+        const jam::String terminalWorkingDirectory { workingDirectory.isNotEmpty() ? workingDirectory : jam::File::getCurrentWorkingDirectory().getFullPathName() };
         model.storeValue (model.sessionTag, Id::program, program.view());
-        model.storeValue (model.sessionTag, Id::launchSequenceNumber, seq);
+        model.storeValue (model.sessionTag, Id::shouldTerminateOnExit, 1);
+        model.storeValue (model.sessionTag, Id::launchSequenceNumber, sequenceNumber);
 
         const jam::Identifier& type { console.compare (Id::externalTerminal) == 0 ? Id::external : Id::integrated };
-        const jam::Strings args { jam::File::getCurrentExecutableFile().getFullPathName(),
-                                  Id::commFileOption, session.createCommFile(), Id::launchTargetOption, program };
+        const jam::Strings arguments { jam::File::getCurrentExecutableFile().getFullPathName(),
+                                       Id::commFileOption, session.createCommFile(), Id::launchTargetOption, program };
 
-        dap::appendRequest (json, dap::nextSeq(), Id::runInTerminal, [&terminalCwd, &args, &type] (jam::String& arguments) { dap::appendRunInTerminalArguments (arguments, type, terminalCwd, args); });
+        dap::appendRequest (json, dap::nextSeq(), Id::runInTerminal, [&terminalWorkingDirectory, &arguments, &type] (jam::String& requestArguments) { dap::appendRunInTerminalArguments (requestArguments, type, terminalWorkingDirectory, arguments); });
     }
     else
     {
-        dap::appendErrorResponse (json, seq, Id::launch, isSupported ? text::Diagnostics::failLaunch : text::Diagnostics::failTerminalUnsupported);
+        dap::appendErrorResponse (json, sequenceNumber, Id::launch, isSupported ? text::Diagnostics::failLaunch : text::Diagnostics::failTerminalUnsupported);
     }
 
     addMessage (json);
 }
 
-void Processor::addSearchPaths (const jam::String& cwd)
+void Processor::addSearchPaths (const jam::String& workingDirectory)
 {
-    if (cwd.isNotEmpty())
+    if (workingDirectory.isNotEmpty())
     {
-        session.appendSourcePath (cwd);
-        session.appendSymbolPath (cwd);
+        session.appendSourcePath (workingDirectory);
+        session.appendSymbolPath (workingDirectory);
     }
 }
 
-void Processor::setAttachedState (std::uint32_t pid)
+void Processor::setAttachedState (std::uint32_t processId)
 {
-    model.storeValue (model.sessionTag, Id::targetProcessId, static_cast<int64_t> (pid));
-
+    model.storeValue (model.sessionTag, Id::targetProcessId, static_cast<int64_t> (processId));
 #if JAM_WINDOWS
     model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::launching));
 #else
@@ -552,59 +553,59 @@ void Processor::setAttachedState (std::uint32_t pid)
 
 void Processor::onAttach (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
-    const std::uint32_t pid { getNumber<std::uint32_t> (document, arguments, Id::pid) };
+    const std::uint32_t processId { getNumber<std::uint32_t> (document, arguments, Id::pid) };
     jam::String json;
 
 #if JAM_DEBUG
-    jam::Logger::write (text::Diagnostics::attachReceived, pid);
+    jam::Logger::write (text::Diagnostics::attachReceived, processId);
 #endif
 
-    const bool isAttached { session.attach (pid) };
+    const bool isAttached { session.attach (processId) };
 
     if (isAttached)
     {
-        const jam::String cwd { getText (document, arguments, Id::cwd) };
-        addSearchPaths (cwd);
+        const jam::String workingDirectory { getText (document, arguments, Id::cwd) };
+        addSearchPaths (workingDirectory);
 
-        setAttachedState (pid);
+        setAttachedState (processId);
 
-        dap::appendResponse (json, seq, Id::attach, true);
+        dap::appendResponse (json, sequenceNumber, Id::attach, true);
         addMessage (json);
         jam::String name { text::Tokens::processIdPrefix };
 
-        jam::String::appendDecimal (name, static_cast<int64_t> (pid));
-        addMessage (dap::getProcessEvent (name, pid, Id::attach));
+        jam::String::appendDecimal (name, static_cast<int64_t> (processId));
+        addMessage (dap::getProcessEvent (name, processId, Id::attach));
     }
     else
     {
-        dap::appendErrorResponse (json, seq, Id::attach, text::Diagnostics::failAttach);
+        dap::appendErrorResponse (json, sequenceNumber, Id::attach, text::Diagnostics::failAttach);
         addMessage (json);
     }
 }
 
 void Processor::onConfigurationDone (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     model.storeValue (model.sessionTag, Id::isConfigurationDone, 1);
 
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::configurationDone, true);
+    dap::appendResponse (json, sequenceNumber, Id::configurationDone, true);
     addMessage (json);
 }
 
 void Processor::onDisconnect (const jam::JsonDocument& document, bool isTerminate)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto command { getText (document, *document.getRoot()->firstChild, Id::command) };
     const auto& arguments { getArguments (document) };
     const bool shouldTerminate { isTerminate or (document.contains (arguments, Id::terminateDebuggee) and document.getBoolean (document.get (arguments, Id::terminateDebuggee))) };
 
     jam::String json;
 
-    dap::appendResponse (json, seq, command, true);
+    dap::appendResponse (json, sequenceNumber, command, true);
     addMessage (json);
 
     if (model.getParameters().load<int64_t> (model.sessionTag, Id::terminateDeadlineMs) == 0)
@@ -630,7 +631,7 @@ void Processor::onDisconnect (const jam::JsonDocument& document, bool isTerminat
 
 void Processor::onSetBreakpoints (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
     const auto* source { document.getChildByToken (arguments, Id::source) };
     const jam::String sourcePath { source != nullptr ? getText (document, *source, Id::path) : std::string_view {} };
@@ -643,7 +644,7 @@ void Processor::onSetBreakpoints (const jam::JsonDocument& document)
 
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::setBreakpoints, true, [this, &sourcePath, &document, requestedBreakpoints] (jam::String& body)
+    dap::appendResponse (json, sequenceNumber, Id::setBreakpoints, true, [this, &sourcePath, &document, requestedBreakpoints] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::breakpoints);
         jam::JsonWriter::appendArray (body, [this, &sourcePath, &document, requestedBreakpoints] (jam::String& elements)
@@ -658,10 +659,10 @@ void Processor::onSetBreakpoints (const jam::JsonDocument& document)
 
 void Processor::onThreads (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::threads, true, [this] (jam::String& body)
+    dap::appendResponse (json, sequenceNumber, Id::threads, true, [this] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::threads);
         jam::JsonWriter::appendArray (body, [this] (jam::String& elements) { session.appendThreads (elements); });
@@ -680,7 +681,7 @@ void Processor::setCurrentThread (const jam::JsonDocument& document)
 
 void Processor::onStackTrace (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
     const std::uint32_t threadId { getNumber<std::uint32_t> (document, arguments, Id::threadId) };
 
@@ -689,7 +690,7 @@ void Processor::onStackTrace (const jam::JsonDocument& document)
     int frameCount { 0 };
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::stackTrace, true, [this, &frameCount, threadId] (jam::String& body)
+    dap::appendResponse (json, sequenceNumber, Id::stackTrace, true, [this, &frameCount, threadId] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::stackFrames);
         jam::JsonWriter::appendArray (body, [this, &frameCount, threadId] (jam::String& elements)
@@ -705,18 +706,18 @@ void Processor::onStackTrace (const jam::JsonDocument& document)
 
 void Processor::onScopes (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
     const int frameId { getNumber<int> (document, arguments, Id::frameId) };
 
-    const int localsRef { variableManager.onScopes (frameId) };
+    const int localsReference { variableManager.onScopes (frameId) };
 
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::scopes, true, [localsRef] (jam::String& body)
+    dap::appendResponse (json, sequenceNumber, Id::scopes, true, [localsReference] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::scopes);
-        jam::JsonWriter::appendArray (body, [localsRef] (jam::String& elements) { appendLocalsScope (elements, localsRef); });
+        jam::JsonWriter::appendArray (body, [localsReference] (jam::String& elements) { appendLocalsScope (elements, localsReference); });
     });
 
     addMessage (json);
@@ -724,16 +725,16 @@ void Processor::onScopes (const jam::JsonDocument& document)
 
 void Processor::onVariables (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
-    const int ref { getNumber<int> (document, arguments, Id::variablesReference) };
+    const int reference { getNumber<int> (document, arguments, Id::variablesReference) };
 
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::variables, true, [this, ref] (jam::String& body)
+    dap::appendResponse (json, sequenceNumber, Id::variables, true, [this, reference] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::variables);
-        jam::JsonWriter::appendArray (body, [this, ref] (jam::String& elements) { variableManager.onVariables (elements, ref); });
+        jam::JsonWriter::appendArray (body, [this, reference] (jam::String& elements) { variableManager.onVariables (elements, reference); });
     });
 
     addMessage (json);
@@ -741,7 +742,7 @@ void Processor::onVariables (const jam::JsonDocument& document)
 
 void Processor::onContinue (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     jam::String json;
 
     if (getExecutionState() == debug::ExecutionState::stopped)
@@ -749,7 +750,7 @@ void Processor::onContinue (const jam::JsonDocument& document)
         stopManager.resumeExecution();
         model.storeValue (model.sessionTag, Id::isStepPending, 0);
 
-        dap::appendResponse (json, seq, Id::continueCommand, true, [] (jam::String& body)
+        dap::appendResponse (json, sequenceNumber, Id::continueCommand, true, [] (jam::String& body)
         {
             jam::JsonWriter::appendKey (body, Id::allThreadsContinued);
             jam::JsonWriter::appendBoolean (body, true);
@@ -757,7 +758,7 @@ void Processor::onContinue (const jam::JsonDocument& document)
     }
     else
     {
-        dap::appendErrorResponse (json, seq, Id::continueCommand, Id::notStopped);
+        dap::appendErrorResponse (json, sequenceNumber, Id::continueCommand, Id::notStopped);
     }
 
     addMessage (json);
@@ -765,7 +766,7 @@ void Processor::onContinue (const jam::JsonDocument& document)
 
 void Processor::onStep (const jam::Identifier& command, const jam::JsonDocument& document, void (debug::Session::*step)() noexcept)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     jam::String json;
 
     if (getExecutionState() == debug::ExecutionState::stopped)
@@ -776,11 +777,11 @@ void Processor::onStep (const jam::Identifier& command, const jam::JsonDocument&
         (session.*step)();
         model.storeValue (model.sessionTag, Id::executionState, static_cast<int> (debug::ExecutionState::running));
         model.storeValue (model.sessionTag, Id::isStepPending, 1);
-        dap::appendResponse (json, seq, command, true);
+        dap::appendResponse (json, sequenceNumber, command, true);
     }
     else
     {
-        dap::appendErrorResponse (json, seq, command, Id::notStopped);
+        dap::appendErrorResponse (json, sequenceNumber, command, Id::notStopped);
     }
 
     addMessage (json);
@@ -788,7 +789,7 @@ void Processor::onStep (const jam::Identifier& command, const jam::JsonDocument&
 
 void Processor::onPause (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto executionState { getExecutionState() };
     const auto stopReason { static_cast<debug::StopReason> (model.getParameters().load<int> (model.sessionTag, Id::stopReason)) };
     const bool isResumePending { stopReason == debug::StopReason::initialBreak or stopReason == debug::StopReason::breakIn };
@@ -805,18 +806,18 @@ void Processor::onPause (const jam::JsonDocument& document)
 
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::pause, isSuccess);
+    dap::appendResponse (json, sequenceNumber, Id::pause, isSuccess);
     addMessage (json);
 }
 
 void Processor::onExceptionInfo (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
 
     const jam::String exceptionId { debug::getExceptionName (static_cast<std::uint32_t> (model.getParameters().load<int64_t> (model.exceptionTag, Id::exceptionCode)), model.getParameters().load<int> (model.exceptionTag, Id::isMachException) != 0) };
     jam::String json;
 
-    dap::appendResponse (json, seq, Id::exceptionInfo, true, [this, &exceptionId] (jam::String& body)
+    dap::appendResponse (json, sequenceNumber, Id::exceptionInfo, true, [this, &exceptionId] (jam::String& body)
     {
         jam::JsonWriter::appendKey (body, Id::exceptionId);
         jam::JsonWriter::appendString (body, exceptionId);
@@ -831,7 +832,7 @@ void Processor::onExceptionInfo (const jam::JsonDocument& document)
 
 void Processor::onEvaluate (const jam::JsonDocument& document)
 {
-    const int seq { getRequestSeq (document) };
+    const int sequenceNumber { getRequestSeq (document) };
     const auto& arguments { getArguments (document) };
     const jam::String expression { getText (document, arguments, Id::expression) };
     const int frameId { getNumber<int> (document, arguments, Id::frameId) };
@@ -844,7 +845,7 @@ void Processor::onEvaluate (const jam::JsonDocument& document)
 
     if (result.isNotEmpty())
     {
-        dap::appendResponse (json, seq, Id::evaluate, true, [&result] (jam::String& body)
+        dap::appendResponse (json, sequenceNumber, Id::evaluate, true, [&result] (jam::String& body)
         {
             jam::JsonWriter::appendKey (body, Id::result);
             jam::JsonWriter::appendString (body, result);
@@ -857,7 +858,7 @@ void Processor::onEvaluate (const jam::JsonDocument& document)
         jam::String text { text::Diagnostics::failEvaluate };
 
         text.append (expression);
-        dap::appendErrorResponse (json, seq, Id::evaluate, text);
+        dap::appendErrorResponse (json, sequenceNumber, Id::evaluate, text);
     }
 
     addMessage (json);

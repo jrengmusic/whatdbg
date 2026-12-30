@@ -1,3 +1,7 @@
+/**
+ * @file Session.h
+ * @brief Unified cross-platform native debug engine (`dbgeng` on Windows, `liblldb` on macOS) behind one C++ interface.
+ */
 #pragma once
 #include <jam.h>
 #include "State.h"
@@ -42,29 +46,26 @@ enum class EndMode
 using BreakpointLocation = jam::Union<std::int32_t,     // engineId
                                       std::int32_t>;    // resolvedLine
 
-/** Cross-platform debug engine wrapper used by Processor, BreakpointManager,
- *  VariableManager, and StopManager to drive a debug session: launching and attaching
- *  processes, polling for events, setting breakpoints, inspecting symbols, and stepping.
+/**
+ * @class Session
+ * @brief Unified native debugger engine wrapping Windows `dbgeng` COM interfaces and macOS `liblldb` SB objects.
  *
- *  Two independent implementations share this one declaration, selected at
- *  compile time by JAM_WINDOWS / JAM_MAC:
- *  - Windows: COM wrapper around dbgeng (IDebugClient5 and friends).
- *  - macOS:   wrapper around liblldb's SB API (SBDebugger, SBTarget, SBProcess).
+ * Concentrates every OS-specific debugging primitive (process launch/attach, Job-Object lifetime management, named-pipe
+ * or FIFO `runInTerminal` handshakes, event polling, source/address breakpoints, stepping, stack unwinding, symbol
+ * inspection, and expression evaluation) behind one header compiled against `Session.cpp` on Windows and
+ * `Session_mac.cpp` on macOS.
  *
- *  Ownership (Windows):
- *  - Owns the Loader that loaded dbgeng.dll.
- *  - Owns OutputCallbacks and EventCallbacks registered with IDebugClient5.
- *  - Owns all COM interface pointers, held as Microsoft::WRL::ComPtr. shutdown releases them,
- *    and ~Session calls shutdown.
+ * Run all methods on `Processor`'s serial engine context except `wake()`, which is thread-safe and interrupts a
+ * blocked `pollEvents()` wait when new stdin DAP requests or target pipe bytes arrive.
  *
- *  Ownership (macOS):
- *  - Owns the SBDebugger, SBListener, SBTarget, and SBProcess instances for
- *    the lifetime of the session.
+ * @code{.cpp}
+ * debug::Session engine;
+ * if (engine.initialize (sidecarDirectory) && engine.launch (targetExecutable))
+ *     engine.pollEvents (50);
+ * engine.shutdown (debug::EndMode::terminate);
+ * @endcode
  *
- *  @note The engine context runs every method, except wake. The readiness callbacks call wake.
- *        Processor calls it from its stdin callback. On macOS, the standard error stream calls
- *        it. On Windows, the output streams call it. On Windows, initialize() initializes COM
- *        in multithreaded mode.
+ * @see EndMode, OutputCallbacks, EventCallbacks
  */
 class Session
 {
@@ -161,9 +162,9 @@ public:
 
     /** Resume execution after a break.
      *
-     *  Windows makes the event thread current and calls disableBreakpointAtInstruction, then
-     *  IDebugControl4::SetExecutionStatus with DEBUG_STATUS_STEP_INTO when a breakpoint was disabled,
-     *  and with DEBUG_STATUS_GO otherwise.
+     *  Windows calls removeStepOutBreakpoint, makes the event thread current, and calls
+     *  disableBreakpointAtInstruction, then IDebugControl4::SetExecutionStatus with
+     *  DEBUG_STATUS_STEP_INTO when a breakpoint was disabled, and with DEBUG_STATUS_GO otherwise.
      *  macOS calls SBProcess::Continue.
      */
     void resume() noexcept;
@@ -173,7 +174,7 @@ public:
      *  Processor::process calls it on the engine context while the target runs or
      *  launches, or while a terminate deadline is pending. Windows calls IDebugControl4::WaitForEvent.
      *  The timeout is zero when isWakePending was set, so the call still receives the pending debug events.
-     *  Otherwise it is timeoutMs while a terminate deadline is set, and infinite without one. dbgeng invokes the
+     *  Otherwise Windows always waits up to timeoutMs. dbgeng invokes the
      *  callbacks in Callbacks.cpp during that call. Afterwards, E_UNEXPECTED from the wait fires
      *  the terminated event. S_OK with a stepped breakpoint calls enableSteppedBreakpoint. S_OK
      *  with a step pending fires the step event. macOS calls
@@ -182,8 +183,8 @@ public:
      *  waits one second. A process event goes to the stop-reason dispatch. A breakpoint
      *  event of type LocationsAdded or LocationsResolved fires breakpointLocationFound.
      *
-     *  @param timeoutMs  Maximum time to wait in milliseconds. Windows uses it only while a
-     *                    terminate deadline is set. On macOS, 0 is a non-blocking poll.
+     *  @param timeoutMs  Maximum time to wait in milliseconds. Windows waits up to timeoutMs
+     *                    (or 0 when isWakePending is set). On macOS, 0 is a non-blocking poll.
      */
     void pollEvents (std::uint32_t timeoutMs) noexcept;
 
@@ -198,11 +199,13 @@ public:
      *               - EndMode::detach    — target is alive; leave it running after detach
      *               - EndMode::passive   — target has already exited; release state only
      *
-     *  Both platforms first call closeCommFile and closeOutput.
+     *  Windows first calls removeStepOutBreakpoint, closeCommFile, and closeOutput; for EndMode::detach
+     *  it clears JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE on targetJob before ending the session.
      *  When the client exists, Windows calls IDebugClient5::EndSession with the dbgeng flag that corresponds to mode,
-     *  and unregisters OutputCallbacks and EventCallbacks.
-     *  It resets the symbol group cache, releases all COM interface pointers,
-     *  then resets comInitialiser, which uninitializes COM.
+     *  and unregisters OutputCallbacks and EventCallbacks. It then resets targetJob,
+     *  resets the symbol group cache, releases all COM interface pointers,
+     *  and resets comInitialiser, which uninitializes COM.
+     *  macOS first calls closeCommFile and closeOutput.
      *  When the debugger is valid, macOS ends the process by mode.
      *  For detach, it detaches the process.
      *  For terminate, it sends SIGKILL and resumes the process.
@@ -268,7 +271,7 @@ public:
 
     /** Create a breakpoint by source file and line.
      *
-     *  Cross-platform entry: Windows calls IDebugSymbols3::GetSourceEntriesByLine with
+     *  Cross-platform entry: Windows calls IDebugSymbols3::GetSourceEntriesByLineWide with
      *  DEBUG_GSEL_ALLOW_HIGHER and DEBUG_GSEL_NEAREST_ONLY, then calls addBreakpoint with the
      *  offset of the first entry; macOS
      *  delegates to `SBTarget::BreakpointCreateByLocation`, which lets
@@ -315,7 +318,7 @@ public:
 
     /** Step over one source line without entering function calls.
      *
-     *  Windows first disables a breakpoint at the current instruction, then calls
+     *  Windows calls removeStepOutBreakpoint and disableBreakpointAtInstruction, then calls
      *  IDebugControl4::SetExecutionStatus(DEBUG_STATUS_STEP_OVER); requires
      *  source-level code level, set during initialize. macOS calls
      *  SBThread::StepOver(eOnlyDuringStepping) on the selected thread.
@@ -328,7 +331,7 @@ public:
 
     /** Step into the next function call on the current source line.
      *
-     *  Windows first disables a breakpoint at the current instruction, then calls
+     *  Windows calls removeStepOutBreakpoint and disableBreakpointAtInstruction, then calls
      *  IDebugControl4::SetExecutionStatus(DEBUG_STATUS_STEP_INTO); requires
      *  source-level code level, set during initialize. macOS calls
      *  SBThread::StepInto on the selected thread.
@@ -339,8 +342,10 @@ public:
 
     /** Step out of the current function to its call site.
      *
-     *  Windows first disables a breakpoint at the current instruction, then executes the
-     *  "gu" (go up) command via IDebugControl4::Execute. macOS
+     *  Windows calls removeStepOutBreakpoint, setEventThread, and disableBreakpointAtInstruction,
+     *  then tries queueStepOutBreakpoint() to place a one-shot thread-filtered breakpoint at the
+     *  caller return offset and resumes execution. When queueStepOutBreakpoint() fails, Windows falls
+     *  back to executing the "gu" (go up) command via IDebugControl4::Execute. macOS
      *  calls SBThread::StepOutOfFrame on the thread's selected frame.
      *
      *  @note The step completes asynchronously, as described for stepOver.
@@ -379,7 +384,7 @@ public:
     /** Append a path to the symbol search path.
      *
      *  Windows resolves path to a full native path against the working directory, then passes
-     *  it to IDebugSymbols3::AppendSymbolPath. macOS appends path to the LLDB command
+     *  it to IDebugSymbols3::AppendSymbolPathWide. macOS appends path to the LLDB command
      *  "settings append target.debug-file-search-paths" and runs it through HandleCommand.
      *
      *  @param path  Windows: a path, resolved to a full native path against the working directory.
@@ -390,7 +395,7 @@ public:
     /** Append a path to the source search path.
      *
      *  Windows resolves path to a full native path against the working directory, then passes
-     *  it to IDebugSymbols3::AppendSourcePath. macOS runs the LLDB command
+     *  it to IDebugSymbols3::AppendSourcePathWide. macOS runs the LLDB command
      *  "settings append target.source-map" through HandleCommand, with "." and path as its two arguments.
      *
      *  @param path  Windows: a path, resolved to a full native path against the working directory.
@@ -476,7 +481,7 @@ public:
      *  SBValue is formatted the same way as applyToLocals. A result is returned only
      *  when the SBValue is valid and its SBError reports success.
      *
-     *  @param expression  C++ expression string to evaluate (e.g. "myVar->field").
+     *  @param expression  C++ expression string to evaluate (for example `"myVar->field"`).
      *  @param frameIndex  Zero-based stack frame index for symbol resolution context.
      *  @param isHover     True when the DAP request context is "hover". Windows ignores it.
      *  @return Formatted result string, or an empty string when the evaluation fails.
@@ -661,11 +666,13 @@ private:
 
     /** Re-enables the breakpoint that disableBreakpointAtInstruction disabled.
      *
-     *  Clears steppedBreakpointEngineId. When no stop reason is set and no step is pending, it
-     *  resumes the target with IDebugControl4::SetExecutionStatus and DEBUG_STATUS_GO. pollEvents
-     *  calls it when a wait returns S_OK.
+     *  Clears steppedBreakpointEngineId. Resumes the target with IDebugControl4::SetExecutionStatus
+     *  and DEBUG_STATUS_GO when no stop reason is set and either no step is pending or
+     *  stepOutBreakpointEngineId is active. pollEvents calls it when a wait returns S_OK.
+     *
+     *  @return true when execution was resumed with DEBUG_STATUS_GO.
      */
-    void enableSteppedBreakpoint() noexcept;
+    bool enableSteppedBreakpoint() noexcept;
 
     /** Appends the threads of the target process that dbgeng does not report, as DAP thread objects.
      *
@@ -719,14 +726,15 @@ private:
     /** Starts the target suspended, with its standard output and error on pipes, and attaches to it.
      *
      *  Creates the server end of each pipe, and calls openOutput for it.
-     *  Creates the target with the client ends of the pipes as its standard handles. Calls
-     *  attachSuspended on the target. When attachSuspended fails, terminates the target with exit code 1.
-     *  On each failure it calls closeOutput.
+     *  Creates the target with the client ends of the pipes as its standard handles, creates targetJob
+     *  with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, and assigns the target process to it. Calls
+     *  attachSuspended on the target. When job creation, job assignment, or attachSuspended fails,
+     *  resets targetJob and terminates the target with exit code 1. On each failure it calls closeOutput.
      *
      *  @param commandLine  Native command line of the target.
-     *  @return The HRESULT of attachSuspended, or E_FAIL when the target was not created.
+     *  @return The HRESULT of attachSuspended, or E_FAIL when the target or job was not created.
      */
-    HRESULT launchCaptured (const jam::String& commandLine) noexcept;
+    HRESULT launchCaptured (std::string_view commandLine) noexcept;
 
     /** Opens an output stream on the server end of its pipe.
      *
@@ -745,6 +753,15 @@ private:
      *  @return The HRESULT of IDebugClient5::AttachProcess.
      */
     HRESULT attachSuspended (std::uint32_t processId) noexcept;
+
+    /**
+     * @brief Places a one-shot thread-filtered breakpoint at the current frame's return offset to implement `stepOut()` without `gu`.
+     * @return `true` when the caller return offset was resolved and `stepOutBreakpointEngineId` was armed.
+     */
+    bool queueStepOutBreakpoint() noexcept;
+
+    /** @brief Removes and clears `stepOutBreakpointEngineId` if an internal one-shot step-out breakpoint is still registered. */
+    void removeStepOutBreakpoint() noexcept;
 
     /** The COM apartment that initialize opens. shutdown resets it, which uninitializes COM. */
     std::optional<jam::ScopedComInitialiser> comInitialiser;
@@ -766,6 +783,9 @@ private:
 
     /** Server end of the pipe that carries the standard error of the target. launchCaptured opens it, and closeOutput closes it. */
     std::unique_ptr<void, decltype (&CloseHandle)> standardErrorPipe { nullptr, &CloseHandle };
+
+    /** @brief Win32 Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`) scoping launched targets; cleared on `EndMode::detach` so detached targets survive. */
+    std::unique_ptr<void, decltype (&CloseHandle)> targetJob { nullptr, &CloseHandle };
 
     /** Server end of the launch channel. createCommFile opens it. closeCommFile closes it. */
     std::unique_ptr<void, decltype (&CloseHandle)> launcherPipe { nullptr, &CloseHandle };
@@ -798,10 +818,13 @@ private:
     /** Registered with client to receive OutputDebugString text from the target. */
     OutputCallbacks outputCallbacks { events };
 
+    /** @brief Engine ID of the active internal one-shot return breakpoint armed by `queueStepOutBreakpoint()`, or empty when none. */
+    std::optional<std::int32_t> stepOutBreakpointEngineId {};
+
     /** Registered with client to receive breakpoint, exception, module, and
      *  process lifecycle events.
      */
-    EventCallbacks eventCallbacks { events };
+    EventCallbacks eventCallbacks { events, stepOutBreakpointEngineId };
 
     /** Root dbgeng interface obtained from DebugCreate; source of every other interface. */
     Microsoft::WRL::ComPtr<IDebugClient5> client;

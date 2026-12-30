@@ -81,12 +81,12 @@ OutputCallbacks::OutputCallbacks (Events& newEvents)
 {
 }
 
-ULONG OutputCallbacks::AddRef()
+ULONG OutputCallbacks::AddRef() noexcept
 {
     return ++refCount;
 }
 
-ULONG OutputCallbacks::Release()
+ULONG OutputCallbacks::Release() noexcept
 {
     return --refCount;
 }
@@ -154,17 +154,18 @@ HRESULT OutputCallbacks::Output2 (ULONG which, ULONG flags, ULONG64 arg, PCWSTR 
     return S_OK;
 }
 
-EventCallbacks::EventCallbacks (Events& newEvents)
+EventCallbacks::EventCallbacks (Events& newEvents, const std::optional<std::int32_t>& newStepOutBreakpointEngineId)
     : events { newEvents }
+    , stepOutBreakpointEngineId { newStepOutBreakpointEngineId }
 {
 }
 
-ULONG EventCallbacks::AddRef()
+ULONG EventCallbacks::AddRef() noexcept
 {
     return ++refCount;
 }
 
-ULONG EventCallbacks::Release()
+ULONG EventCallbacks::Release() noexcept
 {
     return --refCount;
 }
@@ -208,7 +209,9 @@ HRESULT EventCallbacks::Breakpoint (PDEBUG_BREAKPOINT bp)
     const HRESULT result { bp->GetId (&engineId) };
     EXPECT (SUCCEEDED (result));
 
-    if (SUCCEEDED (result))
+    if (SUCCEEDED (result)
+        and (not stepOutBreakpointEngineId.has_value()
+             or engineId != static_cast<ULONG> (*stepOutBreakpointEngineId)))
     {
         events.get (Id::breakpoint, static_cast<int> (engineId));
 
@@ -226,15 +229,15 @@ HRESULT EventCallbacks::Exception (PEXCEPTION_RECORD64 exception, ULONG firstCha
     jam::Logger::write (text::Diagnostics::exceptionRaised, jam::Codec::Hex::getPrefixed (static_cast<std::uint64_t> (exception->ExceptionCode)), firstChance);
 #endif
 
-    static const auto exceptions ([]
+    static const auto exceptions { []
     {
         static constexpr DWORD msvcThreadNameException { 0x406d1388 };
-        jam::Function::Map<DWORD, jam::Function::pointerCapacity, HRESULT (WHATDBGModel*, debug::Events&, PEXCEPTION_RECORD64, ULONG)> exceptions;
+        jam::Function::Map<DWORD, jam::Function::pointerCapacity, HRESULT (WHATDBGModel*, debug::Events&, PEXCEPTION_RECORD64, ULONG)> map {};
 
-        exceptions.add (EXCEPTION_BREAKPOINT,    onBreakpoint);
-        exceptions.add (msvcThreadNameException, onThreadName);
-        return exceptions;
-    }());
+        map.add (EXCEPTION_BREAKPOINT,    onBreakpoint);
+        map.add (msvcThreadNameException, onThreadName);
+        return map;
+    }() };
 
     const auto exceptionEntry { exceptions.find (exception->ExceptionCode) };
 

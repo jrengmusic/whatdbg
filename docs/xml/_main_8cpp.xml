@@ -2,18 +2,15 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="_main_8cpp" kind="file" language="C++">
     <compoundname>Main.cpp</compoundname>
-    <includes local="no">JuceHeader.h</includes>
-    <includes local="no">BinaryData.h</includes>
+    <includes local="no">jam.h</includes>
     <includes refid="_whatdbg_8h" local="yes">Whatdbg.h</includes>
     <includes refid="_launcher_8h" local="yes">Launcher.h</includes>
     <includes refid="_tool_server_8h" local="yes">ToolServer.h</includes>
     <includes refid="_generated_8h" local="yes">generated/Generated.h</includes>
     <includes local="no">unistd.h</includes>
-    <includes local="no">cstdio</includes>
-    <includes local="no">cstring</includes>
     <includes local="no">cerrno</includes>
     <incdepgraph>
-      <node id="18">
+      <node id="21">
         <label>Launcher.h</label>
         <link refid="_launcher_8h"/>
         <childnode refid="2" relation="include">
@@ -26,21 +23,15 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
         <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
       <node id="10">
@@ -48,71 +39,77 @@
         <link refid="_processor_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="23">
         <label>Session.h</label>
         <link refid="_session_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="22">
         <label>ToolServer.h</label>
         <link refid="_tool_server_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="5">
+      <node id="4">
         <label>WHATDBGModel.h</label>
         <link refid="_w_h_a_t_d_b_g_model_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="4">
+      <node id="3">
         <label>Whatdbg.h</label>
         <link refid="_whatdbg_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="15">
-        <label>../dap/Types.h</label>
-        <link refid="_types_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="14">
+      <node id="18">
         <label>debug/BreakpointManager.h</label>
         <link refid="_breakpoint_manager_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+      </node>
+      <node id="16">
+        <label>Callbacks.h</label>
+        <link refid="_callbacks_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>Loader.h</label>
+        <link refid="_loader_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
       <node id="11">
@@ -124,34 +121,36 @@
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
       </node>
       <node id="12">
         <label>State.h</label>
         <link refid="_state_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="17">
+      <node id="20">
         <label>debug/StopManager.h</label>
         <link refid="_stop_manager_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="16">
+      <node id="19">
         <label>debug/VariableManager.h</label>
         <link refid="_variable_manager_8h"/>
         <childnode refid="2" relation="include">
@@ -163,9 +162,11 @@
         <label>Files.h</label>
         <link refid="_files_8h"/>
       </node>
-      <node id="6">
+      <node id="5">
         <label>generated/Generated.h</label>
         <link refid="_generated_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
@@ -173,134 +174,41 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="8">
+      <node id="7">
         <label>Identifiers.h</label>
         <link refid="_identifiers_8h"/>
       </node>
-      <node id="7">
+      <node id="6">
         <label>ProjectInfo.h</label>
         <link refid="_project_info_8h"/>
       </node>
-      <node id="3">
-        <label>BinaryData.h</label>
+      <node id="8">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
       </node>
-      <node id="2">
-        <label>JuceHeader.h</label>
-      </node>
-      <node id="24">
+      <node id="25">
         <label>cerrno</label>
       </node>
-      <node id="22">
-        <label>cstdio</label>
-      </node>
-      <node id="23">
-        <label>cstring</label>
-      </node>
       <node id="13">
+        <label>dbgeng.h</label>
+      </node>
+      <node id="2">
+        <label>jam.h</label>
+      </node>
+      <node id="17">
         <label>lldb/API/LLDB.h</label>
       </node>
-      <node id="21">
+      <node id="24">
         <label>unistd.h</label>
       </node>
+      <node id="14">
+        <label>wrl/client.h</label>
+      </node>
     </incdepgraph>
-    <sectiondef kind="var">
-      <memberdef kind="variable" id="_main_8cpp_1a755bf4a1b1440c4dae1f2367d4ce4710" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* sidecarDirName</definition>
-        <argsstring></argsstring>
-        <name>sidecarDirName</name>
-        <initializer>{ &quot;whatdbg&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="38" column="29" bodyfile="Main.cpp" bodystart="38" bodyend="38"/>
-        <referencedby refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" compoundref="_main_8cpp" startline="52" endline="56">getConfigDirectory</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="_main_8cpp_1a05de6c31938aca69cf8183b9015febf1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* dbgengSubdir</definition>
-        <argsstring></argsstring>
-        <name>dbgengSubdir</name>
-        <initializer>{ &quot;dbgeng&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="39" column="29" bodyfile="Main.cpp" bodystart="39" bodyend="39"/>
-      </memberdef>
-      <memberdef kind="variable" id="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* liblldbSubdir</definition>
-        <argsstring></argsstring>
-        <name>liblldbSubdir</name>
-        <initializer>{ &quot;liblldb&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="40" column="29" bodyfile="Main.cpp" bodystart="40" bodyend="40"/>
-        <referencedby refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="_main_8cpp_1a88bafac5ca287c987806ecc777bf33a7" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* logFileName</definition>
-        <argsstring></argsstring>
-        <name>logFileName</name>
-        <initializer>{ &quot;whatdbg.log&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="41" column="29" bodyfile="Main.cpp" bodystart="41" bodyend="41"/>
-        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* enabledValue</definition>
-        <argsstring></argsstring>
-        <name>enabledValue</name>
-        <initializer>{ &quot;1&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="42" column="29" bodyfile="Main.cpp" bodystart="42" bodyend="42"/>
-        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="142" endline="160">execWithSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
-      </memberdef>
-      <memberdef kind="variable" id="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>const char *</type>
-        <definition>const char* reexecMarker</definition>
-        <argsstring></argsstring>
-        <name>reexecMarker</name>
-        <initializer>{ &quot;WHATDBG_REEXEC&quot; }</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="45" column="29" bodyfile="Main.cpp" bodystart="45" bodyend="45"/>
-        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="142" endline="160">execWithSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
-        <definition>static juce::File getConfigDirectory</definition>
+      <memberdef kind="function" id="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref></type>
+        <definition>static jam::File getConfigDirectory</definition>
         <argsstring>() noexcept</argsstring>
         <name>getConfigDirectory</name>
         <briefdescription>
@@ -309,32 +217,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="52" column="19" bodyfile="Main.cpp" bodystart="52" bodyend="56"/>
-        <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
-        <references refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" compoundref="_main_8cpp" startline="52" endline="56">getConfigDirectory</references>
-        <references refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067">juce::File::getSpecialLocation</references>
-        <references refid="_main_8cpp_1a755bf4a1b1440c4dae1f2367d4ce4710" compoundref="_main_8cpp" startline="38" endline="38">sidecarDirName</references>
-        <references refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317a8125a563332d94c32da9ccf24c4e7c40">juce::File::userApplicationDataDirectory</references>
-        <referencedby refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" compoundref="_main_8cpp" startline="52" endline="56">getConfigDirectory</referencedby>
-        <referencedby refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</referencedby>
+        <location file="Main.cpp" line="36" column="18" bodyfile="Main.cpp" bodystart="36" bodyend="39"/>
+        <references refid="namespacefiles_1a6a837ac229fde8d30347f0b1d51d0ab3" compoundref="_generated_8cpp" startline="210" endline="210">files::configDirectory</references>
+        <references refid="structjam_1_1File_1abdc75fcdb97bbfff663ab2e7a4ad7461">jam::File::getChildFile</references>
+        <references refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" compoundref="_main_8cpp" startline="36" endline="39">getConfigDirectory</references>
+        <references refid="structjam_1_1File_1a90861481aab4d15a3e34650120f42a2b">jam::File::getUserHomeDirectory</references>
+        <referencedby refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" compoundref="_main_8cpp" startline="36" endline="39">getConfigDirectory</referencedby>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
       </memberdef>
-      <memberdef kind="function" id="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>static bool hasSidecarBinary</definition>
-        <argsstring>(const juce::File &amp;sidecarFile, const char *data, int size) noexcept</argsstring>
+        <argsstring>(const jam::File &amp;sidecarFile, const BinaryData::Raw &amp;binary) noexcept</argsstring>
         <name>hasSidecarBinary</name>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>sidecarFile</declname>
         </param>
         <param>
-          <type>const char *</type>
-          <declname>data</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>size</declname>
+          <type>const <ref refid="structBinaryData_1_1Raw" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">BinaryData::Raw</ref> &amp;</type>
+          <declname>binary</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -342,34 +245,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="95" column="13" bodyfile="Main.cpp" bodystart="95" bodyend="102"/>
-        <references refid="classjuce_1_1MemoryMappedFile_1a2a557f42e076cd4b5ccbb4cb80930f97">juce::MemoryMappedFile::getData</references>
-        <references refid="classjuce_1_1MemoryMappedFile_1a82218b9347cf7bf8ac8192b59ea35fdd">juce::MemoryMappedFile::getSize</references>
-        <references refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" compoundref="_main_8cpp" startline="95" endline="102">hasSidecarBinary</references>
-        <references refid="classjuce_1_1MemoryMappedFile_1acb17e1ac2c4919de6cca24e6d92b13f7a9db38fcd6341ddc8e94f020f41e3fa5d">juce::MemoryMappedFile::readOnly</references>
-        <referencedby refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" compoundref="_main_8cpp" startline="95" endline="102">hasSidecarBinary</referencedby>
-        <referencedby refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" compoundref="_main_8cpp" startline="104" endline="111">setSidecarBinary</referencedby>
+        <location file="Main.cpp" line="79" column="13" bodyfile="Main.cpp" bodystart="79" bodyend="86"/>
+        <references refid="classjam_1_1MemoryMappedFile_1a4a1657cd1d0738d2e82293bffe668b6a">jam::MemoryMappedFile::getData</references>
+        <references refid="classjam_1_1MemoryMappedFile_1aba756474516135e70070ca11f3a35e9c">jam::MemoryMappedFile::getSize</references>
+        <references refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" compoundref="_main_8cpp" startline="79" endline="86">hasSidecarBinary</references>
+        <references refid="classjam_1_1MemoryMappedFile_1abf0c915cc37dbb4103bf4a861a2ac1e4">jam::MemoryMappedFile::isValid</references>
+        <referencedby refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" compoundref="_main_8cpp" startline="79" endline="86">hasSidecarBinary</referencedby>
+        <referencedby refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" compoundref="_main_8cpp" startline="88" endline="97">setSidecarBinary</referencedby>
       </memberdef>
-      <memberdef kind="function" id="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>static bool setSidecarBinary</definition>
-        <argsstring>(const juce::File &amp;sidecarDir, const char *name, const char *data, int size) noexcept</argsstring>
+        <argsstring>(const jam::File &amp;sidecarDirectory, const jam::Identifier &amp;name) noexcept</argsstring>
         <name>setSidecarBinary</name>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
-          <declname>sidecarDir</declname>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
+          <declname>sidecarDirectory</declname>
         </param>
         <param>
-          <type>const char *</type>
+          <type>const <ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref> &amp;</type>
           <declname>name</declname>
-        </param>
-        <param>
-          <type>const char *</type>
-          <declname>data</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>size</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -377,16 +272,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="104" column="13" bodyfile="Main.cpp" bodystart="104" bodyend="111"/>
-        <references refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" compoundref="_main_8cpp" startline="95" endline="102">hasSidecarBinary</references>
-        <references refid="classjuce_1_1File_1a5359ab794e314e7bbfe91140cb0120fa">juce::File::replaceWithData</references>
-        <references refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" compoundref="_main_8cpp" startline="104" endline="111">setSidecarBinary</references>
-        <referencedby refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" compoundref="_main_8cpp" startline="104" endline="111">setSidecarBinary</referencedby>
+        <location file="Main.cpp" line="88" column="13" bodyfile="Main.cpp" bodystart="88" bodyend="97"/>
+        <references refid="structBinaryData_1_1Raw_1a50f1331dd30f0df2d6614a9c67be4a66">BinaryData::Raw::data</references>
+        <references refid="structBinaryData_1_1Raw_1aba1e79d5ef693005937990ddf2fe3363">BinaryData::Raw::exists</references>
+        <references refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" compoundref="_main_8cpp" startline="79" endline="86">hasSidecarBinary</references>
+        <references refid="structjam_1_1File_1a080b1138c333b9e0ae876e984e871b67">jam::File::replaceWithData</references>
+        <references refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" compoundref="_main_8cpp" startline="88" endline="97">setSidecarBinary</references>
+        <references refid="structBinaryData_1_1Raw_1aa6b91267d82ca52f42b607aa0064a05d">BinaryData::Raw::size</references>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" compoundref="_main_8cpp" startline="88" endline="97">setSidecarBinary</referencedby>
       </memberdef>
-      <memberdef kind="function" id="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></type>
-        <definition>static juce::File getOrCreateSidecar</definition>
+      <memberdef kind="function" id="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref></type>
+        <definition>static jam::File getOrCreateSidecar</definition>
         <argsstring>() noexcept</argsstring>
         <name>getOrCreateSidecar</name>
         <briefdescription>
@@ -395,15 +293,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="132" column="19" bodyfile="Main.cpp" bodystart="132" bodyend="140"/>
-        <references refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" compoundref="_main_8cpp" startline="52" endline="56">getConfigDirectory</references>
+        <location file="Main.cpp" line="100" column="18" bodyfile="Main.cpp" bodystart="100" bodyend="110"/>
+        <references refid="namespacefiles_1aa718fe687e00b9620045da1def3694b1" compoundref="_generated_8cpp" startline="217" endline="217">files::dbgcoreBinary</references>
+        <references refid="namespacefiles_1a033f81454629b6c6de34f314217cb7dd" compoundref="_generated_8cpp" startline="215" endline="215">files::dbgengBinary</references>
+        <references refid="namespacefiles_1add4bd0527bd7d877515f57e5b65106ba" compoundref="_generated_8cpp" startline="214" endline="214">files::dbgengDirectory</references>
+        <references refid="namespacefiles_1a118d19af1366827145e0e4806ece036f" compoundref="_generated_8cpp" startline="216" endline="216">files::dbghelpBinary</references>
+        <references refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" compoundref="_main_8cpp" startline="36" endline="39">getConfigDirectory</references>
         <references refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820">jam::File::getOrCreateDirectory</references>
-        <references refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</references>
-        <references refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" compoundref="_main_8cpp" startline="40" endline="40">liblldbSubdir</references>
-        <references refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" compoundref="_main_8cpp" startline="104" endline="111">setSidecarBinary</references>
-        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="142" endline="160">execWithSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</referencedby>
+        <references refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</references>
+        <references refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" compoundref="_main_8cpp" startline="88" endline="97">setSidecarBinary</references>
+        <references refid="namespacefiles_1a13ab9ef01fa26a2559adfb0a982ec827" compoundref="_generated_8cpp" startline="218" endline="218">files::symsrvBinary</references>
+        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
       </memberdef>
       <memberdef kind="function" id="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -421,15 +323,43 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="142" column="12" bodyfile="Main.cpp" bodystart="142" bodyend="160"/>
-        <references refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" compoundref="_main_8cpp" startline="42" endline="42">enabledValue</references>
-        <references refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="142" endline="160">execWithSidecar</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
-        <references refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</references>
-        <references refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" compoundref="_main_8cpp" startline="45" endline="45">reexecMarker</references>
-        <references refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7">juce::String::toRawUTF8</references>
-        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="142" endline="160">execWithSidecar</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
+        <location file="Main.cpp" line="121" column="12" bodyfile="Main.cpp" bodystart="121" bodyend="139"/>
+        <references refid="classjam_1_1String_1a18bc760bc602dc44f60b6a387396a15e">jam::String::c_str</references>
+        <references refid="namespace_id_1a682396ce0f759a7ba1086da80d52f98b" compoundref="_generated_8cpp" startline="54" endline="54">Id::dyldLibraryPath</references>
+        <references refid="namespace_id_1a24c25fb8f2e295410415b98ca6719582" compoundref="_generated_8cpp" startline="55" endline="55">Id::enabledValue</references>
+        <references refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</references>
+        <references refid="structtext_1_1_diagnostics_1af16035f2f3f3fc5b540e225323562a32" compoundref="_text_8h" startline="55" endline="55">text::Diagnostics::failReexec</references>
+        <references refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" compoundref="_text_8h" startline="61" endline="61">text::Diagnostics::failSidecar</references>
+        <references refid="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" compoundref="_text_8h" startline="106" endline="106">text::Tokens::formatStringLine</references>
+        <references refid="structtext_1_1_tokens_1a13444b1ae251d14fa9db5d0acf4918b3" compoundref="_text_8h" startline="107" endline="107">text::Tokens::formatStringPairLine</references>
+        <references refid="structjam_1_1File_1ae9f586b8bdd5c774ecced79a46e9d089">jam::File::getCurrentExecutableFile</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</references>
+        <references refid="namespace_id_1a5b3cf4241023407b4071108b7f28225e" compoundref="_generated_8cpp" startline="141" endline="141">Id::reexecMarker</references>
+        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ApplicationType</type>
+          </param>
+        </templateparamlist>
+        <type>std::unique_ptr&lt; <ref refid="classjam_1_1ApplicationBase" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ApplicationBase</ref> &gt;</type>
+        <definition>static std::unique_ptr&lt; jam::ApplicationBase &gt; createApplication</definition>
+        <argsstring>()</argsstring>
+        <name>createApplication</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Main.cpp" line="143" column="24" bodyfile="Main.cpp" bodystart="143" bodyend="146"/>
+        <references refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" compoundref="_main_8cpp" startline="143" endline="146">createApplication</references>
+        <referencedby refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" compoundref="_main_8cpp" startline="143" endline="146">createApplication</referencedby>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+        <referencedby refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="216" endline="222">runToolServer</referencedby>
       </memberdef>
       <memberdef kind="function" id="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -446,28 +376,63 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="165" column="12" bodyfile="Main.cpp" bodystart="165" bodyend="209"/>
-        <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
-        <references refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" compoundref="_main_8cpp" startline="52" endline="56">getConfigDirectory</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
+        <location file="Main.cpp" line="148" column="12" bodyfile="Main.cpp" bodystart="148" bodyend="190"/>
+        <references refid="classjam_1_1String_1a18bc760bc602dc44f60b6a387396a15e">jam::String::c_str</references>
+        <references refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" compoundref="_main_8cpp" startline="143" endline="146">createApplication</references>
+        <references refid="classjam_1_1ApplicationBase_1a1f385b33d5b749280a88eb3bfe6ba3b1">jam::ApplicationBase::createInstance</references>
+        <references refid="structtext_1_1_diagnostics_1a00269b8fe9d2d57e277a0f61515bd348" compoundref="_text_8h" startline="42" endline="42">text::Diagnostics::exitCode</references>
+        <references refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" compoundref="_text_8h" startline="61" endline="61">text::Diagnostics::failSidecar</references>
+        <references refid="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" compoundref="_text_8h" startline="106" endline="106">text::Tokens::formatStringLine</references>
+        <references refid="structjam_1_1File_1abdc75fcdb97bbfff663ab2e7a4ad7461">jam::File::getChildFile</references>
+        <references refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" compoundref="_main_8cpp" startline="36" endline="39">getConfigDirectory</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
         <references refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820">jam::File::getOrCreateDirectory</references>
-        <references refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" compoundref="_main_8cpp" startline="132" endline="140">getOrCreateSidecar</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" compoundref="_main_8cpp" startline="40" endline="40">liblldbSubdir</references>
-        <references refid="_main_8cpp_1a88bafac5ca287c987806ecc777bf33a7" compoundref="_main_8cpp" startline="41" endline="41">logFileName</references>
-        <references refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</references>
-        <references refid="classjuce_1_1SystemStats_1a079c8e41487e3c04dfe29c3e0749f3d0">juce::SystemStats::setApplicationCrashHandler</references>
+        <references refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" compoundref="_main_8cpp" startline="100" endline="110">getOrCreateSidecar</references>
+        <references refid="namespacefiles_1af1d861d63b7bd3f2e576a354ce903cc3" compoundref="_generated_8cpp" startline="212" endline="212">files::liblldbDirectory</references>
+        <references refid="namespacefiles_1a202753a5a344b49310918925341c180f" compoundref="_generated_8cpp" startline="211" endline="211">files::logFile</references>
+        <references refid="classjam_1_1ApplicationBase_1a56ede5b34a9a085338044b07696aaf9d">jam::ApplicationBase::main</references>
+        <references refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</references>
+        <references refid="structjam_1_1SystemStats_1ad79d6137506311f8da18e6e19a245a1a">jam::SystemStats::setApplicationCrashHandler</references>
+        <references refid="structtext_1_1_diagnostics_1ad74569a1f558dc19f8cb2ed29b66ac00" compoundref="_text_8h" startline="80" endline="80">text::Diagnostics::sidecarDirectory</references>
+        <references refid="structtext_1_1_diagnostics_1a7bd8fa6b66a45d3240a14f8a66b89f43" compoundref="_text_8h" startline="82" endline="82">text::Diagnostics::started</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
-        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
       </memberdef>
-      <memberdef kind="function" id="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <definition>static jam::Strings getCommandLineArguments</definition>
+        <argsstring>(int, char *[])</argsstring>
+        <name>getCommandLineArguments</name>
+        <param>
+          <type>int</type>
+          <defname>argc</defname>
+        </param>
+        <param>
+          <type>char *</type>
+          <defname>argv</defname>
+          <array>[]</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Main.cpp" line="193" column="21" bodyfile="Main.cpp" bodystart="193" bodyend="196"/>
+        <references refid="structjam_1_1Codec_1_1Utf16_1a148a786748c430c0e1c9a0856b29bb96">jam::Codec::Utf16::fromWideString</references>
+        <references refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054">jam::ChildProcess::getArguments</references>
+        <references refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" compoundref="_main_8cpp" startline="193" endline="196">getCommandLineArguments</references>
+        <referencedby refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" compoundref="_main_8cpp" startline="193" endline="196">getCommandLineArguments</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
         <definition>static int runLauncher</definition>
-        <argsstring>(const juce::ArgumentList &amp;arguments)</argsstring>
+        <argsstring>(const jam::Strings &amp;arguments)</argsstring>
         <name>runLauncher</name>
         <param>
-          <type>const <ref refid="structjuce_1_1ArgumentList" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ArgumentList</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref> &amp;</type>
           <declname>arguments</declname>
         </param>
         <briefdescription>
@@ -476,33 +441,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="211" column="12" bodyfile="Main.cpp" bodystart="211" bodyend="219"/>
+        <location file="Main.cpp" line="206" column="12" bodyfile="Main.cpp" bodystart="206" bodyend="214"/>
         <references refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0">jam::Strings::add</references>
-        <references refid="namespaceId_1ac255d5f16d1bc0de87513b7f7674bba4" compoundref="_generated_8cpp" startline="41" endline="41">Id::commFileOption</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1aaa11bee1bd6631d15afd67aab543ec8b" compoundref="_generated_8cpp" startline="84" endline="84">Id::launchTargetOption</references>
-        <references refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="165" endline="232">Launcher::run</references>
-        <references refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" compoundref="_main_8cpp" startline="211" endline="219">runLauncher</references>
-        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
-        <referencedby refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" compoundref="_main_8cpp" startline="211" endline="219">runLauncher</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjuce_1_1JUCEApplicationBase" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::JUCEApplicationBase</ref> *</type>
-        <definition>static juce::JUCEApplicationBase * createToolServer</definition>
-        <argsstring>()</argsstring>
-        <name>createToolServer</name>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="Main.cpp" line="221" column="34" bodyfile="Main.cpp" bodystart="221" bodyend="224"/>
-        <references refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" compoundref="_main_8cpp" startline="221" endline="224">createToolServer</references>
-        <references refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" compoundref="_tool_server_8cpp" startline="3" endline="48">ToolServer::ToolServer</references>
-        <referencedby refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" compoundref="_main_8cpp" startline="221" endline="224">createToolServer</referencedby>
-        <referencedby refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="226" endline="231">runToolServer</referencedby>
+        <references refid="namespace_id_1ac255d5f16d1bc0de87513b7f7674bba4" compoundref="_generated_8cpp" startline="45" endline="45">Id::commFileOption</references>
+        <references refid="namespace_id_1aaa11bee1bd6631d15afd67aab543ec8b" compoundref="_generated_8cpp" startline="103" endline="103">Id::launchTargetOption</references>
+        <references refid="class_launcher_1a725a3958001b044eb14d96569b77f115" compoundref="_launcher_8cpp" startline="166" endline="202">Launcher::run</references>
+        <references refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" compoundref="_main_8cpp" startline="206" endline="214">runLauncher</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
+        <referencedby refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" compoundref="_main_8cpp" startline="206" endline="214">runLauncher</referencedby>
       </memberdef>
       <memberdef kind="function" id="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -519,11 +465,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="226" column="12" bodyfile="Main.cpp" bodystart="226" bodyend="231"/>
-        <references refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" compoundref="_main_8cpp" startline="221" endline="224">createToolServer</references>
-        <references refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="226" endline="231">runToolServer</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
-        <referencedby refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="226" endline="231">runToolServer</referencedby>
+        <location file="Main.cpp" line="216" column="12" bodyfile="Main.cpp" bodystart="216" bodyend="222"/>
+        <references refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" compoundref="_main_8cpp" startline="143" endline="146">createApplication</references>
+        <references refid="classjam_1_1ApplicationBase_1a1f385b33d5b749280a88eb3bfe6ba3b1">jam::ApplicationBase::createInstance</references>
+        <references refid="classjam_1_1ApplicationBase_1a56ede5b34a9a085338044b07696aaf9d">jam::ApplicationBase::main</references>
+        <references refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="216" endline="222">runToolServer</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
+        <referencedby refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="216" endline="222">runToolServer</referencedby>
       </memberdef>
       <memberdef kind="function" id="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -545,38 +493,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Main.cpp" line="233" column="5" bodyfile="Main.cpp" bodystart="233" bodyend="267"/>
-        <references refid="namespaceId_1ac255d5f16d1bc0de87513b7f7674bba4" compoundref="_generated_8cpp" startline="41" endline="41">Id::commFileOption</references>
-        <references refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" compoundref="_main_8cpp" startline="42" endline="42">enabledValue</references>
-        <references refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="142" endline="160">execWithSidecar</references>
-        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
-        <references refid="namespaceId_1aaa11bee1bd6631d15afd67aab543ec8b" compoundref="_generated_8cpp" startline="84" endline="84">Id::launchTargetOption</references>
-        <references refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</references>
-        <references refid="namespaceId_1a696c7637f5f5d82cbb5afd434c833b64" compoundref="_generated_8cpp" startline="85" endline="85">Id::mcpOption</references>
-        <references refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" compoundref="_main_8cpp" startline="45" endline="45">reexecMarker</references>
-        <references refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="165" endline="209">runAdapter</references>
-        <references refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" compoundref="_main_8cpp" startline="211" endline="219">runLauncher</references>
-        <references refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="226" endline="231">runToolServer</references>
-        <references refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b">jam::Identifier::toString</references>
-        <references refid="namespacefiles_1a534a7555f703f47659abf30d24553412" compoundref="_generated_8cpp" startline="181" endline="181">files::whatdbgHelp</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="233" endline="267">main</referencedby>
+        <location file="Main.cpp" line="224" column="5" bodyfile="Main.cpp" bodystart="224" bodyend="258"/>
+        <references refid="namespace_id_1ac255d5f16d1bc0de87513b7f7674bba4" compoundref="_generated_8cpp" startline="45" endline="45">Id::commFileOption</references>
+        <references refid="structBinaryData_1_1Raw_1a50f1331dd30f0df2d6614a9c67be4a66">BinaryData::Raw::data</references>
+        <references refid="namespace_id_1a24c25fb8f2e295410415b98ca6719582" compoundref="_generated_8cpp" startline="55" endline="55">Id::enabledValue</references>
+        <references refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</references>
+        <references refid="structBinaryData_1_1Raw_1aba1e79d5ef693005937990ddf2fe3363">BinaryData::Raw::exists</references>
+        <references refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" compoundref="_main_8cpp" startline="193" endline="196">getCommandLineArguments</references>
+        <references refid="structjam_1_1SystemStats_1ac4d9a13d5744943d18b44b51f430ba11">jam::SystemStats::getEnvironmentVariable</references>
+        <references refid="namespace_id_1a03f570f91aafd7f260faac1e5f1b3e00" compoundref="_generated_8cpp" startline="79" endline="79">Id::helpOption</references>
+        <references refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d">jam::ignoreUnused</references>
+        <references refid="namespace_id_1aaa11bee1bd6631d15afd67aab543ec8b" compoundref="_generated_8cpp" startline="103" endline="103">Id::launchTargetOption</references>
+        <references refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</references>
+        <references refid="namespace_id_1a696c7637f5f5d82cbb5afd434c833b64" compoundref="_generated_8cpp" startline="115" endline="115">Id::mcpOption</references>
+        <references refid="namespace_id_1afaeeaefb6d953e7c040f7055d8b7a12f" compoundref="_generated_8cpp" startline="128" endline="128">Id::noDebugHeap</references>
+        <references refid="namespace_id_1a5b3cf4241023407b4071108b7f28225e" compoundref="_generated_8cpp" startline="141" endline="141">Id::reexecMarker</references>
+        <references refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</references>
+        <references refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" compoundref="_main_8cpp" startline="206" endline="214">runLauncher</references>
+        <references refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" compoundref="_main_8cpp" startline="216" endline="222">runToolServer</references>
+        <references refid="structBinaryData_1_1Raw_1aa6b91267d82ca52f42b607aa0064a05d">BinaryData::Raw::size</references>
+        <references refid="namespacefiles_1a534a7555f703f47659abf30d24553412" compoundref="_generated_8cpp" startline="208" endline="208">files::whatdbgHelp</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="224" endline="258">main</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Entry point of whatdbg: the help page, the launcher mode, the macOS re-exec, and the JUCE startup. </para>
+<para>Entry point of whatdbg: the help page, the launcher mode, the MCP server, the macOS re-exec, and the adapter startup. </para>
     </briefdescription>
     <detaileddescription>
 <para>Startup sequence:<orderedlist>
 <listitem><para>[Windows] Set _NO_DEBUG_HEAP to 1. Each target that whatdbg creates inherits the variable. A target that starts with a debugger attached gets the Windows debug heap. That heap checks each allocation and free, so the target runs and exits slowly.</para>
-</listitem><listitem><para><ndash/>help: render the help page to stdout and return.</para>
-</listitem><listitem><para><ndash/>comm-file and <ndash/>launch-target: run the <ref refid="class_launcher" kindref="compound">Launcher</ref> and return its exit code. The adapter does not start. The client runs this command in a terminal (<ref refid="class_processor_1ab36c8ed5d28dae3a0ebecd5c2afaa78c" kindref="member">Processor::launchInTerminal</ref>).</para>
+</listitem><listitem><para><ndash/>help: write the rendered help page to stdout and return.</para>
+</listitem><listitem><para><ndash/>comm-file and <ndash/>launch-target: run the <ref refid="class_launcher" kindref="compound">Launcher</ref> and return its exit code. The adapter does not start. The client runs this command in a terminal (<ref refid="class_processor_1a207dccb2adb946ae15a03bd12fba5b1d" kindref="member">Processor::launchInTerminal</ref>).</para>
+</listitem><listitem><para><ndash/>mcp: run the <ref refid="class_tool_server" kindref="compound">ToolServer</ref> and return its exit code.</para>
 </listitem><listitem><para>[macOS] Without the re-exec marker, extract liblldb.dylib and re-exec the process with DYLD_LIBRARY_PATH set to the sidecar folder, so that dyld resolves the liblldb SB API symbols on the second invocation.</para>
+</listitem><listitem><para>[Windows] Extract the sidecar binaries into the sidecar folder.</para>
 </listitem><listitem><para>[Debug builds] Open whatdbg.log in the config folder and install the crash and terminate handlers.</para>
-</listitem><listitem><para>Extract the sidecar binaries into the sidecar folder.</para>
-</listitem><listitem><para>Call JUCEApplicationBase::main with the program path and the sidecar path. JUCE then calls <ref refid="class_whatdbg_1a33d312004e22a30ebecf90f442d9263c" kindref="member">Whatdbg::initialise</ref>.</para>
+</listitem><listitem><para>Call <ref refid="classjam_1_1ApplicationBase_1a56ede5b34a9a085338044b07696aaf9d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ApplicationBase::main</ref> with the program path and the sidecar path. It then calls <ref refid="class_whatdbg_1a06c351006f65e660e659b3b198f5a380" kindref="member">Whatdbg::initialise</ref>.</para>
 </listitem></orderedlist>
 </para>
-<para>Sidecar folders, under userApplicationDataDirectory/whatdbg:<itemizedlist>
+<para>Sidecar folders, under <ref refid="namespacefiles_1a6a837ac229fde8d30347f0b1d51d0ab3" kindref="member">files::configDirectory</ref> in the home directory:<itemizedlist>
 <listitem><para>Windows: dbgeng DLLs in dbgeng/. Loader loads dbgeng.dll from that folder.</para>
 </listitem><listitem><para>macOS: liblldb.dylib in liblldb/. </para>
 </listitem></itemizedlist>
@@ -584,250 +539,240 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;BinaryData.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;jam.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_whatdbg_8h" kindref="compound">Whatdbg.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_launcher_8h" kindref="compound">Launcher.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_tool_server_8h" kindref="compound">ToolServer.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;unistd.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdio&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstring&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cerrno&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="37"><highlight class="normal"></highlight></codeline>
-<codeline lineno="38" refid="_main_8cpp_1a755bf4a1b1440c4dae1f2367d4ce4710" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="_main_8cpp_1a755bf4a1b1440c4dae1f2367d4ce4710" kindref="member">sidecarDirName</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;whatdbg&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="39" refid="_main_8cpp_1a05de6c31938aca69cf8183b9015febf1" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="_main_8cpp_1a05de6c31938aca69cf8183b9015febf1" kindref="member">dbgengSubdir</ref><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;dbgeng&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="40" refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" kindref="member">liblldbSubdir</ref><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;liblldb&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="41" refid="_main_8cpp_1a88bafac5ca287c987806ecc777bf33a7" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="_main_8cpp_1a88bafac5ca287c987806ecc777bf33a7" kindref="member">logFileName</ref><sp/><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;whatdbg.log&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="42" refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" kindref="member">enabledValue</ref><sp/><sp/><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;1&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="45" refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" kindref="member">reexecMarker</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;WHATDBG_REEXEC&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="46"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="47"><highlight class="normal"></highlight></codeline>
-<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>noDebugHeapVariable<sp/>{<sp/></highlight><highlight class="stringliteral">&quot;_NO_DEBUG_HEAP&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
-<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="51"><highlight class="normal"></highlight></codeline>
-<codeline lineno="52" refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/><ref refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" kindref="member">getConfigDirectory</ref><sp/>()<sp/>noexcept</highlight></codeline>
-<codeline lineno="53"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File_1a3e0950b0d0dbe71a8bc4a7ed3c7ab067" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File::getSpecialLocation</ref><sp/>(<ref refid="classjuce_1_1File_1a6efe0648697f59af5952171d5e7b0317a8125a563332d94c32da9ccf24c4e7c40" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File::userApplicationDataDirectory</ref>)</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.<ref refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getChildFile</ref><sp/>(<ref refid="_main_8cpp_1a755bf4a1b1440c4dae1f2367d4ce4710" kindref="member">sidecarDirName</ref>);</highlight></codeline>
-<codeline lineno="56"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"></highlight></codeline>
-<codeline lineno="58"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_DEBUG</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="59"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>onApplicationCrash<sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>context)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="60"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ignoreUnused</ref><sp/>(context);</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>CRASH\n&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(<ref refid="classjuce_1_1SystemStats_1ad7537645879a15a0e7f2a7e537225672" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::SystemStats::getStackBacktrace</ref><sp/>()));</highlight></codeline>
-<codeline lineno="63"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>onApplicationTerminate<sp/>()<sp/>noexcept</highlight></codeline>
-<codeline lineno="66"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>activeException<sp/>{<sp/>std::current_exception<sp/>()<sp/>};</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(activeException<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::rethrow_exception<sp/>(activeException);</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::exception&amp;<sp/>e)</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>TERMINATE<sp/>std::exception:<sp/>&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/>e.what<sp/>());</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(...)</highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(</highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>TERMINATE<sp/>unknown<sp/>exception&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(</highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>TERMINATE<sp/>(no<sp/>active<sp/>exception)&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(<ref refid="classjuce_1_1SystemStats_1ad7537645879a15a0e7f2a7e537225672" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::SystemStats::getStackBacktrace</ref><sp/>()));</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>std::abort<sp/>();</highlight></codeline>
-<codeline lineno="92"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="93"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cerrno&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/><ref refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" kindref="member">getConfigDirectory</ref>()<sp/>noexcept</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File_1a90861481aab4d15a3e34650120f42a2b" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::getUserHomeDirectory</ref>().<ref refid="structjam_1_1File_1abdc75fcdb97bbfff663ab2e7a4ad7461" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getChildFile</ref><sp/>(<ref refid="namespacefiles_1a6a837ac229fde8d30347f0b1d51d0ab3" kindref="member">files::configDirectory</ref>);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>onApplicationCrash<sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>context)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(context);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a0966371c6b4f31242465c896378f8ba6" kindref="member">text::Diagnostics::crashed</ref>);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structjam_1_1SystemStats_1af2e0f0735e1a18a557e5b5b559da0ed7" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::SystemStats::getStackBacktrace</ref>());</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>onApplicationTerminate()<sp/>noexcept</highlight></codeline>
+<codeline lineno="50"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>activeException<sp/>{<sp/>std::current_exception()<sp/>};</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(activeException<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::rethrow_exception<sp/>(activeException);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::exception&amp;<sp/>exception)</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a12785dbd357e63f87fb78d55a8a9675d" kindref="member">text::Diagnostics::terminatedByException</ref>,<sp/><ref refid="namespace_id_1affab26b8757dbcf1536079a5e2d40fb8" kindref="member">exception</ref>.what());</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(...)</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1aa5ef23d51945fef6bdb06177466fe747" kindref="member">text::Diagnostics::terminatedByUnknown</ref>);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1af7d0ced4d1acae6e3431fc461dae9902" kindref="member">text::Diagnostics::terminated</ref>);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structjam_1_1SystemStats_1af2e0f0735e1a18a557e5b5b559da0ed7" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::SystemStats::getStackBacktrace</ref>());</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>std::abort();</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79" refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" kindref="member">hasSidecarBinary</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref>&amp;<sp/>sidecarFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structBinaryData_1_1Raw" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">BinaryData::Raw</ref>&amp;<sp/>binary)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1MemoryMappedFile" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::MemoryMappedFile</ref><sp/>mappedFile<sp/>{<sp/>sidecarFile,<sp/>jam::MemoryMappedFile::AccessMode::readOnly<sp/>};</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>mappedFile.<ref refid="classjam_1_1MemoryMappedFile_1abf0c915cc37dbb4103bf4a861a2ac1e4" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">isValid</ref>()</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>mappedFile.<ref refid="classjam_1_1MemoryMappedFile_1aba756474516135e70070ca11f3a35e9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getSize</ref>()<sp/>==<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(binary.size)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>std::memcmp<sp/>(mappedFile.<ref refid="classjam_1_1MemoryMappedFile_1a4a1657cd1d0738d2e82293bffe668b6a" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getData</ref>(),<sp/>binary.data,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(binary.size))<sp/>==<sp/>0;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88" refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kindref="member">setSidecarBinary</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref>&amp;<sp/>sidecarDirectory,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>&amp;<sp/>name)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structBinaryData_1_1Raw" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">BinaryData::Raw</ref><sp/>binary<sp/>{<sp/>name<sp/>};</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(binary.<ref refid="structBinaryData_1_1Raw_1aba1e79d5ef693005937990ddf2fe3363" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">exists</ref>());</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>sidecarFile<sp/>{<sp/>sidecarDirectory.getChildFile<sp/>(name)<sp/>};</highlight></codeline>
 <codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95" refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" kindref="member">hasSidecarBinary</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>sidecarFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>data,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="96"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1MemoryMappedFile" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::MemoryMappedFile</ref><sp/>mappedFile<sp/>{<sp/>sidecarFile,<sp/><ref refid="classjuce_1_1MemoryMappedFile_1acb17e1ac2c4919de6cca24e6d92b13f7a9db38fcd6341ddc8e94f020f41e3fa5d" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::MemoryMappedFile::readOnly</ref><sp/>};</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a510b8b9002fd92a2baf40ef504628593" kindref="member">hasSidecarBinary</ref><sp/>(sidecarFile,<sp/>binary)</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>or<sp/>sidecarFile.<ref refid="structjam_1_1File_1a080b1138c333b9e0ae876e984e871b67" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">replaceWithData</ref><sp/>(<ref refid="classjam_1_1Span" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Span&lt;const uint8_t&gt;</ref><sp/>{<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal">uint8_t*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(binary.<ref refid="structBinaryData_1_1Raw_1a50f1331dd30f0df2d6614a9c67be4a66" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">data</ref>),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(binary.<ref refid="structBinaryData_1_1Raw_1aa6b91267d82ca52f42b607aa0064a05d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">size</ref>)<sp/>}).wasOk();</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="98"><highlight class="normal"></highlight></codeline>
-<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>mappedFile.<ref refid="classjuce_1_1MemoryMappedFile_1a2a557f42e076cd4b5ccbb4cb80930f97" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getData</ref><sp/>()<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>mappedFile.<ref refid="classjuce_1_1MemoryMappedFile_1a82218b9347cf7bf8ac8192b59ea35fdd" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getSize</ref><sp/>()<sp/>==<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>)</highlight></codeline>
-<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>std::memcmp<sp/>(mappedFile.<ref refid="classjuce_1_1MemoryMappedFile_1a2a557f42e076cd4b5ccbb4cb80930f97" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getData</ref><sp/>(),<sp/>data,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>))<sp/>==<sp/>0;</highlight></codeline>
-<codeline lineno="102"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100" refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/><ref refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" kindref="member">getOrCreateSidecar</ref>()<sp/>noexcept</highlight></codeline>
+<codeline lineno="101"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>sidecarDirectory<sp/>{<sp/><ref refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::getOrCreateDirectory</ref><sp/>(<ref refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" kindref="member">getConfigDirectory</ref>(),<sp/><ref refid="namespacefiles_1add4bd0527bd7d877515f57e5b65106ba" kindref="member">files::dbgengDirectory</ref>)<sp/>};</highlight></codeline>
 <codeline lineno="103"><highlight class="normal"></highlight></codeline>
-<codeline lineno="104" refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kindref="member">setSidecarBinary</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>sidecarDir,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>,</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>data,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="106"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>sidecarFile<sp/>{<sp/>sidecarDir.getChildFile<sp/>(<ref refid="quickjs_8h_1a5eeca7654da7f92d0706589aa2a1530b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">name</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isWritten<sp/>{<sp/><ref refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kindref="member">setSidecarBinary</ref><sp/>(sidecarDirectory,<sp/><ref refid="namespacefiles_1a033f81454629b6c6de34f314217cb7dd" kindref="member">files::dbgengBinary</ref>)</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/><ref refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kindref="member">setSidecarBinary</ref><sp/>(sidecarDirectory,<sp/><ref refid="namespacefiles_1a118d19af1366827145e0e4806ece036f" kindref="member">files::dbghelpBinary</ref>)</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/><ref refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kindref="member">setSidecarBinary</ref><sp/>(sidecarDirectory,<sp/><ref refid="namespacefiles_1aa718fe687e00b9620045da1def3694b1" kindref="member">files::dbgcoreBinary</ref>)</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/><ref refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kindref="member">setSidecarBinary</ref><sp/>(sidecarDirectory,<sp/><ref refid="namespacefiles_1a13ab9ef01fa26a2559adfb0a982ec827" kindref="member">files::symsrvBinary</ref>)<sp/>};</highlight></codeline>
 <codeline lineno="108"><highlight class="normal"></highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a89f17094918ee4aef11b6c5b3b5f9ad8" kindref="member">hasSidecarBinary</ref><sp/>(sidecarFile,<sp/>data,<sp/><ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>)</highlight></codeline>
-<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>or<sp/>sidecarFile.<ref refid="classjuce_1_1File_1a5359ab794e314e7bbfe91140cb0120fa" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">replaceWithData</ref><sp/>(data,<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>));</highlight></codeline>
-<codeline lineno="111"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>isWritten<sp/>?<sp/>sidecarDirectory<sp/>:<sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>{};</highlight></codeline>
+<codeline lineno="110"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="112"><highlight class="normal"></highlight></codeline>
-<codeline lineno="113"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="114"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/><ref refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" kindref="member">getOrCreateSidecar</ref><sp/>()<sp/>noexcept</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/><ref refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" kindref="member">getOrCreateSidecar</ref>()<sp/>noexcept</highlight></codeline>
 <codeline lineno="115"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>sidecarDir<sp/>{<sp/><ref refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File::getOrCreateDirectory</ref><sp/>(<ref refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" kindref="member">getConfigDirectory</ref><sp/>(),<sp/><ref refid="_main_8cpp_1a05de6c31938aca69cf8183b9015febf1" kindref="member">dbgengSubdir</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>sidecarDirectory<sp/>{<sp/><ref refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::getOrCreateDirectory</ref><sp/>(<ref refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" kindref="member">getConfigDirectory</ref>(),<sp/><ref refid="namespacefiles_1af1d861d63b7bd3f2e576a354ce903cc3" kindref="member">files::liblldbDirectory</ref>)<sp/>};</highlight></codeline>
 <codeline lineno="117"><highlight class="normal"></highlight></codeline>
-<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isAllOk<sp/>{<sp/><ref refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kindref="member">setSidecarBinary</ref><sp/>(sidecarDir,<sp/></highlight><highlight class="stringliteral">&quot;dbgeng.dll&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BinaryData::dbgeng_dll,<sp/>BinaryData::dbgeng_dllSize)</highlight></codeline>
-<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/><ref refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kindref="member">setSidecarBinary</ref><sp/>(sidecarDir,<sp/></highlight><highlight class="stringliteral">&quot;dbghelp.dll&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BinaryData::dbghelp_dll,<sp/>BinaryData::dbghelp_dllSize)</highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/><ref refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kindref="member">setSidecarBinary</ref><sp/>(sidecarDir,<sp/></highlight><highlight class="stringliteral">&quot;dbgcore.dll&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BinaryData::dbgcore_dll,<sp/>BinaryData::dbgcore_dllSize)</highlight></codeline>
-<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/><ref refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kindref="member">setSidecarBinary</ref><sp/>(sidecarDir,<sp/></highlight><highlight class="stringliteral">&quot;symsrv.dll&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BinaryData::symsrv_dll,<sp/>BinaryData::symsrv_dllSize)<sp/>};</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"></highlight></codeline>
-<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>isAllOk<sp/>?<sp/>sidecarDir<sp/>:<sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>{};</highlight></codeline>
-<codeline lineno="128"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a6dc9679c3b3fe84bcc103bb7c941bb42" kindref="member">setSidecarBinary</ref><sp/>(sidecarDirectory,<sp/><ref refid="namespacefiles_1a4865f5a9c1dfea0990e1544b3fbabbbc" kindref="member">files::liblldbBinary</ref>)<sp/>?<sp/>sidecarDirectory<sp/>:<sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>{};</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121" refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" kindref="member">execWithSidecar</ref><sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>argv[])</highlight></codeline>
+<codeline lineno="122"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>sidecarDirectory<sp/>{<sp/><ref refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" kindref="member">getOrCreateSidecar</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sidecarDirectory<sp/>!=<sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>{})</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>setenv<sp/>(<ref refid="namespace_id_1a682396ce0f759a7ba1086da80d52f98b" kindref="member">Id::dyldLibraryPath</ref>.toString().c_str(),<sp/>sidecarDirectory.<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>().<ref refid="classjam_1_1String_1a18bc760bc602dc44f60b6a387396a15e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">c_str</ref>(),<sp/>1);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>setenv<sp/>(<ref refid="namespace_id_1a5b3cf4241023407b4071108b7f28225e" kindref="member">Id::reexecMarker</ref>.toString().c_str(),<sp/><ref refid="namespace_id_1a24c25fb8f2e295410415b98ca6719582" kindref="member">Id::enabledValue</ref>.toString().c_str(),<sp/>1);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>execv<sp/>(<ref refid="structjam_1_1File_1ae9f586b8bdd5c774ecced79a46e9d089" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::getCurrentExecutableFile</ref>().getFullPathName().c_str(),<sp/>argv);</highlight></codeline>
 <codeline lineno="130"><highlight class="normal"></highlight></codeline>
-<codeline lineno="131"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="132" refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/><ref refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" kindref="member">getOrCreateSidecar</ref><sp/>()<sp/>noexcept</highlight></codeline>
-<codeline lineno="133"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>sidecarDir<sp/>{<sp/><ref refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File::getOrCreateDirectory</ref><sp/>(<ref refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" kindref="member">getConfigDirectory</ref><sp/>(),<sp/><ref refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" kindref="member">liblldbSubdir</ref>)<sp/>};</highlight></codeline>
-<codeline lineno="135"><highlight class="normal"></highlight></codeline>
-<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isAllOk<sp/>{<sp/><ref refid="_main_8cpp_1a7ff8c62dde0e17b91ead1e9fd09e91f8" kindref="member">setSidecarBinary</ref><sp/>(sidecarDir,<sp/></highlight><highlight class="stringliteral">&quot;liblldb.dylib&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BinaryData::liblldb_dylib,<sp/>BinaryData::liblldb_dylibSize)<sp/>};</highlight></codeline>
-<codeline lineno="138"><highlight class="normal"></highlight></codeline>
-<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>isAllOk<sp/>?<sp/>sidecarDir<sp/>:<sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>{};</highlight></codeline>
-<codeline lineno="140"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fprintf<sp/>(stderr,<sp/><ref refid="structtext_1_1_tokens_1a13444b1ae251d14fa9db5d0acf4918b3" kindref="member">text::Tokens::formatStringPairLine</ref>.data(),<sp/><ref refid="structtext_1_1_diagnostics_1af16035f2f3f3fc5b540e225323562a32" kindref="member">text::Diagnostics::failReexec</ref>,<sp/>std::strerror<sp/>(errno));</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fprintf<sp/>(stderr,<sp/><ref refid="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" kindref="member">text::Tokens::formatStringLine</ref>.data(),<sp/><ref refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" kindref="member">text::Diagnostics::failSidecar</ref>);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EXIT_FAILURE;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="141"><highlight class="normal"></highlight></codeline>
-<codeline lineno="142" refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" kindref="member">execWithSidecar</ref><sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>argv[])</highlight></codeline>
-<codeline lineno="143"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>sidecarDir<sp/>{<sp/><ref refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" kindref="member">getOrCreateSidecar</ref><sp/>()<sp/>};</highlight></codeline>
-<codeline lineno="145"><highlight class="normal"></highlight></codeline>
-<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sidecarDir<sp/>!=<sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>{})</highlight></codeline>
-<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>setenv<sp/>(</highlight><highlight class="stringliteral">&quot;DYLD_LIBRARY_PATH&quot;</highlight><highlight class="normal">,<sp/>sidecarDir.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>().<ref refid="classjuce_1_1String_1a276c7c57f1d1a2fc76a8b47aed0823e7" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toRawUTF8</ref><sp/>(),<sp/>1);</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>setenv<sp/>(<ref refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" kindref="member">reexecMarker</ref>,<sp/><ref refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" kindref="member">enabledValue</ref>,<sp/>1);</highlight></codeline>
-<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>execv<sp/>(argv[0],<sp/>argv);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>ApplicationType&gt;</highlight></codeline>
+<codeline lineno="143" refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unique_ptr&lt;jam::ApplicationBase&gt;<sp/><ref refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" kindref="member">createApplication</ref>()</highlight></codeline>
+<codeline lineno="144"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>std::make_unique&lt;ApplicationType&gt;();</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148" refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" kindref="member">runAdapter</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>programPath)</highlight></codeline>
+<codeline lineno="149"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>exitCode<sp/>{<sp/>EXIT_FAILURE<sp/>};</highlight></codeline>
 <codeline lineno="151"><highlight class="normal"></highlight></codeline>
-<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fprintf<sp/>(stderr,<sp/></highlight><highlight class="stringliteral">&quot;whatdbg:<sp/>re-exec<sp/>failed:<sp/>%s\n&quot;</highlight><highlight class="normal">,<sp/>strerror<sp/>(errno));</highlight></codeline>
-<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fprintf<sp/>(stderr,<sp/></highlight><highlight class="stringliteral">&quot;whatdbg:<sp/>sidecar<sp/>extraction<sp/>failed\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="158"><highlight class="normal"></highlight></codeline>
-<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>1;</highlight></codeline>
-<codeline lineno="160"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="161"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>sidecarDirectory<sp/>{<sp/><ref refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::getOrCreateDirectory</ref><sp/>(<ref refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" kindref="member">getConfigDirectory</ref>(),<sp/><ref refid="namespacefiles_1af1d861d63b7bd3f2e576a354ce903cc3" kindref="member">files::liblldbDirectory</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>sidecarDirectory<sp/>{<sp/><ref refid="_main_8cpp_1a657a84f7fde70fa27a75f0633cec0e2e" kindref="member">getOrCreateSidecar</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger</ref><sp/>logger<sp/>{<sp/><ref refid="_main_8cpp_1a7451ecb80417dd6b59f306896290fe99" kindref="member">getConfigDirectory</ref>().<ref refid="structjam_1_1File_1abdc75fcdb97bbfff663ab2e7a4ad7461" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getChildFile</ref><sp/>(<ref refid="namespacefiles_1a202753a5a344b49310918925341c180f" kindref="member">files::logFile</ref>)<sp/>};</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1SystemStats_1ad79d6137506311f8da18e6e19a245a1a" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::SystemStats::setApplicationCrashHandler</ref><sp/>(&amp;onApplicationCrash);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>std::set_terminate<sp/>(&amp;onApplicationTerminate);</highlight></codeline>
 <codeline lineno="162"><highlight class="normal"></highlight></codeline>
-<codeline lineno="163"><highlight class="normal">JUCE_CREATE_APPLICATION_DEFINE<sp/>(<ref refid="class_whatdbg" kindref="compound">Whatdbg</ref>)</highlight></codeline>
-<codeline lineno="164"><highlight class="normal"></highlight></codeline>
-<codeline lineno="165" refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" refkind="member"><highlight class="normal">static<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" kindref="member">runAdapter</ref><sp/>(const<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>programPath)</highlight></codeline>
-<codeline lineno="166"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>exitCode<sp/>{<sp/>0<sp/>};</highlight></codeline>
-<codeline lineno="168"><highlight class="normal"></highlight></codeline>
-<codeline lineno="169"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_DEBUG</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>logPath<sp/>{<sp/><ref refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" kindref="member">getConfigDirectory</ref><sp/>().<ref refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getChildFile</ref><sp/>(<ref refid="_main_8cpp_1a88bafac5ca287c987806ecc777bf33a7" kindref="member">logFileName</ref>)<sp/>};</highlight></codeline>
-<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger</ref><sp/>logger<sp/>{<sp/><ref refid="structjam_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>{<sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>{<sp/>logPath.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref>()<sp/>}<sp/>}<sp/>};</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjuce_1_1SystemStats_1a079c8e41487e3c04dfe29c3e0749f3d0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::SystemStats::setApplicationCrashHandler</ref><sp/>(&amp;onApplicationCrash);</highlight></codeline>
-<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>std::set_terminate<sp/>(&amp;onApplicationTerminate);</highlight></codeline>
-<codeline lineno="174"><highlight class="normal"></highlight></codeline>
-<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(</highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>started&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="176"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="177"><highlight class="normal"></highlight></codeline>
-<codeline lineno="178"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>sidecarDir<sp/>{<sp/><ref refid="structjam_1_1File_1a15325bbb050c1a9b81434f29acf51820" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::File::getOrCreateDirectory</ref><sp/>(<ref refid="_main_8cpp_1a9e28d6c81d15aba125bb092565676e96" kindref="member">getConfigDirectory</ref><sp/>(),<sp/><ref refid="_main_8cpp_1a9ca3e4e7f948745a0a657783a780fff1" kindref="member">liblldbSubdir</ref>)<sp/>};</highlight></codeline>
-<codeline lineno="180"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>sidecarDir<sp/>{<sp/><ref refid="_main_8cpp_1a72e656306a62f770baf4bd3d99f79156" kindref="member">getOrCreateSidecar</ref><sp/>()<sp/>};</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a7bd8fa6b66a45d3240a14f8a66b89f43" kindref="member">text::Diagnostics::started</ref>);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sidecarDirectory<sp/>!=<sp/><ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref><sp/>{})</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1ad74569a1f558dc19f8cb2ed29b66ac00" kindref="member">text::Diagnostics::sidecarDirectory</ref>,<sp/>sidecarDirectory.<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>());</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>adapterArguments[]<sp/>{<sp/>programPath,<sp/>sidecarDirectory.<ref refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">getFullPathName</ref>().<ref refid="classjam_1_1String_1a18bc760bc602dc44f60b6a387396a15e" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">c_str</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1ApplicationBase_1a1f385b33d5b749280a88eb3bfe6ba3b1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ApplicationBase::createInstance</ref><sp/>=<sp/>&amp;<ref refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" kindref="member">createApplication&lt;Whatdbg&gt;</ref>;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exitCode<sp/>=<sp/><ref refid="classjam_1_1ApplicationBase_1a56ede5b34a9a085338044b07696aaf9d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ApplicationBase::main</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(std::size<sp/>(adapterArguments)),<sp/>adapterArguments);</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fprintf<sp/>(stderr,<sp/><ref refid="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" kindref="member">text::Tokens::formatStringLine</ref>.data(),<sp/><ref refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" kindref="member">text::Diagnostics::failSidecar</ref>);</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a35a31e9ad98a42bdb8daad9b4402ecc0" kindref="member">text::Diagnostics::failSidecar</ref>);</highlight></codeline>
 <codeline lineno="182"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="183"><highlight class="normal"></highlight></codeline>
-<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sidecarDir<sp/>!=<sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref><sp/>{})</highlight></codeline>
-<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="186"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_DEBUG</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>{<sp/></highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>sidecar<sp/>at<sp/>&quot;</highlight><highlight class="normal"><sp/>}<sp/>+<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(sidecarDir.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>()));</highlight></codeline>
-<codeline lineno="188"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="189"><highlight class="normal"></highlight></codeline>
-<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/>sidecarPath<sp/>{<sp/>sidecarDir.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref><sp/>()<sp/>};</highlight></codeline>
-<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>adapterArguments[]<sp/>{<sp/>programPath,<sp/>sidecarPath.c_str<sp/>()<sp/>};</highlight></codeline>
-<codeline lineno="192"><highlight class="normal"></highlight></codeline>
-<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>juce::JUCEApplicationBase::createInstance<sp/>=<sp/>&amp;juce_CreateApplication;</highlight></codeline>
-<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exitCode<sp/>=<sp/>juce::JUCEApplicationBase::main<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(std::size<sp/>(adapterArguments)),<sp/>adapterArguments);</highlight></codeline>
-<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="198"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_DEBUG</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(</highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>sidecar<sp/>extraction<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="200"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exitCode<sp/>=<sp/>1;</highlight></codeline>
-<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="203"><highlight class="normal"></highlight></codeline>
-<codeline lineno="204"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_DEBUG</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(</highlight><highlight class="stringliteral">&quot;WHATDBG:<sp/>exit<sp/>code&quot;</highlight><highlight class="normal">,<sp/>exitCode);</highlight></codeline>
-<codeline lineno="206"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="207"><highlight class="normal"></highlight></codeline>
-<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>exitCode;</highlight></codeline>
-<codeline lineno="209"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="210"><highlight class="normal"></highlight></codeline>
-<codeline lineno="211" refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" kindref="member">runLauncher</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjuce_1_1ArgumentList" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ArgumentList</ref>&amp;<sp/>arguments)</highlight></codeline>
-<codeline lineno="212"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/>launchTarget;</highlight></codeline>
-<codeline lineno="214"><highlight class="normal"></highlight></codeline>
-<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>{<sp/>arguments.indexOfOption<sp/>(<ref refid="namespaceId_1aaa11bee1bd6631d15afd67aab543ec8b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::launchTargetOption</ref>.toString<sp/>().toJuceString<sp/>())<sp/>+<sp/>1<sp/>};<sp/>i<sp/>&lt;<sp/>arguments.size<sp/>();<sp/>++i)</highlight></codeline>
-<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>launchTarget.<ref refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">add</ref><sp/>(<ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(arguments[i].text));</highlight></codeline>
-<codeline lineno="217"><highlight class="normal"></highlight></codeline>
-<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="class_launcher" kindref="compound">Launcher</ref><sp/>{<sp/><ref refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings::getView</ref><sp/>(arguments[arguments.indexOfOption<sp/>(<ref refid="namespaceId_1ac255d5f16d1bc0de87513b7f7674bba4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::commFileOption</ref>.<ref refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">toString</ref><sp/>().toJuceString<sp/>())<sp/>+<sp/>1].text),<sp/>launchTarget<sp/>}.<ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">run</ref><sp/>();</highlight></codeline>
-<codeline lineno="219"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="220"><highlight class="normal"></highlight></codeline>
-<codeline lineno="221" refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1JUCEApplicationBase" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::JUCEApplicationBase</ref>*<sp/><ref refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" kindref="member">createToolServer</ref><sp/>()</highlight></codeline>
-<codeline lineno="222"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="class_tool_server_1a02fc10d9f623b0840a9828ab2b1034c2" kindref="member">ToolServer</ref><sp/>();</highlight></codeline>
-<codeline lineno="224"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="225"><highlight class="normal"></highlight></codeline>
-<codeline lineno="226" refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" kindref="member">runToolServer</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>programPath)</highlight></codeline>
-<codeline lineno="227"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>toolArguments[]<sp/>{<sp/>programPath<sp/>};</highlight></codeline>
-<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/>juce::JUCEApplicationBase::createInstance<sp/>=<sp/>&amp;<ref refid="_main_8cpp_1a16fa16977fc9ba47db25e3fe2a82021e" kindref="member">createToolServer</ref>;</highlight></codeline>
-<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>juce::JUCEApplicationBase::main<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(std::size<sp/>(toolArguments)),<sp/>toolArguments);</highlight></codeline>
-<codeline lineno="231"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="232"><highlight class="normal"></highlight></codeline>
-<codeline lineno="233" refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" kindref="member">main</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>argc,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>argv[])</highlight></codeline>
-<codeline lineno="234"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="235"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="bellard__compat_8h_1a050c65e107f0c828f856a231f4b4e788" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">BOOL</ref><sp/>isSet<sp/>{<sp/>SetEnvironmentVariableA<sp/>(noDebugHeapVariable,<sp/><ref refid="_main_8cpp_1a667b2d29df81f0156ee5b93e127616ba" kindref="member">enabledValue</ref>)<sp/>};</highlight></codeline>
-<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a1f96ab6751237979b907a54f52a7296a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jassert</ref><sp/>(isSet);</highlight></codeline>
-<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ignoreUnused</ref><sp/>(isSet);</highlight></codeline>
-<codeline lineno="239"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="240"><highlight class="normal"></highlight></codeline>
-<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjuce_1_1ArgumentList" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ArgumentList</ref><sp/>arguments<sp/>(argc,<sp/>argv);</highlight></codeline>
-<codeline lineno="242"><highlight class="normal"></highlight></codeline>
-<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(arguments.containsOption<sp/>(</highlight><highlight class="stringliteral">&quot;--help&quot;</highlight><highlight class="normal">))</highlight></codeline>
-<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="245"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SetConsoleOutputCP<sp/>(CP_UTF8);</highlight></codeline>
-<codeline lineno="247"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Logger::write</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1a00269b8fe9d2d57e277a0f61515bd348" kindref="member">text::Diagnostics::exitCode</ref>,<sp/>exitCode);</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>exitCode;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="193" refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/><ref refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" kindref="member">getCommandLineArguments</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*[])</highlight></codeline>
+<codeline lineno="194"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1ChildProcess_1a65b273807f8478293c55710c46557054" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ChildProcess::getArguments</ref><sp/>(<ref refid="structjam_1_1Codec_1_1Utf16_1a148a786748c430c0e1c9a0856b29bb96" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Codec::Utf16::fromWideString</ref><sp/>(GetCommandLineW()));</highlight></codeline>
+<codeline lineno="196"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/><ref refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" kindref="member">getCommandLineArguments</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>argc,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>argv[])</highlight></codeline>
+<codeline lineno="201"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/>(argv,<sp/>argc);</highlight></codeline>
+<codeline lineno="203"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206" refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" kindref="member">runLauncher</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref>&amp;<sp/>arguments)</highlight></codeline>
+<codeline lineno="207"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/>launchTarget;</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>index<sp/>{<sp/>arguments.indexOf<sp/>(<ref refid="namespace_id_1aaa11bee1bd6631d15afd67aab543ec8b" kindref="member">Id::launchTargetOption</ref>)<sp/>+<sp/>1<sp/>};<sp/>index<sp/>&lt;<sp/>arguments.size();<sp/>++index)</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>launchTarget.<ref refid="classjam_1_1Strings_1a8e3e40b8d0f62af3dae581459534e0f0" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">add</ref><sp/>(arguments.getView<sp/>(index));</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="class_launcher" kindref="compound">Launcher</ref><sp/>{<sp/>arguments.getView<sp/>(arguments.indexOf<sp/>(<ref refid="namespace_id_1ac255d5f16d1bc0de87513b7f7674bba4" kindref="member">Id::commFileOption</ref>)<sp/>+<sp/>1),<sp/>std::move<sp/>(launchTarget)<sp/>}.<ref refid="class_launcher_1a725a3958001b044eb14d96569b77f115" kindref="member">run</ref>();</highlight></codeline>
+<codeline lineno="214"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216" refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" kindref="member">runToolServer</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>programPath)</highlight></codeline>
+<codeline lineno="217"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>toolArguments[]<sp/>{<sp/>programPath<sp/>};</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classjam_1_1ApplicationBase_1a1f385b33d5b749280a88eb3bfe6ba3b1" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ApplicationBase::createInstance</ref><sp/>=<sp/>&amp;<ref refid="_main_8cpp_1ad33b8b685f7ec27bac8fae487b21cda4" kindref="member">createApplication&lt;ToolServer&gt;</ref>;</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1ApplicationBase_1a56ede5b34a9a085338044b07696aaf9d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ApplicationBase::main</ref><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(std::size<sp/>(toolArguments)),<sp/>toolArguments);</highlight></codeline>
+<codeline lineno="222"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"></highlight></codeline>
+<codeline lineno="224" refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" kindref="member">main</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>argc,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>argv[])</highlight></codeline>
+<codeline lineno="225"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>BOOL<sp/>isSet<sp/>{<sp/>SetEnvironmentVariableA<sp/>(<ref refid="namespace_id_1afaeeaefb6d953e7c040f7055d8b7a12f" kindref="member">Id::noDebugHeap</ref>.toString().c_str(),<sp/><ref refid="namespace_id_1a24c25fb8f2e295410415b98ca6719582" kindref="member">Id::enabledValue</ref>.toString().c_str())<sp/>};</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(isSet);</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacejam_1ac2ac53b746abc003b9e17a415608d34d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::ignoreUnused</ref><sp/>(isSet);</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref><sp/>arguments<sp/>(<ref refid="_main_8cpp_1a015aad5e1c839f93fa89b5abbd1cadf6" kindref="member">getCommandLineArguments</ref><sp/>(argc,<sp/>argv));</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"></highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(arguments.contains<sp/>(<ref refid="namespace_id_1a03f570f91aafd7f260faac1e5f1b3e00" kindref="member">Id::helpOption</ref>))</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SetConsoleOutputCP<sp/>(CP_UTF8);</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"></highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structBinaryData_1_1Raw" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">BinaryData::Raw</ref><sp/>help<sp/>{<sp/><ref refid="namespacefiles_1a534a7555f703f47659abf30d24553412" kindref="member">files::whatdbgHelp</ref><sp/>};</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="jam__PlatformDefs_8h_1a454aae13a48cd394f528fda9dcfd7866" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">EXPECT</ref><sp/>(help.<ref refid="structBinaryData_1_1Raw_1aba1e79d5ef693005937990ddf2fe3363" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">exists</ref>());</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fwrite<sp/>(help.<ref refid="structBinaryData_1_1Raw_1a50f1331dd30f0df2d6614a9c67be4a66" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">data</ref>,<sp/>sizeof<sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal">),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(help.<ref refid="structBinaryData_1_1Raw_1aa6b91267d82ca52f42b607aa0064a05d" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">size</ref>),<sp/>stdout);</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EXIT_SUCCESS;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(arguments.contains<sp/>(<ref refid="namespace_id_1ac255d5f16d1bc0de87513b7f7674bba4" kindref="member">Id::commFileOption</ref>)<sp/>and<sp/>arguments.contains<sp/>(<ref refid="namespace_id_1aaa11bee1bd6631d15afd67aab543ec8b" kindref="member">Id::launchTargetOption</ref>))</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a7d61468c1f23e8ae8d811f7e0e175fd5" kindref="member">runLauncher</ref><sp/>(arguments);</highlight></codeline>
 <codeline lineno="248"><highlight class="normal"></highlight></codeline>
-<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>[data,<sp/><ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>]<sp/>{<sp/>BinaryData::fetcher<sp/>(<ref refid="namespacefiles_1a534a7555f703f47659abf30d24553412" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">files::whatdbgHelp</ref>.toString<sp/>().c_str<sp/>())<sp/>};</highlight></codeline>
-<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>assert<sp/>(data<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fwrite<sp/>(data,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal">),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(<ref refid="cutils_8h_1a008d75fa8f076be947353c7faa58cac6" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">size</ref>),<sp/>stdout);</highlight></codeline>
-<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
-<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="254"><highlight class="normal"></highlight></codeline>
-<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(arguments.containsOption<sp/>(<ref refid="namespaceId_1ac255d5f16d1bc0de87513b7f7674bba4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::commFileOption</ref>.<ref refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">toString</ref><sp/>().toJuceString<sp/>())<sp/>and<sp/>arguments.containsOption<sp/>(<ref refid="namespaceId_1aaa11bee1bd6631d15afd67aab543ec8b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::launchTargetOption</ref>.<ref refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">toString</ref><sp/>().toJuceString<sp/>()))</highlight></codeline>
-<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a1ee175e4ac85212af9d1afec8473b7b3" kindref="member">runLauncher</ref><sp/>(arguments);</highlight></codeline>
-<codeline lineno="257"><highlight class="normal"></highlight></codeline>
-<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(arguments.containsOption<sp/>(<ref refid="namespaceId_1a696c7637f5f5d82cbb5afd434c833b64" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::mcpOption</ref>.<ref refid="classjam_1_1Identifier_1a83d6d3b8cdc69a478b925226fa7f7c7b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">toString</ref><sp/>().toJuceString<sp/>()))</highlight></codeline>
-<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" kindref="member">runToolServer</ref><sp/>(argv[0]);</highlight></codeline>
-<codeline lineno="260"><highlight class="normal"></highlight></codeline>
-<codeline lineno="261"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JUCE_MAC</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(getenv<sp/>(<ref refid="_main_8cpp_1afeffa852a1e56db4852ad3dcc752b5a1" kindref="member">reexecMarker</ref>)<sp/>==<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight></codeline>
-<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" kindref="member">execWithSidecar</ref><sp/>(argv);</highlight></codeline>
-<codeline lineno="264"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="265"><highlight class="normal"></highlight></codeline>
-<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" kindref="member">runAdapter</ref><sp/>(argv[0]);</highlight></codeline>
-<codeline lineno="267"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(arguments.contains<sp/>(<ref refid="namespace_id_1a696c7637f5f5d82cbb5afd434c833b64" kindref="member">Id::mcpOption</ref>))</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a15b9b330781dca52351a68dcf0e2fbf3" kindref="member">runToolServer</ref><sp/>(argv[0]);</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>JAM_MAC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structjam_1_1SystemStats_1ac4d9a13d5744943d18b44b51f430ba11" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::SystemStats::getEnvironmentVariable</ref><sp/>(<ref refid="namespace_id_1a5b3cf4241023407b4071108b7f28225e" kindref="member">Id::reexecMarker</ref>).isEmpty())</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" kindref="member">execWithSidecar</ref><sp/>(argv);</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" kindref="member">runAdapter</ref><sp/>(argv[0]);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="Main.cpp"/>
   </compounddef>

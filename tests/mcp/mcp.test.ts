@@ -81,10 +81,21 @@ function isProcessAlive (processId: number): boolean
 
 function listChildPids (parentPid: number): number[]
 {
-    const result = Bun.spawnSync (["pgrep", "-P", String (parentPid)], {
+    const command = isWindows
+        ? ["powershell", "-NoProfile", "-Command", `(Get-CimInstance Win32_Process -Filter "ParentProcessId=${parentPid}").ProcessId`]
+        : ["pgrep", "-P", String (parentPid)];
+    const result = Bun.spawnSync (command, {
         stdout: "pipe",
-        stderr: "ignore",
+        stderr: "pipe",
     });
+    const isNoMatchExit = ! isWindows && result.exitCode === 1;
+
+    if (result.exitCode !== 0 && ! isNoMatchExit)
+    {
+        const stderrText = Buffer.from (result.stderr).toString ("utf8").trim ();
+        throw new Error (`listChildPids failed (exit ${String (result.exitCode)}): ${stderrText}`);
+    }
+
     const output = Buffer.from (result.stdout).toString ("utf8");
     const pids: number[] = [];
 
@@ -94,6 +105,40 @@ function listChildPids (parentPid: number): number[]
     }
 
     return pids;
+}
+
+async function waitForChildrenExit (childPids: number[], timeoutMs: number): Promise<boolean>
+{
+    const deadline = Date.now () + timeoutMs;
+
+    while (Date.now () < deadline)
+    {
+        if (childPids.every ((pid) => ! isProcessAlive (pid)))
+        {
+            return true;
+        }
+
+        await Bun.sleep (pollIntervalMs);
+    }
+
+    return false;
+}
+
+function forceKillChildren (childPids: number[]): void
+{
+    for (const pid of childPids)
+    {
+        if (isProcessAlive (pid))
+        {
+            try
+            {
+                process.kill (pid, sigkillSignal);
+            }
+            catch
+            {
+            }
+        }
+    }
 }
 
 class McpTestClient
@@ -486,37 +531,18 @@ describe ("whatdbg MCP conformance", () =>
             expect (typeof session3).toBe ("string");
             expect ((session3 as string).length).toBeGreaterThan (0);
 
-            if (! isWindows)
+            for (const pid of listChildPids (client.process.pid))
             {
-                for (const pid of listChildPids (client.process.pid))
-                {
-                    childPids.push (pid);
-                }
-
-                expect (childPids.length).toBeGreaterThan (0);
+                childPids.push (pid);
             }
+
+            expect (childPids.length).toBeGreaterThan (0);
 
             const exitCode = await client.closeStdinAndWait (shutdownExitTimeoutMs);
             expect (exitCode).toBe (0);
 
-            if (! isWindows)
-            {
-                const deadline = Date.now () + childCleanupTimeoutMs;
-                let noChildrenRemain = false;
-
-                while (Date.now () < deadline)
-                {
-                    if (childPids.every ((pid) => ! isProcessAlive (pid)))
-                    {
-                        noChildrenRemain = true;
-                        break;
-                    }
-
-                    await Bun.sleep (pollIntervalMs);
-                }
-
-                expect (noChildrenRemain).toBe (true);
-            }
+            const noChildrenRemain = await waitForChildrenExit (childPids, childCleanupTimeoutMs);
+            expect (noChildrenRemain).toBe (true);
 
             transcript.push (`exit ${String (exitCode)}`);
 
@@ -526,20 +552,46 @@ describe ("whatdbg MCP conformance", () =>
         finally
         {
             client.forceKill ();
+            forceKillChildren (childPids);
+        }
+    }, testTimeoutMs);
 
-            for (const pid of childPids)
+    test ("disconnect terminateDebuggee exits child without events call", async () =>
+    {
+        const client = new McpTestClient (whatdbgBinary);
+        const childPids: number[] = [];
+
+        try
+        {
+            const launchResult = await client.callTool ("launch", { program: fixtureWaitPath });
+            expect (launchResult.isError).not.toBe (true);
+            const session = (launchResult.structuredContent as Record<string, unknown> | undefined)?.session;
+            expect (typeof session).toBe ("string");
+            expect ((session as string).length).toBeGreaterThan (0);
+
+            const configDoneResult = await client.callTool ("configurationDone", { session });
+            expect (configDoneResult.isError).not.toBe (true);
+
+            for (const pid of listChildPids (client.process.pid))
             {
-                if (isProcessAlive (pid))
-                {
-                    try
-                    {
-                        process.kill (pid, sigkillSignal);
-                    }
-                    catch
-                    {
-                    }
-                }
+                childPids.push (pid);
             }
+
+            expect (childPids.length).toBeGreaterThan (0);
+
+            const disconnectResult = await client.callTool ("disconnect", { session, terminateDebuggee: true });
+            expect (disconnectResult.isError).not.toBe (true);
+
+            const noChildrenRemain = await waitForChildrenExit (childPids, terminateEventsTimeoutMs);
+            expect (noChildrenRemain).toBe (true);
+
+            const exitCode = await client.closeStdinAndWait (shutdownExitTimeoutMs);
+            expect (exitCode).toBe (0);
+        }
+        finally
+        {
+            client.forceKill ();
+            forceKillChildren (childPids);
         }
     }, testTimeoutMs);
 });

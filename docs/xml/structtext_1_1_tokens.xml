@@ -1,0 +1,644 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtext_1_1_tokens" kind="struct" language="C++" prot="public">
+    <compoundname>text::Tokens</compoundname>
+    <includes refid="_text_8h" local="no">Text.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a661991ebd5f53d06a12c769962991063" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::adapterName</definition>
+        <argsstring></argsstring>
+        <name>adapterName</name>
+        <qualifiedname>text::Tokens::adapterName</qualifiedname>
+        <initializer>{ &quot;whatdbg-mcp&quot;                                     }</initializer>
+        <briefdescription>
+<para>Adapter identifier that the MCP server sends to the child. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="96" column="39" bodyfile="generated/Text.h" bodystart="96" bodyend="96"/>
+        <referencedby refid="class_session_1a295743018280ab932bde7edabf2c71ab" compoundref="_session_8cpp" startline="47" endline="80">Session::startHandshake</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a6f3b0fe24e06ac537150c4c8cf6dcbcb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::addressPrefix</definition>
+        <argsstring></argsstring>
+        <name>addressPrefix</name>
+        <qualifiedname>text::Tokens::addressPrefix</qualifiedname>
+        <initializer>{ &quot; at 0x&quot;                                          }</initializer>
+        <briefdescription>
+<para>Text between the exception code and the address. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="97" column="39" bodyfile="generated/Text.h" bodystart="97" bodyend="97"/>
+        <referencedby refid="namespacedap_1a337e3aa4c1c0054f2f465251794fa23e" compoundref="_types_8cpp" startline="171" endline="178">dap::getExceptionDescription</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1ad5d1681eaedad98b52a755fbec369ea0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::argumentSeparator</definition>
+        <argsstring></argsstring>
+        <name>argumentSeparator</name>
+        <qualifiedname>text::Tokens::argumentSeparator</qualifiedname>
+        <initializer>{ &quot; &quot;                                               }</initializer>
+        <briefdescription>
+<para>Text between the arguments of a command line. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="98" column="39" bodyfile="generated/Text.h" bodystart="98" bodyend="98"/>
+        <referencedby refid="classdebug_1_1_session_1a392b494980380ed32a056844b77842d4" compoundref="debug_2_session_8cpp" startline="872" endline="885">debug::Session::loadModuleSymbols</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a0034e380dc4d9d1f6209a0d725febf01" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::classPrefix</definition>
+        <argsstring></argsstring>
+        <name>classPrefix</name>
+        <qualifiedname>text::Tokens::classPrefix</qualifiedname>
+        <initializer>{ &quot;class &quot;                                          }</initializer>
+        <briefdescription>
+<para>Start of a dbgeng value that names a class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="99" column="39" bodyfile="generated/Text.h" bodystart="99" bodyend="99"/>
+        <referencedby refid="namespacedebug_1a4ca335768145882d7b76db160e7e64b4" compoundref="_session_pretty_print_8cpp" startline="69" endline="92">debug::formatSymbolValue</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a74c6c956a1c813563ec87f92c7cf2a03" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::decimalPrefix</definition>
+        <argsstring></argsstring>
+        <name>decimalPrefix</name>
+        <qualifiedname>text::Tokens::decimalPrefix</qualifiedname>
+        <initializer>{ &quot;0n&quot;                                              }</initializer>
+        <briefdescription>
+<para>Decimal number prefix of dbgeng. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="100" column="39" bodyfile="generated/Text.h" bodystart="100" bodyend="100"/>
+        <referencedby refid="namespacedebug_1ab0816e1accbbc7ee3565a1b734e02a4b" compoundref="_session_pretty_print_8cpp" startline="166" endline="172">debug::getChildNumber</referencedby>
+        <referencedby refid="namespacedebug_1a2317ed62b17767171a3ce04112798aa6" compoundref="_session_pretty_print_8cpp" startline="49" endline="67">debug::stripDecimalPrefix</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a18f51da9b8cba4fe63e7ed86c2d3152d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::defaultFrameName</definition>
+        <argsstring></argsstring>
+        <name>defaultFrameName</name>
+        <qualifiedname>text::Tokens::defaultFrameName</qualifiedname>
+        <initializer>{ &quot;frame&quot;                                           }</initializer>
+        <briefdescription>
+<para>Name of a stack frame that has no symbol. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="101" column="39" bodyfile="generated/Text.h" bodystart="101" bodyend="101"/>
+        <referencedby refid="classdebug_1_1_session_1a83f7d1068d6d52de2ca049feeedfbdb5" compoundref="_session__mac_8cpp" startline="751" endline="785">debug::Session::appendStackFrame</referencedby>
+        <referencedby refid="classdebug_1_1_session_1a027e80749592a07d5c2e72bfdae46eb1" compoundref="debug_2_session_8cpp" startline="1279" endline="1289">debug::Session::getFrameName</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a940a307307a775ba1c9a20d7a1c86bd1" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::defaultThreadName</definition>
+        <argsstring></argsstring>
+        <name>defaultThreadName</name>
+        <qualifiedname>text::Tokens::defaultThreadName</qualifiedname>
+        <initializer>{ &quot;Thread &quot;                                         }</initializer>
+        <briefdescription>
+<para>Start of the name of a thread that has no name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="102" column="39" bodyfile="generated/Text.h" bodystart="102" bodyend="102"/>
+        <referencedby refid="namespacedebug_1aa976ee3e7d36fda46e83aa9fd4940328" compoundref="debug_2_session_8cpp" startline="1012" endline="1017">debug::getDefaultThreadName</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a479e2bf6201dcea2c29ad452e56eef79" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::digitSeparator</definition>
+        <argsstring></argsstring>
+        <name>digitSeparator</name>
+        <qualifiedname>text::Tokens::digitSeparator</qualifiedname>
+        <initializer>{ &quot;`&quot;                                               }</initializer>
+        <briefdescription>
+<para>Text between the digit groups of a dbgeng address. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="103" column="39" bodyfile="generated/Text.h" bodystart="103" bodyend="103"/>
+        <referencedby refid="namespacedebug_1a4ca335768145882d7b76db160e7e64b4" compoundref="_session_pretty_print_8cpp" startline="69" endline="92">debug::formatSymbolValue</referencedby>
+        <referencedby refid="namespacedebug_1a1791bf045aab72be4266ab0b1cab2217" compoundref="_session_pretty_print_8cpp" startline="34" endline="47">debug::parseHexAddress</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a498df07e6d4a39149c1870042955460e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::emptyArray</definition>
+        <argsstring></argsstring>
+        <name>emptyArray</name>
+        <qualifiedname>text::Tokens::emptyArray</qualifiedname>
+        <initializer>{ &quot;[]&quot;                                              }</initializer>
+        <briefdescription>
+<para>JSON array with no element. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="104" column="39" bodyfile="generated/Text.h" bodystart="104" bodyend="104"/>
+        <referencedby refid="class_session_1aa183e0937ce9a9c092d7818e1d4dffd2" compoundref="_session_8cpp" startline="104" endline="125">Session::requestEvents</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a7ed67e9fe459dc7478f96709f7bf0ff9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::emptyObject</definition>
+        <argsstring></argsstring>
+        <name>emptyObject</name>
+        <qualifiedname>text::Tokens::emptyObject</qualifiedname>
+        <initializer>{ &quot;{}&quot;                                              }</initializer>
+        <briefdescription>
+<para>JSON object with no member. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="105" column="39" bodyfile="generated/Text.h" bodystart="105" bodyend="105"/>
+        <referencedby refid="class_session_1a20527ed37c844d02506828de203cf642" compoundref="_session_8cpp" startline="127" endline="151">Session::cancelRequest</referencedby>
+        <referencedby refid="class_processor_1aa7e2b89e392988b25f5b937972f47f2d" compoundref="_processor_8cpp" startline="276" endline="282">Processor::getArguments</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::formatStringLine</definition>
+        <argsstring></argsstring>
+        <name>formatStringLine</name>
+        <qualifiedname>text::Tokens::formatStringLine</qualifiedname>
+        <initializer>{ &quot;%s\n&quot;                                            }</initializer>
+        <briefdescription>
+<para>Printf format for a single string line. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="106" column="39" bodyfile="generated/Text.h" bodystart="106" bodyend="106"/>
+        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</referencedby>
+        <referencedby refid="_main_8cpp_1add6b6f05c094e4962cae19cb82b3a06e" compoundref="_main_8cpp" startline="148" endline="190">runAdapter</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a13444b1ae251d14fa9db5d0acf4918b3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::formatStringPairLine</definition>
+        <argsstring></argsstring>
+        <name>formatStringPairLine</name>
+        <qualifiedname>text::Tokens::formatStringPairLine</qualifiedname>
+        <initializer>{ &quot;%s: %s\n&quot;                                        }</initializer>
+        <briefdescription>
+<para>Printf format for a label and detail line. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="107" column="39" bodyfile="generated/Text.h" bodystart="107" bodyend="107"/>
+        <referencedby refid="_main_8cpp_1a4a9530d5c1cf1abc329ad14ed1d96872" compoundref="_main_8cpp" startline="121" endline="139">execWithSidecar</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a0db3975721f78d1d25ae9aa15b2c1833" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::jamSentinel</definition>
+        <argsstring></argsstring>
+        <name>jamSentinel</name>
+        <qualifiedname>text::Tokens::jamSentinel</qualifiedname>
+        <initializer>{ &quot;jam::compileUnitMismatchSentinel&quot;                }</initializer>
+        <briefdescription>
+<para>Link check object of a JAM target, not a local variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="108" column="39" bodyfile="generated/Text.h" bodystart="108" bodyend="108"/>
+        <referencedby refid="namespacedebug_1a6bbd4cc7b9ff3271c7b426c2f2e656d9" compoundref="_session_pretty_print_8cpp" startline="15" endline="22">debug::shouldSkipSymbol</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1afa77db44cb6300dec2bad88f3af8f739" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::jamStringType</definition>
+        <argsstring></argsstring>
+        <name>jamStringType</name>
+        <qualifiedname>text::Tokens::jamStringType</qualifiedname>
+        <initializer>{ &quot;jam::String&quot;                                     }</initializer>
+        <briefdescription>
+<para>Type name of a JAM string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="109" column="39" bodyfile="generated/Text.h" bodystart="109" bodyend="109"/>
+        <referencedby refid="namespacedebug_1aee83c737f7c86eddfcd15ec017284940" compoundref="_session_pretty_print_8cpp" startline="342" endline="359">debug::prettyPrint</referencedby>
+        <referencedby refid="namespacedebug_1a2b1ce48576dce9523e5289dbf7fedb18" compoundref="_session_pretty_print__mac_8cpp" startline="24" endline="27">debug::prettyPrint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1ae039273673d5cf215cbb4520d3ff48ad" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::juceSentinel</definition>
+        <argsstring></argsstring>
+        <name>juceSentinel</name>
+        <qualifiedname>text::Tokens::juceSentinel</qualifiedname>
+        <initializer>{ &quot;juce::compileUnitMismatchSentinel&quot;               }</initializer>
+        <briefdescription>
+<para>Link check object of a JUCE target, not a local variable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="110" column="39" bodyfile="generated/Text.h" bodystart="110" bodyend="110"/>
+        <referencedby refid="namespacedebug_1a6bbd4cc7b9ff3271c7b426c2f2e656d9" compoundref="_session_pretty_print_8cpp" startline="15" endline="22">debug::shouldSkipSymbol</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a3ba5dda4972509c4cdfe46b2eb24b3a4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::localsScope</definition>
+        <argsstring></argsstring>
+        <name>localsScope</name>
+        <qualifiedname>text::Tokens::localsScope</qualifiedname>
+        <initializer>{ &quot;Locals&quot;                                          }</initializer>
+        <briefdescription>
+<para>Name of the scope of the local variables. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="111" column="39" bodyfile="generated/Text.h" bodystart="111" bodyend="111"/>
+        <referencedby refid="class_processor_1afbc18da326bb827cb3381b7cd6949014" compoundref="_processor_8cpp" startline="289" endline="300">Processor::appendLocalsScope</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a7f6c9756247044c058ed8e71d4a6786d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::noName</definition>
+        <argsstring></argsstring>
+        <name>noName</name>
+        <qualifiedname>text::Tokens::noName</qualifiedname>
+        <initializer>{ &quot;(null)&quot;                                          }</initializer>
+        <briefdescription>
+<para>Log text of a name that the debug engine does not give. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="112" column="39" bodyfile="generated/Text.h" bodystart="112" bodyend="112"/>
+        <referencedby refid="classdebug_1_1_event_callbacks_1a4e81450a433595744f81bbedfbc66b90" compoundref="_callbacks_8cpp" startline="263" endline="283">debug::EventCallbacks::CreateProcess</referencedby>
+        <referencedby refid="classdebug_1_1_event_callbacks_1ac81921e484f7ddf83fd941c664ef8201" compoundref="_callbacks_8cpp" startline="294" endline="311">debug::EventCallbacks::LoadModule</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a10eee979d61d1443b98d19d614a7eb6b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::numBytesSuffix</definition>
+        <argsstring></argsstring>
+        <name>numBytesSuffix</name>
+        <qualifiedname>text::Tokens::numBytesSuffix</qualifiedname>
+        <initializer>{ &quot; bytes&quot;                                          }</initializer>
+        <briefdescription>
+<para>End of the size text of a vector whose element size is unknown. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="113" column="39" bodyfile="generated/Text.h" bodystart="113" bodyend="113"/>
+        <referencedby refid="namespacedebug_1aa87733b28aed61b5bc5afe8d6834d62c" compoundref="_session_pretty_print_8cpp" startline="263" endline="301">debug::getVectorSize</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a0cc6bf31eca75d811a5a26cb86e6599e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::numElementsPrefix</definition>
+        <argsstring></argsstring>
+        <name>numElementsPrefix</name>
+        <qualifiedname>text::Tokens::numElementsPrefix</qualifiedname>
+        <initializer>{ &quot;size=&quot;                                           }</initializer>
+        <briefdescription>
+<para>Start of the size text of a vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="114" column="39" bodyfile="generated/Text.h" bodystart="114" bodyend="114"/>
+        <referencedby refid="namespacedebug_1aa87733b28aed61b5bc5afe8d6834d62c" compoundref="_session_pretty_print_8cpp" startline="263" endline="301">debug::getVectorSize</referencedby>
+        <referencedby refid="namespacedebug_1a27dd3ff653ff301b7d5d7719314ae191" compoundref="_session_pretty_print_8cpp" startline="303" endline="340">debug::prettyPrintVector</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a281b08168c71881e8e1af15ecded9927" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::pointerSuffix</definition>
+        <argsstring></argsstring>
+        <name>pointerSuffix</name>
+        <qualifiedname>text::Tokens::pointerSuffix</qualifiedname>
+        <initializer>{ &quot; *&quot;                                              }</initializer>
+        <briefdescription>
+<para>End of the type name of a pointer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="115" column="39" bodyfile="generated/Text.h" bodystart="115" bodyend="115"/>
+        <referencedby refid="namespacedebug_1aa87733b28aed61b5bc5afe8d6834d62c" compoundref="_session_pretty_print_8cpp" startline="263" endline="301">debug::getVectorSize</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1ac2e86f6986808b0dc830c25cbbce598e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::processIdPrefix</definition>
+        <argsstring></argsstring>
+        <name>processIdPrefix</name>
+        <qualifiedname>text::Tokens::processIdPrefix</qualifiedname>
+        <initializer>{ &quot;pid &quot;                                            }</initializer>
+        <briefdescription>
+<para>Start of the process name of an attached target. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="116" column="39" bodyfile="generated/Text.h" bodystart="116" bodyend="116"/>
+        <referencedby refid="class_processor_1ac1ac024dd7335310bd7a36c2eeb6c4eb" compoundref="_processor_8cpp" startline="554" endline="586">Processor::onAttach</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a72cf920364dddcf1cf8b91bf5162ed70" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::readMode</definition>
+        <argsstring></argsstring>
+        <name>readMode</name>
+        <qualifiedname>text::Tokens::readMode</qualifiedname>
+        <initializer>{ &quot;r&quot;                                               }</initializer>
+        <briefdescription>
+<para>Mode of a file that opens for a read. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="117" column="39" bodyfile="generated/Text.h" bodystart="117" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1acf255261d7198ba9e47da3f0d7907d73" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::reloadAllCommand</definition>
+        <argsstring></argsstring>
+        <name>reloadAllCommand</name>
+        <qualifiedname>text::Tokens::reloadAllCommand</qualifiedname>
+        <initializer>{ &quot;.reload /f&quot;                                      }</initializer>
+        <briefdescription>
+<para>dbgeng command that loads the symbols of the modules. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="118" column="39" bodyfile="generated/Text.h" bodystart="118" bodyend="118"/>
+        <referencedby refid="classdebug_1_1_session_1a3b49aa3e94db8d1c628cc86d29b3f270" compoundref="debug_2_session_8cpp" startline="887" endline="896">debug::Session::forceReloadAllSymbols</referencedby>
+        <referencedby refid="classdebug_1_1_session_1a392b494980380ed32a056844b77842d4" compoundref="debug_2_session_8cpp" startline="872" endline="885">debug::Session::loadModuleSymbols</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a6d30d7f036d7dfe95d9f2630f93eb09e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::sourceMapCommand</definition>
+        <argsstring></argsstring>
+        <name>sourceMapCommand</name>
+        <qualifiedname>text::Tokens::sourceMapCommand</qualifiedname>
+        <initializer>{ &quot;settings append target.source-map \&quot;.\&quot; &quot;        }</initializer>
+        <briefdescription>
+<para>LLDB command that maps relative source paths. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="119" column="39" bodyfile="generated/Text.h" bodystart="119" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1aec189cd74a03b045f894ffa3c10f9e19" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::stepOutCommand</definition>
+        <argsstring></argsstring>
+        <name>stepOutCommand</name>
+        <qualifiedname>text::Tokens::stepOutCommand</qualifiedname>
+        <initializer>{ &quot;gu&quot;                                              }</initializer>
+        <briefdescription>
+<para>dbgeng command that runs to the caller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="120" column="39" bodyfile="generated/Text.h" bodystart="120" bodyend="120"/>
+        <referencedby refid="classdebug_1_1_session_1a25ed0420e8b12129a89856f4782dcc7d" compoundref="debug_2_session_8cpp" startline="832" endline="842">debug::Session::stepOut</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a3023de8f589eb88a759eddd06a054b21" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::stopOnExecVariable</definition>
+        <argsstring></argsstring>
+        <name>stopOnExecVariable</name>
+        <qualifiedname>text::Tokens::stopOnExecVariable</qualifiedname>
+        <initializer>{ &quot;target.process.stop-on-exec&quot;                     }</initializer>
+        <briefdescription>
+<para>LLDB setting that stops a target at each exec. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="121" column="39" bodyfile="generated/Text.h" bodystart="121" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1aa76b9db76344a689f195e5f295783e1c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::stringType</definition>
+        <argsstring></argsstring>
+        <name>stringType</name>
+        <qualifiedname>text::Tokens::stringType</qualifiedname>
+        <initializer>{ &quot;std::basic_string&lt;char,&quot;                         }</initializer>
+        <briefdescription>
+<para>Start of the type name of a standard string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="122" column="39" bodyfile="generated/Text.h" bodystart="122" bodyend="122"/>
+        <referencedby refid="namespacedebug_1aee83c737f7c86eddfcd15ec017284940" compoundref="_session_pretty_print_8cpp" startline="342" endline="359">debug::prettyPrint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1afacb3ed2d75794be2253266fa03f6f21" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::structPrefix</definition>
+        <argsstring></argsstring>
+        <name>structPrefix</name>
+        <qualifiedname>text::Tokens::structPrefix</qualifiedname>
+        <initializer>{ &quot;struct &quot;                                         }</initializer>
+        <briefdescription>
+<para>Start of a dbgeng value that names a struct. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="123" column="39" bodyfile="generated/Text.h" bodystart="123" bodyend="123"/>
+        <referencedby refid="namespacedebug_1a4ca335768145882d7b76db160e7e64b4" compoundref="_session_pretty_print_8cpp" startline="69" endline="92">debug::formatSymbolValue</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a04010eda201a88620125e7ee8779714c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::symbolFilePathsCommand</definition>
+        <argsstring></argsstring>
+        <name>symbolFilePathsCommand</name>
+        <qualifiedname>text::Tokens::symbolFilePathsCommand</qualifiedname>
+        <initializer>{ &quot;settings append target.debug-file-search-paths &quot; }</initializer>
+        <briefdescription>
+<para>LLDB command that adds a symbol path. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="124" column="39" bodyfile="generated/Text.h" bodystart="124" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1aa31c53f5b57274e705aded3fa040340c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::symbolServerPath</definition>
+        <argsstring></argsstring>
+        <name>symbolServerPath</name>
+        <qualifiedname>text::Tokens::symbolServerPath</qualifiedname>
+        <initializer>{ &quot;srv*&quot;                                            }</initializer>
+        <briefdescription>
+<para>Symbol path of the Microsoft symbol server. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="125" column="39" bodyfile="generated/Text.h" bodystart="125" bodyend="125"/>
+        <referencedby refid="classdebug_1_1_session_1ac38a5d5569f6a3e2aa5d350ca4dcce40" compoundref="debug_2_session_8cpp" startline="63" endline="78">debug::Session::setDebugInterfaces</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a90777c2fe1cc71c79b53284070c72eff" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::unavailableValue</definition>
+        <argsstring></argsstring>
+        <name>unavailableValue</name>
+        <qualifiedname>text::Tokens::unavailableValue</qualifiedname>
+        <initializer>{ &quot;&lt;unavailable&gt;&quot;                                   }</initializer>
+        <briefdescription>
+<para>Text of a value that the debug engine cannot read. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="126" column="39" bodyfile="generated/Text.h" bodystart="126" bodyend="126"/>
+        <referencedby refid="namespacedebug_1a1cb242b1750e4a34d002d960ba82ebc0" compoundref="_session__mac_8cpp" startline="724" endline="749">debug::applyToVariable</referencedby>
+        <referencedby refid="namespacedebug_1aa4bbe7602cfbb4aebc2a3455a837bad5" compoundref="debug_2_session_8cpp" startline="1170" endline="1189">debug::getSymbolValue</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a9eed8bf37d05df63f6748452f985bcff" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::uniquePointerType</definition>
+        <argsstring></argsstring>
+        <name>uniquePointerType</name>
+        <qualifiedname>text::Tokens::uniquePointerType</qualifiedname>
+        <initializer>{ &quot;std::unique_ptr&lt;&quot;                                }</initializer>
+        <briefdescription>
+<para>Start of the type name of a unique pointer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="127" column="39" bodyfile="generated/Text.h" bodystart="127" bodyend="127"/>
+        <referencedby refid="namespacedebug_1aee83c737f7c86eddfcd15ec017284940" compoundref="_session_pretty_print_8cpp" startline="342" endline="359">debug::prettyPrint</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structtext_1_1_tokens_1a46d42f1e623689c9d266b7da522a2fc8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view text::Tokens::vectorType</definition>
+        <argsstring></argsstring>
+        <name>vectorType</name>
+        <qualifiedname>text::Tokens::vectorType</qualifiedname>
+        <initializer>{ &quot;std::vector&lt;&quot;                                    }</initializer>
+        <briefdescription>
+<para>Start of the type name of a standard vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="generated/Text.h" line="128" column="39" bodyfile="generated/Text.h" bodystart="128" bodyend="128"/>
+        <referencedby refid="namespacedebug_1aee83c737f7c86eddfcd15ec017284940" compoundref="_session_pretty_print_8cpp" startline="342" endline="359">debug::prettyPrint</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Non-diagnostic wire, formatting, and debug engine string tokens. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>std::basic_string_view&lt; Char &gt;</label>
+      </node>
+      <node id="2">
+        <label>std::string_view</label>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>text::Tokens</label>
+        <link refid="structtext_1_1_tokens"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>adapterName</edgelabel>
+          <edgelabel>addressPrefix</edgelabel>
+          <edgelabel>argumentSeparator</edgelabel>
+          <edgelabel>classPrefix</edgelabel>
+          <edgelabel>decimalPrefix</edgelabel>
+          <edgelabel>defaultFrameName</edgelabel>
+          <edgelabel>defaultThreadName</edgelabel>
+          <edgelabel>digitSeparator</edgelabel>
+          <edgelabel>emptyArray</edgelabel>
+          <edgelabel>emptyObject</edgelabel>
+          <edgelabel>  ...</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="generated/Text.h" line="94" column="1" bodyfile="generated/Text.h" bodystart="95" bodyend="129"/>
+    <listofallmembers>
+      <member refid="structtext_1_1_tokens_1a661991ebd5f53d06a12c769962991063" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>adapterName</name></member>
+      <member refid="structtext_1_1_tokens_1a6f3b0fe24e06ac537150c4c8cf6dcbcb" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>addressPrefix</name></member>
+      <member refid="structtext_1_1_tokens_1ad5d1681eaedad98b52a755fbec369ea0" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>argumentSeparator</name></member>
+      <member refid="structtext_1_1_tokens_1a0034e380dc4d9d1f6209a0d725febf01" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>classPrefix</name></member>
+      <member refid="structtext_1_1_tokens_1a74c6c956a1c813563ec87f92c7cf2a03" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>decimalPrefix</name></member>
+      <member refid="structtext_1_1_tokens_1a18f51da9b8cba4fe63e7ed86c2d3152d" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>defaultFrameName</name></member>
+      <member refid="structtext_1_1_tokens_1a940a307307a775ba1c9a20d7a1c86bd1" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>defaultThreadName</name></member>
+      <member refid="structtext_1_1_tokens_1a479e2bf6201dcea2c29ad452e56eef79" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>digitSeparator</name></member>
+      <member refid="structtext_1_1_tokens_1a498df07e6d4a39149c1870042955460e" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>emptyArray</name></member>
+      <member refid="structtext_1_1_tokens_1a7ed67e9fe459dc7478f96709f7bf0ff9" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>emptyObject</name></member>
+      <member refid="structtext_1_1_tokens_1acd7c62f36c6a8b09d82750fbf1a49974" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>formatStringLine</name></member>
+      <member refid="structtext_1_1_tokens_1a13444b1ae251d14fa9db5d0acf4918b3" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>formatStringPairLine</name></member>
+      <member refid="structtext_1_1_tokens_1a0db3975721f78d1d25ae9aa15b2c1833" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>jamSentinel</name></member>
+      <member refid="structtext_1_1_tokens_1afa77db44cb6300dec2bad88f3af8f739" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>jamStringType</name></member>
+      <member refid="structtext_1_1_tokens_1ae039273673d5cf215cbb4520d3ff48ad" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>juceSentinel</name></member>
+      <member refid="structtext_1_1_tokens_1a3ba5dda4972509c4cdfe46b2eb24b3a4" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>localsScope</name></member>
+      <member refid="structtext_1_1_tokens_1a7f6c9756247044c058ed8e71d4a6786d" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>noName</name></member>
+      <member refid="structtext_1_1_tokens_1a10eee979d61d1443b98d19d614a7eb6b" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>numBytesSuffix</name></member>
+      <member refid="structtext_1_1_tokens_1a0cc6bf31eca75d811a5a26cb86e6599e" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>numElementsPrefix</name></member>
+      <member refid="structtext_1_1_tokens_1a281b08168c71881e8e1af15ecded9927" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>pointerSuffix</name></member>
+      <member refid="structtext_1_1_tokens_1ac2e86f6986808b0dc830c25cbbce598e" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>processIdPrefix</name></member>
+      <member refid="structtext_1_1_tokens_1a72cf920364dddcf1cf8b91bf5162ed70" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>readMode</name></member>
+      <member refid="structtext_1_1_tokens_1acf255261d7198ba9e47da3f0d7907d73" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>reloadAllCommand</name></member>
+      <member refid="structtext_1_1_tokens_1a6d30d7f036d7dfe95d9f2630f93eb09e" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>sourceMapCommand</name></member>
+      <member refid="structtext_1_1_tokens_1aec189cd74a03b045f894ffa3c10f9e19" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>stepOutCommand</name></member>
+      <member refid="structtext_1_1_tokens_1a3023de8f589eb88a759eddd06a054b21" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>stopOnExecVariable</name></member>
+      <member refid="structtext_1_1_tokens_1aa76b9db76344a689f195e5f295783e1c" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>stringType</name></member>
+      <member refid="structtext_1_1_tokens_1afacb3ed2d75794be2253266fa03f6f21" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>structPrefix</name></member>
+      <member refid="structtext_1_1_tokens_1a04010eda201a88620125e7ee8779714c" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>symbolFilePathsCommand</name></member>
+      <member refid="structtext_1_1_tokens_1aa31c53f5b57274e705aded3fa040340c" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>symbolServerPath</name></member>
+      <member refid="structtext_1_1_tokens_1a90777c2fe1cc71c79b53284070c72eff" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>unavailableValue</name></member>
+      <member refid="structtext_1_1_tokens_1a9eed8bf37d05df63f6748452f985bcff" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>uniquePointerType</name></member>
+      <member refid="structtext_1_1_tokens_1a46d42f1e623689c9d266b7da522a2fc8" prot="public" virt="non-virtual"><scope>text::Tokens</scope><name>vectorType</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

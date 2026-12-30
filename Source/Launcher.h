@@ -1,10 +1,26 @@
+/**
+ * @file Launcher.h
+ * @brief Suspended-target helper executed inside a client terminal for DAP `runInTerminal` launches.
+ */
 #pragma once
 #include <jam.h>
 
-/** Runs in the terminal that the client opens for a launch.
+/**
+ * @class Launcher
+ * @brief Spawns a debuggee suspended inside a client-owned terminal, exchanges its PID with the adapter, and mirrors its exit status.
  *
- *  Both platforms create the target suspended, send the target's process ID, and read the adapter's reply.
- *  The target runs only after the debugger resumes it.
+ * Interactive TUI or console targets launched via DAP `runInTerminal` must inherit the client terminal's TTY handles
+ * while still allowing the main `whatdbg` adapter process to attach before `main()` executes. `Launcher` starts the
+ * target suspended (`CREATE_SUSPENDED` on Windows, `POSIX_SPAWN_START_SUSPENDED` on macOS), writes a JSON `pid` line
+ * over the named-pipe or FIFO `commFile`, waits for the adapter's `didAttach` confirmation (killing the target if
+ * attach fails), and blocks until target exit.
+ *
+ * @code{.cpp}
+ * Launcher launcher { commChannelName, targetArgs };
+ * const int exitCode { launcher.run() };
+ * @endcode
+ *
+ * @see Processor, debug::Session
  */
 class Launcher
 {

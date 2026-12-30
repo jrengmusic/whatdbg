@@ -18,16 +18,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="194" column="13" bodyfile="debug/BreakpointManager.h" bodystart="194" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1af44310e6631d8debd0dcd5160d87ea76" compoundref="_breakpoint_manager_8cpp" startline="16" endline="19">BreakpointManager</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="237" endline="248">onModuleLoad</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">onReload</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" compoundref="_breakpoint_manager_8cpp" startline="109" endline="138">removeOrphanedBreakpoints</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="30" endline="47">setBreakpointLocation</referencedby>
+        <location file="debug/BreakpointManager.h" line="197" column="13" bodyfile="debug/BreakpointManager.h" bodystart="197" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1af44310e6631d8debd0dcd5160d87ea76" compoundref="_breakpoint_manager_8cpp" startline="17" endline="20">BreakpointManager</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="234" endline="245">onModuleLoad</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">onReload</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" compoundref="_breakpoint_manager_8cpp" startline="106" endline="134">removeOrphanedBreakpoints</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="31" endline="41">setBreakpointLocation</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" prot="private" static="no" mutable="no">
-        <type>std::unordered_map&lt; std::uint16_t, <ref refid="structdebug_1_1_breakpoint_info" kindref="compound">BreakpointInfo</ref> &gt;</type>
-        <definition>std::unordered_map&lt;std::uint16_t, BreakpointInfo&gt; debug::BreakpointManager::breakpoints</definition>
+      <memberdef kind="variable" id="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" prot="private" static="no" mutable="no">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; std::uint16_t, <ref refid="structdebug_1_1_breakpoint_info" kindref="compound">BreakpointInfo</ref> &gt;</type>
+        <definition>jam::HashMap&lt;std::uint16_t, BreakpointInfo&gt; debug::BreakpointManager::breakpoints</definition>
         <argsstring></argsstring>
         <name>breakpoints</name>
         <qualifiedname>debug::BreakpointManager::breakpoints</qualifiedname>
@@ -38,14 +38,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="197" column="24" bodyfile="debug/BreakpointManager.h" bodystart="197" bodyend="-1"/>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" compoundref="_breakpoint_manager_8cpp" startline="140" endline="161">addBreakpoint</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="49" endline="77">appendBreakpointStoppedEvent</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" compoundref="_breakpoint_manager_8cpp" startline="21" endline="28">hasUnresolvedBreakpoints</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a9525971c019e19a407a92e985ad46325" compoundref="_breakpoint_manager_8cpp" startline="79" endline="102">onBreakpointLocationFound</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">onSymbolsLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" compoundref="_breakpoint_manager_8cpp" startline="109" endline="138">removeOrphanedBreakpoints</referencedby>
+        <location file="debug/BreakpointManager.h" line="200" column="18" bodyfile="debug/BreakpointManager.h" bodystart="200" bodyend="-1"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">addBreakpoint</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="43" endline="71">appendBreakpointStoppedEvent</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" compoundref="_breakpoint_manager_8cpp" startline="22" endline="29">hasUnresolvedBreakpoints</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a0cb555dcb1c6571d2e093ac2e0dc199e" compoundref="_breakpoint_manager_8cpp" startline="73" endline="99">onBreakpointLocationFound</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">onSymbolsLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" compoundref="_breakpoint_manager_8cpp" startline="106" endline="134">removeOrphanedBreakpoints</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_breakpoint_manager_1a898cff5d67b7f533cf38e8ccbf31a136" prot="private" static="no" mutable="no">
         <type>std::uint16_t</type>
@@ -62,8 +62,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="200" column="19" bodyfile="debug/BreakpointManager.h" bodystart="200" bodyend="200"/>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
+        <location file="debug/BreakpointManager.h" line="203" column="19" bodyfile="debug/BreakpointManager.h" bodystart="203" bodyend="203"/>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -94,8 +94,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="59" column="14" bodyfile="debug/BreakpointManager.cpp" bodystart="16" bodyend="19"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="194">session</references>
+        <location file="debug/BreakpointManager.h" line="56" column="14" bodyfile="debug/BreakpointManager.cpp" bodystart="17" bodyend="20"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="197">session</references>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -104,26 +104,26 @@
         <name>onSetBreakpoints</name>
         <qualifiedname>debug::BreakpointManager::onSetBreakpoints</qualifiedname>
         <param>
-          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>rawSourcePath</declname>
         </param>
         <param>
-          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> *</type>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> *</type>
           <declname>requestedBreakpoints</declname>
         </param>
         <briefdescription>
 <para>Processes a DAP setBreakpoints request for one source file, and appends the response breakpoints. </para>
         </briefdescription>
         <detaileddescription>
-<para>Entries for the file whose line is not in the new set are removed through <ref refid="classdebug_1_1_session_1a066eb66ab2b227b7e8ce6b1062e4d105" kindref="member">Session::removeBreakpoint</ref>. An entry whose line is still requested keeps its DAP id. Each new line goes to addBreakpoint, which resolves it through <ref refid="classdebug_1_1_session_1a6b574ad43691eedbe966a9722427e7b4" kindref="member">Session::addBreakpointByLocation</ref>. A line that does not resolve keeps an empty engineId, and onReload and onModuleLoad retry it later. This method does not reload symbols. <ref refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" kindref="member">Processor::onSetBreakpoints</ref> calls onReload after it writes the response.</para>
+<para>Entries for the file whose line is not in the new set are removed through <ref refid="classdebug_1_1_session_1a287a27c8d746c3d90c3250be4368d21b" kindref="member">Session::removeBreakpoint</ref>. An entry whose line is still requested keeps its DAP id. Each new line goes to addBreakpoint, which resolves it through <ref refid="classdebug_1_1_session_1a8dd3f5ecb0efc955e82261b511d9d0c8" kindref="member">Session::addBreakpointByLocation</ref>. On Windows, a line that does not resolve keeps an empty engineId, and onReload and onModuleLoad retry it later. This method does not reload symbols. <ref refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" kindref="member">Processor::onSetBreakpoints</ref> calls onReload after it writes the response.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>json</parametername>
@@ -161,33 +161,33 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="75" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="209" bodyend="235"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" compoundref="_breakpoint_manager_8cpp" startline="140" endline="161">addBreakpoint</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1adeaee123af5bad8d24432755fd821eb0" compoundref="_breakpoint_manager_8cpp" startline="163" endline="191">appendBreakpoint</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1abfcd3f818ede254902698eda6c8dda0f" compoundref="_breakpoint_manager_8cpp" startline="193" endline="207">getRequestedLines</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a898cff5d67b7f533cf38e8ccbf31a136" compoundref="_breakpoint_manager_8h" startline="200" endline="200">nextDapId</references>
-        <references refid="namespacedebug_1a11f94586221f8111c58282c457f02101" compoundref="_breakpoint_manager_8cpp" startline="104" endline="107">debug::normalizePath</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" compoundref="_breakpoint_manager_8cpp" startline="109" endline="138">removeOrphanedBreakpoints</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
-        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="604" endline="631">Processor::onSetBreakpoints</referencedby>
+        <location file="debug/BreakpointManager.h" line="72" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="205" bodyend="232"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">addBreakpoint</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" compoundref="_breakpoint_manager_8cpp" startline="154" endline="187">appendBreakpoint</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1acea79dee7089078dd13bc8c6ddb37033" compoundref="_breakpoint_manager_8cpp" startline="189" endline="203">getRequestedLines</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a898cff5d67b7f533cf38e8ccbf31a136" compoundref="_breakpoint_manager_8h" startline="203" endline="203">nextDapId</references>
+        <references refid="namespacedebug_1a11f94586221f8111c58282c457f02101" compoundref="_breakpoint_manager_8cpp" startline="101" endline="104">debug::normalizePath</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" compoundref="_breakpoint_manager_8cpp" startline="106" endline="134">removeOrphanedBreakpoints</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
+        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="632" endline="658">Processor::onSetBreakpoints</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::BreakpointManager::onModuleLoad</definition>
         <argsstring>(const jam::String &amp;imageName)</argsstring>
         <name>onModuleLoad</name>
         <qualifiedname>debug::BreakpointManager::onModuleLoad</qualifiedname>
         <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>imageName</declname>
         </param>
         <briefdescription>
 <para>Reloads the symbols of one module and resolves the breakpoints that are still unresolved. </para>
         </briefdescription>
         <detaileddescription>
-<para>Calls <ref refid="classdebug_1_1_session_1a400fe52da5f07f0aea8294b1e7999da7" kindref="member">Session::loadModuleSymbols</ref> for imageName only when an entry has an empty engineId. Then resolves every unresolved entry through onSymbolsLoaded. <ref refid="classdebug_1_1_stop_manager" kindref="compound">StopManager</ref> calls it when a moduleLoad stop is drained.</para>
+<para>Calls <ref refid="classdebug_1_1_session_1a392b494980380ed32a056844b77842d4" kindref="member">Session::loadModuleSymbols</ref> for imageName only when an entry has an empty engineId. Then resolves every unresolved entry through onSymbolsLoaded. <ref refid="classdebug_1_1_stop_manager" kindref="compound">StopManager</ref> calls it when a moduleLoad stop is drained.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>imageName</parametername>
@@ -203,17 +203,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="89" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="237" bodyend="248"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" compoundref="_breakpoint_manager_8cpp" startline="21" endline="28">hasUnresolvedBreakpoints</references>
-        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="237" endline="248">onModuleLoad</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">onSymbolsLoaded</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="194">session</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="164">debug::StopManager::drainModuleLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="237" endline="248">onModuleLoad</referencedby>
+        <location file="debug/BreakpointManager.h" line="86" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="234" bodyend="245"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" compoundref="_breakpoint_manager_8cpp" startline="22" endline="29">hasUnresolvedBreakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="234" endline="245">onModuleLoad</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">onSymbolsLoaded</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="197">session</references>
+        <referencedby refid="classdebug_1_1_stop_manager_1ab35e144bdf9bf196392632e3b5c5b84c" compoundref="_stop_manager_8cpp" startline="154" endline="166">debug::StopManager::drainModuleLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="234" endline="245">onModuleLoad</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::BreakpointManager::onReload</definition>
         <argsstring>()</argsstring>
         <name>onReload</name>
@@ -222,23 +221,22 @@
 <para>Reloads all symbols and resolves the breakpoints that are still unresolved. </para>
         </briefdescription>
         <detaileddescription>
-<para>Calls <ref refid="classdebug_1_1_session_1a2504936da63d0f76c0d9b77ba6948c57" kindref="member">Session::forceReloadAllSymbols</ref> only when an entry has an empty engineId. Then resolves every unresolved entry through onSymbolsLoaded. Called by <ref refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" kindref="member">Processor::onSetBreakpoints</ref>, by <ref refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" kindref="member">StopManager::drainStepCompleted</ref>, and by <ref refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" kindref="member">StopManager::resumeAfterInitialBreak</ref>.</para>
+<para>Calls <ref refid="classdebug_1_1_session_1a3b49aa3e94db8d1c628cc86d29b3f270" kindref="member">Session::forceReloadAllSymbols</ref> only when an entry has an empty engineId. Then resolves every unresolved entry through onSymbolsLoaded. Called by <ref refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" kindref="member">Processor::onSetBreakpoints</ref>, by <ref refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" kindref="member">StopManager::drainStepCompleted</ref>, and by <ref refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" kindref="member">StopManager::resumeAfterInitialBreak</ref>.</para>
 <para><simplesect kind="return"><para>One DAP breakpoint changed event for each entry that resolved. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="100" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="250" bodyend="261"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" compoundref="_breakpoint_manager_8cpp" startline="21" endline="28">hasUnresolvedBreakpoints</references>
-        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">onReload</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">onSymbolsLoaded</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="194">session</references>
-        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="123" endline="137">debug::StopManager::drainStepCompleted</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">onReload</referencedby>
-        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="604" endline="631">Processor::onSetBreakpoints</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1a17b31263a94ea47db80de27d2e6a42c5" compoundref="_stop_manager_8cpp" startline="197" endline="227">debug::StopManager::resumeAfterInitialBreak</referencedby>
+        <location file="debug/BreakpointManager.h" line="97" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="247" bodyend="258"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" compoundref="_breakpoint_manager_8cpp" startline="22" endline="29">hasUnresolvedBreakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">onReload</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">onSymbolsLoaded</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="197">session</references>
+        <referencedby refid="classdebug_1_1_stop_manager_1a53fdd79d409eebe08c237171a3af1f44" compoundref="_stop_manager_8cpp" startline="125" endline="138">debug::StopManager::drainStepCompleted</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">onReload</referencedby>
+        <referencedby refid="class_processor_1a1fdbe08bd06db20ac2b50b40ba765872" compoundref="_processor_8cpp" startline="632" endline="658">Processor::onSetBreakpoints</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1a0367bb65b01061015d7e21a76a3d6ab8" compoundref="_stop_manager_8cpp" startline="195" endline="228">debug::StopManager::resumeAfterInitialBreak</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -247,7 +245,7 @@
         <name>appendBreakpointStoppedEvent</name>
         <qualifiedname>debug::BreakpointManager::appendBreakpointStoppedEvent</qualifiedname>
         <param>
-          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
         </param>
         <param>
@@ -292,16 +290,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="111" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="49" bodyend="77"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="49" endline="77">appendBreakpointStoppedEvent</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="49" endline="77">appendBreakpointStoppedEvent</referencedby>
-        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="108" endline="121">debug::StopManager::drainBreakpointHit</referencedby>
+        <location file="debug/BreakpointManager.h" line="108" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="43" bodyend="71"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="43" endline="71">appendBreakpointStoppedEvent</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" compoundref="_breakpoint_manager_8cpp" startline="43" endline="71">appendBreakpointStoppedEvent</referencedby>
+        <referencedby refid="classdebug_1_1_stop_manager_1af7dee940f044a0d7be99ef0ebf7c9617" compoundref="_stop_manager_8cpp" startline="111" endline="123">debug::StopManager::drainBreakpointHit</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a9525971c019e19a407a92e985ad46325" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a0cb555dcb1c6571d2e093ac2e0dc199e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::BreakpointManager::onBreakpointLocationFound</definition>
-        <argsstring>(std::int32_t engineId, std::uint16_t resolvedLine)</argsstring>
+        <argsstring>(std::int32_t engineId, int resolvedLine)</argsstring>
         <name>onBreakpointLocationFound</name>
         <qualifiedname>debug::BreakpointManager::onBreakpointLocationFound</qualifiedname>
         <param>
@@ -309,14 +307,14 @@
           <declname>engineId</declname>
         </param>
         <param>
-          <type>std::uint16_t</type>
+          <type>int</type>
           <declname>resolvedLine</declname>
         </param>
         <briefdescription>
-<para>Stores the resolved line of the breakpoint that holds engineId, and returns its changed event. </para>
+<para>Stores a new resolved line of the breakpoint that holds engineId, and returns its changed event. </para>
         </briefdescription>
         <detaileddescription>
-<para><ref refid="class_processor" kindref="compound">Processor</ref> calls it when the session fires breakpointLocationFound. Only the macOS session fires that event, after liblldb resolves a location.</para>
+<para><ref refid="class_processor" kindref="compound">Processor</ref> calls it when the session fires breakpointLocationFound. Only the macOS session fires that event, after liblldb adds or resolves a location. liblldb sends both for one breakpoint, so a line that the entry already holds gives no event.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>engineId</parametername>
@@ -334,17 +332,17 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>One DAP breakpoint changed event for the matched entry, or an empty array when no entry holds engineId. </para>
+<simplesect kind="return"><para>One DAP breakpoint changed event when the resolved line changes, or an empty array when no entry holds engineId or the line is the same. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="123" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="79" bodyend="102"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a9525971c019e19a407a92e985ad46325" compoundref="_breakpoint_manager_8cpp" startline="79" endline="102">onBreakpointLocationFound</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a9525971c019e19a407a92e985ad46325" compoundref="_breakpoint_manager_8cpp" startline="79" endline="102">onBreakpointLocationFound</referencedby>
-        <referencedby refid="class_processor_1a24b069461f4161553899d2a8f84d3287" compoundref="_processor_8cpp" startline="181" endline="209">Processor::registerEvents</referencedby>
+        <location file="debug/BreakpointManager.h" line="121" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="73" bodyend="99"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a0cb555dcb1c6571d2e093ac2e0dc199e" compoundref="_breakpoint_manager_8cpp" startline="73" endline="99">onBreakpointLocationFound</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a0cb555dcb1c6571d2e093ac2e0dc199e" compoundref="_breakpoint_manager_8cpp" startline="73" endline="99">onBreakpointLocationFound</referencedby>
+        <referencedby refid="class_processor_1a24b069461f4161553899d2a8f84d3287" compoundref="_processor_8cpp" startline="201" endline="233">Processor::registerEvents</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -361,13 +359,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="128" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="21" bodyend="28"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="237" endline="248">onModuleLoad</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">onReload</referencedby>
+        <location file="debug/BreakpointManager.h" line="125" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="22" bodyend="29"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="234" endline="245">onModuleLoad</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">onReload</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classjam_1_1Strings" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
+        <type><ref refid="classjam_1_1Strings" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Strings</ref></type>
         <definition>jam::Strings debug::BreakpointManager::onSymbolsLoaded</definition>
         <argsstring>()</argsstring>
         <name>onSymbolsLoaded</name>
@@ -382,15 +380,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="134" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="263" bodyend="290"/>
+        <location file="debug/BreakpointManager.h" line="131" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="260" bodyend="284"/>
         <references refid="namespacedap_1aa8fcbbc07fd946851e5b68d5f5e6eed1" compoundref="_types_8cpp" startline="93" endline="110">dap::appendBreakpointChangedEvent</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">onSymbolsLoaded</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="30" endline="47">setBreakpointLocation</references>
+        <references refid="structtext_1_1_diagnostics_1acd1d4c57423a8f90ca7e55990a948177" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::breakpointDeferred</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">onSymbolsLoaded</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="31" endline="41">setBreakpointLocation</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="237" endline="248">onModuleLoad</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="250" endline="261">onReload</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">onSymbolsLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" compoundref="_breakpoint_manager_8cpp" startline="234" endline="245">onModuleLoad</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" compoundref="_breakpoint_manager_8cpp" startline="247" endline="258">onReload</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">onSymbolsLoaded</referencedby>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -406,7 +405,7 @@
 <para>Resolve entryInfo&apos;s pending breakpoint location and update it in place. </para>
         </briefdescription>
         <detaileddescription>
-<para>Calls <ref refid="classdebug_1_1_session_1a6b574ad43691eedbe966a9722427e7b4" kindref="member">Session::addBreakpointByLocation</ref> with entryInfo.sourcePath and entryInfo.line. On success, writes engineId and resolvedLine into entryInfo. When the session returns no location, entryInfo is left unchanged. Called by onSymbolsLoaded for each unresolved entry.</para>
+<para>Calls <ref refid="classdebug_1_1_session_1a8dd3f5ecb0efc955e82261b511d9d0c8" kindref="member">Session::addBreakpointByLocation</ref> with entryInfo.sourcePath and entryInfo.line. On success, writes engineId and resolvedLine into entryInfo. When the session returns no location, entryInfo is left unchanged. addBreakpoint calls it for a new entry, and onSymbolsLoaded calls it for each unresolved entry.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>entryInfo</parametername>
@@ -420,33 +419,32 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="144" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="30" bodyend="47"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="194">session</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="30" endline="47">setBreakpointLocation</references>
-        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" compoundref="_breakpoint_manager_8cpp" startline="140" endline="161">addBreakpoint</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="263" endline="290">onSymbolsLoaded</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="30" endline="47">setBreakpointLocation</referencedby>
+        <location file="debug/BreakpointManager.h" line="142" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="31" bodyend="41"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="197">session</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="31" endline="41">setBreakpointLocation</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">addBreakpoint</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" compoundref="_breakpoint_manager_8cpp" startline="260" endline="284">onSymbolsLoaded</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="31" endline="41">setBreakpointLocation</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::unordered_map&lt; std::uint16_t, std::uint16_t &gt;</type>
-        <definition>std::unordered_map&lt; std::uint16_t, std::uint16_t &gt; debug::BreakpointManager::removeOrphanedBreakpoints</definition>
-        <argsstring>(const jam::String &amp;normalizedKey, const std::vector&lt; std::uint16_t &gt; &amp;requestedLines)</argsstring>
+      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1HashMap" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::HashMap</ref>&lt; int, std::uint16_t &gt;</type>
+        <definition>jam::HashMap&lt; int, std::uint16_t &gt; debug::BreakpointManager::removeOrphanedBreakpoints</definition>
+        <argsstring>(const jam::String &amp;normalizedKey, const jam::Array&lt; int &gt; &amp;requestedLines)</argsstring>
         <name>removeOrphanedBreakpoints</name>
         <qualifiedname>debug::BreakpointManager::removeOrphanedBreakpoints</qualifiedname>
         <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>normalizedKey</declname>
         </param>
         <param>
-          <type>const std::vector&lt; std::uint16_t &gt; &amp;</type>
+          <type>const <ref refid="classjam_1_1Array" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int &gt; &amp;</type>
           <declname>requestedLines</declname>
         </param>
         <briefdescription>
 <para>Remove breakpoints for normalizedKey that are no longer in requestedLines, and return the requested-line -&gt; DAP-ID map for the lines that remain. </para>
         </briefdescription>
         <detaileddescription>
-<para>Scans the primary breakpoint registry for entries whose normalized sourcePath matches normalizedKey. Entries whose requested line is not in requestedLines are removed from the engine (<ref refid="classdebug_1_1_session_1a066eb66ab2b227b7e8ce6b1062e4d105" kindref="member">Session::removeBreakpoint</ref>) and from the registry. Entries whose requested line is in requestedLines are returned so the caller can reuse their existing DAP ID.</para>
+<para>Scans the primary breakpoint registry for entries whose normalized sourcePath matches normalizedKey. The match ignores case when <ref refid="structjam_1_1File_1a25d3bdd3eb4e44fa07c067892c580e50" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File::areFileNamesCaseSensitive</ref> is false. Entries whose requested line is not in requestedLines are removed from the engine (<ref refid="classdebug_1_1_session_1a287a27c8d746c3d90c3250be4368d21b" kindref="member">Session::removeBreakpoint</ref>) and from the registry. Entries whose requested line is in requestedLines are returned so the caller can reuse their existing DAP ID.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>normalizedKey</parametername>
@@ -470,28 +468,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="159" column="24" bodyfile="debug/BreakpointManager.cpp" bodystart="109" bodyend="138"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <references refid="classjam_1_1String_1aeef68f09efe3db06572f701c91030275">jam::String::compare</references>
-        <references refid="namespacejuce_1a86deae84ff8b95d7e40214a493b3dfe0">juce::ignoreUnused</references>
-        <references refid="namespacedebug_1a11f94586221f8111c58282c457f02101" compoundref="_breakpoint_manager_8cpp" startline="104" endline="107">debug::normalizePath</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" compoundref="_breakpoint_manager_8cpp" startline="109" endline="138">removeOrphanedBreakpoints</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="194">session</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" compoundref="_breakpoint_manager_8cpp" startline="109" endline="138">removeOrphanedBreakpoints</referencedby>
+        <location file="debug/BreakpointManager.h" line="158" column="18" bodyfile="debug/BreakpointManager.cpp" bodystart="106" bodyend="134"/>
+        <references refid="structjam_1_1File_1a25d3bdd3eb4e44fa07c067892c580e50">jam::File::areFileNamesCaseSensitive</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <references refid="classjam_1_1Array_1adedf0d104a85e468f44eee27bed344ff">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::contains</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" compoundref="_breakpoint_manager_8cpp" startline="106" endline="134">removeOrphanedBreakpoints</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" compoundref="_breakpoint_manager_8h" startline="197">session</references>
+        <references refid="classjam_1_1HashMap_1a6db9b171a03a9d7ad60f8b64f728e57f">jam::HashMap&lt; typename Key, typename Mapped, typename HashFn, typename KeyEqual, typename Bucket, bool IsSegmented &gt;::set</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" compoundref="_breakpoint_manager_8cpp" startline="106" endline="134">removeOrphanedBreakpoints</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void debug::BreakpointManager::addBreakpoint</definition>
-        <argsstring>(const jam::String &amp;rawSourcePath, std::uint16_t line, std::uint16_t dapId)</argsstring>
+        <argsstring>(const jam::String &amp;normalizedKey, int line, std::uint16_t dapId)</argsstring>
         <name>addBreakpoint</name>
         <qualifiedname>debug::BreakpointManager::addBreakpoint</qualifiedname>
         <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
-          <declname>rawSourcePath</declname>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <declname>normalizedKey</declname>
         </param>
         <param>
-          <type>std::uint16_t</type>
+          <type>int</type>
           <declname>line</declname>
         </param>
         <param>
@@ -502,13 +500,13 @@
 <para>Create and register a new breakpoint for a single requested line. </para>
         </briefdescription>
         <detaileddescription>
-<para>Resolves via <ref refid="classdebug_1_1_session_1a6b574ad43691eedbe966a9722427e7b4" kindref="member">Session::addBreakpointByLocation</ref> and records the entry in the primary registry under dapId. An entry whose location is not found keeps an empty engineId.</para>
+<para>Resolves via <ref refid="classdebug_1_1_session_1a8dd3f5ecb0efc955e82261b511d9d0c8" kindref="member">Session::addBreakpointByLocation</ref> and records the entry in the primary registry under dapId. An entry whose location is not found keeps an empty engineId.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>rawSourcePath</parametername>
+<parametername>normalizedKey</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Raw source path from the DAP client. </para>
+<para>Normalized source path key for the file. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -532,60 +530,90 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="173" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="140" bodyend="161"/>
-        <references refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" compoundref="_breakpoint_manager_8cpp" startline="140" endline="161">addBreakpoint</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" compoundref="_breakpoint_manager_8h" startline="197">breakpoints</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="30" endline="47">setBreakpointLocation</references>
+        <location file="debug/BreakpointManager.h" line="170" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="136" bodyend="152"/>
+        <references refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">addBreakpoint</references>
+        <references refid="structtext_1_1_diagnostics_1a1fb1198678a12db129a8d38bd26ddd35" compoundref="_text_8h" startline="34" endline="34">text::Diagnostics::breakpointPending</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" compoundref="_breakpoint_manager_8h" startline="200">breakpoints</references>
+        <references refid="structtext_1_1_diagnostics_1a6a67e4f6be30629032e0e852c58d0d8b" compoundref="_text_8h" startline="35" endline="35">text::Diagnostics::breakpointSet</references>
+        <references refid="structdebug_1_1_breakpoint_info_1a3b417aa7c235babae8869f2bb37b7038" compoundref="_breakpoint_manager_8h" startline="35" endline="35">debug::BreakpointInfo::engineId</references>
+        <references refid="structdebug_1_1_breakpoint_info_1aade9f640519729cea8ed92369fb81c6c" compoundref="_breakpoint_manager_8h" startline="21" endline="21">debug::BreakpointInfo::line</references>
+        <references refid="structdebug_1_1_breakpoint_info_1a90b979e052f0b6277d33dcf17c25f7e6" compoundref="_breakpoint_manager_8h" startline="28" endline="28">debug::BreakpointInfo::resolvedLine</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" compoundref="_breakpoint_manager_8cpp" startline="31" endline="41">setBreakpointLocation</references>
+        <references refid="structdebug_1_1_breakpoint_info_1a51041af16ba813b4afb8ef0752242b0d" compoundref="_breakpoint_manager_8h" startline="18">debug::BreakpointInfo::sourcePath</references>
         <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" compoundref="_breakpoint_manager_8cpp" startline="140" endline="161">addBreakpoint</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" compoundref="_breakpoint_manager_8cpp" startline="136" endline="152">addBreakpoint</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1abfcd3f818ede254902698eda6c8dda0f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; std::uint16_t &gt;</type>
-        <definition>std::vector&lt; std::uint16_t &gt; debug::BreakpointManager::getRequestedLines</definition>
+      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1acea79dee7089078dd13bc8c6ddb37033" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classjam_1_1Array" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Array</ref>&lt; int &gt;</type>
+        <definition>jam::Array&lt; int &gt; debug::BreakpointManager::getRequestedLines</definition>
         <argsstring>(const jam::JsonDocument &amp;document, const jam::Document::Element *requestedBreakpoints) const</argsstring>
         <name>getRequestedLines</name>
         <qualifiedname>debug::BreakpointManager::getRequestedLines</qualifiedname>
         <param>
-          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1JsonDocument" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::JsonDocument</ref> &amp;</type>
           <declname>document</declname>
         </param>
         <param>
-          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> *</type>
+          <type>const <ref refid="structjam_1_1Document_1_1Element" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Document::Element</ref> *</type>
           <declname>requestedBreakpoints</declname>
         </param>
         <briefdescription>
+<para>Returns the line of each requested breakpoint, in request order. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>document</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Request document that holds requestedBreakpoints. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>requestedBreakpoints</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Array of DAP breakpoint objects. Null gives no lines. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The requested lines. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="177" column="17" bodyfile="debug/BreakpointManager.cpp" bodystart="193" bodyend="207"/>
+        <location file="debug/BreakpointManager.h" line="178" column="16" bodyfile="debug/BreakpointManager.cpp" bodystart="189" bodyend="203"/>
+        <references refid="classjam_1_1Array_1a11f82d383b72419d9e9624cbe63f7767">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::add</references>
         <references refid="structjam_1_1JsonDocument_1a0dd2a6e56f40f9f1a2e8378ae1aa9f53">jam::JsonDocument::get</references>
         <references refid="classjam_1_1String_1a62c48eed91d9267e185d4aafe5d00352">jam::String::getNumber</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1abfcd3f818ede254902698eda6c8dda0f" compoundref="_breakpoint_manager_8cpp" startline="193" endline="207">getRequestedLines</references>
-        <references refid="structjam_1_1Document_1a87bb9275594c8b0da70139d14782597d">jam::Document::getView</references>
-        <references refid="classjam_1_1Strings_1adfb32d159be94dc4a4004c50be876e3c">jam::Strings::getView</references>
-        <references refid="namespaceId_1a048f1046bc56b714677c637405509c3a">Id::line</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1abfcd3f818ede254902698eda6c8dda0f" compoundref="_breakpoint_manager_8cpp" startline="193" endline="207">getRequestedLines</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
+        <references refid="classdebug_1_1_breakpoint_manager_1acea79dee7089078dd13bc8c6ddb37033" compoundref="_breakpoint_manager_8cpp" startline="189" endline="203">getRequestedLines</references>
+        <references refid="structjam_1_1JsonDocument_1a9dc6843359d048e862638a24201779e1">jam::JsonDocument::getView</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1acea79dee7089078dd13bc8c6ddb37033" compoundref="_breakpoint_manager_8cpp" startline="189" endline="203">getRequestedLines</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1adeaee123af5bad8d24432755fd821eb0" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void debug::BreakpointManager::appendBreakpoint</definition>
-        <argsstring>(jam::String &amp;json, const BreakpointInfo &amp;info, const jam::String &amp;rawSourcePath) const noexcept</argsstring>
+        <argsstring>(jam::String &amp;json, std::uint16_t dapId, const BreakpointInfo &amp;info, const jam::String &amp;rawSourcePath) const noexcept</argsstring>
         <name>appendBreakpoint</name>
         <qualifiedname>debug::BreakpointManager::appendBreakpoint</qualifiedname>
         <param>
-          <type><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>json</declname>
+        </param>
+        <param>
+          <type>std::uint16_t</type>
+          <declname>dapId</declname>
         </param>
         <param>
           <type>const <ref refid="structdebug_1_1_breakpoint_info" kindref="compound">BreakpointInfo</ref> &amp;</type>
           <declname>info</declname>
         </param>
         <param>
-          <type>const <ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
+          <type>const <ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref> &amp;</type>
           <declname>rawSourcePath</declname>
         </param>
         <briefdescription>
@@ -599,6 +627,14 @@
 </parameternamelist>
 <parameterdescription>
 <para>Output text that receives the breakpoint object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dapId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DAP breakpoint ID of the entry. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -622,22 +658,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/BreakpointManager.h" line="189" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="163" bodyend="191"/>
+        <location file="debug/BreakpointManager.h" line="191" column="10" bodyfile="debug/BreakpointManager.cpp" bodystart="154" bodyend="187"/>
+        <references refid="classjam_1_1String_1a5bd9ccd43c9161f2c72f3b91d5161c11">jam::String::append</references>
         <references refid="structjam_1_1JsonWriter_1aab594580c2d8d9cab7b256c5800e29aa">jam::JsonWriter::appendBoolean</references>
-        <references refid="classdebug_1_1_breakpoint_manager_1adeaee123af5bad8d24432755fd821eb0" compoundref="_breakpoint_manager_8cpp" startline="163" endline="191">appendBreakpoint</references>
+        <references refid="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" compoundref="_breakpoint_manager_8cpp" startline="154" endline="187">appendBreakpoint</references>
         <references refid="classjam_1_1String_1adcb7cc5a4ff4a7d1c5329c54d4be611f">jam::String::appendDecimal</references>
         <references refid="structjam_1_1JsonWriter_1ac7861349480f661f90bf327872686ef5">jam::JsonWriter::appendKey</references>
         <references refid="structjam_1_1JsonWriter_1af7e36be58d2d47daf877904d7c6d77e1">jam::JsonWriter::appendObject</references>
         <references refid="structjam_1_1JsonWriter_1a938044cd32b406999b22e51819ee102d">jam::JsonWriter::appendSeparator</references>
-        <references refid="structjam_1_1JsonWriter_1add8f4ae6cf6c25abb2f263d8fc2bde49">jam::JsonWriter::appendString</references>
-        <references refid="namespaceId_1aff62c451643fb8433f685237480ecd60">Id::id</references>
-        <references refid="namespaceId_1a048f1046bc56b714677c637405509c3a">Id::line</references>
-        <references refid="namespaceId_1a80b970f8a3c17c8b6a493b5b3e135ec4">Id::message</references>
-        <references refid="namespaceId_1a9addebc8db18c41fe09935005583606e">Id::path</references>
-        <references refid="namespaceId_1ad928a1b0d0ad108a95b6edc0a9227117">Id::source</references>
-        <references refid="namespaceId_1a647fbdeb1a0ef910e1efaa4258c11133" compoundref="_generated_8cpp" startline="170" endline="170">Id::verified</references>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1adeaee123af5bad8d24432755fd821eb0" compoundref="_breakpoint_manager_8cpp" startline="163" endline="191">appendBreakpoint</referencedby>
-        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="209" endline="235">onSetBreakpoints</referencedby>
+        <references refid="structjam_1_1JsonWriter_1ac6faefbc9056ca33d478d77354a280fc">jam::JsonWriter::appendString</references>
+        <references refid="structtext_1_1_diagnostics_1a4c1201c1875b5d34a57e097ad2cbac16" compoundref="_text_8h" startline="70" endline="70">text::Diagnostics::modulePending</references>
+        <references refid="classjam_1_1String_1a3ae620111416bced9160a6c1eabfccbd">jam::String::pushBack</references>
+        <references refid="namespace_id_1a647fbdeb1a0ef910e1efaa4258c11133" compoundref="_generated_8cpp" startline="196" endline="196">Id::verified</references>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" compoundref="_breakpoint_manager_8cpp" startline="154" endline="187">appendBreakpoint</referencedby>
+        <referencedby refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" compoundref="_breakpoint_manager_8cpp" startline="205" endline="232">onSetBreakpoints</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -654,12 +688,14 @@
 <para>The manager holds a reference to <ref refid="classdebug_1_1_session" kindref="compound">Session</ref> (does not own it). <ref refid="classdebug_1_1_session" kindref="compound">Session</ref> must outlive <ref refid="classdebug_1_1_breakpoint_manager" kindref="compound">BreakpointManager</ref>. </para>
     </detaileddescription>
     <collaborationgraph>
-      <node id="15">
-        <label>debug::BreakpointInfo</label>
-        <link refid="structdebug_1_1_breakpoint_info"/>
-        <childnode refid="16" relation="usage">
-          <edgelabel>sourcePath</edgelabel>
-        </childnode>
+      <node id="30">
+        <label>IDebugEventCallbacks</label>
+      </node>
+      <node id="27">
+        <label>IDebugOutputCallbacks</label>
+      </node>
+      <node id="28">
+        <label>IDebugOutputCallbacks2</label>
       </node>
       <node id="1">
         <label>debug::BreakpointManager</label>
@@ -667,8 +703,32 @@
         <childnode refid="2" relation="usage">
           <edgelabel>session</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
+        <childnode refid="33" relation="usage">
           <edgelabel>breakpoints</edgelabel>
+        </childnode>
+      </node>
+      <node id="29">
+        <label>debug::EventCallbacks</label>
+        <link refid="classdebug_1_1_event_callbacks"/>
+        <childnode refid="30" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>events</edgelabel>
+        </childnode>
+      </node>
+      <node id="25">
+        <label>debug::Loader</label>
+        <link refid="classdebug_1_1_loader"/>
+      </node>
+      <node id="26">
+        <label>debug::OutputCallbacks</label>
+        <link refid="classdebug_1_1_output_callbacks"/>
+        <childnode refid="27" relation="public-inheritance">
+        </childnode>
+        <childnode refid="28" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>events</edgelabel>
         </childnode>
       </node>
       <node id="2">
@@ -678,116 +738,212 @@
           <edgelabel>events</edgelabel>
         </childnode>
         <childnode refid="7" relation="usage">
+          <edgelabel>launcherOutput</edgelabel>
+          <edgelabel>standardError</edgelabel>
+          <edgelabel>standardOutput</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
           <edgelabel>launcherBytes</edgelabel>
           <edgelabel>standardErrorBytes</edgelabel>
+          <edgelabel>standardOutputBytes</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
+        <childnode refid="20" relation="usage">
+          <edgelabel>isWaiting</edgelabel>
+          <edgelabel>isWakePending</edgelabel>
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>connectEvent</edgelabel>
+          <edgelabel>launcherPipe</edgelabel>
+          <edgelabel>standardErrorPipe</edgelabel>
+          <edgelabel>standardOutputPipe</edgelabel>
+          <edgelabel>targetJob</edgelabel>
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>connectSource</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>loader</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>outputCallbacks</edgelabel>
+        </childnode>
+        <childnode refid="29" relation="usage">
+          <edgelabel>eventCallbacks</edgelabel>
+        </childnode>
+        <childnode refid="31" relation="usage">
+          <edgelabel>variables</edgelabel>
+        </childnode>
+        <childnode refid="32" relation="usage">
           <edgelabel>commFile</edgelabel>
           <edgelabel>standardErrorFile</edgelabel>
         </childnode>
       </node>
       <node id="5">
         <label>jam::Array&lt; Bucket &gt;</label>
-        <link refid="classjam_1_1Array" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>jam::Array&lt; std::pair&lt; int, int &gt; &gt;</label>
+        <link refid="classjam_1_1Array" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="6" relation="public-inheritance">
         </childnode>
       </node>
       <node id="7">
-        <label>jam::ByteFIFO</label>
-        <link refid="classjam_1_1ByteFIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="8" relation="public-inheritance">
+        <label>jam::AsyncOutputStream</label>
+        <link refid="classjam_1_1AsyncOutputStream" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>onBytesReady</edgelabel>
         </childnode>
         <childnode refid="9" relation="usage">
-          <edgelabel>fifo</edgelabel>
+          <edgelabel>onEvent</edgelabel>
         </childnode>
-        <childnode refid="11" relation="usage">
+        <childnode refid="10" relation="usage">
           <edgelabel>native</edgelabel>
         </childnode>
       </node>
-      <node id="12">
+      <node id="11">
+        <label>jam::ByteFIFO</label>
+        <link refid="classjam_1_1ByteFIFO" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>fifo</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>native</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
         <label>jam::ByteFIFO::Native</label>
-        <link refid="structjam_1_1ByteFIFO_1_1Native" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="structjam_1_1ByteFIFO_1_1Native" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
       <node id="6">
         <label>jam::DummyCriticalSection</label>
-        <link refid="classjam_1_1DummyCriticalSection" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1DummyCriticalSection" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
       </node>
-      <node id="9">
+      <node id="16">
         <label>jam::FIFO</label>
-        <link refid="classjam_1_1FIFO" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="10" relation="usage">
+        <link refid="classjam_1_1FIFO" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="17" relation="usage">
           <edgelabel>readIndex</edgelabel>
           <edgelabel>writeIndex</edgelabel>
         </childnode>
       </node>
+      <node id="32">
+        <label>jam::File</label>
+        <link refid="structjam_1_1File" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="usage">
+          <edgelabel>fullPath</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *8, int()&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="8">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity *8, void(int)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="24">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity, void()&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
+      <node id="23">
+        <label>jam::FixedSizeFunction&lt; Function::pointerCapacity, void(int)&gt;</label>
+        <link refid="classjam_1_1FixedSizeFunction" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+      </node>
       <node id="3">
-        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(juce::int64, juce::int64, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
-        <link refid="structjam_1_1Function_1_1Map" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <label>jam::Function::Map&lt; jam::Identifier, jam::Function::pointerCapacity, void(), void(int), void(int, int), void(int64_t), void(int64_t, int64_t, int), void(const jam::String &amp;), void(std::string_view)&gt;</label>
+        <link refid="structjam_1_1Function_1_1Map" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="4">
         <label>jam::HashMap&lt; KeyType, std::variant&lt; Overload&lt; KeyType, capacity, Signatures &gt;::Slot... &gt; &gt;</label>
-        <link refid="classjam_1_1HashMap" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
         <childnode refid="5" relation="usage">
           <edgelabel>buckets</edgelabel>
         </childnode>
       </node>
-      <node id="8">
-        <label>jam::OutputStream</label>
-        <link refid="classjam_1_1OutputStream" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
+      <node id="33">
+        <label>jam::HashMap&lt; std::uint16_t, debug::BreakpointInfo &gt;</label>
+        <link refid="classjam_1_1HashMap" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>buckets</edgelabel>
+        </childnode>
       </node>
-      <node id="16">
-        <label>jam::String</label>
-        <link refid="classjam_1_1String" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml"/>
-        <childnode refid="17" relation="usage">
-          <edgelabel>storage</edgelabel>
+      <node id="12">
+        <label>jam::OutputStream</label>
+        <link refid="classjam_1_1OutputStream" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="13" relation="usage">
+          <edgelabel>newLineString</edgelabel>
+        </childnode>
+      </node>
+      <node id="22">
+        <label>jam::SerialContext::Source</label>
+        <link refid="classjam_1_1SerialContext_1_1Source" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="23" relation="usage">
+          <edgelabel>onReady</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>onTimer</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>native</edgelabel>
         </childnode>
       </node>
       <node id="13">
-        <label>juce::File</label>
-        <link refid="classjuce_1_1File" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml"/>
-      </node>
-      <node id="10">
-        <label>std::atomic&lt; int &gt;</label>
-      </node>
-      <node id="18">
-        <label>std::basic_string&lt; Char &gt;</label>
-      </node>
-      <node id="17">
-        <label>std::string</label>
-        <childnode refid="18" relation="public-inheritance">
+        <label>jam::String</label>
+        <link refid="classjam_1_1String" external="D:/Poems/dev/jam/docs/tagfile.xml"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>storage</edgelabel>
         </childnode>
       </node>
-      <node id="11">
+      <node id="20">
+        <label>std::atomic&lt; bool &gt;</label>
+      </node>
+      <node id="17">
+        <label>std::atomic&lt; int &gt;</label>
+      </node>
+      <node id="15">
+        <label>std::basic_string&lt; Char &gt;</label>
+      </node>
+      <node id="14">
+        <label>std::string</label>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>std::unique_ptr&lt; Native &gt;</label>
+      </node>
+      <node id="18">
         <label>std::unique_ptr&lt; jam::ByteFIFO::Native &gt;</label>
-        <childnode refid="12" relation="usage">
+        <childnode refid="19" relation="usage">
           <edgelabel>ptr</edgelabel>
         </childnode>
       </node>
-      <node id="14">
-        <label>std::unordered_map&lt; std::uint16_t, debug::BreakpointInfo &gt;</label>
-        <childnode refid="15" relation="usage">
-          <edgelabel>elements</edgelabel>
-        </childnode>
+      <node id="21">
+        <label>std::unique_ptr&lt; void, decltype(&amp;CloseHandle)&gt;</label>
       </node>
     </collaborationgraph>
-    <location file="debug/BreakpointManager.h" line="52" column="1" bodyfile="debug/BreakpointManager.h" bodystart="53" bodyend="203"/>
+    <location file="debug/BreakpointManager.h" line="49" column="1" bodyfile="debug/BreakpointManager.h" bodystart="50" bodyend="206"/>
     <listofallmembers>
-      <member refid="classdebug_1_1_breakpoint_manager_1ad6422e71218422a1e008dbda3d279967" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>addBreakpoint</name></member>
-      <member refid="classdebug_1_1_breakpoint_manager_1adeaee123af5bad8d24432755fd821eb0" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>appendBreakpoint</name></member>
+      <member refid="classdebug_1_1_breakpoint_manager_1ab57aeed9fd496cf2c2e76eef52aadc11" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>addBreakpoint</name></member>
+      <member refid="classdebug_1_1_breakpoint_manager_1a5f7cb1fc4b6df46a8af41d74f991abeb" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>appendBreakpoint</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a76d67ff7b138b3bc7697c47ebae89046" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>appendBreakpointStoppedEvent</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1af44310e6631d8debd0dcd5160d87ea76" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>BreakpointManager</name></member>
-      <member refid="classdebug_1_1_breakpoint_manager_1a00263c5daac7239c024c8cbdca1e135d" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>breakpoints</name></member>
-      <member refid="classdebug_1_1_breakpoint_manager_1abfcd3f818ede254902698eda6c8dda0f" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>getRequestedLines</name></member>
+      <member refid="classdebug_1_1_breakpoint_manager_1a28d96046b576c50da5ada526e10bb83b" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>breakpoints</name></member>
+      <member refid="classdebug_1_1_breakpoint_manager_1acea79dee7089078dd13bc8c6ddb37033" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>getRequestedLines</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1aa0f454ef4ed091ed8772c35b395deefa" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>hasUnresolvedBreakpoints</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a898cff5d67b7f533cf38e8ccbf31a136" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>nextDapId</name></member>
-      <member refid="classdebug_1_1_breakpoint_manager_1a9525971c019e19a407a92e985ad46325" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>onBreakpointLocationFound</name></member>
+      <member refid="classdebug_1_1_breakpoint_manager_1a0cb555dcb1c6571d2e093ac2e0dc199e" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>onBreakpointLocationFound</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a5df794529871401f65dfcee8c33fe496" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>onModuleLoad</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a525d6d2732cca599b02cf83c6819fa75" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>onReload</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a256a2e86b5d2a0205c0834791b4c4aaa" prot="public" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>onSetBreakpoints</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a5c33f0f430c34ef2e30399cbf5e2a9b0" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>onSymbolsLoaded</name></member>
-      <member refid="classdebug_1_1_breakpoint_manager_1a6f55e0b50ea707a1044d353a7ccdecaa" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>removeOrphanedBreakpoints</name></member>
+      <member refid="classdebug_1_1_breakpoint_manager_1a01d03f08d827d95049bf73e34257b23d" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>removeOrphanedBreakpoints</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a6cd9c766f1e4adc0effa438e29ec32d4" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>session</name></member>
       <member refid="classdebug_1_1_breakpoint_manager_1a857430dcd1c0812d31898288a8d0f4dc" prot="private" virt="non-virtual"><scope>debug::BreakpointManager</scope><name>setBreakpointLocation</name></member>
     </listofallmembers>

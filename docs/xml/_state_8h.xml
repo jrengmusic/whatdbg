@@ -2,24 +2,12 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="_state_8h" kind="file" language="C++">
     <compoundname>State.h</compoundname>
-    <includes local="no">JuceHeader.h</includes>
+    <includes local="no">jam.h</includes>
     <includes refid="_generated_8h" local="yes">../generated/Generated.h</includes>
-    <includes refid="_w_h_a_t_d_b_g_model_8h" local="yes">../WHATDBGModel.h</includes>
     <includedby refid="_w_h_a_t_d_b_g_model_8cpp" local="yes">WHATDBGModel.cpp</includedby>
-    <includedby refid="_callbacks_8cpp" local="yes">debug/Callbacks.cpp</includedby>
     <includedby refid="_callbacks_8h" local="yes">debug/Callbacks.h</includedby>
     <includedby refid="debug_2_session_8h" local="yes">debug/Session.h</includedby>
-    <includedby refid="_session__mac_8cpp" local="yes">debug/Session_mac.cpp</includedby>
-    <includedby refid="_stop_manager_8h" local="yes">debug/StopManager.h</includedby>
     <incdepgraph>
-      <node id="7">
-        <label>../WHATDBGModel.h</label>
-        <link refid="_w_h_a_t_d_b_g_model_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
       <node id="1">
         <label>debug/State.h</label>
         <link refid="_state_8h"/>
@@ -27,10 +15,8 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
       </node>
-      <node id="6">
+      <node id="7">
         <label>Files.h</label>
         <link refid="_files_8h"/>
       </node>
@@ -43,6 +29,8 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
       <node id="5">
         <label>Identifiers.h</label>
@@ -52,8 +40,12 @@
         <label>ProjectInfo.h</label>
         <link refid="_project_info_8h"/>
       </node>
+      <node id="6">
+        <label>Text.h</label>
+        <link refid="_text_8h"/>
+      </node>
       <node id="2">
-        <label>JuceHeader.h</label>
+        <label>jam.h</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
@@ -103,13 +95,17 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>debug/Callbacks.cpp</label>
         <link refid="_callbacks_8cpp"/>
       </node>
-      <node id="4">
+      <node id="3">
         <label>debug/Callbacks.h</label>
         <link refid="_callbacks_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
       <node id="15">
         <label>debug/Session.cpp</label>
@@ -128,22 +124,8 @@
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
       </node>
       <node id="16">
-        <label>debug/SessionPrettyPrint.cpp</label>
-        <link refid="_session_pretty_print_8cpp"/>
-      </node>
-      <node id="17">
-        <label>debug/SessionPrettyPrint_mac.cpp</label>
-        <link refid="_session_pretty_print__mac_8cpp"/>
-      </node>
-      <node id="18">
         <label>debug/Session_mac.cpp</label>
         <link refid="_session__mac_8cpp"/>
       </node>
@@ -154,13 +136,7 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
         <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
         </childnode>
       </node>
       <node id="14">
@@ -175,18 +151,18 @@
         <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="18">
         <label>debug/VariableManager.cpp</label>
         <link refid="_variable_manager_8cpp"/>
       </node>
-      <node id="19">
+      <node id="17">
         <label>debug/VariableManager.h</label>
         <link refid="_variable_manager_8h"/>
         <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
@@ -197,12 +173,12 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;jam.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_generated_8h" kindref="compound">../generated/Generated.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_w_h_a_t_d_b_g_model_8h" kindref="compound">../WHATDBGModel.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="5"><highlight class="normal"></highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacedebug" kindref="compound">debug</ref></highlight></codeline>
-<codeline lineno="7"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacedebug" kindref="compound">debug</ref></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">/*____________________________________________________________________________*/</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight></codeline>
 <codeline lineno="14" refid="namespacedebug_1a7fcf3c307ac2e74d561af749211343b6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacedebug_1a7fcf3c307ac2e74d561af749211343b6" kindref="member">ExecutionState</ref><sp/>:<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="15"><highlight class="normal">{</highlight></codeline>
@@ -213,23 +189,21 @@
 <codeline lineno="20" refid="namespacedebug_1a7fcf3c307ac2e74d561af749211343b6ab854d4deac1316c8d36e519393f3f2ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>exited<sp/><sp/><sp/><sp/>=<sp/>4<sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="21"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="44" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1" kindref="member">StopReason</ref></highlight></codeline>
-<codeline lineno="45"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="46" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>none,</highlight></codeline>
-<codeline lineno="47" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a02ffbaf2c33dfa38c9f01c3546190fcd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>initialBreak,</highlight></codeline>
-<codeline lineno="48" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a52e70aaa8740d19f45d6a5661663dd87" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>moduleLoad,</highlight></codeline>
-<codeline lineno="49" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1ad36231bfe8094177a5104fea07cdf7fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>breakpoint,</highlight></codeline>
-<codeline lineno="50" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a2764ca9d34e90313978d044f27ae433b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>step,</highlight></codeline>
-<codeline lineno="51" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>pause,</highlight></codeline>
-<codeline lineno="52" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>exception,</highlight></codeline>
-<codeline lineno="53" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>breakIn</highlight></codeline>
-<codeline lineno="54"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61" refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacedebug_1a648b24be8c5329eb2c83e679ee125088" kindref="member">Events</ref><sp/>=<sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="classjam_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(<ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref>,<sp/><ref refid="namespacejuce_1a6afa306885ea6220ef17d2a02cfa7f0a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::int64</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;),<sp/>void<sp/>(std::string_view)&gt;;</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"></highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><ref refid="classjam_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::String</ref><sp/><ref refid="namespacedebug_1a1bda5368e9aef7a262de4decb16f99c6" kindref="member">getExceptionName</ref><sp/>(std::uint32_t<sp/><ref refid="juce__UnityPluginInterface_8h_1a45a5b7c00a796a23f01673cef1dbe0a9" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">code</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isMachException)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="81"><highlight class="normal"></highlight></codeline>
-<codeline lineno="82"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1" kindref="member">StopReason</ref></highlight></codeline>
+<codeline lineno="46"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="47" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a334c4a4c42fdb79d7ebc3e73b517e6f8" kindref="member">none</ref>,</highlight></codeline>
+<codeline lineno="48" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a02ffbaf2c33dfa38c9f01c3546190fcd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>initialBreak,</highlight></codeline>
+<codeline lineno="49" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a52e70aaa8740d19f45d6a5661663dd87" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>moduleLoad,</highlight></codeline>
+<codeline lineno="50" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1ad36231bfe8094177a5104fea07cdf7fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>breakpoint,</highlight></codeline>
+<codeline lineno="51" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a2764ca9d34e90313978d044f27ae433b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>step,</highlight></codeline>
+<codeline lineno="52" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aec1b81965109165de6b38cd92c1e39f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>pause,</highlight></codeline>
+<codeline lineno="53" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1a42552b1f133f9f8eb406d4f306ea9fd1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>exception,</highlight></codeline>
+<codeline lineno="54" refid="namespacedebug_1a3d1ff6297f0a624ceee5d58abb16c3d1aab24be7604ee125adbc423eb916746ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>breakIn</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62" refid="namespacedebug_1a16676d5985db351061eea2a67d2dadab" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="namespacedebug_1a16676d5985db351061eea2a67d2dadab" kindref="member">Events</ref><sp/>=<sp/><ref refid="structjam_1_1Function_1_1Map" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::Map</ref>&lt;<ref refid="classjam_1_1Identifier" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Identifier</ref>,<sp/><ref refid="structjam_1_1Function_1ae0c82daeeeb7f4c4eaf062d55601f5cd" kindref="member" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::Function::pointerCapacity</ref>,<sp/>void<sp/>(),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(int64_t),<sp/>void<sp/>(int64_t,<sp/>int64_t,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">),<sp/>void<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjam_1_1String" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::String</ref>&amp;),<sp/>void<sp/>(std::string_view)&gt;;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="debug/State.h"/>
   </compounddef>

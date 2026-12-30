@@ -1,3 +1,7 @@
+/**
+ * @file Processor.h
+ * @brief Single-threaded `SerialContext` Debug Adapter Protocol (DAP) engine driving `debug::Session`.
+ */
 #pragma once
 #include <jam.h>
 #include "WHATDBGModel.h"
@@ -6,9 +10,22 @@
 #include "debug/VariableManager.h"
 #include "debug/StopManager.h"
 
-/** Engine context of the adapter. It reads the DAP requests, drives the debug session, and writes the DAP messages.
+/**
+ * @class Processor
+ * @brief Serializes all DAP request handling, engine polling, target output draining, and stop/exit emission onto one `SerialContext`.
  *
- *  jam::SerialContext gives the serial context, so the session is used on one thread only.
+ * Underlying native debuggers (`dbgeng` COM apartments on Windows and `liblldb` `SBListener` sessions on macOS)
+ * require single-thread affinity or strict serialization between event waits and symbol/breakpoint mutations.
+ * `Processor` runs an asynchronous state-machine pass (`process()`) on its private `jam::SerialContext`, deferring
+ * commands such as `setBreakpoints` on Windows behind an automatic target break-in when the debuggee is running and
+ * draining target stdout/stderr pipes before emitting `stopped` or `exited` events.
+ *
+ * @code{.cpp}
+ * Processor adapter;
+ * adapter.prepare (sidecarDirectory);
+ * @endcode
+ *
+ * @see debug::Session, ToolServer, Launcher
  */
 class Processor : private jam::SerialContext
 {
@@ -118,18 +135,18 @@ private:
     /** Appends the Locals scope object of a scopes response.
      *
      *  @param json       Output text that receives the object.
-     *  @param localsRef  Variables reference of the locals.
+     *  @param localsReference  Variables reference of the locals.
      */
-    static void appendLocalsScope (jam::String& json, int localsRef);
+    static void appendLocalsScope (jam::String& json, int localsReference);
 
     /** Stores the process ID of the attached target, and the execution state that follows an attach.
      *
      *  Windows sets launching, because dbgeng reports the initial break later. The other platforms
      *  set stopped with the initialBreak stop reason, because the attach stops the target.
      *
-     *  @param pid  OS process ID of the target.
+     *  @param processId  OS process ID of the target.
      */
-    void setAttachedState (std::uint32_t pid);
+    void setAttachedState (std::uint32_t processId);
 
     /** Returns the arguments object of a request, or an empty object when the request has none.
      *
@@ -202,33 +219,33 @@ private:
      *  On success it adds the search paths, sets the launching state, and stores the program path in the
      *  model. It sends a successful launch response. On failure it sends a failed launch response.
      *
-     *  @param seq      Sequence number of the launch request.
-     *  @param program  Program path from the launch arguments.
-     *  @param cwd      Working directory. Adds the search paths when not empty.
+     *  @param sequenceNumber    Sequence number of the launch request.
+     *  @param program           Program path from the launch arguments.
+     *  @param workingDirectory  Working directory. Adds the search paths when not empty.
      */
-    void launchInConsole (int seq, const jam::String& program, const jam::String& cwd);
+    void launchInConsole (int sequenceNumber, const jam::String& program, const jam::String& workingDirectory);
 
     /** Starts the target in a terminal that the client opens, with a runInTerminal reverse request.
      *
      *  Stores the sequence number, so the launch response is sent after the Launcher attaches.
      *  When the client does not support runInTerminal, it sends a failed launch response.
      *
-     *  @param seq      Sequence number of the launch request.
-     *  @param program  Program path from the launch arguments. An empty path gives a failed launch response.
-     *  @param console  Console setting. externalTerminal selects an external terminal. Any other
-     *                  value selects the integrated terminal.
-     *  @param cwd      Working directory. It goes to the client. Adds the search paths when not empty.
+     *  @param sequenceNumber    Sequence number of the launch request.
+     *  @param program           Program path from the launch arguments. An empty path gives a failed launch response.
+     *  @param console           Console setting. externalTerminal selects an external terminal. Any other
+     *                           value selects the integrated terminal.
+     *  @param workingDirectory  Working directory. It goes to the client. Adds the search paths when not empty.
      */
-    void launchInTerminal (int seq, const jam::String& program, std::string_view console, const jam::String& cwd);
+    void launchInTerminal (int sequenceNumber, const jam::String& program, std::string_view console, const jam::String& workingDirectory);
 
     /** Attaches to the process ID of the request, then sends the response and the process event. */
     void onAttach (const jam::JsonDocument& document);
 
     /** Adds the working directory to the search paths of the session. An empty directory adds nothing.
      *
-     *  @param cwd  Working directory from the launch or attach arguments.
+     *  @param workingDirectory  Working directory from the launch or attach arguments.
      */
-    void addSearchPaths (const jam::String& cwd);
+    void addSearchPaths (const jam::String& workingDirectory);
 
     /** Stores that the client finished its configuration, which lets the initial break resume. */
     void onConfigurationDone (const jam::JsonDocument& document);
@@ -365,14 +382,19 @@ private:
      */
     debug::EndMode getEndModeForExit() const noexcept;
 
+    /** @brief Process-wide adapter state model tracking execution state, thread selection, and launch sequence numbers. */
     WHATDBGModel& model { *WHATDBGModel::getInstance() };
 
+    /** @brief Platform debug engine (`dbgeng` on Windows, `liblldb` on macOS) owned exclusively by this serial context. */
     debug::Session session;
 
+    /** @brief Source-line and pending-module breakpoint reconciler bound to `session`. */
     debug::BreakpointManager breakpointManager { session };
 
+    /** @brief Per-stop stack-frame and variable-reference table bound to `session`. */
     debug::VariableManager variableManager { session };
 
+    /** @brief Translates low-level engine stop, step, module-load, and exception notifications into DAP stop events. */
     debug::StopManager stopManager { session, breakpointManager, variableManager };
 
     /** Command names that onRequest defers while the target runs or launches. Windows adds

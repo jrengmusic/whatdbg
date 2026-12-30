@@ -17,27 +17,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Loader.h" line="55" column="5" bodyfile="debug/Loader.h" bodystart="55" bodyend="-1"/>
+        <location file="debug/Loader.h" line="58" column="5" bodyfile="debug/Loader.h" bodystart="58" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classdebug_1_1_loader_1a8a730cb0b007bf2f0f1b8ebc800cc3e6" prot="private" static="no" mutable="no">
-        <type>HMODULE</type>
-        <definition>HMODULE debug::Loader::dbgengModule</definition>
-        <argsstring></argsstring>
-        <name>dbgengModule</name>
-        <qualifiedname>debug::Loader::dbgengModule</qualifiedname>
-        <initializer>{ nullptr }</initializer>
-        <briefdescription>
-<para>Handle returned by LoadLibraryW for dbgeng.dll. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Never freed — see class docs. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="debug/Loader.h" line="58" column="13" bodyfile="debug/Loader.h" bodystart="58" bodyend="58"/>
-      </memberdef>
       <memberdef kind="variable" id="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" prot="private" static="no" mutable="no">
         <type><ref refid="classdebug_1_1_loader_1ad3b8ed8285fa9cb19a7f61aa40048916" kindref="member">DebugCreateFn</ref></type>
         <definition>DebugCreateFn debug::Loader::debugCreateFn</definition>
@@ -46,13 +29,15 @@
         <qualifiedname>debug::Loader::debugCreateFn</qualifiedname>
         <initializer>{ nullptr }</initializer>
         <briefdescription>
-<para>Address of the resolved &quot;DebugCreate&quot; export, or nullptr before a successful <ref refid="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" kindref="member">load()</ref>. </para>
+<para>Address of the resolved &quot;DebugCreate&quot; export, or nullptr before a successful <ref refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" kindref="member">load()</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
         <location file="debug/Loader.h" line="61" column="19" bodyfile="debug/Loader.h" bodystart="61" bodyend="61"/>
+        <referencedby refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" compoundref="_loader_8cpp" startline="45" endline="62">createDebugClient</referencedby>
+        <referencedby refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" compoundref="_loader_8cpp" startline="24" endline="43">load</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -68,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Loader.h" line="25" column="5"/>
+        <location file="debug/Loader.h" line="29" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -82,23 +67,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Loader.h" line="26" column="5"/>
+        <location file="debug/Loader.h" line="30" column="5"/>
+        <references refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" compoundref="_loader_8cpp" startline="45" endline="62">createDebugClient</references>
+        <references refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" compoundref="_loader_8cpp" startline="24" endline="43">load</references>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool debug::Loader::load</definition>
-        <argsstring>(const juce::File &amp;sidecarDirectory) noexcept</argsstring>
+        <argsstring>(const jam::File &amp;sidecarDirectory) noexcept</argsstring>
         <name>load</name>
         <qualifiedname>debug::Loader::load</qualifiedname>
         <param>
-          <type>const <ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref> &amp;</type>
+          <type>const <ref refid="structjam_1_1File" kindref="compound" external="D:/Poems/dev/jam/docs/tagfile.xml">jam::File</ref> &amp;</type>
           <declname>sidecarDirectory</declname>
         </param>
         <briefdescription>
 <para>Load dbgeng.dll from the given sidecar directory. </para>
         </briefdescription>
         <detaileddescription>
-<para>Calls LoadLibraryW on the dbgeng.dll file in sidecarDirectory and resolves the DebugCreate export. If the export is missing, the module is freed. On success <ref refid="classdebug_1_1_loader_1a62ba00feaf2f23de7bfdf46767f2e493" kindref="member">createDebugClient()</ref> may be called.</para>
+<para>Calls LoadLibraryExW on the dbgeng.dll file in sidecarDirectory and resolves the DebugCreate export. The search flags add the folder of the DLL, so its dependencies load from sidecarDirectory. If the export is missing, the module is freed. On success <ref refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" kindref="member">createDebugClient()</ref> may be called.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>sidecarDirectory</parametername>
@@ -110,17 +97,23 @@
 </parameterlist>
 <simplesect kind="return"><para>true if the DLL was loaded and DebugCreate was resolved successfully.</para>
 </simplesect>
-<simplesect kind="note"><para>A second call replaces the module handle and does not free the first module. </para>
+<simplesect kind="note"><para>A second call replaces the DebugCreate pointer and does not free the first module. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Loader.h" line="39" column="10"/>
+        <location file="debug/Loader.h" line="44" column="10" bodyfile="debug/Loader.cpp" bodystart="24" bodyend="43"/>
+        <references refid="namespacefiles_1a033f81454629b6c6de34f314217cb7dd" compoundref="_generated_8cpp" startline="215" endline="215">files::dbgengBinary</references>
+        <references refid="namespace_id_1ad015ba4ba8a2f88998e8dea3b106a20d" compoundref="_generated_8cpp" startline="51" endline="51">Id::debugCreate</references>
+        <references refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" compoundref="_loader_8h" startline="61" endline="61">debugCreateFn</references>
+        <references refid="structjam_1_1File_1ae8d0ce57d7bb5f4be282d72842b748ef">jam::File::getFullPathName</references>
+        <references refid="structjam_1_1Codec_1_1Utf16_1a68c1eef77d250da59ff181ab10243edd">jam::Codec::Utf16::toWideString</references>
+        <referencedby refid="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389">~Loader</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classdebug_1_1_loader_1a62ba00feaf2f23de7bfdf46767f2e493" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>IDebugClient5 *</type>
-        <definition>IDebugClient5 * debug::Loader::createDebugClient</definition>
+      <memberdef kind="function" id="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>Microsoft::WRL::ComPtr&lt; IDebugClient5 &gt;</type>
+        <definition>Microsoft::WRL::ComPtr&lt; IDebugClient5 &gt; debug::Loader::createDebugClient</definition>
         <argsstring>() const noexcept</argsstring>
         <name>createDebugClient</name>
         <qualifiedname>debug::Loader::createDebugClient</qualifiedname>
@@ -128,16 +121,21 @@
 <para>Call DebugCreate to obtain an IDebugClient5 interface pointer. </para>
         </briefdescription>
         <detaileddescription>
-<para>Delegates to the resolved DebugCreate function pointer. The caller receives ownership of the returned COM pointer and must call Release (or wrap it in a ComPtr) when done.</para>
-<para><simplesect kind="return"><para>the IDebugClient5 pointer on success, or nullptr on failure.</para>
+<para>Delegates to the resolved DebugCreate function pointer.</para>
+<para><simplesect kind="return"><para>The IDebugClient5 pointer, or a null ComPtr when DebugCreate fails.</para>
 </simplesect>
-<simplesect kind="note"><para>Requires a prior successful call to <ref refid="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" kindref="member">load()</ref>. Asserts if not loaded. </para>
+<simplesect kind="note"><para>Requires a prior successful call to <ref refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" kindref="member">load()</ref>. Asserts if not loaded. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="debug/Loader.h" line="51" column="19"/>
+        <location file="debug/Loader.h" line="54" column="28" bodyfile="debug/Loader.cpp" bodystart="45" bodyend="62"/>
+        <references refid="structjam_1_1Codec_1_1Hex_1ae0a7d06eb03885156556c044faa1147e">jam::Codec::Hex::appendEncoded</references>
+        <references refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" compoundref="_loader_8h" startline="61" endline="61">debugCreateFn</references>
+        <references refid="structtext_1_1_diagnostics_1a20aee17cf17a3573b3a89e388bae094e" compoundref="_text_8h" startline="48" endline="48">text::Diagnostics::failDebugCreate</references>
+        <references refid="classjam_1_1Logger_1a8922f56c66556a303c2c2f9eeb38ac9c">jam::Logger::write</references>
+        <referencedby refid="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389">~Loader</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -146,19 +144,18 @@
     <detaileddescription>
 <para><ref refid="classdebug_1_1_loader" kindref="compound">Loader</ref> loads the DLL explicitly from a caller-supplied sidecar directory, so the DLL that <ref refid="_main_8cpp" kindref="compound">Main.cpp</ref> extracted is the one that runs, whatever is installed system-wide.</para>
 <para>Usage sequence:<orderedlist>
-<listitem><para>Call <ref refid="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" kindref="member">load()</ref> to LoadLibraryW the DLL and resolve the DebugCreate export.</para>
-</listitem><listitem><para>Call <ref refid="classdebug_1_1_loader_1a62ba00feaf2f23de7bfdf46767f2e493" kindref="member">createDebugClient()</ref> to obtain an IDebugClient5 pointer.</para>
+<listitem><para>Call <ref refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" kindref="member">load()</ref> to load the DLL with LoadLibraryExW and resolve the DebugCreate export.</para>
+</listitem><listitem><para>Call <ref refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" kindref="member">createDebugClient()</ref> to obtain an IDebugClient5 pointer.</para>
 </listitem><listitem><para><ref refid="classdebug_1_1_loader" kindref="compound">Loader</ref>&apos;s destructor intentionally does NOT call FreeLibrary — dbgeng.dll spawns symsrv threads and holds COM state that cannot be safely torn down at module unload, and FreeLibrary on it hangs or crashes. The loaded module lives for the entire process lifetime; OS process teardown reclaims it. </para>
 </listitem></orderedlist>
 </para>
     </detaileddescription>
-    <location file="debug/Loader.h" line="22" column="1" bodyfile="debug/Loader.h" bodystart="23" bodyend="64"/>
+    <location file="debug/Loader.h" line="26" column="1" bodyfile="debug/Loader.h" bodystart="27" bodyend="64"/>
     <listofallmembers>
-      <member refid="classdebug_1_1_loader_1a62ba00feaf2f23de7bfdf46767f2e493" prot="public" virt="non-virtual"><scope>debug::Loader</scope><name>createDebugClient</name></member>
-      <member refid="classdebug_1_1_loader_1a8a730cb0b007bf2f0f1b8ebc800cc3e6" prot="private" virt="non-virtual"><scope>debug::Loader</scope><name>dbgengModule</name></member>
+      <member refid="classdebug_1_1_loader_1af604e9568d10bfa15cf6e253a0a7d08a" prot="public" virt="non-virtual"><scope>debug::Loader</scope><name>createDebugClient</name></member>
       <member refid="classdebug_1_1_loader_1ad3b8ed8285fa9cb19a7f61aa40048916" prot="private" virt="non-virtual"><scope>debug::Loader</scope><name>DebugCreateFn</name></member>
       <member refid="classdebug_1_1_loader_1aae70f534011e62ad2ea9f990abf7d988" prot="private" virt="non-virtual"><scope>debug::Loader</scope><name>debugCreateFn</name></member>
-      <member refid="classdebug_1_1_loader_1af874ec96d883550b797dd61c64499812" prot="public" virt="non-virtual"><scope>debug::Loader</scope><name>load</name></member>
+      <member refid="classdebug_1_1_loader_1a6b23e1b68cd15a13284c6fa0fd0284de" prot="public" virt="non-virtual"><scope>debug::Loader</scope><name>load</name></member>
       <member refid="classdebug_1_1_loader_1ab7518ba453d253d36be0d44da562da60" prot="public" virt="non-virtual"><scope>debug::Loader</scope><name>Loader</name></member>
       <member refid="classdebug_1_1_loader_1aa437e7263d8721db1adacd8b98771389" prot="public" virt="non-virtual"><scope>debug::Loader</scope><name>~Loader</name></member>
     </listofallmembers>
